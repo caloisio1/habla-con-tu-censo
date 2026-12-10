@@ -28,12 +28,13 @@ TABLA personas_2023 (SUM(W)):
 - BARRIO85 | Área aproximada a barrio (def. 1985) Montevideo | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - CCZ | Centro comunal zonal (Montevideo) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - MUNICIPIO_136 | Municipio | TEXTO con el NOMBRE del municipio en mayusculas (136 valores), NO un codigo. Los 8 de Montevideo se llaman por letra y en la base figuran como 'MUNICIPIO A'..'MUNICIPIO G' y 'MUNICIPIO CH' (ej: MUNICIPIO_136 = 'MUNICIPIO B'); el resto lleva el nombre de su localidad cabecera ('PIRIAPOLIS', 'CIUDAD DE LA COSTA'). 'SIN MUNICIPIO' = territorio no municipalizado. | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- VIV_AST | RESIDENTE EN VIVIENDA UBICADA EN ASENTAMIENTO IRREGULAR | 0=No; 1=Sí; 7=No corresponde (SIT_CALLE = 1); 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - FUENTE_EXT | Modalidad de relevamiento | 1=Cuestionario Censal; 2=Registros administrativos; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - SIT_CALLE | Persona en situación de calle (intemperie o refugios) | 0=No; 1=Si; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - RELEVAMIENTO | Modalidad de relevamiento | 1=CAPI; 2=CAWI; 3=CATI; 4=Registros de viviendas colectivas; 5=Registros administrativos; 6=Situación de calle; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - CUESTIONARIO_COMPLETO | Personas que responden el cuestionario censal completo | 0=No; 1=Si; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - CUESTIONARIO_BASICO | Personas que responden el cuestionario censal reducido o básico | 0=No; 1=Si; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- UNIVERSO | Universo | 1=Viviendas particulares; 2=Viviendas colectivas; 3=Situación de calle; 4=Desconocido; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- UNIVERSO | Universo | 1=Viviendas particulares; 2=Viviendas colectivas; 3=Situación de calle; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - AGREGADO_A_HOGAR_CENSADO | Agregado a hogar censado | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - MADRE_PERID | Número de persona de la madre | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - VIVVO00 | Tipo de vivienda resumido | 1=Particular; 2=Colectiva; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
@@ -91,7 +92,7 @@ TABLA personas_2023 (SUM(W)):
 - HOGPR01_3 | Cantidad de personas 71 años o más | Nº=Cantidad de personas 71 y más años incluyendo población enumerada por registros administrativos; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERPH02 | Sexo al nacer | 1=Varón; 2=Mujer; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERNA01 | Edad | Años=Edad en años cumplidos.; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- PERNA02_ANO | Año de nacimiento | Año=Año de nacimiento; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERNA02_R_ANO |  | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERPA01 | Relación de parentesco | 1=Jefe/a o persona de referencia; 2=Cónyuge; 3=Hijo/a de referente y cónyuge; 4=Hijo/a sólo del referente; 5=Hijo/a del cónyuge; 7=Padre/madre; 9=Hermano/a; 11=Nieto/a; 16=Abuelo/a; 8=Suegro/a; 6=Yerno/nuera; 10=Cuñado/a; 12=Otro parentesco distinto de los anteriores; 13=Otro vínculo: NO pariente; 14=Servicio doméstico o familiar del mismo; 15=Miembro de hogar colectivo; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERPA02 | Madre vive en el hogar | 1=Sí, vive en el hogar; 2=No vive en el hogar; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERPA02_1 | Número de persona si madre vive en el hogar (PERPA02=1) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
@@ -130,10 +131,23 @@ TABLA personas_2023 (SUM(W)):
 - PERMI07_4 | Código de país asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=4) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI03 | Residencia en el extranjero al menos un año | 1=Sí; 2=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI04 | Año de regreso a uruguay | Año=; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- DEPTO_RES_2018 | Departamento de residencia 2018 | 1 a 19=Código del departamento de residencia en 2018; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- DEPTO_NACIM | Departamento de nacimiento | 1 a 19=Código del departamento de nacimiento; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- DEPTO_RES_2018 | Departamento de residencia 2018 | 1 a 19=Código del departamento de residencia en 2018 y 20 para los residentes en el extranjero; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- DEPTO_NACIM | Departamento de nacimiento | 1 a 19=Código del departamento de nacimiento y 20 para los nacidos en el extranjero; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - ASISTENCIA | Asistencia a centro educativo | 1=Asiste; 2=No asiste; 7777:NC; 8888:NR; 9898:IG; 9999:NRec; 7:NC; 8:NR; 9:IG
-- NIVELEDU25MAS | Máximo nivel alcanzado | 0=Menor de 25 años; 2=Primaria; 4=Educación media básica o Ciclo Básico; 5=Educación media superior o Bachillerato; 6=Capacitaciones o cursos de UTU; 7=Magisterio o profesorado; 8=Terciario no universitario; 9=Universidad o similar; 10=Postgrado (Diploma/Maestría/Doctorado); 12=Nunca asistió; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- ASISTENCIA_TIPO | ASISTENCIA A CENTRO EDUCATIVO TIPO | 0=Censo; 1=Imputada de RRAA; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED00 | ASISTENCIA A CENTRO DE EDUACION EN LA PRIMERA INFANCIA | 1=Sí, asiste a un establecimiento público; 2=Sí, asiste a CAIF/CAPI/Nuestros Niños; 3=Sí, asiste a un centro privado; 4=No asiste; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED01 | ASISTENCIA A ESTABLECIMIENTO DE ENSEÑANZA | 1=Sí, asiste a un establecimiento público; 2=Sí, asiste a un establecimiento privado; 3=No asiste pero asistió; 4=Nunca asistió; 5=Sí, asiste pero se ignora el tipo de establecimiento; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED02 | UBICACIÓN DEL CENTRO DE ENSEÑANZA | 1=En este departamento; 3=En otro departamento; 4=En otro país; 5=No corresponde (eduacion de distancia); 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED03 | NIVEL QUE CURSA ACTUALMENTE | 1=Educación Inicial o Educación Preescolar; 2=Primaria común; 3=Primaria especial; 13=Educación Media básica o Ciclo Básico (liceo o UTU); 14=Educación Media superior o Bachillerato (liceo o UTU); 15=Capacitaciones o cursos de UTU que NO acreditan Ciclo Básico NI Bachillerato; 9=Magisterio o profesorado; 10=Terciario no universitario; 11=Universidad o similar (Carrera de grado o Licenciatura); 12=Posgrado (diploma, maestría, doctorado); 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED05_1 | TIENE AÑOS APROBADOS EN EL NIVEL QUE CURSA ACTUALMENTE - PARA ASISTENTES ACTUALES | 1=Sí; 2=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED05_1_1 | CANTIDAD DE AÑOS APROBADOS EN EL NIVEL ALCANZADO - PARA ASISTENTES ACTUALES | 1 a 9=Cantidad de años aprobado en el máximo nivel educativo alcanzado; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED03_1 | NIVEL MAS ALTO QUE CURSÓ | 1=Educación Inicial o Educación Preescolar; 2=Primaria común; 3=Primaria especial; 13=Educación Media básica o Ciclo Básico (liceo o UTU); 14=Educación Media superior o Bachillerato (liceo o UTU); 15=Capacitaciones o cursos de UTU que NO acreditan Ciclo Básico NI Bachillerato; 9=Magisterio o profesorado; 10=Terciario no universitario; 11=Universidad o similar (Carrera de grado o Licenciatura); 12=Posgrado (diploma, maestría, doctorado); 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED04 | FINALIZÓ EL NIVEL | 1=Sí; 2=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED05_2 | TIENE AÑOS APROBADOS EN EL NIVEL MAS ALTO QUE CURSÓ  - PARA QUIENES NO ASISTEN PERO ASISTIERON | 1=Sí; 2=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED05_2_1 | CANTIDAD DE AÑOS APROBADOS EN EL NIVEL MAS ALTO CURSADO - PARA QUIENES NO ASISTEN PERO ASISTIERON | 1 a 9=Cantidad de años aprobado en el máximo nivel educativo alcanzado; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- CODIGO_CARRERA | AREA, ORIENTACIÓN o CARRERA DEL NIVEL EDUCATIVO MAS ALTO ALCANZADO | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- NIVELEDU_4_MAS | MAXIMO NIVEL ALCANZADO | 0=Menor de 4 años; 1=Preescolar; 2=Primaria; 4=Educación media básica o Ciclo Básico (liceo / UTU); 5=Educación media superior o Bachillerato (liceo / UTU); 6=Capacitaciones o cursos de UTU que no acreditan Ciclo Básico ni Bachillerato; 7=Magisterio o profesorado; 8=Terciario no universitario; 9=Universidad o similar; 10=Postgrado (Diploma/Maestría/Doctorado); 12=Nunca asistió; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- TOTAL_ANIOS_ESTUDIO | TOTAL DE AÑOS DE ESTUDIO ACUMULADOS | 0 a 24=Cantidad total de años de educación formal aprobados por la persona; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERAL01 | Trabajó algún día de la semana pasada | 1=Sí, trabajó; 2=No trabajó; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERAL13 | Actividad durante la semana pasada, al menos 1 hora | 1=Realizó algún trabajo puntual y concreto a cambio de remuneración en dinero o en especie; 2=Colaboró en el cuidado de animales, cultivos o huerta que no fueran para su consumo propio; 3=Colaboró en un negocio familiar sin recibir remuneración; 4=No realizó actividades generadoras de ingresos; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERAL03 | Trabajo o negocio al que seguro volverá | 1=Sí, tiene un trabajo o negocio al que volverá; 2=No tiene trabajo o negocio al que volver; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
@@ -153,11 +167,13 @@ TABLA personas_2023 (SUM(W)):
 - PERFM01_2 | Cantidad de hijas nacidas vivas | Nº=Total mujeres; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERFM01_3 | Cantidad de hijos nacidas vivos | Nº=Total varones; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERFM02 | Cantidad de hijas e hijos vivos actualmente | Nº=Total de hijos/as vivos actualmente; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- PERFM04_1 | Año de nacimiento del último hijo/a | Año=Año de nacimiento del último hijo/a, agrupado según tramos quinquenales.; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- PERFM05 | Año de nacimiento del primer hijo/a | Año=Año de nacimiento del primer hijo/a, agrupado según tramos quinquenales.; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERFM04_1 | Año de nacimiento del último hijo/a | Año=Año de nacimiento del último hijo/a; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERFM05 | Año de nacimiento del primer hijo/a | Año=Año de nacimiento del primer hijo/a; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- ID_UPM | IDENTIFICADOR UNICO DE LA UNIDAD PRIMARIA DE MUESTREO (UPM) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - W | Ponderador | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - ESTRATO | Estrato | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - TR | Tasa de muestreo | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED08 | SABE LEER O ESCRIBR | 1=Sí; 2=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 DERIVADAS: vivienda_key=DIRECCION_ID-'VIVID' (id de vivienda; NULL en situación de calle); hogar_key=DIRECCION_ID-VIVID-HOGID solo si UNIVERSO in (1,2); COUNT(DISTINCT) = hogares; asc_afro TEXT 'Si'/'No'/NULL: 'Si' si PERER01_1='1' (afrodescendiente), 'No' si '2', NULL si perdido
 
 TABLA viviendas_2023 (COUNT(*)):

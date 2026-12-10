@@ -2,8 +2,8 @@
 
 El posgrado es una categoría APARTE del máximo nivel alcanzado, no un escalón que
 lo contenga: quien tiene un doctorado NO figura entre los universitarios salvo que
-se lo agregue a propósito. En el Censo 2023 la diferencia es 13,61 % contra
-16,48 %, casi tres puntos.
+se lo agregue a propósito. En el Censo 2023 la diferencia es 12,36 % contra
+14,42 % (población de 4 años y más, NIVELEDU_4_MAS de la versión de noviembre 2026).
 
 Hasta el 15-ago-2026 el sistema no elegía: preguntaba con un chip. Decisión de
 La decisión de ese día: **no hace falta preguntar, la pregunta ya lo dice**.
@@ -17,7 +17,7 @@ respuesta, así el usuario siempre sabe qué se contó. Acá no ejecuta nada: de
 el criterio y la frase con que hay que declararlo.
 
 Por censo:
-  2023  NIVELEDU25MAS   9 = Universidad o similar   10 = Postgrado
+  2023  NIVELEDU_4_MAS  9 = Universidad o similar   10 = Postgrado
   2011  Niveledu_r      9 = Universidad o similar   10 = Posgrado
   1996  no aplica: `nivel` tiene UNA sola categoría universitaria (6 = Universidad),
         así que no hay nada que decidir y la pregunta se contesta de una.
@@ -32,7 +32,7 @@ CON_POSGRADO = "con_posgrado"
 
 # Variable y códigos de cada censo. None = el censo no tiene la distinción.
 VARIABLE = {
-    "2023": ("NIVELEDU25MAS", "9", "10"),
+    "2023": ("NIVELEDU_4_MAS", "9", "10"),
     "2011": ("Niveledu_r", "9", "10"),
     "1996": None,
     "2004": None,

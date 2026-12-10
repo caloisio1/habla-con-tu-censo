@@ -239,6 +239,22 @@
      }
     },
     {
+     "nombre": "VIV_AST",
+     "descripcion": "RESIDENTE EN VIVIENDA UBICADA EN ASENTAMIENTO IRREGULAR",
+     "tipo": "TEXT",
+     "value_labels": {
+      "0": "No",
+      "1": "Sí",
+      "7": "No corresponde (SIT_CALLE = 1)"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
      "nombre": "FUENTE_EXT",
      "descripcion": "Modalidad de relevamiento",
      "tipo": "TEXT",
@@ -324,8 +340,7 @@
      "value_labels": {
       "1": "Viviendas particulares",
       "2": "Viviendas colectivas",
-      "3": "Situación de calle",
-      "4": "Desconocido"
+      "3": "Situación de calle"
      },
      "perdidos": {
       "7777": "NC",
@@ -1241,12 +1256,10 @@
      }
     },
     {
-     "nombre": "PERNA02_ANO",
-     "descripcion": "Año de nacimiento",
-     "tipo": "INTEGER",
-     "value_labels": {
-      "Año": "Año de nacimiento"
-     },
+     "nombre": "PERNA02_R_ANO",
+     "descripcion": "",
+     "tipo": "TEXT",
+     "value_labels": {},
      "perdidos": {
       "7777": "NC",
       "8888": "NR",
@@ -1844,7 +1857,7 @@
      "descripcion": "Departamento de residencia 2018",
      "tipo": "TEXT",
      "value_labels": {
-      "1 a 19": "Código del departamento de residencia en 2018"
+      "1 a 19": "Código del departamento de residencia en 2018 y 20 para los residentes en el extranjero"
      },
      "perdidos": {
       "7777": "NC",
@@ -1858,7 +1871,7 @@
      "descripcion": "Departamento de nacimiento",
      "tipo": "TEXT",
      "value_labels": {
-      "1 a 19": "Código del departamento de nacimiento"
+      "1 a 19": "Código del departamento de nacimiento y 20 para los nacidos en el extranjero"
      },
      "perdidos": {
       "7777": "NC",
@@ -1886,20 +1899,233 @@
      }
     },
     {
-     "nombre": "NIVELEDU25MAS",
-     "descripcion": "Máximo nivel alcanzado",
+     "nombre": "ASISTENCIA_TIPO",
+     "descripcion": "ASISTENCIA A CENTRO EDUCATIVO TIPO",
      "tipo": "TEXT",
      "value_labels": {
-      "0": "Menor de 25 años",
+      "0": "Censo",
+      "1": "Imputada de RRAA"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED00",
+     "descripcion": "ASISTENCIA A CENTRO DE EDUACION EN LA PRIMERA INFANCIA",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "Sí, asiste a un establecimiento público",
+      "2": "Sí, asiste a CAIF/CAPI/Nuestros Niños",
+      "3": "Sí, asiste a un centro privado",
+      "4": "No asiste"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED01",
+     "descripcion": "ASISTENCIA A ESTABLECIMIENTO DE ENSEÑANZA",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "Sí, asiste a un establecimiento público",
+      "2": "Sí, asiste a un establecimiento privado",
+      "3": "No asiste pero asistió",
+      "4": "Nunca asistió",
+      "5": "Sí, asiste pero se ignora el tipo de establecimiento"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED02",
+     "descripcion": "UBICACIÓN DEL CENTRO DE ENSEÑANZA",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "En este departamento",
+      "3": "En otro departamento",
+      "4": "En otro país",
+      "5": "No corresponde (eduacion de distancia)"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED03",
+     "descripcion": "NIVEL QUE CURSA ACTUALMENTE",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "Educación Inicial o Educación Preescolar",
+      "2": "Primaria común",
+      "3": "Primaria especial",
+      "13": "Educación Media básica o Ciclo Básico (liceo o UTU)",
+      "14": "Educación Media superior o Bachillerato (liceo o UTU)",
+      "15": "Capacitaciones o cursos de UTU que NO acreditan Ciclo Básico NI Bachillerato",
+      "9": "Magisterio o profesorado",
+      "10": "Terciario no universitario",
+      "11": "Universidad o similar (Carrera de grado o Licenciatura)",
+      "12": "Posgrado (diploma, maestría, doctorado)"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED05_1",
+     "descripcion": "TIENE AÑOS APROBADOS EN EL NIVEL QUE CURSA ACTUALMENTE - PARA ASISTENTES ACTUALES",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "Sí",
+      "2": "No"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED05_1_1",
+     "descripcion": "CANTIDAD DE AÑOS APROBADOS EN EL NIVEL ALCANZADO - PARA ASISTENTES ACTUALES",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1 a 9": "Cantidad de años aprobado en el máximo nivel educativo alcanzado"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED03_1",
+     "descripcion": "NIVEL MAS ALTO QUE CURSÓ",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "Educación Inicial o Educación Preescolar",
+      "2": "Primaria común",
+      "3": "Primaria especial",
+      "13": "Educación Media básica o Ciclo Básico (liceo o UTU)",
+      "14": "Educación Media superior o Bachillerato (liceo o UTU)",
+      "15": "Capacitaciones o cursos de UTU que NO acreditan Ciclo Básico NI Bachillerato",
+      "9": "Magisterio o profesorado",
+      "10": "Terciario no universitario",
+      "11": "Universidad o similar (Carrera de grado o Licenciatura)",
+      "12": "Posgrado (diploma, maestría, doctorado)"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED04",
+     "descripcion": "FINALIZÓ EL NIVEL",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "Sí",
+      "2": "No"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED05_2",
+     "descripcion": "TIENE AÑOS APROBADOS EN EL NIVEL MAS ALTO QUE CURSÓ  - PARA QUIENES NO ASISTEN PERO ASISTIERON",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "Sí",
+      "2": "No"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED05_2_1",
+     "descripcion": "CANTIDAD DE AÑOS APROBADOS EN EL NIVEL MAS ALTO CURSADO - PARA QUIENES NO ASISTEN PERO ASISTIERON",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1 a 9": "Cantidad de años aprobado en el máximo nivel educativo alcanzado"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "CODIGO_CARRERA",
+     "descripcion": "AREA, ORIENTACIÓN o CARRERA DEL NIVEL EDUCATIVO MAS ALTO ALCANZADO",
+     "tipo": "TEXT",
+     "value_labels": {},
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "NIVELEDU_4_MAS",
+     "descripcion": "MAXIMO NIVEL ALCANZADO",
+     "tipo": "TEXT",
+     "value_labels": {
+      "0": "Menor de 4 años",
+      "1": "Preescolar",
       "2": "Primaria",
-      "4": "Educación media básica o Ciclo Básico",
-      "5": "Educación media superior o Bachillerato",
-      "6": "Capacitaciones o cursos de UTU",
+      "4": "Educación media básica o Ciclo Básico (liceo / UTU)",
+      "5": "Educación media superior o Bachillerato (liceo / UTU)",
+      "6": "Capacitaciones o cursos de UTU que no acreditan Ciclo Básico ni Bachillerato",
       "7": "Magisterio o profesorado",
       "8": "Terciario no universitario",
       "9": "Universidad o similar",
       "10": "Postgrado (Diploma/Maestría/Doctorado)",
       "12": "Nunca asistió"
+     },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "TOTAL_ANIOS_ESTUDIO",
+     "descripcion": "TOTAL DE AÑOS DE ESTUDIO ACUMULADOS",
+     "tipo": "TEXT",
+     "value_labels": {
+      "0 a 24": "Cantidad total de años de educación formal aprobados por la persona"
      },
      "perdidos": {
       "7777": "NC",
@@ -2213,7 +2439,7 @@
      "descripcion": "Año de nacimiento del último hijo/a",
      "tipo": "INTEGER",
      "value_labels": {
-      "Año": "Año de nacimiento del último hijo/a, agrupado según tramos quinquenales."
+      "Año": "Año de nacimiento del último hijo/a"
      },
      "perdidos": {
       "7777": "NC",
@@ -2227,8 +2453,20 @@
      "descripcion": "Año de nacimiento del primer hijo/a",
      "tipo": "INTEGER",
      "value_labels": {
-      "Año": "Año de nacimiento del primer hijo/a, agrupado según tramos quinquenales."
+      "Año": "Año de nacimiento del primer hijo/a"
      },
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "ID_UPM",
+     "descripcion": "IDENTIFICADOR UNICO DE LA UNIDAD PRIMARIA DE MUESTREO (UPM)",
+     "tipo": "TEXT",
+     "value_labels": {},
      "perdidos": {
       "7777": "NC",
       "8888": "NR",
@@ -2265,6 +2503,21 @@
      "descripcion": "Tasa de muestreo",
      "tipo": "TEXT",
      "value_labels": {},
+     "perdidos": {
+      "7777": "NC",
+      "8888": "NR",
+      "9898": "IG",
+      "9999": "NRec"
+     }
+    },
+    {
+     "nombre": "PERED08",
+     "descripcion": "SABE LEER O ESCRIBR",
+     "tipo": "TEXT",
+     "value_labels": {
+      "1": "Sí",
+      "2": "No"
+     },
      "perdidos": {
       "7777": "NC",
       "8888": "NR",

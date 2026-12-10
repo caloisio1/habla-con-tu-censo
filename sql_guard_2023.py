@@ -17,7 +17,7 @@ UMBRAL_SUPRESION), NO modifica el guard 2011. Reglas propias 2023:
      la cifra publicada de hogares. La cifra sale de sumar el ponderador una vez por
      hogar. Ver `_metrica_publicada_ok`.
   f) FUERA DE UNIVERSO: las categorías que marcan que la pregunta no correspondía
-     ('Menor de 25 años' en nivel educativo) se excluyen SIEMPRE, y la exclusión la
+     ('Menor de 4 años' en nivel educativo) se excluyen SIEMPRE, y la exclusión la
      inyecta el guard en vez de confiarla al modelo. Ver `_excluir_fuera_de_universo`.
 """
 import json, os
@@ -287,7 +287,16 @@ def _metrica_publicada_ok(sel, ctes, prof=0):
 # a los 118.249 chicos de 0 a 3 años no se les preguntó y sus filas son nulas.
 # La lista es explícita a propósito: hacérselo a las 147 variables de un saque cambiaría
 # el denominador de medio censo sin haberlo medido.
-_SOLO_VALIDOS = ("ASISTENCIA",)
+#
+# DISC_TIENE (versión de noviembre 2026 del INE): el CSV trae un código 9 que el diccionario
+# no documenta, en 81.715 personas de 5 años y más. Son exactamente las que tienen
+# DIFICULTAD vacía: sin respuesta válida en ninguno de los seis dominios. El documento de
+# uso de microdatos de noviembre (sección 8.1) define el universo del indicador como "la
+# población de 5 años o más que cuenta con al menos una respuesta válida" y dice que "se
+# excluyen" las que no tienen información válida en ninguna dimensión. Acotar a los
+# valores documentados (0, 1 y 2, y el 2 sale después como fuera de universo) es aplicar
+# esa definición: sin esto, "WHERE DISC_TIENE IS NOT NULL" daba 6,53 % en vez de 6,71 %.
+_SOLO_VALIDOS = ("ASISTENCIA", "DISC_TIENE")
 
 
 def _restringir_a_valores_validos(arbol, validos):
@@ -339,8 +348,8 @@ def _tablas_directas(sel):
 def _apunta_al_fuera(sel, var, codigos):
     """¿Este ámbito pide EXPLÍCITAMENTE la categoría de fuera de universo?
 
-    Si alguien escribió `WHERE NIVELEDU25MAS = '0'` está preguntando a propósito por
-    los menores de 25, y agregarle la exclusión convertiría la consulta en una
+    Si alguien escribió `WHERE NIVELEDU_4_MAS = '0'` está preguntando a propósito por
+    los menores de 4, y agregarle la exclusión convertiría la consulta en una
     contradicción que devuelve 0 sin explicar por qué. En ese caso el filtro no se
     inyecta: la consulta es rara, pero un cero silencioso es peor."""
     donde = sel.args.get("where")

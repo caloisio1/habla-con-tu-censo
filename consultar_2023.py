@@ -112,13 +112,13 @@ REGLAS = """Reglas estrictas (dialecto SQLite):
 - FUERA DE UNIVERSO (distinto de perdidos, y más peligroso). Algunas variables traen una
   categoría que NO es una respuesta: dice que a esa persona no le correspondía la pregunta.
   Tiene código chico y etiqueta amable, así que se cuela en el denominador:
-    NIVELEDU25MAS = 0  -> 'Menor de 25 años'   (1.128.699 personas, un tercio del país)
-    POBPCOAC      = 1  -> 'Menor de 12 años'
-    DISC_TIENE    = 2  -> 'Menor de 5 años'
-    DIFICULTAD    = 0  -> 'Menor de 5 años'
+    NIVELEDU_4_MAS = 0 -> 'Menor de 4 años'    (138.297 personas)
+    POBPCOAC       = 1 -> 'Menor de 12 años'
+    DISC_TIENE     = 2 -> 'Menor de 5 años'
+    DIFICULTAD     = 0 -> 'Menor de 5 años'
   Excluilas SIEMPRE del numerador Y del denominador, y no las muestres como categoría en un
-  desglose. Con el 0 adentro, el porcentaje de nivel universitario da 11,07 % en vez de
-  16,48 %: subestima casi un 49 %.
+  desglose. Con el 0 adentro, el porcentaje de nivel universitario o más da 13,84 % en vez
+  de 14,42 %: sale bajo.
 - LAS TRES TASAS DEL MERCADO DE TRABAJO. Tienen DOS denominadores distintos y no se
   mezclan. PEA (población económicamente activa) = ocupados + desocupados = POBPCOAC IN (2,3).
   PET (población en edad de trabajar) = los de 12 años y más = PERNA01 >= 12. El piso es 12

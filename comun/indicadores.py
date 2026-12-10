@@ -72,15 +72,15 @@ _EDU_2011 = [
 
 _EDU_2023 = [
     _o("terciaria_completa", "Porcentaje con nivel terciario o universitario alcanzado",
-       "población de 25 años y más", "excluye 0 (menor de 25) y los códigos de no respuesta",
+       "población de 25 años y más", "excluye 0 (menor de 4) y los códigos de no respuesta",
        "¿Qué porcentaje de la población de 25 años y más alcanzó un nivel terciario "
        "o universitario, por departamento?"),
     _o("media_superior", "Porcentaje con educación media superior o más",
-       "población de 25 años y más", "excluye 0 (menor de 25) y los códigos de no respuesta",
+       "población de 25 años y más", "excluye 0 (menor de 4) y los códigos de no respuesta",
        "¿Qué porcentaje de la población de 25 años y más alcanzó al menos educación "
        "media superior, por departamento?"),
     _o("nunca_asistio", "Porcentaje que nunca asistió a un centro educativo",
-       "población de 25 años y más", "excluye 0 (menor de 25) y los códigos de no respuesta",
+       "población de 25 años y más", "excluye 0 (menor de 4) y los códigos de no respuesta",
        "¿Qué porcentaje de la población de 25 años y más nunca asistió, por departamento?"),
     _o("asistencia", "Porcentaje que asiste actualmente a un centro educativo",
        "población total con respuesta válida", "excluye los códigos de no respuesta",
@@ -220,7 +220,7 @@ def _con_criterio(original, opcion):
     """La pregunta ORIGINAL más el criterio elegido, no una pregunta que la reemplaza.
 
     El universo (`opcion.universo`) queda FUERA del texto a propósito: es una
-    propiedad de la variable —NIVELEDU25MAS solo está definida para 25 y más— y no
+    propiedad de la variable —NIVELEDU_4_MAS solo está definida para 4 y más— y no
     un recorte de lo que se preguntó. Escrito al lado de "de 40 a 47 años" invita a
     confundirlos. Los perdidos sí van: dicen qué códigos excluir, que es una
     instrucción, y el chip le muestra las dos cosas al usuario igual.

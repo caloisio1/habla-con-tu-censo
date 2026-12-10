@@ -8,12 +8,13 @@ y sólo dos estaban contempladas:
   3. FUERA DE UNIVERSO             -> nadie los excluía
 
 La tercera clase es una categoría legítima del diccionario, con código chico y
-etiqueta amable ('0 = Menor de 25 años' en NIVELEDU25MAS), que NO es una respuesta:
+etiqueta amable ('0 = Menor de 4 años' en NIVELEDU_4_MAS), que NO es una respuesta:
 marca que a esa persona nunca se le hizo la pregunta porque no pertenece al universo
 de la variable. Si entra al denominador, el porcentaje se calcula sobre una población
 que incluye a quienes jamás pudieron contestar, y la cifra sale sistemáticamente baja.
-En nivel educativo son 1.128.699 personas, un tercio del país: los porcentajes
-quedaban subestimados un 48,8 %.
+Con NIVELEDU25MAS (versión de mayo 2026) eran 1.128.699 personas, un tercio del país, y
+los porcentajes quedaban subestimados un 48,8 %. En la versión de noviembre la variable
+es NIVELEDU_4_MAS y su fuera de universo son 138.297 personas (Menor de 4 años).
 
 POR QUÉ SE DERIVA DEL DICCIONARIO Y NO SE ESCRIBE A MANO. Una lista hardcodeada
 envejece en silencio: si mañana se recarga la base con una variable nueva que tenga
@@ -120,7 +121,7 @@ def frase_universo(variables, fuera):
     justamente lo que hace que una cifra no se pueda auditar.
 
     Se nombra la CATEGORÍA excluida y no la descripción de la variable: lo que se
-    dejó afuera es «Menor de 25 años», no «Máximo nivel alcanzado». (El motivo
+    dejó afuera es «Menor de 4 años», no «Máximo nivel alcanzado». (El motivo
     original era otro: las descripciones venían EN MAYÚSCULAS y sin tildes. Eso se
     corrigió el 14-ago-2026 con las etiquetas oficiales del INE, pero la decisión
     se mantiene porque nombrar la categoría es lo correcto.)"""

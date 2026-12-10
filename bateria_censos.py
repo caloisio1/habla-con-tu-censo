@@ -268,7 +268,7 @@ def capa_a():
     # 15-ago-2026: "si la gente escribe Universidad, mostrale Universidad; si
     # dice Universidad o más, ahí mostrale Universidad + Posgrado". Antes se preguntaba
     # con un chip cada vez. El posgrado es una categoría APARTE del máximo nivel, así
-    # que la diferencia es real: 13,61 % contra 16,48 % en 2023.
+    # que la diferencia es real: 12,36 % contra 14,42 % en 2023 (4 años y más).
     from comun import nivel_universitario as nivel
     for pregunta in ("¿Qué porcentaje tiene nivel universitario?",
                      "¿Cuántas personas terminaron la universidad?",
@@ -358,7 +358,7 @@ def capa_a():
     reales = [
         ("edad fuera de rango (200 años)", "SELECT 1 FROM personas_2023 WHERE PERNA01 = 200"),
         ("combinación imposible con filtros válidos",
-         "SELECT 1 FROM personas_2023 WHERE PERNA01 BETWEEN 40 AND 47 AND NIVELEDU25MAS = '0'"),
+         "SELECT 1 FROM personas_2023 WHERE PERNA01 BETWEEN 40 AND 47 AND NIVELEDU_4_MAS = '0'"),
     ]
     for que, sql in reales:
         d = diagnostico.filtro_sin_coincidencias(B2023, sql, "2023")
@@ -431,7 +431,7 @@ PREGUNTAS_B = [
     # postgrado (16,48 %)—, y un control que acepta dos respuestas no controla nada. La
     # ambigüedad es de definición, es anterior a este arreglo y está anotada aparte.
     ("ine-universo-edu", "2023", "¿Qué porcentaje de la población tiene nivel de postgrado?",
-     "cifra:2.88"),
+     "cifra:2.06"),
     ("ine-universo-disc", "2023", "¿Qué porcentaje de personas tiene alguna discapacidad?",
      "cifra:6.71"),
     # La desocupación se mide sobre la PEA (decisión del 12-ago). Se pregunta con
@@ -440,13 +440,14 @@ PREGUNTAS_B = [
     ("ine-desocupacion", "2023", "¿Qué porcentaje de la población está desocupada?",
      "cifra:9.35"),
     # 15-ago-2026 · "universitario" ya NO se pregunta: la forma de la pregunta lo dice.
-    # "universidad" es 13,61 % (solo el código 9) y "universidad o más" es 16,48 % (9 y
-    # 10). Las dos cifras están verificadas por SQL directo, y el par es lo que importa:
+    # "universidad" es 12,36 % (solo el código 9) y "universidad o más" es 14,42 % (9 y
+    # 10), sobre la población de 4 años y más (NIVELEDU_4_MAS, versión de noviembre 2026;
+    # con NIVELEDU25MAS de mayo eran 13,61 y 16,48). Las dos cifras están verificadas por SQL directo, y el par es lo que importa:
     # si las dos formulaciones dieran lo mismo, la regla no se estaría aplicando.
     ("ine-universitario", "2023", "¿Qué porcentaje de la población tiene nivel universitario?",
-     "cifra:13.61"),
+     "cifra:12.36"),
     ("ine-universitario-mas", "2023",
-     "¿Qué porcentaje de la población tiene nivel universitario o más?", "cifra:16.48"),
+     "¿Qué porcentaje de la población tiene nivel universitario o más?", "cifra:14.42"),
     # 2011 comparte la estructura del diccionario (Niveledu_r, 9 y 10).
     ("ine-universitario-11", "2011", "¿Cuántas personas tienen educación universitaria?",
      "cifra:297948"),
@@ -501,7 +502,7 @@ PREGUNTAS_B = [
      "¿Cuántos hombres solteros hay de entre 40 y 47 años en el municipio B de Montevideo "
      "y están ocupados y tienen un nivel educativo universitario o de postgrado? "
      "— Criterio elegido: Universidad o similar Y posgrado (lo habitual); excluye 0 "
-     "(menor de 25) y los códigos de no respuesta.", "cifra:619"),
+     "(menor de 4) y los códigos de no respuesta.", "cifra:619"),
 ]
 
 

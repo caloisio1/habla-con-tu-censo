@@ -86,8 +86,8 @@ def test_la_tabla_de_universo_sale_del_diccionario():
     """Derivada, no escrita a mano: si mañana aparece otra variable con piso de edad,
     entra sola."""
     fuera = universo.tabla(DICC)
-    assert set(fuera) == {"niveledu25mas", "pobpcoac", "disc_tiene", "dificultad"}
-    assert fuera["niveledu25mas"]["codigos"] == ["0"]
+    assert set(fuera) == {"niveledu_4_mas", "pobpcoac", "disc_tiene", "dificultad"}
+    assert fuera["niveledu_4_mas"]["codigos"] == ["0"]
     assert fuera["pobpcoac"]["codigos"] == ["1"]
 
 
@@ -97,7 +97,7 @@ def test_perdido_no_se_confunde_con_fuera_de_universo():
         assert not ({"7777", "8888", "9898", "9999"} & set(info["codigos"]))
 
 
-@pytest.mark.parametrize("var,codigo", [("NIVELEDU25MAS", "'0'"), ("POBPCOAC", "'1'"),
+@pytest.mark.parametrize("var,codigo", [("NIVELEDU_4_MAS", "'0'"), ("POBPCOAC", "'1'"),
                                         ("DISC_TIENE", "'2'"), ("DIFICULTAD", "'0'")])
 def test_se_inyecta_la_exclusion(var, codigo):
     """La corrección no puede depender del modelo: medido el 12-ago, la misma pregunta
@@ -109,23 +109,23 @@ def test_se_inyecta_la_exclusion(var, codigo):
 
 def test_la_exclusion_llega_al_cte():
     """El ámbito que lee microdatos puede ser un CTE; el filtro tiene que entrar ahí."""
-    sql, _ = validar("WITH t AS (SELECT NIVELEDU25MAS AS nivel, SUM(W) AS p, COUNT(*) AS n "
-                     "FROM personas_2023 GROUP BY NIVELEDU25MAS) "
+    sql, _ = validar("WITH t AS (SELECT NIVELEDU_4_MAS AS nivel, SUM(W) AS p, COUNT(*) AS n "
+                     "FROM personas_2023 GROUP BY NIVELEDU_4_MAS) "
                      "SELECT nivel, p, n FROM t")
-    assert "NIVELEDU25MAS" in sql and "'0'" in sql
+    assert "NIVELEDU_4_MAS" in sql and "'0'" in sql
 
 
 def test_no_se_inyecta_si_la_pregunta_apunta_a_esa_categoria():
-    """`WHERE NIVELEDU25MAS='0'` es una pregunta deliberada por los menores de 25:
+    """`WHERE NIVELEDU_4_MAS='0'` es una pregunta deliberada por los menores de 4:
     inyectar la exclusión la convertiría en una contradicción que devuelve 0."""
     sql, _ = validar("SELECT ROUND(SUM(W)) AS personas, COUNT(*) AS n_crudo "
-                     "FROM personas_2023 WHERE NIVELEDU25MAS = '0'")
-    assert "NOT NIVELEDU25MAS IN" not in sql and "NIVELEDU25MAS NOT IN" not in sql
+                     "FROM personas_2023 WHERE NIVELEDU_4_MAS = '0'")
+    assert "NOT NIVELEDU_4_MAS IN" not in sql and "NIVELEDU_4_MAS NOT IN" not in sql
 
 
 def test_no_se_toca_una_consulta_que_no_usa_esas_variables():
     sql, _ = validar("SELECT ROUND(SUM(W)) AS personas, COUNT(*) AS n_crudo FROM personas_2023")
-    for var in ("NIVELEDU25MAS", "POBPCOAC", "DISC_TIENE", "DIFICULTAD"):
+    for var in ("NIVELEDU_4_MAS", "POBPCOAC", "DISC_TIENE", "DIFICULTAD"):
         assert var not in sql
 
 
@@ -179,8 +179,8 @@ def test_el_desglose_por_condicion_conserva_a_los_inactivos():
 def test_la_frase_de_universo_nombra_la_categoria_excluida():
     fuera = universo.tabla(DICC)
     frase = universo.frase_universo(universo.presentes_en(
-        "SELECT NIVELEDU25MAS FROM personas_2023", fuera), fuera)
-    assert "Menor de 25" in frase
+        "SELECT NIVELEDU_4_MAS FROM personas_2023", fuera), fuera)
+    assert "Menor de 4" in frase
 
 
 # ------------------------------- 5. "universitario": lo dice la propia pregunta
@@ -197,7 +197,7 @@ def test_la_frase_de_universo_nombra_la_categoria_excluida():
     "¿Cuántas personas terminaron la universidad?",
 ])
 def test_universidad_sola_es_solo_universidad(pregunta):
-    """13,61 % en 2023. El posgrado es una categoría APARTE del máximo nivel."""
+    """12,36 % en 2023 (4 años y más). El posgrado es una categoría APARTE del máximo nivel."""
     assert nivel_universitario.detectar(pregunta, "2023") == nivel_universitario.SOLO
     assert "NO incluyas" in nivel_universitario.instruccion(pregunta, "2023")
 
@@ -210,7 +210,7 @@ def test_universidad_sola_es_solo_universidad(pregunta):
     "¿Cuántos alcanzaron universidad o posgrado?",
 ])
 def test_universidad_o_mas_incluye_posgrado(pregunta):
-    """16,48 % en 2023."""
+    """14,42 % en 2023 (4 años y más)."""
     assert nivel_universitario.detectar(pregunta, "2023") == nivel_universitario.CON_POSGRADO
     assert "IN ('9','10')" in nivel_universitario.instruccion(pregunta, "2023")
 
@@ -320,3 +320,14 @@ def test_la_restriccion_llega_aunque_la_pregunta_traiga_su_propio_filtro():
 def test_una_consulta_sin_asistencia_no_se_toca():
     sql, _ = validar("SELECT ROUND(SUM(W)) AS personas, COUNT(*) AS n_crudo FROM personas_2023")
     assert "ASISTENCIA" not in sql
+
+
+def test_disc_tiene_se_acota_a_los_valores_documentados():
+    """Noviembre 2026: el código 9 de DISC_TIENE (sin respuesta válida en ningún dominio)
+    no está en el diccionario y el INE lo excluye del universo. Con un IS NOT NULL del
+    modelo entraba al denominador (6,53 % en vez de 6,71 %)."""
+    sql, _ = validar("SELECT ROUND(100.0*SUM(CASE WHEN DISC_TIENE = '1' THEN W ELSE 0 END)"
+                     "/SUM(W),2) AS p, COUNT(*) AS n_crudo FROM personas_2023 "
+                     "WHERE DISC_TIENE IS NOT NULL")
+    assert "'9'" not in sql
+    assert "DISC_TIENE IN ('0', '1', '2')" in sql
