@@ -33,6 +33,18 @@
 
 <header>
   <div class="wrap hd">
+    <!-- UNFPA Uruguay es el dueño de la herramienta durante el período de prueba
+         (desde dic-2026). Logotipo horizontal oficial del manual de UNFPA: en color
+         sobre fondo claro y en su versión invertida (texto blanco) sobre oscuro; no
+         se recolorea. Va FUERA de .brand para que en celular pase a su propia fila
+         sin achicar el logotipo del producto. -->
+    <div class="org">
+      <img class="logo-unfpa claro" src="/static/logo_unfpa.svg?v=__V__"
+           alt="UNFPA — Fondo de Población de las Naciones Unidas">
+      <img class="logo-unfpa oscuro" src="/static/logo_unfpa_dark.svg?v=__V__"
+           alt="UNFPA — Fondo de Población de las Naciones Unidas">
+      <span class="sep" aria-hidden="true"></span>
+    </div>
     <div class="brand">
       <!-- Logotipo del INE OCULTO por decisión de Carlos (13-ago-2026). Se comenta en
            vez de borrarse: así el navegador no lo descarga (a diferencia de un
@@ -137,6 +149,23 @@
         <a href="https://github.com/caloisio1/habla-con-tu-censo" target="_blank" rel="noopener">Código abierto en GitHub</a></p>
       </div>
     </div>
+    <!-- Datos institucionales de UNFPA Uruguay: SOLO lo publicado en sus páginas
+         oficiales (uruguay.unfpa.org, 10-dic-2026) y lo que UNFPA le pasó a Carlos
+         (dirección y teléfonos, 10-dic-2026; no están publicados en su sitio). El
+         correo para sugerencias lo va a definir UNFPA; va acá cuando exista. -->
+    <div class="inst">
+    <div class="ine-box">
+      <h3>Responsable de la herramienta</h3>
+      <p><b>UNFPA Uruguay</b><br>
+      Fondo de Población de las Naciones Unidas<br>
+      Dirección: Luis Piera 1992, oficinas 212 a 214<br>
+      Edificio Mercosur, Montevideo, Uruguay<br>
+      Teléfonos: +598 2418 6380 al 82<br>
+      <a href="https://uruguay.unfpa.org/es" target="_blank" rel="noopener">uruguay.unfpa.org/es</a><br>
+      <a href="https://www.instagram.com/unfpa_uruguay/" target="_blank" rel="noopener">Instagram</a>
+      <span class="sep">·</span>
+      <a href="https://twitter.com/UNFPAuruguay" target="_blank" rel="noopener">X</a></p>
+    </div>
     <div class="ine-box">
       <h3>Organismo productor de los datos</h3>
       <p><b>Instituto Nacional de Estadística</b><br>
@@ -144,6 +173,7 @@
       Teléfono: (598) 2902 7303<br>
       <a href="https://www.gub.uy/instituto-nacional-estadistica/institucional/contacto" target="_blank" rel="noopener">Contacto</a><br>
       Horario de atención: Lunes a Viernes de 09:00 a 17:00 horas</p>
+    </div>
     </div>
     <div class="legal">
       <span>Las cifras de personas del Censo 2023 son estimaciones del censo ponderado; hogares y viviendas son conteos exactos.</span>

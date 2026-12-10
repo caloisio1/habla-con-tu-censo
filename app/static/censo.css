@@ -110,6 +110,30 @@ header{
 }
 :root[data-theme="dark"] .logo-censo.claro{display:none;}
 :root[data-theme="dark"] .logo-censo.oscuro{display:block;}
+/* Logotipo de UNFPA (ver index.html). En pantalla ancha va a la izquierda del
+   producto, con separador, en la misma fila; la navegación se empuja a la derecha
+   con margin-left:auto. En celular pasa a una fila propia, arriba (ver ≤520px). */
+.org{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+.org .sep{width:1px; height:32px; background:var(--line-strong);}
+.hd nav{margin-left:auto;}
+.logo-unfpa{height:32px; width:auto; display:block;}
+.logo-unfpa.oscuro{display:none;}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .logo-unfpa.claro{display:none;}
+  :root:not([data-theme="light"]) .logo-unfpa.oscuro{display:block;}
+}
+:root[data-theme="dark"] .logo-unfpa.claro{display:none;}
+:root[data-theme="dark"] .logo-unfpa.oscuro{display:block;}
+@media (max-width:800px){ .logo-unfpa{height:28px;} }
+/* Celular: el encabezado no tenía margen lateral (.hd pisa el padding de .wrap)
+   y los logos tocaban el borde; con dos logotipos en fila el del producto
+   quedaba ilegible. UNFPA sube a su propia fila, a ancho completo. */
+@media (max-width:520px){
+  header .hd{flex-wrap:wrap; row-gap:10px; padding:12px 14px;}
+  .org{flex-basis:100%;}
+  .org .sep{display:none;}
+  .logo-unfpa{height:26px;}
+}
 /* En pantallas angostas los dos logotipos se achican en bloque y la navegación
    queda en iconos (su nombre accesible va en aria-label). El del producto manda:
    se achica lo justo para que el nombre siga legible. */
@@ -521,6 +545,10 @@ details.var .ref-p.desc{color:var(--ink-2); font-size:.88rem; font-style:italic;
 
 /* Datos de contacto del INE, al pie. Va con su propio rótulo para que quede
    claro que es el organismo que produce los datos, no el de esta aplicación. */
+/* Bloques institucionales: UNFPA (responsable) e INE (productor), lado a lado;
+   en celular, uno debajo del otro. */
+footer .inst{display:grid; grid-template-columns:1fr 1fr; column-gap:26px;}
+@media (max-width:640px){ footer .inst{grid-template-columns:1fr;} }
 footer .ine-box{margin-top:22px; padding-top:18px; border-top:1px solid var(--line);}
 footer .ine-box p{margin:0; line-height:1.65;}
 footer .ine-box b{color:var(--ink);}
