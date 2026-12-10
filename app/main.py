@@ -65,6 +65,37 @@ PONDERACION_2023 = (
 )
 _RX_SUMW = re.compile(r"\bsum\s*\(\s*[^)]*\bw\b", re.I)
 
+# La fuente va EN EL TEXTO de toda respuesta, no solo en la etiqueta de la página.
+# La etiqueta se ve en pantalla, pero el botón "Copiar respuesta" copia solo el
+# texto, y una cifra que circula sin decir de qué censo sale es fácil de discutir
+# ("no es lo que yo veo"). La pone el código, no el redactor: no depende del modelo.
+# Mismo nombre que la etiqueta de la página (2004 es "Fase 1", index.html).
+NOMBRE_CENSO = {"1996": "Censo 1996", "2004": "Censo 2004 Fase 1",
+                "2011": "Censo 2011", "2023": "Censo 2023"}
+
+
+def linea_fuente(censo):
+    return "Fuente: %s, INE Uruguay." % NOMBRE_CENSO[censo]
+
+
+# Los redactores tienen la instrucción "Citá la fuente" y a veces la escriben como
+# frase suelta ("**Fuente: Censo 2011, INE Uruguay**."). Con la línea fija quedaba
+# DUPLICADA (visto en vivo el 10-dic-2026). Se saca SOLO esa frase —"Fuente:" +
+# censo + "INE Uruguay", con sus marcas de formato—, nunca una mención en la prosa
+# ("Según el Censo 2011..."), que no estorba.
+_RX_FUENTE_MODELO = re.compile(
+    r"[ \t]*[(\[]?[*_]*Fuente:[*_ ]*['\"«]?Censo \d{4}[^\n.)]*?INE Uruguay"
+    r"['\"»]?[*_]*[)\]]?\.?[*_]*\.?", re.I)
+
+
+def _sin_fuente_del_modelo(texto):
+    def quitar(m):
+        # "(Fuente: ...)." cierra la oración anterior: se le devuelve su punto.
+        t = m.group(0).strip()
+        return "." if t[:1] in "([" and t.endswith(".") else ""
+    limpio = _RX_FUENTE_MODELO.sub(quitar, texto)
+    return re.sub(r"[ \t]+\n", "\n", limpio).rstrip()
+
 # El cliente (proveedor, clave, timeout acotado y reintentos) vive en comun/llm.py,
 # compartido por los cuatro censos.
 
@@ -762,15 +793,18 @@ def respuesta_publica(censo, r):
     """La narración TAL COMO la recibe el usuario, no como la devuelve el motor.
 
     Existe porque no son lo mismo y la diferencia importaba sin que se viera: la
-    línea de ponderación —lo único que nombra "Censo 2023" en una respuesta de
-    2023— la agrega ESTA capa, no el redactor. La batería llamaba a los motores
-    directo, así que controlaba un texto que ningún usuario ve. Con esto hay un
-    solo lugar donde se arma la respuesta pública y la batería controla eso mismo.
+    línea de ponderación de 2023 y la línea de fuente de los cuatro censos las
+    agrega ESTA capa, no el redactor. La batería llamaba a los motores directo,
+    así que controlaba un texto que ningún usuario ve. Con esto hay un solo lugar
+    donde se arma la respuesta pública y la batería controla eso mismo.
     """
     texto = r.get("respuesta", "") or ""
-    if censo == "2023" and r.get("ok") and _RX_SUMW.search(r.get("sql") or ""):
-        return texto + "\n\n_" + PONDERACION_2023 + "_"
-    return texto
+    if not r.get("ok"):
+        return texto                # rechazos y avisos: no hay cifra que atribuir
+    texto = _sin_fuente_del_modelo(texto)
+    if censo == "2023" and _RX_SUMW.search(r.get("sql") or ""):
+        texto += "\n\n_" + PONDERACION_2023 + "_"
+    return texto + "\n\n_" + linea_fuente(censo) + "_"
 
 
 def _clasificar(r):
@@ -813,6 +847,8 @@ def _responder(p: Pregunta, avisar=None):
         usage_log.cerrar("error")
         raise
     usage_log.cerrar(_clasificar(r), r.get("veredicto"))
+    # Acá, y no en cada motor: un solo lugar arma el texto público de los 4 censos.
+    r["respuesta"] = respuesta_publica(p.censo, r)
     # El veredicto es un código de control interno: se registra, no se publica.
     r.pop("veredicto", None)
     return r
@@ -831,9 +867,8 @@ def _despachar(p: Pregunta, avisar=None):
 
     # Censo 2023 (ponderado). La línea de ponderación se agrega SOLO cuando la
     # métrica es SUM(W) (personas); viviendas y hogares son conteos exactos (regla c).
-    r = consultar_2023.preguntar(p.texto, avisar=avisar)
-    r["respuesta"] = respuesta_publica("2023", r)
-    return r
+    # La agrega respuesta_publica(), que _responder() aplica a los cuatro censos.
+    return consultar_2023.preguntar(p.texto, avisar=avisar)
 
 
 @app.post("/preguntar_stream")

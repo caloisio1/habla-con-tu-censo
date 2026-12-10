@@ -638,6 +638,19 @@ def capa_b():
                           or comprobacion.startswith("no_relevado:") else "det"))
             print("      (%.1fs) %s" % (time.time() - t0, (r.get("respuesta") or "")[:110]))
 
+    # La fuente en el TEXTO de toda respuesta respondida, no solo en la etiqueta
+    # de la página: "Copiar respuesta" copia solo el texto. La pone el código, así
+    # que es determinística: si falta en una sola, es un bug.
+    for censo in CENSOS:
+        linea = m2011_mod.linea_fuente(censo)
+        ok_r = [(i, r) for (i, c), r in respuestas.items() if c == censo and r.get("ok")]
+        # Exactamente UNA vez: el redactor también la escribía y salía duplicada.
+        sin = [i for i, r in ok_r
+               if linea not in (t := m2011_mod.respuesta_publica(censo, r))
+               or t.lower().count("fuente:") != 1]
+        control("B/fuente", "%s · fuente en el texto (%d respondidas)" % (censo, len(ok_r)),
+                bool(ok_r) and not sin, sin[:5], linea)
+
     # controles cruzados
     for censo in CENSOS:
         a = respuestas.get(("edad-a", censo), {}).get("datos")
