@@ -18,7 +18,7 @@ from comun import (ejecutor, formato, llm, mapa_resumen, no_respondible, pipelin
 # Cuántas unidades geográficas se pueden DIBUJAR de una vez. Es otra cosa que el tope de
 # filas de la tabla (sql_guard_2023.LIMITE_MAXIMO).
 #
-# Estaba en 300 con el argumento de que 4.297 polígonos no se leen. Carlos, 14-ago:
+# Estaba en 300 con el argumento de que 4.297 polígonos no se leen. 14-ago:
 # **«si pido un mapa de Uruguay por segmentos, necesito que lo produzca»**. Tenía razón
 # y el argumento era del sistema, no del usuario: quien pide el detalle por segmento
 # quiere el detalle, y para eso está el zoom.

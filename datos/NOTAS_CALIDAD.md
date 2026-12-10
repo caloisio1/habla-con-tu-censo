@@ -32,7 +32,7 @@ ascendencia, migración, actividad, NBI). Lo único utilizable es la **geografí
 (departamento, sección, localidad), el **sexo** y las claves de hogar y vivienda.
 Solo 2 de las 53 son imputadas por moradores ausentes (`MA=1`).
 
-**Decisión (28-jul-2026, Carlos): se cargan.** Son personas que el censo contó;
+**Decisión (28-jul-2026): se cargan.** Son personas que el censo contó;
 lo protegido es su cuestionario, no su existencia. Descartarlas era además
 incoherente con el resto del pipeline, que para cualquier otra variable mapea
 5555 a NULL y conserva la fila. Ahora `edad` queda en NULL —perdido, excluido de

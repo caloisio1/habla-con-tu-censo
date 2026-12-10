@@ -282,7 +282,7 @@ def _metrica_publicada_ok(sel, ctes, prof=0):
 
 # Variables cuyo universo se define por sus VALORES ACEPTABLES y no por una categoría.
 # ASISTENCIA es "¿asiste a un establecimiento educativo?": sólo 1 y 2 son respuestas
-# (regla de Carlos, 12-ago). Lo demás —NULL incluido— no pertenece al universo. Acá el
+# (regla del 12-ago). Lo demás —NULL incluido— no pertenece al universo. Acá el
 # hueco viene en NULL y no en un código, así que `_excluir_fuera_de_universo` no lo veía:
 # a los 118.249 chicos de 0 a 3 años no se les preguntó y sus filas son nulas.
 # La lista es explícita a propósito: hacérselo a las 147 variables de un saque cambiaría
@@ -411,11 +411,11 @@ def _excluir_fuera_de_universo(arbol, fuera, exentos_actividad=()):
 # Condición de actividad: 1=Menor de 12, 2=Ocupados, 3=Desocupados, 4 y 5=Inactivos.
 _POBPCOAC = "pobpcoac"
 # Las tres tasas del mercado de trabajo, con sus DOS denominadores distintos
-# (definiciones del INE, confirmadas por Carlos el 12-ago-2026):
+# (definiciones del INE, confirmadas el 12-ago-2026):
 #   desocupación = desocupados / PEA          PEA = ocupados + desocupados
 #   actividad    = PEA / PET                  PET = población en edad de trabajar
 #   empleo       = ocupados / PET             PET = 12 años y más
-# EL PISO DE LA PET ES 12, decidido por Carlos el 13-ago-2026, y sale de la lectura
+# EL PISO DE LA PET ES 12, decidido el 13-ago-2026, y sale de la lectura
 # estricta de la etiqueta del INE: 'Menor de 12 años' quiere decir 11 o menos, así que
 # el universo que el censo relevó empieza en los 12. Verificado contra la base: el
 # fuera de universo POBPCOAC=1 y la condición PERNA01 < 12 son EL MISMO conjunto —
@@ -469,7 +469,7 @@ def _es_denominador_poblacion(nodo):
 def _tasas_del_mercado_de_trabajo(arbol):
     """Las tres tasas se calculan sobre SU denominador, y eso se hace cumplir acá.
 
-    Decisión de Carlos, 12-ago: 'el porcentaje de desocupados es idéntico a la tasa de
+    Decisión del 12-ago: 'el porcentaje de desocupados es idéntico a la tasa de
     desocupación, por eso siempre es sobre la PEA'; actividad y empleo van sobre la PET
     (12 y más, piso fijado el 13-ago). Sin esto la misma pregunta contestaba 5,84 % o
     9,35 % (la tasa) según la corrida, porque 'porcentaje de la población desocupada'

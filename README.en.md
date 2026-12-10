@@ -254,13 +254,10 @@ Planned extensions include chat-defined derived variables and additional bases.
 **Multilingual availability.** The interface will also be available in Portuguese,
 French, and English, broadening the system's regional and international reach.
 
-## Author
+## Responsible
 
-Carlos Aloisio — sociologist, statistician and developer (Montevideo, UY).
-Builder of Uruguay's National Observatory on Sexual and Reproductive Health
-(AI-assisted evidence system, Ministry of Public Health / UNFPA, 2025–2026).
-
-Contact: caloisio@gmail.com
+UNFPA Uruguay — United Nations Population Fund, with data from Uruguay's National
+Institute of Statistics (INE). https://uruguay.unfpa.org/es
 
 ## License
 

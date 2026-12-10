@@ -137,14 +137,14 @@ def _tasa(codigos):
 
 
 def test_la_desocupacion_va_sobre_la_pea():
-    """Decisión de Carlos (12-ago): 'el porcentaje de desocupados es idéntico a la tasa
+    """Decisión del 12-ago: 'el porcentaje de desocupados es idéntico a la tasa
     de desocupación, por eso siempre es sobre la PEA'. Antes daba 5,84 % o 9,35 % según
     la corrida."""
     assert "POBPCOAC IN ('2', '3')" in _tasa("= 3")
 
 
 def test_actividad_y_empleo_van_sobre_la_pet():
-    """PET = 12 y más (piso fijado por Carlos el 13-ago: 'Menor de 12 años' es 11 o
+    """PET = 12 y más (piso fijado el 13-ago: 'Menor de 12 años' es 11 o
     menos, así que el universo relevado empieza en los 12). Son otro denominador, no el
     mismo de la desocupación."""
     for codigos in ("IN (2, 3)", "= 2"):
@@ -186,7 +186,7 @@ def test_la_frase_de_universo_nombra_la_categoria_excluida():
 # ------------------------------- 5. "universitario": lo dice la propia pregunta
 #
 # Hasta el 15-ago-2026 acá se preguntaba con un chip ante cualquier mención de la
-# universidad. Decisión de Carlos ese día: no hace falta: "universidad" es
+# universidad. Decisión de ese día: no hace falta: "universidad" es
 # universidad, y "universidad o más" incluye el posgrado. La regla vive ahora en
 # comun/nivel_universitario.py y ya no pasa por indicadores.
 
@@ -295,7 +295,7 @@ def test_los_perdidos_de_una_variable_normal_no_se_tocan():
 # --------------------- 7. ASISTENCIA: sólo 1 y 2 son valores aceptables
 
 def test_asistencia_se_acota_a_los_valores_validos():
-    """Regla de Carlos (12-ago): asiste a un establecimiento educativo, y sólo 1 y 2 son
+    """Regla del 12-ago: asiste a un establecimiento educativo, y sólo 1 y 2 son
     respuestas. Acá el fuera de universo viene en NULL y no en un código —a los 118.249
     chicos de 0 a 3 años no se les preguntó—, así que la exclusión de `universo.tabla`
     no lo veía y quedaba a cargo del prompt."""

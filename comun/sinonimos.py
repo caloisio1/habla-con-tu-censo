@@ -99,7 +99,7 @@ MUNICIPIOS_MVD.update({"MPIO " + l: "MUNICIPIO " + l for l in LETRAS_MUNICIPIO_M
 # hable, y preguntar cuál se quiso decir es ruido. Se lee SIEMPRE como
 # departamento, que es la cifra que el INE publica como Montevideo.
 #
-# La consecuencia, asumida (Carlos, 15-ago-2026): entre las dos lecturas hay
+# La consecuencia, asumida (15-ago-2026): entre las dos lecturas hay
 # 21.398 personas de diferencia -las de Rural Montevideo, localidad 01900- y esa
 # diferencia deja de mencionarse. Es el 1,6 % del departamento. Quien la necesite
 # la puede pedir, porque preguntar por la localidad sigue funcionando.

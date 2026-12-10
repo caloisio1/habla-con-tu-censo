@@ -39,7 +39,7 @@ from app import dicc
 # Celdas con menos personas que esto se suprimen (control de divulgación).
 UMBRAL_SUPRESION = 5
 
-# RESGUARDO de filas, no un tope de resultados. Decisión de Carlos, 13-ago-2026: "no
+# RESGUARDO de filas, no un tope de resultados. Decisión del 13-ago-2026: "no
 # debería haber tope". El 300 anterior era la tercera observación del muestrista del INE
 # —"corta los resultados en 300 filas; a nivel de segmento censal te devuelve una
 # fracción"—: 2011 tiene 4.268 segmentos y 636 localidades, así que un desglose nacional
@@ -299,7 +299,7 @@ def _aplicar_limite(arbol: exp.Select) -> exp.Select:
 # —donde desocupados es sólo el 3— habría contado nada más que a los que buscan trabajo
 # por primera vez (21.212 de 99.938) y publicado 1,35 % en vez de 6,35 %.
 #
-# PET = 12 años y más, por la misma razón que en 2023 (Carlos, 13-ago-2026): 'Menor de
+# PET = 12 años y más, por la misma razón que en 2023 (13-ago-2026): 'Menor de
 # 12 años' quiere decir 11 o menos, así que el universo relevado empieza en los 12.
 # Verificado sobre la base 2011: `pobpcoac=1` no tiene a NADIE de 12 o más, y los 4.346
 # menores de 12 con otro código son todos 'No relevado' (8), que ya es perdido. Y no hay

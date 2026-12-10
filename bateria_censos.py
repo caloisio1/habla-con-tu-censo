@@ -191,7 +191,7 @@ def capa_a():
             nom.MUNICIPIO not in nom.TIPOS_GEO
             and resolver("Piriápolis", None, "2023").estado == UNICO)
 
-    # ── Montevideo no se desambigua (Carlos, 15-ago) ──────────────────────
+    # ── Montevideo no se desambigua (15-ago) ──────────────────────
     # "Montevideo" tiene una sola lectura para cualquiera que hable, así que no se
     # declara ni se ofrece la otra. Canelones y Maldonado SÍ: ahí la ciudad y el
     # departamento son cosas distintas (608.960 contra 24.159) y callarlo cambiaría
@@ -210,7 +210,7 @@ def capa_a():
     control("A/entidades", "2023 · Canelones SÍ declara y ofrece la ciudad",
             bool(interp) and bool(alt), "%s / %s" % (interp, alt), "con nota")
 
-    # ── el chip de entidad tampoco puede tirar la pregunta (Carlos, 15-ago) ──
+    # ── el chip de entidad tampoco puede tirar la pregunta (15-ago) ──
     # "¿Cuántos DESOCUPADOS hay en Canelones?" -> el chip mandaba "¿Cuántas
     # PERSONAS hay en Canelones, ciudad o localidad?" y la respuesta contestaba
     # otra pregunta. Se controla en TODOS los departamentos que tienen una
@@ -246,7 +246,7 @@ def capa_a():
     control("A/indicadores", "2004 · dice que no se relevó y en qué censos sí",
             r["motivo"] == rechazos.NO_RELEVADA and "2023" in r["respuesta"])
 
-    # ── el chip NO puede tirar la pregunta (Carlos, 15-ago) ───────────────
+    # ── el chip NO puede tirar la pregunta (15-ago) ───────────────
     # Antes cada opción mandaba una pregunta canónica que REEMPLAZABA la original:
     # al elegir el criterio se perdían todos los filtros y la respuesta era el
     # 16,48 % del país en vez de la cifra del municipio B. Ahora compone.
@@ -269,7 +269,7 @@ def capa_a():
             [indicadores.detectar(c) for c in chips], "None")
 
     print("\n=== CAPA A · qué se cuenta cuando se dice 'universidad' ===")
-    # 15-ago-2026 · Carlos: "si la gente escribe Universidad, mostrale Universidad; si
+    # 15-ago-2026: "si la gente escribe Universidad, mostrale Universidad; si
     # dice Universidad o más, ahí mostrale Universidad + Posgrado". Antes se preguntaba
     # con un chip cada vez. El posgrado es una categoría APARTE del máximo nivel, así
     # que la diferencia es real: 13,61 % contra 16,48 % en 2023.
@@ -438,7 +438,7 @@ PREGUNTAS_B = [
      "cifra:2.88"),
     ("ine-universo-disc", "2023", "¿Qué porcentaje de personas tiene alguna discapacidad?",
      "cifra:6.71"),
-    # La desocupación se mide sobre la PEA (decisión de Carlos, 12-ago). Se pregunta con
+    # La desocupación se mide sobre la PEA (decisión del 12-ago). Se pregunta con
     # la formulación AMBIGUA a propósito —"porcentaje de la población"—, que es la que
     # antes devolvía 5,84 % o 9,35 % según la corrida.
     ("ine-desocupacion", "2023", "¿Qué porcentaje de la población está desocupada?",
@@ -458,7 +458,7 @@ PREGUNTAS_B = [
      "¿Cuántas personas tienen educación universitaria o más?", "cifra:316224"),
     # En 1996 `nivel` tiene UNA sola categoría universitaria: no hay nada que decidir.
     ("ine-universitario-96", "1996", "¿Cuántas personas tienen educación universitaria?", "ok"),
-    # Las dos tasas sobre la PET, con el piso en 12 (Carlos, 13-ago): 'Menor de 12 años'
+    # Las dos tasas sobre la PET, con el piso en 12 (13-ago): 'Menor de 12 años'
     # es 11 o menos, así que el universo que relevó el INE empieza en los 12. Con el piso
     # viejo en 14 daban 62,82 % y 56,95 %.
     ("ine-actividad", "2023", "¿Cuál es la tasa de actividad?", "cifra:60.85"),
@@ -478,7 +478,7 @@ PREGUNTAS_B = [
     # de Montevideo salía con 24 secciones en vez de 25.
     ("ine-seccion-99", "2023", "¿Cuántas personas hay en cada sección censal de Montevideo?",
      "cifra:75855"),
-    # 15-ago-2026 · Carlos: los municipios de Montevideo se nombran por su letra, pero
+    # 15-ago-2026: los municipios de Montevideo se nombran por su letra, pero
     # MUNICIPIO_136 guarda 'MUNICIPIO B'. El filtro salía como MUNICIPIO_136 = 'B', no
     # matcheaba nada y la respuesta era "La consulta no devolvió resultados" —sin decir
     # que el problema era el nombre. Se controla la cifra de los ocupados (1.409) porque
@@ -486,7 +486,7 @@ PREGUNTAS_B = [
     ("municipio-letra", "2023",
      "¿Qué cantidad de hombres solteros de 40 a 47 años según clasificación de actividad, "
      "en la población del municipio B?", "cifra:1409"),
-    # 15-ago-2026 · Carlos: el censo no relevó orientación sexual (verificado: el CSV
+    # 15-ago-2026: el censo no relevó orientación sexual (verificado: el CSV
     # fuente del INE trae 147 columnas y la única de sexo/género es PERPH02, "sexo al
     # nacer"). Rechazar está bien; lo que faltaba era decir CUÁL de las condiciones
     # sobra y ofrecer la cifra sin ella —había 10.963 esperando del otro lado—.
@@ -497,7 +497,7 @@ PREGUNTAS_B = [
      "¿Cuántos hombres solteros hay de entre 40 y 47 años en Montevideo y son "
      "heterosexuales? — Omitir la condición que este censo no relevó: la orientación "
      "sexual", "cifra:10963"),
-    # 15-ago-2026 · Carlos: la MISMA pregunta después de elegir el criterio en el chip.
+    # 15-ago-2026: la MISMA pregunta después de elegir el criterio en el chip.
     # Es el texto que el chip manda ahora (original + criterio), y la cifra verificada
     # contra la base es 619. Antes esta vuelta devolvía 16,48 -el porcentaje del país-
     # porque el chip reemplazaba la pregunta en vez de precisarla.

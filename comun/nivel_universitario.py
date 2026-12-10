@@ -6,7 +6,7 @@ se lo agregue a propósito. En el Censo 2023 la diferencia es 13,61 % contra
 16,48 %, casi tres puntos.
 
 Hasta el 15-ago-2026 el sistema no elegía: preguntaba con un chip. Decisión de
-Carlos ese día: **no hace falta preguntar, la pregunta ya lo dice**.
+La decisión de ese día: **no hace falta preguntar, la pregunta ya lo dice**.
 
     "universidad" / "universitario"        -> SOLO «Universidad o similar»
     "universidad o más" / "o superior"     -> «Universidad o similar» Y «Posgrado»

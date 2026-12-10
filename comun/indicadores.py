@@ -109,7 +109,7 @@ INDICADORES = [
         {"1996": _VIV_COMUN, "2004": [], "2011": _VIV_COMUN, "2023": _VIV_COMUN}),
     # "universitario" ESTUVO acá y se fue el 15-ago-2026. Se preguntaba "¿incluimos a
     # quienes tienen posgrado?" ante cualquier mención de universidad. Decisión de
-    # Carlos: no hace falta preguntar, la pregunta ya lo dice —"universidad" es
+    # No hace falta preguntar, la pregunta ya lo dice —"universidad" es
     # universidad, "universidad o más" incluye el posgrado—, y un chip que interrumpe
     # cada vez que alguien nombra la universidad cuesta más de lo que aclara. La regla
     # vive ahora en comun/nivel_universitario.py, que la lee de la pregunta, se la

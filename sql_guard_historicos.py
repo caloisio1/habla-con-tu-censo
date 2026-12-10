@@ -30,7 +30,7 @@ from comun import funciones, orden
 
 UMBRAL_SUPRESION = 5
 
-# RESGUARDO de filas, no un tope de resultados (Carlos, 13-ago-2026: "no debería haber
+# RESGUARDO de filas, no un tope de resultados (13-ago-2026: "no debería haber
 # tope"). El 300 anterior era la tercera observación del muestrista del INE: 1996 tiene
 # 3.958 segmentos y 481 localidades, 2004 tiene 3.967 y 566, así que un desglose nacional
 # salía recortado a menos del 8 % y sin decirlo. El número se elige tan alto que ninguna

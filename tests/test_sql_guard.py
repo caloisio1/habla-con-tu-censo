@@ -65,7 +65,7 @@ def test_comentario_se_descarta_y_es_seguro():
 
 
 def test_limite_excesivo_rechazado():
-    """El resguardo es 50.000 (Carlos, 13-ago: "no debería haber tope"). Un LIMIT por
+    """El resguardo es 50.000 (13-ago: "no debería haber tope"). Un LIMIT por
     encima de eso sigue rechazándose; 5.000 ya NO, porque con el tope viejo de 300 un
     desglose por segmento censal —4.268 en 2011— salía recortado al 7 %."""
     with pytest.raises(SQLNoSeguro):
@@ -293,7 +293,7 @@ def test_group_by_alias_de_salida():
 
 # --- Las tres tasas del mercado de trabajo (2011) ---------------------------
 # La codificación de 2011 NO es la de 2023: los desocupados son DOS códigos (3 y 4), así
-# que la PEA es (2,3,4). PET = 12 y más (Carlos, 13-ago-2026): 'Menor de 12 años' quiere
+# que la PEA es (2,3,4). PET = 12 y más (13-ago-2026): 'Menor de 12 años' quiere
 # decir 11 o menos, así que el universo relevado empieza en los 12.
 
 def _tasa(numerador, where=""):

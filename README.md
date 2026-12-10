@@ -264,13 +264,10 @@ variables derivadas por chat y ampliación de las bases disponibles.
 **Disponibilidad multilingüe.** La interfaz estará disponible además en portugués,
 francés e inglés, ampliando el alcance regional e internacional del sistema.
 
-## Autor
+## Responsable
 
-Carlos Aloisio — sociólogo, estadístico y desarrollador (Montevideo, UY).
-Constructor del Observatorio Nacional de Salud Sexual y Reproductiva de Uruguay
-(sistema de evidencia asistido por IA, Ministerio de Salud Pública / UNFPA, 2025–2026).
-
-Contacto: caloisio@gmail.com
+UNFPA Uruguay — Fondo de Población de las Naciones Unidas, con datos del Instituto
+Nacional de Estadística (INE). https://uruguay.unfpa.org/es
 
 ## Licencia
 

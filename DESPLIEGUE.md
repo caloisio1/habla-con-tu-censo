@@ -140,7 +140,7 @@ ejemplo **en cada arranque**, así que cada arranque gasta.
 
 ```sh
 # 1. Código del tag
-git clone --branch endurecimiento-20260915 https://github.com/caloisio1/habla-con-tu-censo.git
+git clone --branch endurecimiento-20260915 <URL-del-repositorio>
 cd habla-con-tu-censo
 
 # 2. Datos (§3)
