@@ -13,7 +13,7 @@ Dos capas:
          estar VERDE sí o sí antes de cualquier despliegue.
 
   CAPA B (extremo a extremo, con modelo): las preguntas de los tres bugs del INE
-         en los cuatro censos. Cuesta tokens y tarda; se corre antes de desplegar.
+         en los censos publicados. Cuesta tokens y tarda; se corre antes de desplegar.
 
 Uso:  bateria_censos.py [A|B|AB]     (por defecto A)
 """
@@ -36,7 +36,9 @@ from comun.resolver import (AMBIGUO, FRAGMENTADO, NO_ENCONTRADO, OTRO_CENSO, UNI
 from comun.sql_entidades import EntidadNoResuelta, preparar_1996, resolver_en_sql
 
 MODO = (sys.argv[1] if len(sys.argv) > 1 else "A").upper()
-CENSOS = ("1996", "2004", "2011", "2023")
+# 2004 FUERA desde el 10-dic-2026 (la Fase 1 fue un conteo, no un censo): la batería
+# controla los censos que la app publica, no los que quedan en el disco.
+CENSOS = ("1996", "2011", "2023")
 
 # ── cifras ancla, verificadas ────────────────────────────────────────────
 # Las de 2023 son las publicadas por el INE y ya estaban verificadas contra ellos.
@@ -44,9 +46,6 @@ ANCLAS = {
     "1996": [("personas", "SELECT COUNT(*) FROM personas_1996", 3163763),
              ("viviendas", "SELECT COUNT(*) FROM viviendas_1996", 1126502),
              ("hogares", "SELECT COUNT(DISTINCT hogar_key) FROM personas_1996", 975056)],
-    "2004": [("personas", "SELECT COUNT(*) FROM censo2004 WHERE per=1", 3241003),
-             ("viviendas", "SELECT COUNT(*) FROM censo2004 WHERE viv=1", 1279741),
-             ("hogares", "SELECT COUNT(*) FROM censo2004 WHERE hog=1", 1065677)],
     # 28-jul-2026: +53 personas, +19 hogares y +19 viviendas. Se dejaron de descartar
     # las 53 personas con el cuestionario bajo secreto estadístico (19 hogares
     # completos): cuentan en la población aunque no aporten a ningún otro corte.
@@ -101,7 +100,7 @@ def _q(censo, sql):
 
 # ══ CAPA A ═══════════════════════════════════════════════════════════════
 def capa_a():
-    print("\n=== CAPA A · anclas de los cuatro censos ===")
+    print("\n=== CAPA A · anclas de los censos ===")
     for censo in CENSOS:
         for etiqueta, sql, esperado in ANCLAS[censo]:
             obtenido = _q(censo, sql)
@@ -128,7 +127,7 @@ def capa_a():
     filas, sup, _ = supresion.suprimir_celdas_chicas([{"n_crudo": 5}], ["n_crudo"])
     control("A/supresion", "conteo 5 -> publicable", len(filas) == 1 and sup == 0)
 
-    print("\n=== CAPA A · convención etaria, idéntica en los cuatro motores ===")
+    print("\n=== CAPA A · convención etaria, idéntica en todos los motores ===")
     from comun.pipeline import COLUMNA_EDAD
     for censo in CENSOS:
         instr = edad.instruccion("mayores de 65 años", COLUMNA_EDAD[censo])
@@ -143,7 +142,7 @@ def capa_a():
     control("A/edad", "'menores de 5' y '5 o menos' son criterios DISTINTOS",
             m.operador != h.operador)
 
-    print("\n=== CAPA A · resolución de entidades en los cuatro censos ===")
+    print("\n=== CAPA A · resolución de entidades en los censos ===")
     for censo in CENSOS:
         r = resolver("Maldonado", None, censo)
         control("A/entidades", "%s · 'Maldonado' pide aclaración" % censo,
@@ -242,9 +241,6 @@ def capa_a():
         r = indicadores.desambiguar("¿Cuál es el departamento más educado?", censo)
         control("A/indicadores", "%s · 'más educado' devuelve opciones, no un número" % censo,
                 r is not None and r["sql"] is None and len(r["opciones"]) >= 3)
-    r = indicadores.desambiguar("¿Cuál es el departamento más educado?", "2004")
-    control("A/indicadores", "2004 · dice que no se relevó y en qué censos sí",
-            r["motivo"] == rechazos.NO_RELEVADA and "2023" in r["respuesta"])
 
     # ── el chip NO puede tirar la pregunta (15-ago) ───────────────
     # Antes cada opción mandaba una pregunta canónica que REEMPLAZABA la original:
@@ -295,9 +291,9 @@ def capa_a():
     control("A/universitario", "y las dos declaraciones son DISTINTAS",
             nivel.declaraciones("nivel universitario", "2023")
             != nivel.declaraciones("nivel universitario o más", "2023"))
-    # 1996 tiene UNA sola categoría universitaria y 2004 no relevó educación: no hay
-    # nada que decidir, y aplicar la regla ahí sería inventar una distinción.
-    for censo in ("1996", "2004"):
+    # 1996 tiene UNA sola categoría universitaria: no hay nada que decidir, y
+    # aplicar la regla ahí sería inventar una distinción.
+    for censo in ("1996",):
         control("A/universitario", "%s · no hay distinción que hacer" % censo,
                 nivel.detectar("¿Cuántos universitarios hay?", censo) is None)
     # Y ya no se interrumpe con un chip cada vez que alguien nombra la universidad.
@@ -390,11 +386,11 @@ def capa_a():
             diagnostico.filtro_sin_coincidencias(nom.BASES[censo], "esto no es SQL", censo)
         except Exception as exc:                          # noqa: BLE001
             rotos.append("%s: %s" % (censo, exc))
-    control("A/vacio", "nunca lanza, en ninguno de los cuatro censos", not rotos, rotos, "ninguno")
+    control("A/vacio", "nunca lanza, en ninguno de los censos", not rotos, rotos, "ninguno")
 
     print("\n=== CAPA A · etiquetas de rechazo ===")
     casos = [rechazos.supresion(1), rechazos.no_encontrada("Xyz", ["Abc"]),
-             rechazos.ambigua("Maldonado", []), rechazos.no_relevada("educación", "2004"),
+             rechazos.ambigua("Maldonado", []), rechazos.no_relevada("identidad de género", "2023"),
              rechazos.procesamiento()]
     control("A/rechazos", "cada motivo tiene su propio código",
             len({c.codigo for c in casos}) == len(casos))
@@ -547,10 +543,10 @@ def _narracion_desglose(texto, filas):
 
 
 def capa_b():
-    import consultar_1996, consultar_2004, consultar_2023
+    import consultar_1996, consultar_2023
     from app import main as m2011
     m2011_mod = m2011
-    motores = {"1996": consultar_1996.preguntar, "2004": consultar_2004.preguntar,
+    motores = {"1996": consultar_1996.preguntar,
                "2011": m2011.responder_2011, "2023": consultar_2023.preguntar}
     print("\n=== CAPA B · extremo a extremo (con modelo) ===")
     respuestas = {}

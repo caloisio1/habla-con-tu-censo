@@ -45,12 +45,6 @@ CHIPS = {
         "¿Cuántas viviendas estaban desocupadas?",
         "¿Cuántas personas vivían en cada departamento?",
     ],
-    "2004": [
-        "¿Cuántas personas vivían en cada departamento?",
-        "¿Cuántas personas vivían en asentamientos irregulares?",
-        "¿Cuántas viviendas estaban desocupadas y por qué motivo?",
-        "¿Cuál es la distribución de la población por sexo?",
-    ],
     "2011": [
         "¿Cuánta gente vive en Paso de los Toros?",
         "Porcentaje de afrodescendientes por departamento",
@@ -72,7 +66,7 @@ def preguntas():
     Se empieza por 2023, que es el censo seleccionado por defecto y por lo tanto
     el que más probablemente reciba el primer clic.
     """
-    orden = ["2023", "2011", "2004", "1996"]
+    orden = ["2023", "2011", "1996"]
     return [(c, p) for c in orden for p in CHIPS.get(c, [])]
 
 

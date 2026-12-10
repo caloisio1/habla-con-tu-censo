@@ -302,7 +302,7 @@ def _resolver_etiqueta(texto, censo, variable=None):
     # buscados (incluido el sinónimo) y por contención: "afro" no figura como
     # etiqueta literal en ningún censo, pero "Afro o Negra" sí en 2011 y 2023.
     otros = []
-    for c in nom.CENSOS:
+    for c in nom.PUBLICADOS:
         if c == censo:
             continue
         etiquetas = [normalizar(e.nombre) for e in nom.catalogo(c, nom.ETIQUETA)]

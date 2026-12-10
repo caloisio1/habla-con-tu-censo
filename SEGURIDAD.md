@@ -70,7 +70,7 @@ Entrada:
 
 - `texto`: `str`, sin largo máximo en la app. El único límite es el
   `client_max_body_size 16k` de nginx.
-- `censo`: `1996`, `2004`, `2011` o `2023`. Cualquier otro valor responde 400 con
+- `censo`: `1996`, `2011` o `2023` (2004 fuera desde el 10-dic-2026). Cualquier otro valor responde 400 con
   `{"ok": false, "motivo": "censo_desconocido"}`, sin llamar al modelo, y queda en
   `usage.jsonl` como `resultado: "rechazada"`. El mensaje no repite el valor recibido
   (`app/main.py`, `_censo_desconocido`; `tests/test_endurecimiento.py`).

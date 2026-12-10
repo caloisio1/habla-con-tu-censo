@@ -127,6 +127,15 @@ def test_no_hay_documentacion_automatica(cliente, url):
 
 
 @pytest.mark.parametrize("url", ["/preguntar", "/preguntar_stream"])
+def test_2004_ya_no_se_publica(cliente, url):
+    """La Fase 1 de 2004 fue un conteo, no un censo: fuera desde el 10-dic-2026."""
+    c, _ = cliente
+    r = c.post(url, json={"texto": "¿Cuántas personas hay?", "censo": "2004"})
+    assert r.status_code == 400 and r.json()["motivo"] == "censo_desconocido"
+    assert "2004" not in r.json()["respuesta"]
+
+
+@pytest.mark.parametrize("url", ["/preguntar", "/preguntar_stream"])
 def test_censo_inexistente_da_400_y_cierra_rechazada(cliente, url):
     c, ruta = cliente
     r = c.post(url, json={"texto": "¿Cuántas personas hay?", "censo": "1900"})

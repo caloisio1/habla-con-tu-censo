@@ -72,14 +72,14 @@
   <div class="wrap">
     <p class="kicker">Censos de Uruguay · Microdatos oficiales del INE</p>
     <h1>Preguntá. El Censo responde con datos reales.</h1>
-    <p class="lead">Elegí el censo —1996, 2004, 2011 o 2023— y preguntá en español. Cada respuesta cita su fuente y muestra la consulta exacta que la generó.</p>
+    <p class="lead">Elegí el censo —1996, 2011 o 2023— y preguntá en español. Cada respuesta cita su fuente y muestra la consulta exacta que la generó.</p>
   </div>
 </section>
 
 <main class="wrap">
   <div class="panel">
     <span class="sublbl">Censo a consultar</span>
-    <div class="censo-sel" role="radiogroup" aria-label="Seleccionar censo"><input type="radio" name="censo" id="c1996" value="1996"><label for="c1996"><span class="pfx">Censo </span>1996</label><input type="radio" name="censo" id="c2004" value="2004"><label for="c2004"><span class="pfx">Censo </span>2004</label><input type="radio" name="censo" id="c2011" value="2011"><label for="c2011"><span class="pfx">Censo </span>2011</label><input type="radio" name="censo" id="c2023" value="2023" checked><label for="c2023"><span class="pfx">Censo </span>2023</label></div>
+    <div class="censo-sel" role="radiogroup" aria-label="Seleccionar censo"><input type="radio" name="censo" id="c1996" value="1996"><label for="c1996"><span class="pfx">Censo </span>1996</label><input type="radio" name="censo" id="c2011" value="2011"><label for="c2011"><span class="pfx">Censo </span>2011</label><input type="radio" name="censo" id="c2023" value="2023" checked><label for="c2023"><span class="pfx">Censo </span>2023</label></div>
     <form id="f">
       <div class="qi">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -183,7 +183,7 @@
       <h2>Cómo funciona</h2>
       <p class="msub">Una respuesta auditable en cuatro pasos.</p>
       <ol class="steps">
-        <li><div><b>Tu pregunta</b> <span class="d">— la escribís en español, como hablarías con una persona, y elegís el censo (1996, 2004, 2011 o 2023).</span></div></li>
+        <li><div><b>Tu pregunta</b> <span class="d">— la escribís en español, como hablarías con una persona, y elegís el censo (1996, 2011 o 2023).</span></div></li>
         <li><div><b>SQL validado</b> <span class="d">— se traduce a una consulta SQL que pasa por un guardrail de seguridad antes de ejecutarse.</span></div></li>
         <li><div><b>Datos reales</b> <span class="d">— se corre sobre los microdatos del censo elegido; las celdas con menos de 5 casos se suprimen.</span></div></li>
         <li><div><b>Respuesta auditable</b> <span class="d">— se redacta citando los números y siempre podés ver el SQL exacto que se ejecutó.</span></div></li>
@@ -206,18 +206,16 @@ const MAPA_CFG = {
                   nombre: p => p.barrio, centro: [-34.86, -56.17], zoom: 11 },
   ccz:          { archivo: '/static/ccz_montevideo.geojson', prop: 'ccz',
                   nombre: p => `CCZ ${p.ccz}`, centro: [-34.86, -56.17], zoom: 11 },
-  // Censos 1996 y 2004: mismos polígonos de barrios (la clasificación es de 1985 y
-  // no cambió), pero el join va por el CÓDIGO 'nro', no por el nombre: cada base
+  // Censo 1996: mismos polígonos de barrios (la clasificación es de 1985 y no
+  // cambió), pero el join va por el CÓDIGO 'nro', no por el nombre: la base
   // abrevia los nombres compuestos distinto ('Pque. Batlle' / 'PARQUE BATLLE').
   barrio_hist:  { archivo: '/static/barrios_montevideo.geojson', prop: 'nro',
                   nombre: p => p.barrio, centro: [-34.86, -56.17], zoom: 11 },
-  // Segmentos de 1996 y 2004: cartografía propia, reconstruida desde las planchas
-  // PDF del INE. Va acotada a las localidades que salieron enteras y sin solapes
-  // (1.238 segmentos en 2004, 586 en 1996); si la consulta toca uno sin polígono,
+  // Segmentos de 1996: cartografía propia, reconstruida desde las planchas PDF
+  // del INE. Va acotada a las localidades que salieron enteras y sin solapes
+  // (586 segmentos); si la consulta toca uno sin polígono,
   // el motor no manda mapa. El join es por 'cod' = dpto*100000 + secc*1000 + segm.
   segmento_1996: { archivo: '/static/segmentos_1996.geojson', prop: 'cod',
-                   nombre: p => `Secc ${p.secc}, segmento ${p.segm}`, centro: null },
-  segmento_2004: { archivo: '/static/segmentos_2004.geojson', prop: 'cod',
                    nombre: p => `Secc ${p.secc}, segmento ${p.segm}`, centro: null },
   // Niveles del Censo 2023: GeoJSON estáticos públicos servidos desde /static/geo_2023/.
   // Join por 'codigo' (código compuesto) que emite construir_mapa_2023.
@@ -626,7 +624,7 @@ async function rellenarOK(card, pregunta, j, censo){
   let metaPills = '';
   metaPills += pill(`${nFilas.toLocaleString('es-UY')} ${nFilas===1?'fila':'filas'}`);
   if (supr) metaPills += `<span class="pill supr" title="${SUPR_MSG}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>${supr} ${supr===1?'celda suprimida':'celdas suprimidas'}</span>`;
-  metaPills += pill(`Censo ${censo}${censo === '2004' ? ' Fase 1' : ''} · INE`);
+  metaPills += pill(`Censo ${censo} · INE`);
 
   card.innerHTML = `<div class="body">
       <div class="q-head">
@@ -731,7 +729,6 @@ function rellenarAviso(card, pregunta, j){
 function censoSel(){ return document.querySelector('input[name="censo"]:checked').value; }
 const CHIPS = {
   '1996': ['¿Cómo se distribuye la población por nivel educativo?','¿Qué porcentaje de hogares tenía computadora?','¿Cuántas viviendas estaban desocupadas?','¿Cuántas personas vivían en cada departamento?'],
-  '2004': ['¿Cuántas personas vivían en cada departamento?','¿Cuántas personas vivían en asentamientos irregulares?','¿Cuántas viviendas estaban desocupadas y por qué motivo?','¿Cuál es la distribución de la población por sexo?'],
   '2011': ['¿Cuánta gente vive en Paso de los Toros?','Porcentaje de afrodescendientes por departamento','Porcentaje de niños de 5 años o menos por barrio de Montevideo','Cantidad de hogares con 2 o más NBI por sección censal'],
   '2023': ['¿Cuántas personas viven en Paso de los Toros?','¿Qué porcentaje de la población es afrodescendiente?','¿Cuántas viviendas desocupadas hay?','Porcentaje de afrodescendientes por barrio de Montevideo'],
 };
@@ -852,7 +849,7 @@ f.onsubmit = e => {
 // El rótulo de fuente del footer sigue al censo seleccionado.
 function sincronizarFuente(){
   const b = document.getElementById('fuente-datos');
-  if (b) b.textContent = `Censo ${censoSel()}${censoSel() === '2004' ? ' Fase 1' : ''}, INE Uruguay`;
+  if (b) b.textContent = `Censo ${censoSel()}, INE Uruguay`;
 }
 // ---------- Diccionario y documentación ----------
 // Un JSON por censo, generado desde los esquemas del motor (datos/generar_diccionarios.py).
@@ -960,7 +957,7 @@ inpDicc.addEventListener('input', async e => {
 });
 
 async function sincronizarRef(){
-  const censo = censoSel(), etiq = `Censo ${censo}${censo === '2004' ? ' Fase 1' : ''}`;
+  const censo = censoSel(), etiq = `Censo ${censo}`;
   document.getElementById('doc-censo').textContent = etiq;
   document.getElementById('dicc-censo').textContent = etiq;
   if (!popDicc.hidden) {

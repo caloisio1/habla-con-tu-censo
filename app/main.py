@@ -27,10 +27,11 @@ from app.sql_guard import (
 )
 import consultar_2023   # motor Censo 2023 (ponderado): interfaz preguntar(texto)
 import consultar_1996   # motor Censo 1996 (completo, sin ponderar)
-import consultar_2004   # motor Censo 2004 Fase 1 (conteo, sin ponderar)
 
-# Censos históricos: misma interfaz preguntar(texto), sin ponderación ni mapa.
-MOTORES_HISTORICOS = {"1996": consultar_1996, "2004": consultar_2004}
+# Censos históricos: misma interfaz preguntar(texto), sin ponderación.
+# 2004 FUERA desde el 10-dic-2026: la Fase 1 de 2004 fue un conteo, no un censo.
+# Su motor (consultar_2004.py), su guard y su base siguen en el disco sin conectar.
+MOTORES_HISTORICOS = {"1996": consultar_1996}
 import usage_log         # registro de métricas de tokens (solo métricas, sin contenido)
 import registro          # rastro de las consultas rechazadas (pregunta + SQL + motivo)
 from comun import (ejecutor, llm, mapa_resumen, no_respondible, perdidos, pipeline,
@@ -69,9 +70,8 @@ _RX_SUMW = re.compile(r"\bsum\s*\(\s*[^)]*\bw\b", re.I)
 # La etiqueta se ve en pantalla, pero el botón "Copiar respuesta" copia solo el
 # texto, y una cifra que circula sin decir de qué censo sale es fácil de discutir
 # ("no es lo que yo veo"). La pone el código, no el redactor: no depende del modelo.
-# Mismo nombre que la etiqueta de la página (2004 es "Fase 1", index.html).
-NOMBRE_CENSO = {"1996": "Censo 1996", "2004": "Censo 2004 Fase 1",
-                "2011": "Censo 2011", "2023": "Censo 2023"}
+# Mismo nombre que la etiqueta de la página (index.html).
+NOMBRE_CENSO = {"1996": "Censo 1996", "2011": "Censo 2011", "2023": "Censo 2023"}
 
 
 def linea_fuente(censo):
@@ -109,7 +109,6 @@ async def ciclo_de_vida(_app):
     """
     precalentar.arrancar({
         "1996": consultar_1996.preguntar,
-        "2004": consultar_2004.preguntar,
         "2011": responder_2011,
         "2023": consultar_2023.preguntar,
     })
@@ -130,13 +129,13 @@ class Pregunta(BaseModel):
     censo: str = "2023"   # censo por defecto de la interfaz pública
 
 
-CENSOS = ("1996", "2004", "2011", "2023")
+CENSOS = ("1996", "2011", "2023")
 
 
 def _censo_desconocido(p: Pregunta):
     """400 si el censo pedido no existe; None si existe.
 
-    Antes cualquier valor que no fuera 1996, 2004 o 2011 caía en el motor de 2023:
+    Antes cualquier valor que no fuera un censo conocido caía en el motor de 2023:
     "censo": "1900" se respondía con cifras de 2023 sin avisar. El rechazo cierra la
     consulta en la telemetría como "rechazada", igual que un rechazo del validador,
     para que cuente en el denominador. El valor pedido NO se repite en el mensaje
@@ -148,7 +147,7 @@ def _censo_desconocido(p: Pregunta):
     usage_log.cerrar("rechazada", "CENSO_DESCONOCIDO")
     return JSONResponse(status_code=400, content={
         "ok": False,
-        "respuesta": "Ese censo no existe. Los censos disponibles son 1996, 2004, 2011 y 2023.",
+        "respuesta": "Ese censo no está disponible. Los censos disponibles son 1996, 2011 y 2023.",
         "motivo": "censo_desconocido",
     })
 
@@ -858,7 +857,7 @@ def _despachar(p: Pregunta, avisar=None):
     if p.censo == "2011":
         return responder_2011(p.texto, avisar=avisar)
 
-    # 1996 y 2004: censos completos sin ponderación, conteos exactos. Sí devuelven
+    # 1996: censo completo sin ponderación, conteos exactos. Sí devuelve
     # mapa: departamento, barrio de Montevideo, sección censal y —desde el
     # 29-jul-2026, con cartografía propia reconstruida de las planchas del INE y
     # acotada a las localidades completas— segmento censal (ver motor_historico).

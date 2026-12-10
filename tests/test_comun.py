@@ -462,11 +462,11 @@ def test_los_chips_del_backend_y_del_frontend_no_pueden_divergir():
     assert del_frontend == precalentar.CHIPS
 
 
-def test_el_precalentado_cubre_los_cuatro_censos_y_empieza_por_2023():
+def test_el_precalentado_cubre_los_censos_publicados_y_empieza_por_2023():
     from comun import precalentar
     pares = precalentar.preguntas()
-    assert len(pares) == 16
-    assert {c for c, _ in pares} == {"1996", "2004", "2011", "2023"}
+    assert len(pares) == 12
+    assert {c for c, _ in pares} == {"1996", "2011", "2023"}   # 2004 fuera (10-dic-2026)
     assert pares[0][0] == "2023"      # el censo por defecto de la interfaz
 
 
