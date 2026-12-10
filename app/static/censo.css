@@ -85,7 +85,7 @@ header{
    oculto entre el 13-ago y esa fecha). En modo oscuro va sobre una placa blanca:
    el logo es un activo institucional y no se recolorea. La placa usa content-box
    para sumarse al alto del logo en cada tamaño, en vez de fijar uno solo. */
-.logo-ine{height:42px; width:auto; display:block; flex-shrink:0;}
+.logo-ine{height:var(--h-inst); width:auto; display:block; flex-shrink:0;}
 .brand .sep{width:1px; height:32px; background:var(--line-strong); flex-shrink:0;}
 /* Logotipo del producto: reemplaza al nombre en texto, así que es el que lleva
    el nombre accesible (alt). Va en dos versiones —el azul institucional no
@@ -99,31 +99,26 @@ header{
 .logo-censo.oscuro{display:none;}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .logo-ine{
-    background:#fff; padding:4px 7px; border-radius:7px; box-sizing:content-box;
+    background:#fff; padding:4px 7px; border-radius:7px; height:calc(var(--h-inst) - 8px);
+    box-sizing:content-box;
   }
   :root:not([data-theme="light"]) .logo-censo.claro{display:none;}
   :root:not([data-theme="light"]) .logo-censo.oscuro{display:block;}
 }
 :root[data-theme="dark"] .logo-ine{
-  background:#fff; padding:4px 7px; border-radius:7px; box-sizing:content-box;
+  background:#fff; padding:4px 7px; border-radius:7px; height:calc(var(--h-inst) - 8px);
+  box-sizing:content-box;
 }
 :root[data-theme="dark"] .logo-censo.claro{display:none;}
 :root[data-theme="dark"] .logo-censo.oscuro{display:block;}
 /* Logotipo de UNFPA (ver index.html). En pantalla ancha va a la izquierda del
    producto, con separador, en la misma fila; la navegación se empuja a la derecha
    con margin-left:auto. En celular pasa a una fila propia, arriba (ver ≤520px). */
-.org{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+.org{display:flex; align-items:center; gap:14px; flex-shrink:0; --h-inst:46px;}
 .org .sep{width:1px; height:32px; background:var(--line-strong);}
 .hd nav{margin-left:auto;}
-.logo-unfpa{height:32px; width:auto; display:block;}
-.logo-unfpa.oscuro{display:none;}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .logo-unfpa.claro{display:none;}
-  :root:not([data-theme="light"]) .logo-unfpa.oscuro{display:block;}
-}
-:root[data-theme="dark"] .logo-unfpa.claro{display:none;}
-:root[data-theme="dark"] .logo-unfpa.oscuro{display:block;}
-@media (max-width:800px){ .logo-unfpa{height:28px;} }
+.logo-unfpa{height:var(--h-inst); width:auto; display:block;}
+@media (max-width:800px){ .org{--h-inst:40px;} }
 /* Con UNFPA y el INE juntos, la fila no entra en el ancho del contenido (780px)
    sin aplastar el logotipo del producto. En pantalla ancha el encabezado se
    ensancha; por debajo de 1000px los logos institucionales pasan a su propia
@@ -142,27 +137,24 @@ header .wrap.hd{max-width:1000px;}
   .org{flex-basis:100%;}
   .org .sep-producto{display:none;}
   .org .sep{height:24px;}
-  .logo-unfpa{height:26px;}
+  .org{--h-inst:36px;}
 }
 /* En pantallas angostas los dos logotipos se achican en bloque y la navegación
    queda en iconos (su nombre accesible va en aria-label). El del producto manda:
    se achica lo justo para que el nombre siga legible. */
 @media (max-width:800px){
   .hd{padding:14px 0;}
-  .logo-ine{height:36px;}
   .logo-censo{height:40px;}
   .hd nav a,.hd nav button{font-size:.92rem; padding:8px 10px;}
 }
 @media (max-width:640px){
   .brand{gap:10px;}
   .brand .sep{display:none;}
-  .logo-ine{height:34px;}
   .logo-censo{height:36px;}
   .hd nav .nlbl{display:none;}
   .hd nav a,.hd nav button{padding:8px 9px;}
 }
 @media (max-width:400px){
-  .logo-ine{height:32px;}
   .logo-censo{height:30px;}
 }
 /* Navegación en tinta plena (no gris): son las dos únicas acciones del

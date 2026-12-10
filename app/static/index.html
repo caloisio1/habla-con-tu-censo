@@ -34,19 +34,18 @@
 <header>
   <div class="wrap hd">
     <!-- UNFPA Uruguay es el dueño de la herramienta durante el período de prueba
-         (desde dic-2026). Logotipo horizontal oficial del manual de UNFPA: en color
-         sobre fondo claro y en su versión invertida (texto blanco) sobre oscuro; no
-         se recolorea. Va FUERA de .brand para que en celular pase a su propia fila
-         sin achicar el logotipo del producto. -->
+         (desde dic-2026). De UNFPA va el SÍMBOLO del logotipo apilado oficial
+         (puntos, emblema de la ONU y círculo), sin la leyenda de texto: sus letras
+         son blancas sobre el naranja, así que sirve en claro y en oscuro. INE y UNFPA
+         comparten la altura (--h-inst en censo.css) para quedar alineados. Van FUERA
+         de .brand para que en pantallas angostas pasen a su propia fila. -->
     <div class="org">
       <!-- Logotipo del INE: va primero, luego UNFPA y luego el producto (estuvo oculto
            desde el 13-ago). En modo oscuro va sobre placa blanca (censo.css). -->
       <img class="logo-ine" src="/static/logo_ine.png?v=__V__"
            alt="Instituto Nacional de Estadística — Uruguay">
       <span class="sep" aria-hidden="true"></span>
-      <img class="logo-unfpa claro" src="/static/logo_unfpa.svg?v=__V__"
-           alt="UNFPA — Fondo de Población de las Naciones Unidas">
-      <img class="logo-unfpa oscuro" src="/static/logo_unfpa_dark.svg?v=__V__"
+      <img class="logo-unfpa" src="/static/logo_unfpa_simbolo.svg?v=__V__"
            alt="UNFPA — Fondo de Población de las Naciones Unidas">
       <span class="sep sep-producto" aria-hidden="true"></span>
     </div>
