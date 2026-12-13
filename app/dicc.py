@@ -30,6 +30,7 @@ DERIVADAS = frozenset({
     "departamento", "sexo", "edad",
     "asc_afro", "asc_principal", "nbi",
     "codsec", "codloc",
+    "disc_tiene", "dificultad",
 })
 
 # Identificadores estructurales. Reidentificantes: el guard los restringe en la

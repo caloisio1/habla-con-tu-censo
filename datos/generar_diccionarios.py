@@ -160,6 +160,25 @@ def desde_diccionario_2011():
          "'Ninguna' significa que declaró varias y no eligió una principal. Es DISTINTA "
          "de la mención: hay menos personas con ascendencia principal afro que con "
          "mención de ascendencia afro."),
+        ("DISC_TIENE", "Tiene discapacidad",
+         "1 = tiene | 0 = no tiene | 9 = no relevado o ignorado | NULL = fuera del cuadro "
+         "del INE (viviendas con moradores ausentes y secreto estadístico). Derivada de "
+         "PERDI01, PERDI02, PERDI04 y PERDI05 con el criterio del cuadro que publica el INE "
+         "para 2011: tiene discapacidad quien declara al menos alguna dificultad permanente "
+         "para ver, oír, caminar o subir escalones (2 años y más) o entender y/o aprender "
+         "(6 años y más). El porcentaje se calcula sobre todas las personas con dato en la "
+         "variable, incluido el código 9: 15,9 %. No es comparable con DISC_TIENE del Censo "
+         "2023, que exige mucha dificultad o no poder hacerlo."),
+        ("DIFICULTAD", "Grado de dificultad",
+         "0 = menor de 5 años | 1 = no tiene | 2 = leve | 3 = moderada | 4 = severa | "
+         "5 = no relevado | 6 = ignorado | NULL = viviendas con moradores ausentes y "
+         "secreto estadístico. Derivada de PERDI01, PERDI02, PERDI04 y PERDI05 con la regla "
+         "de la variable DIFICULTAD del Censo 2023: el mayor grado de dificultad declarado "
+         "entre los dominios relevados, en la población de 5 años y más (leve = alguna "
+         "dificultad, moderada = mucha dificultad, severa = no puede hacerlo). El Censo "
+         "2011 relevó cuatro dominios (ver, oír, caminar o subir escalones, entender y/o "
+         "aprender) y el de 2023 seis. Los porcentajes por grado se calculan sobre las "
+         "personas con respuesta válida (códigos 1 a 4)."),
         ("nbi", "Cantidad de NBI del hogar",
          "De 0 a 3, TOPEADA: el 3 significa '3 o más', no existe el 4. Es del hogar y "
          "se repite en cada integrante (derivada de NBI_CANTIDAD)."),

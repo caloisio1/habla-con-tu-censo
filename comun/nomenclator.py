@@ -33,10 +33,6 @@ BASES = {
 }
 
 CENSOS = ("1996", "2004", "2011", "2023")
-# Los que la app PUBLICA. 2004 fuera desde el 10-dic-2026 (la Fase 1 fue un conteo, no
-# un censo): su base sigue cargable, pero NUNCA se le ofrece al usuario como "existe en
-# otro censo". Todo mensaje que nombre censos alternativos recorre PUBLICADOS.
-PUBLICADOS = ("1996", "2011", "2023")
 
 # Tipos de entidad que entiende el resolver.
 LOCALIDAD = "localidad"
@@ -206,11 +202,11 @@ def censos_con(nombre_normalizado, tipo=None):
     """En qué censos existe una entidad con ese nombre normalizado.
 
     Es lo que permite responder "esa localidad no figura en el Censo 2023; sí en
-    1996" en vez de fallar en silencio. Solo censos publicados.
+    1996 y 2004" en vez de fallar en silencio.
     """
     from comun.texto import normalizar
     salida = []
-    for c in PUBLICADOS:
+    for c in CENSOS:
         if any(normalizar(e.nombre) == nombre_normalizado for e in catalogo(c, tipo)):
             salida.append(c)
     return salida

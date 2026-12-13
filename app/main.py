@@ -27,11 +27,10 @@ from app.sql_guard import (
 )
 import consultar_2023   # motor Censo 2023 (ponderado): interfaz preguntar(texto)
 import consultar_1996   # motor Censo 1996 (completo, sin ponderar)
+import consultar_2004   # motor Censo 2004 Fase 1 (conteo, sin ponderar)
 
-# Censos históricos: misma interfaz preguntar(texto), sin ponderación.
-# 2004 FUERA desde el 10-dic-2026: la Fase 1 de 2004 fue un conteo, no un censo.
-# Su motor (consultar_2004.py), su guard y su base siguen en el disco sin conectar.
-MOTORES_HISTORICOS = {"1996": consultar_1996}
+# Censos históricos: misma interfaz preguntar(texto), sin ponderación ni mapa.
+MOTORES_HISTORICOS = {"1996": consultar_1996, "2004": consultar_2004}
 import usage_log         # registro de métricas de tokens (solo métricas, sin contenido)
 import registro          # rastro de las consultas rechazadas (pregunta + SQL + motivo)
 from comun import (ejecutor, llm, mapa_resumen, no_respondible, perdidos, pipeline,
@@ -53,10 +52,12 @@ TOPE_REDACTOR = int(os.environ.get("CENSO_TOPE_REDACTOR", "2000"))
 # calculados aparte. Mismo valor que en 2023.
 FILAS_AL_REDACTOR = 60
 
+# 13-dic-2026: sube de 300 a 1.000 para que entre el mapa por localidad (615 polígonos en
+# el país). Sigue siendo resguardo: el corte más fino que se dibuja en 2011 no lo alcanza.
 # Máximo de unidades que se dibujan en un mapa a la vez. Estaba pegado a LIMITE_MAXIMO y
 # eran dos cosas distintas: una tabla de 4.268 segmentos es útil, un mapa de 4.268
 # polígonos es una mancha. Se separan, como se hizo en 2023 el 12-ago.
-LIMITE_MAPA = 300
+LIMITE_MAPA = 1000
 
 # Línea fija que acompaña las cifras de PERSONAS del Censo 2023 (estimaciones del
 # censo ponderado). Se agrega SOLO cuando la métrica es SUM(W) — no en viviendas
@@ -70,8 +71,9 @@ _RX_SUMW = re.compile(r"\bsum\s*\(\s*[^)]*\bw\b", re.I)
 # La etiqueta se ve en pantalla, pero el botón "Copiar respuesta" copia solo el
 # texto, y una cifra que circula sin decir de qué censo sale es fácil de discutir
 # ("no es lo que yo veo"). La pone el código, no el redactor: no depende del modelo.
-# Mismo nombre que la etiqueta de la página (index.html).
-NOMBRE_CENSO = {"1996": "Censo 1996", "2011": "Censo 2011", "2023": "Censo 2023"}
+# Mismo nombre que la etiqueta de la página (2004 es "Fase 1", index.html).
+NOMBRE_CENSO = {"1996": "Censo 1996", "2004": "Censo 2004 Fase 1",
+                "2011": "Censo 2011", "2023": "Censo 2023"}
 
 
 def linea_fuente(censo):
@@ -109,6 +111,7 @@ async def ciclo_de_vida(_app):
     """
     precalentar.arrancar({
         "1996": consultar_1996.preguntar,
+        "2004": consultar_2004.preguntar,
         "2011": responder_2011,
         "2023": consultar_2023.preguntar,
     })
@@ -129,13 +132,13 @@ class Pregunta(BaseModel):
     censo: str = "2023"   # censo por defecto de la interfaz pública
 
 
-CENSOS = ("1996", "2011", "2023")
+CENSOS = ("1996", "2004", "2011", "2023")
 
 
 def _censo_desconocido(p: Pregunta):
     """400 si el censo pedido no existe; None si existe.
 
-    Antes cualquier valor que no fuera un censo conocido caía en el motor de 2023:
+    Antes cualquier valor que no fuera 1996, 2004 o 2011 caía en el motor de 2023:
     "censo": "1900" se respondía con cifras de 2023 sin avisar. El rechazo cierra la
     consulta en la telemetría como "rechazada", igual que un rechazo del validador,
     para que cuente en el denominador. El valor pedido NO se repite en el mensaje
@@ -147,7 +150,7 @@ def _censo_desconocido(p: Pregunta):
     usage_log.cerrar("rechazada", "CENSO_DESCONOCIDO")
     return JSONResponse(status_code=400, content={
         "ok": False,
-        "respuesta": "Ese censo no está disponible. Los censos disponibles son 1996, 2011 y 2023.",
+        "respuesta": "Ese censo no existe. Los censos disponibles son 1996, 2004, 2011 y 2023.",
         "motivo": "censo_desconocido",
     })
 
@@ -178,12 +181,49 @@ DERIVADAS, legibles, que DEBÉS PREFERIR sobre sus equivalentes crudas:
   la responden TODAS las que declararon al menos una ascendencia (NULL = no declaró
   ninguna; 'Ninguna' = declaró varias y no eligió una principal). Es DISTINTA de la
   mención: NO la uses para contar afrodescendientes, para eso va asc_afro.
+- DISC_TIENE INTEGER: discapacidad, con el criterio del cuadro que publica el INE para
+  2011: 1 = TIENE al menos una dificultad permanente (alguna, mucha o no puede) para ver,
+  oír, caminar o subir escalones, o entender y/o aprender; 0 = no tiene; 9 = no relevado
+  o ignorado; NULL = fuera del cuadro del INE (viviendas con moradores ausentes y secreto
+  estadístico). "Personas con discapacidad" = DISC_TIENE = 1 (517.770). Usá DISC_TIENE,
+  no las PERDI, salvo que pregunten por UN tipo de dificultad (ver, oír...). Si preguntan
+  por el GRADO de dificultad (leve, moderada, severa), usá DIFICULTAD.
+  PORCENTAJE CON DISCAPACIDAD: el denominador son TODAS las personas con
+  DISC_TIENE IS NOT NULL, INCLUIDO el código 9 -> 15,9 %, que es la cifra del INE.
+  Acá el 9 NO se excluye: el INE cuenta a los no relevados en el total de su cuadro, y
+  sacarlos da 16,3 % en vez de 15,9 %. Forma canónica:
+    SELECT ROUND(100.0 * SUM(CASE WHEN DISC_TIENE = 1 THEN 1 ELSE 0 END) / COUNT(*), 1)
+    AS porcentaje FROM personas WHERE DISC_TIENE IS NOT NULL
+  Si mostrás el denominador, llamalo poblacion_cuadro_ine (NO n_validos: incluye no
+  relevados).
+  Vale igual con cualquier corte (departamento, sexo, edad). En un desglose por
+  DISC_TIENE mostrá las tres categorías (1, 0 y 9) y filtrá DISC_TIENE IS NOT NULL.
+  El criterio de 2011 es más amplio que el del Censo 2023 (que exige mucha dificultad o
+  no poder): las dos cifras NO son comparables.
+- DIFICULTAD INTEGER: grado de dificultad, con la misma regla que la variable DIFICULTAD
+  del Censo 2023: el MAYOR grado declarado entre los dominios relevados, en la población
+  de 5 años y más. En 2011 los dominios son cuatro (ver, oír, caminar o subir escalones,
+  entender y/o aprender). 0 = menor de 5 años; 1 = no tiene; 2 = leve (alguna
+  dificultad); 3 = moderada (mucha dificultad); 4 = severa (no puede hacerlo); 5 = no
+  relevado; 6 = ignorado; NULL = viviendas con moradores ausentes y secreto estadístico.
+  Usala cuando pregunten por el grado o la severidad de la dificultad ("dificultad
+  severa", "moderada o severa" = DIFICULTAD IN (3,4)). Para "personas con discapacidad"
+  a secas sigue valiendo DISC_TIENE y su 15,9 %.
+  PORCENTAJES POR GRADO: el universo son las personas con respuesta válida,
+  DIFICULTAD IN (1,2,3,4). El 0 (menor de 5 años) es FUERA DE UNIVERSO y el 5 y el 6 son
+  perdidos: excluilos del numerador Y del denominador y no los muestres como categoría
+  en un desglose. Forma canónica:
+    SELECT DIFICULTAD, COUNT(*) AS personas,
+           ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS porcentaje
+    FROM personas WHERE DIFICULTAD IN (1,2,3,4) GROUP BY DIFICULTAD ORDER BY DIFICULTAD
+  Etiquetá los códigos con su nombre (No tiene, Leve, Moderada, Severa).
 - nbi INTEGER: cantidad de NBI del HOGAR, 0..3 (3 = "3 o MÁS"; topeada, no hay 4).
   Se repite en cada integrante del hogar. NULL = perdido. (Preferí sobre NBI_CANTIDAD.)
 - hogar_key TEXT: identificador de hogar (= ID_VIVIENDA || '-' || HOGID).
 - vivienda_key TEXT: identificador de vivienda (= ID_VIVIENDA).
 - codsec INTEGER: código de sección censal (departamento*100 + SECC). Válido en salida.
 - codloc INTEGER: código de localidad (departamento*1000 + LOC). Para el JOIN con localidades.
+  Válido en salida (es la clave del mapa por localidad).
 - BARRIO85 TEXT: nombre del barrio, SOLO Montevideo ('Ciudad Vieja'). Válido en salida.
 - CCZ INTEGER: centro comunal zonal, SOLO Montevideo. Válido en salida.
 
@@ -283,9 +323,14 @@ métrica como segunda.
 - "... por sección censal" -> GROUP BY codsec
 - "... por barrio"         -> GROUP BY BARRIO85 con WHERE departamento='MONTEVIDEO'
 - "... por CCZ"            -> GROUP BY CCZ con WHERE departamento='MONTEVIDEO'
+- "... por localidad"      -> la clave es el CÓDIGO codloc y además va el nombre:
+    SELECT p.codloc, l.nombre AS localidad, <métrica> FROM personas p
+    JOIN localidades l ON p.codloc = l.codloc ... GROUP BY p.codloc, l.nombre
+  (agrupá SIEMPRE por codloc y no solo por nombre: hay localidades homónimas en distintos
+  departamentos. La población rural no pertenece a ninguna localidad y queda fuera del JOIN.)
 BARRIO85 y CCZ existen SOLO en Montevideo: barrio/CCZ de otro departamento -> NO_RESPONDIBLE.
 Si la pregunta PIDE UN MAPA ("mostralo en un mapa", "en un mapa") pero NO nombra la unidad,
-elegí igual una de estas cuatro y agrupá por ella: departamento si la pregunta es nacional o
+elegí igual una de estas cinco y agrupá por ella: departamento si la pregunta es nacional o
 de varios departamentos; barrio85 si se acota a Montevideo. Sin GROUP BY por una de estas
 unidades no se dibuja mapa: sale solo la tabla.
 
@@ -415,6 +460,26 @@ _SEMANTICA_DERIVADAS = {
                       "la declaran todas las que mencionaron al menos una ascendencia "
                       "('Ninguna' = mencionó varias y no eligió una principal). NO sirve "
                       "para contar afrodescendientes: para eso va asc_afro, la mención."),
+    "disc_tiene": ("DISC_TIENE = discapacidad con el criterio que publica el INE para 2011: "
+                   "1 = tiene al menos una dificultad permanente (alguna, mucha o no puede) "
+                   "para ver, oír, caminar o entender; 0 = no tiene; 9 = no relevado o "
+                   "ignorado, que el INE CUENTA en el total. El porcentaje va sobre todas las "
+                   "personas con dato en la variable, incluido el 9 (15,9 % en el país): es "
+                   "correcto, no lo señales como error. Decí que cuenta desde 'alguna "
+                   "dificultad' y que no es comparable con la cifra del Censo 2023, que usa "
+                   "un criterio más estricto. El denominador NO son 'personas con respuesta "
+                   "válida' (incluye no relevados): llamalo 'la población del cuadro del INE, "
+                   "que no incluye a las viviendas con moradores ausentes'."),
+    "dificultad": ("DIFICULTAD = grado de dificultad: el mayor grado declarado entre los "
+                   "cuatro dominios que relevó el Censo 2011 (ver, oír, caminar o subir "
+                   "escalones, entender y/o aprender), en la población de 5 años y más. "
+                   "1 = no tiene, 2 = leve, 3 = moderada, 4 = severa. Los porcentajes van "
+                   "sobre las personas de 5 años y más con respuesta válida (códigos 1 a "
+                   "4): es correcto que queden fuera los menores de 5 años y los no "
+                   "relevados o ignorados, no lo señales como error. Nombrá las categorías "
+                   "por su nombre, no por el código. Sigue la regla de la variable "
+                   "DIFICULTAD del Censo 2023, pero aquel censo relevó seis dominios y "
+                   "este cuatro: aclaralo si la respuesta compara los dos censos."),
 }
 
 
@@ -510,7 +575,7 @@ def redactar_respuesta(pregunta: str, sql: str, filas: list, suprimidas: int,
             "Tu función es NARRAR los resultados. NO auditás, corregís ni "
             "critiques la consulta SQL: asumila correcta y contá lo que devolvió.\n"
             "MAPAS: si la consulta agrupa por una unidad geográfica (departamento, "
-            "sección censal, barrio, CCZ), el frontend DIBUJA el mapa coroplético "
+            "sección censal, localidad, barrio, CCZ), el frontend DIBUJA el mapa coroplético "
             "automáticamente. NUNCA digas que no podés mostrar un mapa ni que faltan "
             "geometrías: el mapa se muestra solo.\n"
             f"UNIDAD DE ANÁLISIS de esta consulta: {unidad}. Nombrá esa unidad "
@@ -567,6 +632,9 @@ def _contar_filas_reales(sql_seguro: str) -> int:
 
 # Columna geográfica del GROUP BY -> nivel de mapa. Orden = prioridad.
 NIVELES_MAPA = [
+    # codloc va primero: el desglose por localidad suele traer también el nombre del
+    # departamento en el GROUP BY, y sin esta prioridad se leería como mapa departamental.
+    ("codloc", "localidad_2011"),
     ("departamento", "departamento"),
     ("codsec", "seccion"),
     ("barrio85", "barrio"),
@@ -615,6 +683,10 @@ def construir_mapa(sql: str, filas: list) -> dict | None:
         return None
 
     datos = [{"clave": f[clave_key], "valor": f[valor_key]} for f in filas]
+    # Una clave repetida es un cruce (localidad × sexo): cada polígono tendría varias
+    # cifras y el mapa se quedaría con la última. No se dibuja; sale la tabla.
+    if len({d["clave"] for d in datos}) != len(datos):
+        return None
     return {"nivel": nivel, "datos": datos}
 
 
@@ -730,8 +802,8 @@ def responder_2011(texto: str, avisar=None) -> dict:
         # La TABLA sí viene entera, y eso se aclara.
         if len(mapa["datos"]) > LIMITE_MAPA:
             # 2011 no tiene mapa RESUMEN como 2023 y los históricos, y no es un
-            # olvido: acá el corte más fino que se dibuja es la sección censal
-            # (231 en todo el país), así que este aviso es casi inalcanzable y un
+            # olvido: acá el corte más fino que se dibuja es la localidad
+            # (615 en todo el país), así que este aviso es casi inalcanzable y un
             # resumen sería código muerto. Si algún día 2011 mapea segmento, el
             # resumen se arma con comun/mapa_resumen.py igual que en los otros.
             respuesta["respuesta"] += mapa_resumen.aviso(
@@ -857,7 +929,7 @@ def _despachar(p: Pregunta, avisar=None):
     if p.censo == "2011":
         return responder_2011(p.texto, avisar=avisar)
 
-    # 1996: censo completo sin ponderación, conteos exactos. Sí devuelve
+    # 1996 y 2004: censos completos sin ponderación, conteos exactos. Sí devuelven
     # mapa: departamento, barrio de Montevideo, sección censal y —desde el
     # 29-jul-2026, con cartografía propia reconstruida de las planchas del INE y
     # acotada a las localidades completas— segmento censal (ver motor_historico).
