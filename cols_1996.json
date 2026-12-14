@@ -165,5 +165,12 @@
   "area_nombre",
   "en_clasificador",
   "incluye"
+ ],
+ "paises_1996": [
+  "codigo",
+  "nombre",
+  "otros_nombres",
+  "continente",
+  "continente_nombre"
  ]
 }

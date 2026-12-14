@@ -50,6 +50,15 @@ ANCLAS = {
               "SELECT COUNT(*) FROM personas_1996 p JOIN cned95 c ON p.carrerc = c.codigo", 638596),
              ("tecnsc: todos los códigos están en cned95",
               "SELECT COUNT(*) FROM personas_1996 p JOIN cned95 c ON p.tecnsc = c.codigo", 622321),
+             # 14-dic-2026: paises_1996, un país por código. El JOIN por nacdepc || naclocc
+             # no puede multiplicar personas (cod_localidad_1996 repite 21 códigos).
+             ("país de nacimiento: el JOIN a paises_1996 no multiplica",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k "
+              "ON p.nacdepc || p.naclocc = k.codigo WHERE p.nacdepc >= '30'", 176329),
+             ("nacidos en China (las tres denominaciones)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k "
+              "ON p.nacdepc || p.naclocc = k.codigo WHERE k.nombre IN ('CHINA CONTINENTAL', "
+              "'CHINA TAIWAN (EX TAIWAN)', 'CHINA (SIN ESPECIFICAR)')", 254),
              ("carrerc: medicina y cirugía (65006)",
               "SELECT COUNT(*) FROM personas_1996 p JOIN cned95 c ON p.carrerc = c.codigo "
               "WHERE c.grado = '6' AND c.area = '50' AND c.descripcion = 'Programas de medicina y cirugía'",
@@ -478,6 +487,7 @@ PREGUNTAS_B = [
     # grado y por área, en lugar de adivinar un código de cinco dígitos.
     ("edu-medicina-1996", "1996",
      "¿Cuántas personas cursaron la carrera universitaria de medicina?", "cifra:20609"),
+    ("pais-italia-1996", "1996", "¿Cuántos italianos viven en Uruguay?", "cifra:10300"),
     ("edu-posgrado-derecho-2011", "2011",
      "¿Cuántas personas tienen un posgrado del área de derecho?", "cifra:813"),
     ("edu-posgrado-derecho-2023", "2023",

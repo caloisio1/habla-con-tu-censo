@@ -149,6 +149,21 @@ Censo COMPLETO, SIN ponderación: todas las cifras son conteos EXACTOS.
     · '99999' = información insuficientemente especificada (194.544 personas en carrerc y
       86.504 en tecnsc): excluilo de los porcentajes por carrera y decilo.
     · El CNED-95 NO es comparable código a código con el CNED_08 de los censos 2011 y 2023.
+(j) PAÍS DE NACIMIENTO Y DE RESIDENCIA ANTERIOR (el censo SÍ lo relevó). El código de país
+    son DOS columnas unidas: nacdepc || naclocc (dónde pasó a vivir al nacer), hac5depc ||
+    hac5loc (dónde vivía hace 5 años) y habdepc || hablocc (residencia habitual). Los dos
+    primeros dígitos de '01' a '19' son un departamento de Uruguay; de '30' en adelante es
+    OTRO PAÍS (30=América del Sur, 31=Caribe, 32=América Central, 35=América del Norte,
+    40=Europa, 60=Asia occidental, 70=Asia, 80=Oceanía, 90=África); '99' = no declarado
+    (81.368 personas en nacimiento): nunca lo cuentes como nacido en el exterior.
+    · Nacidos en el exterior: WHERE nacdepc >= '30' AND nacdepc <> '99'.
+    · Por país: JOIN paises_1996 k ON personas_1996.nacdepc || personas_1996.naclocc = k.codigo
+      y filtrá o agrupá por k.nombre (un país por fila; NUNCA uses cod_localidad_1996 para
+      países: repite códigos y multiplica personas). Por continente: k.continente_nombre.
+    · k.nombre va EXACTO como en la lista PAÍSES de abajo (MAYÚSCULAS, sin tildes). Un país
+      puede tener más de una fila: "China" o "chinos" -> k.nombre IN ('CHINA CONTINENTAL',
+      'CHINA TAIWAN (EX TAIWAN)', 'CHINA (SIN ESPECIFICAR)') Y desglosá por k.nombre; lo mismo
+      Alemania y Corea. Gentilicios ("chinos", "italianos") = nacidos en ese país.
 Supresión de confidencialidad: SIEMPRE agregá COUNT(*) AS n_crudo por celda.
 """
 
@@ -202,6 +217,16 @@ def generar(censo, db, cabecera, tablas_hechos, nomenclator):
     for t in tablas_hechos:
         lineas.append("\nTABLA %s:" % t)
         lineas += bloque_tabla(cx, t, dv, dval, dperd)
+    if censo == "1996":
+        # Nombres de país que la base usa de verdad (nacimiento, residencia habitual o
+        # hace cinco años). El modelo no puede buscar por aproximación: los necesita exactos.
+        paises = [r[0] for r in cx.execute(
+            "SELECT DISTINCT k.nombre FROM paises_1996 k JOIN ("
+            "SELECT nacdepc || naclocc AS c FROM personas_1996 UNION "
+            "SELECT habdepc || hablocc FROM personas_1996 UNION "
+            "SELECT hac5depc || hac5loc FROM personas_1996) x ON x.c = k.codigo "
+            "WHERE k.continente <> '99' ORDER BY 1")]
+        lineas.append("\nPAÍSES (paises_1996.nombre, exactos): " + "; ".join(paises))
     lineas.append("\nNOMENCLÁTOR (solo para JOIN por nombre, nunca como tabla de hechos):")
     for t in nomenclator:
         lineas.append("- %s(%s)" % (t, ", ".join(columnas_de(cx, t))))
@@ -226,7 +251,7 @@ def main():
     generar("1996", os.path.join(DATOS, "censo1996.db"), CABECERA_1996,
             ["personas_1996", "viviendas_1996"],
             ["cod_departamentos", "cod_localidades_1963_2023", "cod_localidad_1996",
-             "cod_barrios_mvd", "cnuo96", "cota70", "cned95"])
+             "cod_barrios_mvd", "cnuo96", "cota70", "cned95", "paises_1996"])
     generar("2004", os.path.join(DATOS, "censo2004.db"), CABECERA_2004,
             ["censo2004"],
             ["cod_departamentos", "cod_localidades_1963_2023", "ref_localidades_2004",

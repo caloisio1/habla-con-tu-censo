@@ -49,6 +49,21 @@ Censo COMPLETO, SIN ponderación: todas las cifras son conteos EXACTOS.
     · '99999' = información insuficientemente especificada (194.544 personas en carrerc y
       86.504 en tecnsc): excluilo de los porcentajes por carrera y decilo.
     · El CNED-95 NO es comparable código a código con el CNED_08 de los censos 2011 y 2023.
+(j) PAÍS DE NACIMIENTO Y DE RESIDENCIA ANTERIOR (el censo SÍ lo relevó). El código de país
+    son DOS columnas unidas: nacdepc || naclocc (dónde pasó a vivir al nacer), hac5depc ||
+    hac5loc (dónde vivía hace 5 años) y habdepc || hablocc (residencia habitual). Los dos
+    primeros dígitos de '01' a '19' son un departamento de Uruguay; de '30' en adelante es
+    OTRO PAÍS (30=América del Sur, 31=Caribe, 32=América Central, 35=América del Norte,
+    40=Europa, 60=Asia occidental, 70=Asia, 80=Oceanía, 90=África); '99' = no declarado
+    (81.368 personas en nacimiento): nunca lo cuentes como nacido en el exterior.
+    · Nacidos en el exterior: WHERE nacdepc >= '30' AND nacdepc <> '99'.
+    · Por país: JOIN paises_1996 k ON personas_1996.nacdepc || personas_1996.naclocc = k.codigo
+      y filtrá o agrupá por k.nombre (un país por fila; NUNCA uses cod_localidad_1996 para
+      países: repite códigos y multiplica personas). Por continente: k.continente_nombre.
+    · k.nombre va EXACTO como en la lista PAÍSES de abajo (MAYÚSCULAS, sin tildes). Un país
+      puede tener más de una fila: "China" o "chinos" -> k.nombre IN ('CHINA CONTINENTAL',
+      'CHINA TAIWAN (EX TAIWAN)', 'CHINA (SIN ESPECIFICAR)') Y desglosá por k.nombre; lo mismo
+      Alemania y Corea. Gentilicios ("chinos", "italianos") = nacidos en ese país.
 Supresión de confidencialidad: SIEMPRE agregá COUNT(*) AS n_crudo por celda.
 
 
@@ -168,6 +183,8 @@ TABLA viviendas_1996:
 - tipoviv | Categoría de la vivienda. Variable DERIVADA de paredes, techos y pisos (generada por Concor). Universo: viviendas particulares ocupadas con moradores presentes (sólo 1er hogar u hogar único). | 01=PESADOS TECH/PAR; 02=PES PAR/LIV TECH; 03=PES PAR_TECH/PNR; 04=PES PAR/L/TEC/PN; 05=LIV PAR_TECH/P_R; 06=LIV PAR_TECH/PNR; 07=BARR/TECHLIV PR; 08=BARR/TECHLIV PNR; 09=MAT DESECHO; 10=OTROS Y SIN ESPE
 - vivienda_key |  | 
 
+PAÍSES (paises_1996.nombre, exactos): ALBANIA; ALEMANIA (SIN ESPECIFICAR); ALEMANIA FEDERAL; ALEMANIA RPCA.DEMOC.; ANDORRA; ANGOLA; ARABIA SAUDITA; ARGELIA; ARGENTINA; ARMENIA; AUSTRALIA; AUSTRIA; BAHAMAS, ISLAS; BAHREIN, ISLA; BARBADOS; BELGICA-LUXEMBURGO (EX BELGICA); BELICE (HONDURAS BRITANICAS); BIELORRUSIA; BOLIVIA; BOSNIA HERZEGOVINA; BRASIL; BULGARIA; CAMBOYA (EX KAMPUCHEA DEMOC.); CAMERUN; CANADA; CANARIAS, ISLAS; CHECOESLOVAQUIA; CHILE; CHINA (SIN ESPECIFICAR); CHINA CONTINENTAL; CHINA TAIWAN (EX TAIWAN); CHIPRE; COLOMBIA; CONGO; COREA (SIN ESPECIFICAR); COREA DEL SUR; COSTA DE MARFIL; COSTA RICA; CROACIA; CUBA; DINAMARCA; ECUADOR; EGIPTO; EL SALVADOR; EMIRATOS ARABES; ESLOVAQUIA; ESLOVENIA; ESPAÑA; ESTADOS UNIDOS; ESTONIA; ETIOPIA; FEROE, ISLAS; FILIPINAS; FINLANDIA; FRANCIA; GAMBIA; GRECIA; GUATEMALA; GUAYANA FRANCESA; GUINEA ECUATORIAL; GUYANA (GUAYANA BRITANICA); HAITI; HONDURAS; HONG KONG; HUNGRIA; INDIA; INDONESIA; IRAK; IRAN; IRLANDA (EIRE); ISRAEL; ITALIA; JAMAICA; JAPON; JORDANIA; KENIA; KUWAIT; LETONIA; LIBANO; LIBERIA; LIBIA; LITUANIA; MALASIA; MALI; MALTA; MARRUECOS; MEXICO; MOLDAVIA; MOZAMBIQUE; MYANMAR (EX BIRMANIA); NEPAL; NICARAGUA; NIGERIA; NORUEGA; NUEVA ZELANDIA; NUEVAS HEBRIDAS (EX VANUATU); OMAN; PAISES BAJOS (HOLANDA); PAKISTAN; PALESTINA (ZONA NEUTRAL); PANAMA; PAPUA NUEVA GUINEA (EX NUEVA GUINEA); PARAGUAY; PERU; POLINESIA FRANCESA; POLONIA; PORTUGAL; PUERTO RICO; REINO UNIDO; REUNION, ISLA; RPCA. CHECA; RPCA. DOMINICANA; RUMANIA; RUSIA; SANTA SEDE (VATICANO); SENEGAL; SINGAPUR; SIRIA; SOMALIA; SUDAFRICA; SUECIA; SUIZA; TADJIKISTAN; TAILANDIA; TRINIDAD Y TOBAGO; TUNEZ; TURQUIA; U.R.S.S.; UCRANIA; VENEZUELA; VIET NAM; YEMEN; YUGOESLAVIA (SERVIA Y MONTENEGRO); ZAIRE; ZAMBIA
+
 NOMENCLÁTOR (solo para JOIN por nombre, nunca como tabla de hechos):
 - cod_departamentos(dpto, nombre, iso)
 - cod_localidades_1963_2023(dpto, cod_2023, iso, nom_2023, cod_2011, nom_2011, cod_2004, nom_2004, cod_1996, nom_1996, cod_1985, nom_1985, cod_6375, nom_6375)
@@ -176,3 +193,4 @@ NOMENCLÁTOR (solo para JOIN por nombre, nunca como tabla de hechos):
 - cnuo96(codigo, descripcion)
 - cota70(codigo, descripcion)
 - cned95(codigo, descripcion, grado, grado_nombre, sector, sector_nombre, area, area_nombre, en_clasificador, incluye)
+- paises_1996(codigo, nombre, otros_nombres, continente, continente_nombre)
