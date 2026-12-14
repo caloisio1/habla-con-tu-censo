@@ -286,11 +286,12 @@ class Motor:
 
     # -- etapas LLM -------------------------------------------------------
     def generar_sql(self, pregunta, contexto=None):
-        r = llm.completar(modelo=MODELO_SQL, esfuerzo=ESFUERZO_SQL, tope=TOPE_SQL,
-                          cache_key="censo%s-sql" % self.censo,
-                          sistema=self.prompt_sql,
-                          usuario=pipeline.mensaje_usuario(pregunta, contexto))
-        usage_log.registrar(self.censo, "sql", r.uso, MODELO_SQL, ESFUERZO_SQL)
+        r = llm.completar_sql(
+            lambda etapa, uso, esf: usage_log.registrar(self.censo, etapa, uso, MODELO_SQL, esf),
+            modelo=MODELO_SQL, esfuerzo=ESFUERZO_SQL, tope=TOPE_SQL,
+            cache_key="censo%s-sql" % self.censo,
+            sistema=self.prompt_sql,
+            usuario=pipeline.mensaje_usuario(pregunta, contexto))
         return pipeline.sql_generado(r.texto)
 
     # Mecánica interna de la tabla: no son categorías que le interesen a quien

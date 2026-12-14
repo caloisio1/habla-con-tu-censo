@@ -253,10 +253,11 @@ _RX_SUMW = re.compile(r"\bsum\s*\(\s*[^)]*\bw\b", re.I)
 
 
 def generar_sql(pregunta, contexto=None):
-    r = llm.completar(modelo=MODELO_SQL, esfuerzo=ESFUERZO_SQL, tope=TOPE_SQL,
-                      sistema=PROMPT_SQL, cache_key="censo2023-sql",
-                      usuario=pipeline.mensaje_usuario(pregunta, contexto))
-    usage_log.registrar("2023", "sql", r.uso, MODELO_SQL, ESFUERZO_SQL)
+    r = llm.completar_sql(
+        lambda etapa, uso, esf: usage_log.registrar("2023", etapa, uso, MODELO_SQL, esf),
+        modelo=MODELO_SQL, esfuerzo=ESFUERZO_SQL, tope=TOPE_SQL,
+        sistema=PROMPT_SQL, cache_key="censo2023-sql",
+        usuario=pipeline.mensaje_usuario(pregunta, contexto))
     return pipeline.sql_generado(r.texto)
 
 

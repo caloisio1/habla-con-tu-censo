@@ -100,6 +100,45 @@ def completar(modelo: str, esfuerzo: str, tope: int, sistema: str, usuario: str,
     raise ultimo
 
 
+class SalidaAgotada(Exception):
+    """El modelo gastó todo el tope de salida razonando y no devolvió texto."""
+
+
+# Esfuerzo del ÚNICO reintento cuando el SQL vuelve vacío por tope de salida.
+# No se sube el tope: los casos medidos (12 y 14-dic-2026) tardaron 44 y 56 s
+# con esfuerzo alto, y con más margen el corte pasaría a ser el timeout.
+ESFUERZO_SQL_REINTENTO = os.environ.get("CENSO_ESFUERZO_SQL_REINTENTO", "medium")
+
+
+def agotada(r: Respuesta) -> bool:
+    """True si la respuesta vino VACÍA porque el razonamiento se comió el tope."""
+    return r.motivo_corte == "length" and not r.texto
+
+
+def completar_sql(registrar, **kw) -> Respuesta:
+    """completar() para la etapa SQL, con un reintento si la salida se agotó.
+
+    Una pregunta con muchas variables a la vez puede hacer que el modelo gaste
+    los 4000 tokens pensando y devuelva el SQL vacío. Antes eso llegaba al guard
+    como cero sentencias y el usuario leía "Debe ser una sola sentencia SQL"
+    después de esperar casi un minuto. Ahora se reintenta UNA vez con menos
+    razonamiento; si vuelve a agotarse, sube SalidaAgotada y la frontera pública
+    sugiere dividir la pregunta.
+
+    `registrar(etapa, uso, esfuerzo)` asienta cada llamada en el log de uso: el
+    reintento queda como etapa "sql_reintento" para poder contarlo.
+    """
+    r = completar(**kw)
+    registrar("sql", r.uso, kw.get("esfuerzo"))
+    if not agotada(r):
+        return r
+    r = completar(**{**kw, "esfuerzo": ESFUERZO_SQL_REINTENTO})
+    registrar("sql_reintento", r.uso, ESFUERZO_SQL_REINTENTO)
+    if agotada(r):
+        raise SalidaAgotada("el SQL volvió vacío dos veces por tope de salida")
+    return r
+
+
 def completar_stream(modelo: str, esfuerzo: str, tope: int, sistema: str,
                      usuario: str, emitir, cache_key: str = None) -> Respuesta:
     """Igual que completar(), pero llama a emitir(fragmento) a medida que llega.

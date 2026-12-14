@@ -466,7 +466,8 @@ def normalizar_departamentos(sql: str) -> str:
 
 
 def generar_sql(pregunta: str, contexto: dict | None = None) -> str:
-    r = llm.completar(
+    r = llm.completar_sql(
+        lambda etapa, uso, esf: usage_log.registrar("2011", etapa, uso, MODELO_SQL, esf),
         modelo=MODELO_SQL,
         esfuerzo=ESFUERZO_SQL,
         tope=TOPE_SQL,
@@ -474,7 +475,6 @@ def generar_sql(pregunta: str, contexto: dict | None = None) -> str:
         cache_key="censo2011-sql",
         usuario=pipeline.mensaje_usuario(pregunta, contexto),
     )
-    usage_log.registrar("2011", "sql", r.uso, MODELO_SQL, ESFUERZO_SQL)
     return pipeline.sql_generado(r.texto)
 
 
@@ -869,6 +869,16 @@ def preguntar(p: Pregunta):
         return _error_publico(p, e, "/preguntar")
 
 
+# Excepciones del SDK del proveedor que NO dependen de la pregunta. El detalle
+# técnico (incluido el mensaje del proveedor) va solo al log.
+FALLO_DEL_PROVEEDOR = frozenset({
+    "RateLimitError", "AuthenticationError", "PermissionDeniedError",
+    "APIConnectionError", "InternalServerError", "APIStatusError",
+    "NotFoundError", "BadRequestError", "ConflictError",
+    "UnprocessableEntityError", "APIError",
+})
+
+
 def _error_publico(p: Pregunta, e: Exception, ruta: str) -> dict:
     """Traduce una excepción al mismo cuerpo JSON que espera el frontend.
 
@@ -881,6 +891,16 @@ def _error_publico(p: Pregunta, e: Exception, ruta: str) -> dict:
         texto = ("La consulta tardó demasiado y se cortó. Suele pasar con "
                  "preguntas muy abiertas: probá acotarla (un departamento, "
                  "una localidad, un año) y volvé a intentar.")
+    elif nombre == "SalidaAgotada":
+        texto = ("Esta pregunta pide demasiadas cosas a la vez y no pudimos "
+                 "armarla. Probá dividirla en partes: por ejemplo, pedí primero "
+                 "dos o tres de los indicadores y después el resto.")
+    elif nombre in FALLO_DEL_PROVEEDOR:
+        # El fallo es nuestro (proveedor caído o sin crédito): no se invita a
+        # reformular ni a reintentar, porque no depende de la pregunta. El 14-dic-2026
+        # dos visitantes reintentaron 3 y 5 veces siguiendo el mensaje anterior.
+        texto = ("El servicio de IA que usa esta herramienta no está "
+                 "respondiendo. No es un problema de tu pregunta.")
     else:
         texto = ("No se pudo completar la consulta. Probá reformular la "
                  "pregunta o intentar de nuevo en unos segundos.")
