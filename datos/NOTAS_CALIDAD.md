@@ -124,8 +124,20 @@ de cinco años antes (`PERMI07`).
   dígitos = país base (ISO 3 díg) × 10 + subdivisión (p. ej. España 724 → 7241/7242;
   Alemania 276 → 276x; Reino Unido 826 → 826x = las cuatro naciones del RU). Se
   agrupan al país base en el nomenclátor (columna `nombre_oficial` marca `(cód. 2011)`).
-  Con esto la cobertura de país sube al **99,7%**; el resto (~0,3%: códigos 90xx e
-  "ignorado" 9999) queda como país no especificado. En el Censo 2023 los códigos ya
+  La base 2011 no usa nunca 724, 276, 826 ni 887 a secas. La misma regla cubre 8265
+  (Reino Unido) y 8871 (Yemen), una persona cada uno en residencia anterior. El
+  clasificador del INE (`CODIGO PAISES`) no documenta el cuarto dígito: es una regla
+  de lectura, no una definición oficial.
+- **Códigos 90xx (solo 2011):** 9003 a 9019 no están en el clasificador (175 nacidos
+  en el exterior). Llevan fila propia en `paises` con el nombre `CODIGO 90xx (FUERA
+  DEL CLASIFICADOR)` para que el desglose por país no los pierda. No se etiquetan
+  "no especificado": por edad y año de llegada parecen territorios concretos. Solo
+  9999 ("ignorado") queda sin fila.
+- **Código 895 (solo 2023, `PERMI07_4`):** 136 personas (155 ponderadas) que vivían en
+  el exterior cinco años antes. No está en el clasificador. Lleva fila propia en
+  `paises` (`CODIGO 895 (FUERA DEL CLASIFICADOR)`). Indicio medido: 73 de las 136
+  nacieron en el exterior y tienen vacío el país de nacimiento, y 100 tienen vacío el
+  país de residencia anterior; las 136 son de cuestionario, no de registros. En el Censo 2023 los códigos ya
   son de 3 dígitos y no requieren este ajuste.
 - **Departamento de nacimiento (matriz de migración interna):** 2011 lo reconstruye de
   `PERMI01`/`PERMI01_2`; 2023 tiene la columna directa `DEPTO_NACIM`. Ojo: en 2023

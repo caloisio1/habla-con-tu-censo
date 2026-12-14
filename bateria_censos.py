@@ -83,6 +83,11 @@ ANCLAS = {
              ("nacidos en Paraguay (JOIN paises)",
               "SELECT COUNT(*) FROM personas p JOIN paises q ON p.PERMI01_4 = q.codigo "
               "WHERE p.PERMI01 = 4 AND q.nombre = 'PARAGUAY'", 1781),
+             # Los códigos 90xx no están en el clasificador de países: llevan fila propia
+             # para que un desglose por país no pierda a nadie salvo 9999, 8265 y 8871.
+             ("nacidos en el exterior con fila en paises",
+              "SELECT COUNT(*) FROM personas p JOIN paises q ON p.PERMI01_4 = q.codigo "
+              "WHERE p.PERMI01 = 4", 76922),
              ("carrera: terciaria del sector 72",
               "SELECT COUNT(*) FROM personas p JOIN cned08 c ON p.CODIGO_CARRERA = c.codigo "
               "WHERE c.nivel = '5' AND c.sector = '72'", 58150),
@@ -122,6 +127,11 @@ ANCLAS = {
              ("carrera: todos los códigos están en cned08 (crudo)",
               "SELECT COUNT(*) FROM personas_2023 p JOIN cned08 c ON p.CODIGO_CARRERA = c.codigo",
               1244383),
+             # El código 895 de PERMI07_4 no está en el clasificador de países: lleva fila
+             # propia en paises para que el desglose por país no pierda a esas 136 personas.
+             ("residencia hace 5 años en el exterior con fila en paises (crudo)",
+              "SELECT COUNT(*) FROM personas_2023 p JOIN paises q ON p.PERMI07_4 = q.codigo "
+              "WHERE p.PERMI07 = '4'", 42775),
              ("carrera: posgrado del sector derecho (ponderado)",
               "SELECT ROUND(SUM(W)) FROM personas_2023 p JOIN cned08 c "
               "ON p.CODIGO_CARRERA = c.codigo WHERE c.nivel = '6' AND c.sector = '38'", 4030)],

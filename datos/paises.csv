@@ -88,8 +88,8 @@ codigo,nombre,nombre_oficial,alfa3
 328,GUYANA,Guyana,GUY
 332,HAITI,Haití,HTI
 336,HOLY SEE,Holy See,VAT
-340,HONDURAS HONG KONG (REGION ADMINISTRATIVA,Honduras Hong Kong (Región Administrativa,HND
-344,HONG KONG,Hong Kong,HKG
+340,HONDURAS HONG KONG (REGION ADMINISTRATIVA,Honduras,HND
+344,HONG KONG,Hong Kong (Región Administrativa Especial del Pueblo de la República de China),HKG
 348,HUNGRIA,Hungría,HUN
 352,ISLANDIA,Islandia,ISL
 356,INDIA,India,IND
@@ -117,8 +117,8 @@ codigo,nombre,nombre_oficial,alfa3
 434,LIBYA,Libya,LBY
 438,PRINCIPADO DE LIECHTENSTEIN,Principado de Liechtenstein,LIE
 440,LITUANIA,Lituania,LTU
-442,LUXEMBURGO MACAU (REGION ADMINISTRATIVA ESPECIAL DEL,Luxemburgo Macau (Región Administrativa Especial del,LUX
-446,MACAU,Macau,
+442,LUXEMBURGO MACAU (REGION ADMINISTRATIVA ESPECIAL DEL,Luxemburgo,LUX
+446,MACAU,Macau (Región Administrativa Especial del Pueblo de la República de China),MAC
 450,MADAGASCAR,Madagascar,MDG
 454,MALAWI,Malawi,MWI
 458,MALASIA,Malasia,MYS
@@ -128,7 +128,7 @@ codigo,nombre,nombre_oficial,alfa3
 474,MARTINIQUE,Martinique,MTQ
 478,MAURITANIA,Mauritania,MRT
 480,REPUBLICA DE MAURITIUS,República de Mauritius,MUS
-484,MEXICO,Méjico,MEX
+484,MEXICO,México,MEX
 492,MONACO,Mónaco,MCO
 496,MONGOLIA,Mongolia,MNG
 498,MOLDAVIA,Moldova,MDA
@@ -181,8 +181,8 @@ codigo,nombre,nombre_oficial,alfa3
 663,SAN MARTIN (PARTE FRANCESA),San Martín (parte Francesa),MAF
 666,SAN PEDRO Y MIQUELON,San Pedro y Miquelón,SPM
 670,SAN VICENTE Y LAS GRANADINAS,San Vicente y las Granadinas,VCT
-674,SAN MARINO REPUBLICA DEMOCRATICA DE SANTO TOME Y,San Marino República Democrática de Santo Tomé y,SMR
-678,SANTO TOME Y PRINCIPE,Santo Tomé y Príncipe,
+674,SAN MARINO REPUBLICA DEMOCRATICA DE SANTO TOME Y,San Marino,SMR
+678,SANTO TOME Y PRINCIPE,República Democrática de Santo Tomé y Príncipe,STP
 682,ARABIA SAUDITA,Arabia Saudita,SAU
 686,SENEGAL,Senegal,SEN
 688,SERBIA,Serbia,SRB
@@ -219,8 +219,8 @@ codigo,nombre,nombre_oficial,alfa3
 800,UGANDA,Uganda,UGA
 804,UCRANIA,Ucrania,UKR
 807,MACEDONIA DEL NORTE,República de Macedonia (antigua Yugoesla,MKD
-818,EGIPTO REINO UNIDO DE GRAN BRETAÑA E IRLANDA DEL,Egipto Reino Unido de Gran Bretaña e Irlanda del,EGY
-826,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte,
+818,EGIPTO REINO UNIDO DE GRAN BRETAÑA E IRLANDA DEL,Egipto,EGY
+826,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte,GBR
 830,ISLAS CHANNEL,Islas Channel,
 831,GUERNSEY,Guernsey,GGY
 832,JERSEY,Jersey,JEY
@@ -236,6 +236,7 @@ codigo,nombre,nombre_oficial,alfa3
 882,SAMOA,Samoa,WSM
 887,YEMEN,Yemen,YEM
 894,ZAMBIA,Zambia,ZMB
+895,CODIGO 895 (FUERA DEL CLASIFICADOR),"Código 895 del Censo 2023, sin denominación en el clasificador de países",
 898,ZONAS FRANCAS DE ARGENTINA,Zonas Francas de Argentina,
 899,ZONAS FRANCAS DE BRASIL,Zonas Francas de Brasil,
 902,AREAS ADUANERAS ESPECIALES ARGENTINAS,Áreas Aduaneras Especiales Argentinas,
@@ -256,7 +257,19 @@ codigo,nombre,nombre_oficial,alfa3
 2763,ALEMANIA,Alemania (cód. 2011),DEU
 7241,ESPAÑA,España (cód. 2011),ESP
 7242,ESPAÑA,España (cód. 2011),ESP
-8261,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),
-8262,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),
-8263,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),
-8264,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),
+8261,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),GBR
+8262,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),GBR
+8263,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),GBR
+8264,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),GBR
+8265,REINO UNIDO,Reino Unido de Gran Bretaña e Irlanda del Norte (cód. 2011),GBR
+8871,YEMEN,Yemen (cód. 2011),YEM
+9003,CODIGO 9003 (FUERA DEL CLASIFICADOR),"Código 9003 del Censo 2011, sin denominación en el clasificador de países",
+9004,CODIGO 9004 (FUERA DEL CLASIFICADOR),"Código 9004 del Censo 2011, sin denominación en el clasificador de países",
+9005,CODIGO 9005 (FUERA DEL CLASIFICADOR),"Código 9005 del Censo 2011, sin denominación en el clasificador de países",
+9006,CODIGO 9006 (FUERA DEL CLASIFICADOR),"Código 9006 del Censo 2011, sin denominación en el clasificador de países",
+9007,CODIGO 9007 (FUERA DEL CLASIFICADOR),"Código 9007 del Censo 2011, sin denominación en el clasificador de países",
+9011,CODIGO 9011 (FUERA DEL CLASIFICADOR),"Código 9011 del Censo 2011, sin denominación en el clasificador de países",
+9012,CODIGO 9012 (FUERA DEL CLASIFICADOR),"Código 9012 del Censo 2011, sin denominación en el clasificador de países",
+9016,CODIGO 9016 (FUERA DEL CLASIFICADOR),"Código 9016 del Censo 2011, sin denominación en el clasificador de países",
+9018,CODIGO 9018 (FUERA DEL CLASIFICADOR),"Código 9018 del Censo 2011, sin denominación en el clasificador de países",
+9019,CODIGO 9019 (FUERA DEL CLASIFICADOR),"Código 9019 del Censo 2011, sin denominación en el clasificador de países",
