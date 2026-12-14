@@ -249,8 +249,12 @@ LUGAR DE NACIMIENTO Y MIGRACIÓN INTERNA (bloque PERMI; el censo SÍ relevó lug
   04=CERRO LARGO 05=COLONIA 06=DURAZNO 07=FLORES 08=FLORIDA 09=LAVALLEJA 10=MALDONADO
   11=PAYSANDU 12=RIO NEGRO 13=RIVERA 14=ROCHA 15=SALTO 16=SAN JOSE 17=SORIANO 18=TACUAREMBO
   19=TREINTA Y TRES.
-- PERMI06 = lugar de residencia anterior; PERMI07 = residencia 5 años antes (misma
-  codificación 1/2/3/4; el código de país está en PERMI06_4 / PERMI07_4)."""
+- PERMI07 = lugar de residencia 5 años antes: misma codificación 1/2/3/4 que PERMI01
+  (departamento en PERMI07_2, país en PERMI07_4).
+- PERMI06 = lugar de residencia ANTERIOR: la codificación es OTRA, sin "esta localidad":
+  1=en otra localidad del mismo departamento, 2=en otro departamento (código en
+  PERMI06_2), 3=en otro país (código en PERMI06_4, JOIN paises), 0=no corresponde
+  (siempre residió aquí), 8=no relevado. NO existe PERMI06=4."""
 
 REGLAS = """Reglas estrictas:
 - Devolvé SOLO la consulta SQL (dialecto SQLite), sin explicaciones ni markdown.
