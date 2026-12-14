@@ -180,6 +180,31 @@ nombres y no con códigos pelados. <metrica> es SUM(W) redondeada (personas), CO
 (hogares), COUNT(*) (viviendas, consultando viviendas_2023) o el % según la pregunta. Las mismas columnas
 geográficas existen en viviendas_2023 (que también puede unirse al nomenclátor). geo_codigo (el código
 compuesto) es OBLIGATORIO para el mapa.
+ÁREA, CURSO O CARRERA (CODIGO_CARRERA; Clasificador Nacional de Educación CNED_08 del INE):
+- CODIGO_CARRERA es texto de 5 dígitos = nivel + destino + sector. Solo lo tienen quienes alcanzaron
+  educación media o más; en el resto es NULL (fuera de universo, no un perdido): al calcular
+  porcentajes por área el denominador son quienes tienen código.
+  Descripción: JOIN cned08 ON personas_2023.CODIGO_CARRERA = cned08.codigo  (columnas: descripcion,
+  nivel, nivel_nombre, destino, sector, sector_nombre, grupo, grupo_nombre, incluye).
+- cned08.nivel (primer dígito): 2=media básica, 3=media superior, 5=terciaria, 6=terciaria superior
+  (posgrados), 8=educación no formal.
+- cned08.sector (dos últimos dígitos) es el área de estudio:
+  01 programas básicos · 08 alfabetización · 09 desarrollo personal · 14 formación docente y
+  ciencias de la educación · 21 artes · 22 humanidades · 31 ciencias sociales y del comportamiento ·
+  32 periodismo e información · 34 enseñanza comercial y administración · 38 derecho · 42 ciencias de
+  la vida · 44 ciencias físicas · 46 matemáticas y estadística · 48 informática · 52 ingeniería y
+  profesiones afines · 54 industria y producción · 58 arquitectura y construcción · 62 agricultura,
+  silvicultura y pesca · 64 veterinaria · 72 medicina (toda el área salud) · 76 servicios sociales ·
+  81 servicios personales · 84 servicios de transporte · 85 protección del medio ambiente ·
+  86 servicios de seguridad · 99 no especificado.
+- Un código es un GRUPO de carreras, no una carrera: '55172' (terciaria, sector 72) reúne Medicina,
+  Odontología, Enfermería, Nutrición y más. El censo NO permite aislar una sola carrera: respondé con el
+  sector (p. ej. terciaria del área salud -> cned08.nivel='5' AND cned08.sector='72'), traé cned08.incluye
+  y decí qué carreras abarca el grupo. Métrica: SUM(W) + COUNT(*) AS n_crudo.
+- "terciarios / universitarios por área" -> WHERE cned08.nivel IN ('5','6') GROUP BY cned08.sector_nombre.
+- '22999','33999','55999','66999' = cursos que ya no se dictan (sector 99, sin área): fuera de los
+  porcentajes por área, y decilo.
+- El CNED_08 no es comparable código a código con el CNED-95 del Censo 1996.
 LUGAR DE NACIMIENTO Y MIGRACIÓN INTERNA (el censo relevó lugar de nacimiento; estas preguntas SÍ se responden):
 - PERMI01 = lugar de nacimiento: 1=en este departamento, 3=en otro departamento, 4=en otro país.
 - Nacidos en el EXTERIOR: WHERE PERMI01=4; el país está en el código PERMI01_4. Para filtrar o

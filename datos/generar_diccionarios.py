@@ -471,6 +471,48 @@ COMUN = [
 ]
 
 
+# Clasificadores de educación. Los códigos de estas variables no están en el esquema
+# del modelo (son catálogos grandes, se resuelven por JOIN), pero el diccionario
+# público sí los muestra: los que cada base usa de verdad (datos/cned_presentes.json,
+# que escribe datos/cargar_cned.py) con la denominación del catálogo.
+CNED = {
+    "1996": ("cned95", "Clasificador Nacional de Educación CNED-95 (grado + sector + programa). "
+                       "Catálogo completo en la tabla cned95"),
+    "2011": ("cned08", "Clasificador Nacional de Educación CNED_08 (nivel + destino + sector). "
+                       "Cada código agrupa varias carreras o cursos. Catálogo en la tabla cned08"),
+    "2023": ("cned08", "Clasificador Nacional de Educación CNED_08 (nivel + destino + sector). "
+                       "Cada código agrupa varias carreras o cursos. Catálogo en la tabla cned08"),
+}
+_NO_ESPECIFICA = ("no relevado", "secreto estad", "información insuficiente")
+
+
+def aplicar_cned(censo, tablas):
+    if censo not in CNED:
+        return
+    import csv
+    catalogo, nota = CNED[censo]
+    with open(os.path.join(RAIZ, "datos", catalogo + ".csv"), encoding="utf-8") as fh:
+        nombres = {r["codigo"]: r["descripcion"] for r in csv.DictReader(fh)}
+    with open(os.path.join(RAIZ, "datos", "cned_presentes.json"), encoding="utf-8") as fh:
+        presentes = json.load(fh).get(censo, {})
+    hechas = set()
+    for tb in tablas:
+        for v in tb["variables"]:
+            if v["nombre"] not in presentes or tb["tabla"] == "nomenclátor":
+                continue
+            nuevos = [{"codigo": c, "etiqueta": nombres[c],
+                       "perdido": nombres[c].lower().startswith(_NO_ESPECIFICA)}
+                      for c in presentes[v["nombre"]]]
+            v["codigos"] = nuevos + [c for c in v.get("codigos", [])
+                                     if c["codigo"] not in nombres]
+            v["descripcion"] = ". ".join(x for x in ((v.get("descripcion") or "").rstrip("."), nota) if x)
+            hechas.add(v["nombre"])
+    faltan = set(presentes) - hechas
+    if faltan:
+        raise SystemExit("%s: variables con clasificador que no están en el diccionario: %s"
+                         % (censo, sorted(faltan)))
+
+
 def main():
     os.makedirs(SALIDA, exist_ok=True)
     for censo in ("1996", "2004", "2011", "2023"):
@@ -492,6 +534,7 @@ def main():
                 # la pregunta textual del formulario se conserva como descripción
                 if completo and completo != corto:
                     v["descripcion"] = completo
+        aplicar_cned(censo, tablas)
         doc = dict(DOC[censo])
         doc["comun"] = COMUN
         doc["notas_esquema"] = notas

@@ -153,5 +153,17 @@
  "cota70": [
   "codigo",
   "descripcion"
+ ],
+ "cned95": [
+  "codigo",
+  "descripcion",
+  "grado",
+  "grado_nombre",
+  "sector",
+  "sector_nombre",
+  "area",
+  "area_nombre",
+  "en_clasificador",
+  "incluye"
  ]
 }

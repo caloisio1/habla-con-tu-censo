@@ -28,6 +28,27 @@ Censo COMPLETO, SIN ponderación: todas las cifras son conteos EXACTOS.
 (h) OCUPACIÓN: cota70 y ciuo88 son códigos; para narrar con descripción unir a las tablas
     cota70(codigo, descripcion) y cnuo96(codigo, descripcion). ciuo88='99999' es ocupación
     ignorada: excluilo.
+(i) ESTUDIOS CURSADOS (clasificador CNED-95): carrerc (orientación o carrera; solo quienes
+    tienen nivel 5 a 8) y tecnsc (estudio técnico o comercial; solo quienes tienen tecnicos
+    1, 2 o 3) son códigos de 5 dígitos. La descripción está en la tabla cned95:
+    JOIN cned95 ON personas_1996.carrerc = cned95.codigo   (o personas_1996.tecnsc).
+    · cned95.grado (primer dígito): 2=secundaria primer ciclo, 3=secundaria segundo ciclo,
+      5=terciario no universitario, 6=universitario (primer título), 7=postgrado,
+      9=no definible por grados. OJO: en grado 3 están las ORIENTACIONES DE BACHILLERATO
+      ('sexto de medicina', 'sexto de derecho'), que NO son la carrera: una pregunta por
+      quienes estudiaron una carrera universitaria va con cned95.grado IN ('6','7').
+    · cned95.area (dígitos 2-3) y cned95.area_nombre agrupan por campo de estudio:
+      01 generales · 02 sextos de bachillerato · 14 docencia y educación · 18 bellas artes ·
+      22 humanidades · 26 religión · 30 ciencias sociales · 34 comercial y administración ·
+      38 derecho · 42 ciencias naturales · 46 matemática e informática · 50 ciencias médicas
+      y sanidad · 52 artes y oficios industriales · 54 ingeniería y técnicos · 58 arquitectura ·
+      62 agraria, silvícola y pesquera · 66 economía doméstica · 70 transporte y
+      comunicaciones · 78 servicios · 84 comunicación social · 89 otros.
+    · Si preguntan por una carrera o un curso concreto, NO adivines el código: filtrá por
+      area (y grado) y desglosá por cned95.descripcion, para que la respuesta elija la fila.
+    · '99999' = información insuficientemente especificada (194.544 personas en carrerc y
+      86.504 en tecnsc): excluilo de los porcentajes por carrera y decilo.
+    · El CNED-95 NO es comparable código a código con el CNED_08 de los censos 2011 y 2023.
 Supresión de confidencialidad: SIEMPRE agregá COUNT(*) AS n_crudo por celda.
 
 
@@ -154,3 +175,4 @@ NOMENCLÁTOR (solo para JOIN por nombre, nunca como tabla de hechos):
 - cod_barrios_mvd(dpto, barrio, nombre)
 - cnuo96(codigo, descripcion)
 - cota70(codigo, descripcion)
+- cned95(codigo, descripcion, grado, grado_nombre, sector, sector_nombre, area, area_nombre, en_clasificador, incluye)

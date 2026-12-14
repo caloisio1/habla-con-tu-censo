@@ -43,7 +43,17 @@ CENSOS = ("1996", "2004", "2011", "2023")
 ANCLAS = {
     "1996": [("personas", "SELECT COUNT(*) FROM personas_1996", 3163763),
              ("viviendas", "SELECT COUNT(*) FROM viviendas_1996", 1126502),
-             ("hogares", "SELECT COUNT(DISTINCT hogar_key) FROM personas_1996", 975056)],
+             ("hogares", "SELECT COUNT(DISTINCT hogar_key) FROM personas_1996", 975056),
+             # 14-dic-2026: clasificador de educación CNED-95 (tabla cned95). Todo código
+             # de carrerc y de tecnsc tiene fila en el catálogo: el JOIN no pierde a nadie.
+             ("carrerc: todos los códigos están en cned95",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cned95 c ON p.carrerc = c.codigo", 638596),
+             ("tecnsc: todos los códigos están en cned95",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cned95 c ON p.tecnsc = c.codigo", 622321),
+             ("carrerc: medicina y cirugía (65006)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cned95 c ON p.carrerc = c.codigo "
+              "WHERE c.grado = '6' AND c.area = '50' AND c.descripcion = 'Programas de medicina y cirugía'",
+              20609)],
     "2004": [("personas", "SELECT COUNT(*) FROM censo2004 WHERE per=1", 3241003),
              ("viviendas", "SELECT COUNT(*) FROM censo2004 WHERE viv=1", 1279741),
              ("hogares", "SELECT COUNT(*) FROM censo2004 WHERE hog=1", 1065677)],
@@ -54,6 +64,19 @@ ANCLAS = {
     "2011": [("personas", "SELECT COUNT(*) FROM personas", 3285877),
              ("hogares", "SELECT COUNT(DISTINCT hogar_key) FROM personas", 1166270),
              ("viviendas", "SELECT COUNT(DISTINCT vivienda_key) FROM personas", 1136432),
+             # 14-dic-2026: clasificador de educación CNED_08 (tabla cned08). Los 97
+             # códigos de CODIGO_CARRERA tienen fila: el JOIN devuelve la población entera.
+             ("carrera: todos los códigos están en cned08",
+              "SELECT COUNT(*) FROM personas p JOIN cned08 c ON p.CODIGO_CARRERA = c.codigo",
+              3285877),
+             # 14-dic-2026: el nomenclátor de países faltaba en la base 2011 y toda
+             # pregunta por país de nacimiento terminaba en error de procesamiento.
+             ("nacidos en Paraguay (JOIN paises)",
+              "SELECT COUNT(*) FROM personas p JOIN paises q ON p.PERMI01_4 = q.codigo "
+              "WHERE p.PERMI01 = 4 AND q.nombre = 'PARAGUAY'", 1781),
+             ("carrera: terciaria del sector 72",
+              "SELECT COUNT(*) FROM personas p JOIN cned08 c ON p.CODIGO_CARRERA = c.codigo "
+              "WHERE c.nivel = '5' AND c.sector = '72'", 58150),
              # 11-dic-2026: DISC_TIENE, derivada con el criterio del cuadro 2.1.8 del
              # Anuario 2014 del INE (517.771 sobre 3.251.654 = 15,9 %). El universo es
              # DISC_TIENE IS NOT NULL, que INCLUYE el 9 (no relevado o ignorado).
@@ -84,7 +107,15 @@ ANCLAS = {
              ("hogares ponderados (cifra publicada)",
               "SELECT ROUND(SUM(w)) FROM (SELECT hogar_key, MAX(W) AS w FROM personas_2023 "
               "WHERE hogar_key IS NOT NULL GROUP BY hogar_key)", 1376921),
-             ("viviendas", "SELECT COUNT(*) FROM viviendas_2023", 1659044)],
+             ("viviendas", "SELECT COUNT(*) FROM viviendas_2023", 1659044),
+             # 14-dic-2026: CNED_08. Los 145 códigos de CODIGO_CARRERA tienen fila en
+             # cned08: el JOIN devuelve a todos los que tienen código (control crudo).
+             ("carrera: todos los códigos están en cned08 (crudo)",
+              "SELECT COUNT(*) FROM personas_2023 p JOIN cned08 c ON p.CODIGO_CARRERA = c.codigo",
+              1244383),
+             ("carrera: posgrado del sector derecho (ponderado)",
+              "SELECT ROUND(SUM(W)) FROM personas_2023 p JOIN cned08 c "
+              "ON p.CODIGO_CARRERA = c.codigo WHERE c.nivel = '6' AND c.sector = '38'", 4030)],
 }
 
 SQL_1996_FANOUT = (
@@ -442,6 +473,15 @@ PREGUNTAS_B = [
     # 12-ago-2026 · las tres observaciones del muestrista del INE. Van acá, extremo a
     # extremo con el modelo, porque las tres fallaban en la traducción pregunta->SQL y
     # ninguna capa de abajo las veía: la base estaba bien en los tres casos.
+    # 14-dic-2026 · clasificadores de educación (cned95 en 1996, cned08 en 2011 y 2023).
+    # Las tres dependen de que el modelo una la tabla de catálogo y filtre por nivel o
+    # grado y por área, en lugar de adivinar un código de cinco dígitos.
+    ("edu-medicina-1996", "1996",
+     "¿Cuántas personas cursaron la carrera universitaria de medicina?", "cifra:20609"),
+    ("edu-posgrado-derecho-2011", "2011",
+     "¿Cuántas personas tienen un posgrado del área de derecho?", "cifra:813"),
+    ("edu-posgrado-derecho-2023", "2023",
+     "¿Cuántas personas tienen un posgrado del área de derecho?", "cifra:4030"),
     ("ine-hogares", "2023", "¿Cuántos hogares hay en el país?", "cifra:1376921"),
     ("ine-tamano", "2023", "¿Cuál es el tamaño medio del hogar en Uruguay?", "cifra:2.54"),
     # Montevideo ponderado = 523.829 hogares (crudo 491.206). Controla que el desglose

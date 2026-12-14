@@ -56,10 +56,15 @@ UMBRAL_SUPRESION = 5
 # LIMIT cuando la pregunta no lo pide.
 LIMITE_MAXIMO = 50000
 
-TABLAS_PERMITIDAS = {"personas", "localidades", "paises"}
+TABLAS_PERMITIDAS = {"personas", "localidades", "paises", "cned08"}
 
 # Columnas del nomenclátor de países (nacidos en el exterior: PERMI01_4/06_4/07_4).
 COLUMNAS_PAISES = {"codigo", "nombre", "nombre_oficial", "alfa3"}
+
+# Columnas del clasificador de educación CNED_08 (personas.CODIGO_CARRERA = cned08.codigo).
+COLUMNAS_CNED08 = {"codigo", "descripcion", "nivel", "nivel_nombre", "destino",
+                   "destino_nombre", "sector", "sector_nombre", "grupo", "grupo_nombre",
+                   "en_clasificador", "incluye"}
 
 # Columnas de personas que referencian un código de país (JOIN válido a paises.codigo).
 _COLS_PAIS = {"permi01_4", "permi06_4", "permi07_4"}
@@ -67,7 +72,7 @@ _COLS_PAIS = {"permi01_4", "permi06_4", "permi07_4"}
 # Whitelist de columnas (todo en minúsculas; SQLite es case-insensitive).
 _COLUMNAS_VALIDAS = (dicc.columnas_personas()
                      | {c.lower() for c in dicc.COLUMNAS_LOCALIDADES}
-                     | COLUMNAS_PAISES)
+                     | COLUMNAS_PAISES | COLUMNAS_CNED08)
 
 # Identificadores de hogar/vivienda: reidentificantes.
 KEYS_RESTRINGIDAS = {"hogar_key", "vivienda_key"}
@@ -254,7 +259,8 @@ def _nombres_conteo(sel, ctes: dict, prof: int = 0) -> set:
 
 def _validar_join(arbol: exp.Expression) -> None:
     """JOIN permitido solo con el nomenclátor: personas↔localidades por codloc, o
-    personas↔paises por un código de país (PERMI01_4/06_4/07_4 = paises.codigo).
+    personas↔paises por un código de país (PERMI01_4/06_4/07_4 = paises.codigo), o
+    personas↔cned08 por el código de carrera (CODIGO_CARRERA = cned08.codigo).
     Se exige que la condición use exclusivamente esas columnas (no reidentifica)."""
     for j in arbol.find_all(exp.Join):
         using = j.args.get("using")
@@ -267,10 +273,12 @@ def _validar_join(arbol: exp.Expression) -> None:
             raise SQLNoSeguro("JOIN sin condición no permitido.")
         es_localidad = cols == {"codloc"}
         es_pais = "codigo" in cols and cols <= ({"codigo"} | _COLS_PAIS)
-        if not (es_localidad or es_pais):
+        es_carrera = cols == {"codigo", "codigo_carrera"}
+        if not (es_localidad or es_pais or es_carrera):
             raise SQLNoSeguro(
-                "JOIN solo permitido con el nomenclátor: localidades por codloc "
-                "o paises por PERMI01_4/PERMI06_4/PERMI07_4 = paises.codigo."
+                "JOIN solo permitido con el nomenclátor: localidades por codloc, "
+                "paises por PERMI01_4/PERMI06_4/PERMI07_4 = paises.codigo "
+                "o cned08 por CODIGO_CARRERA = cned08.codigo."
             )
 
 

@@ -254,7 +254,35 @@ LUGAR DE NACIMIENTO Y MIGRACIÓN INTERNA (bloque PERMI; el censo SÍ relevó lug
 - PERMI06 = lugar de residencia ANTERIOR: la codificación es OTRA, sin "esta localidad":
   1=en otra localidad del mismo departamento, 2=en otro departamento (código en
   PERMI06_2), 3=en otro país (código en PERMI06_4, JOIN paises), 0=no corresponde
-  (siempre residió aquí), 8=no relevado. NO existe PERMI06=4."""
+  (siempre residió aquí), 8=no relevado. NO existe PERMI06=4.
+
+TABLA cned08(codigo TEXT, descripcion TEXT, nivel TEXT, nivel_nombre TEXT, destino TEXT,
+  sector TEXT, sector_nombre TEXT, grupo TEXT, grupo_nombre TEXT, incluye TEXT): Clasificador
+  Nacional de Educación (CNED_08) del INE. Describe personas.CODIGO_CARRERA (área, orientación,
+  curso o carrera del nivel más alto): JOIN cned08 ON personas.CODIGO_CARRERA = cned08.codigo.
+
+ÁREA, CURSO O CARRERA (CODIGO_CARRERA, texto de 5 dígitos = nivel + destino + sector):
+- cned08.nivel (primer dígito): 0=inicial, 1=primaria, 2=media básica, 3=media superior,
+  5=terciaria, 6=terciaria superior (posgrados).
+- cned08.sector (dos últimos dígitos) es el área de estudio:
+  01 programas básicos · 08 alfabetización · 09 desarrollo personal · 14 formación docente y
+  ciencias de la educación · 21 artes · 22 humanidades · 31 ciencias sociales y del comportamiento ·
+  32 periodismo e información · 34 enseñanza comercial y administración · 38 derecho · 42 ciencias de
+  la vida · 44 ciencias físicas · 46 matemáticas y estadística · 48 informática · 52 ingeniería y
+  profesiones afines · 54 industria y producción · 58 arquitectura y construcción · 62 agricultura,
+  silvicultura y pesca · 64 veterinaria · 72 medicina (toda el área salud) · 76 servicios sociales ·
+  81 servicios personales · 84 servicios de transporte · 85 protección del medio ambiente ·
+  86 servicios de seguridad · 99 no especificado.
+- Un código es un GRUPO de carreras, no una carrera: '55172' (terciaria, sector 72) reúne
+  Medicina, Odontología, Enfermería, Nutrición y más. El censo NO permite aislar una sola
+  carrera: respondé con el sector (p. ej. terciaria del área salud -> cned08.nivel='5' AND
+  cned08.sector='72'), traé cned08.incluye y decí qué carreras abarca el grupo.
+- "universitarios / terciarios por área" -> WHERE cned08.nivel IN ('5','6') GROUP BY
+  cned08.sector_nombre.
+- No especifican área y van FUERA de los porcentajes por área (decilo): '99999' = no relevado
+  (109.929 personas); '22000','33000','55000','66000' = nivel conocido, área sin especificar;
+  '5555' = secreto estadístico; cned08.sector IS NULL en general.
+- El CNED_08 no es comparable código a código con el CNED-95 del Censo 1996."""
 
 REGLAS = """Reglas estrictas:
 - Devolvé SOLO la consulta SQL (dialecto SQLite), sin explicaciones ni markdown.

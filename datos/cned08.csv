@@ -1,0 +1,161 @@
+codigo,descripcion,nivel,nivel_nombre,destino,destino_nombre,sector,sector_nombre,grupo,grupo_nombre,en_clasificador
+00000,Código sin correspondencia en el CNED_08,,,,,,,,,No
+00101,Educación inicial,0,Educación pre-primaria o inicial,01,,01,Programas básicos,0,Programas generales,Sí
+11101,Educación primaria (común y especial; incluye alfabetización),1,Educación primaria (común y especial),11,,01,Programas básicos,0,Programas generales,Sí
+22000,"Media básica: área, curso o carrera sin especificar",2,Primer ciclo de educación secundaria. Ciclo básico de UTU,,,,,,,No
+22101,Ciclo básico,2,Primer ciclo de educación secundaria. Ciclo básico de UTU,21,Programas que permiten acceder directamente a los programas del nivel siguiente,01,Programas básicos,0,Programas generales,Sí
+22152,Ingeniería y profesiones afines — media básica (destino 21),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,21,Programas que permiten acceder directamente a los programas del nivel siguiente,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+22154,Industria y producción — media básica (destino 21),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,21,Programas que permiten acceder directamente a los programas del nivel siguiente,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+22158,"Código fuera de la versión 2019 del CNED_08 (por su estructura: media básica, sector arquitectura y construcción)",2,Primer ciclo de educación secundaria. Ciclo básico de UTU,21,Programas que permiten acceder directamente a los programas del nivel siguiente,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",No
+22162,"Agricultura, silvicultura y pesca — media básica (destino 21)",2,Primer ciclo de educación secundaria. Ciclo básico de UTU,21,Programas que permiten acceder directamente a los programas del nivel siguiente,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+22181,Servicios personales — media básica (destino 21),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,21,Programas que permiten acceder directamente a los programas del nivel siguiente,81,Servicios personales,8,Servicios,Sí
+22254,Industria y producción — media básica (destino 22),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,22,Programas que permiten acceder a determinado tipo de programas de nivel superior,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+22321,Artes — media básica (destino 23),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,21,Artes,2,Humanidades y artes,Sí
+22334,Enseñanza comercial y administración — media básica (destino 23),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+22348,Informática — media básica (destino 23),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,48,Informática,4,Ciencias,Sí
+22352,Ingeniería y profesiones afines — media básica (destino 23),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+22354,Industria y producción — media básica (destino 23),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+22358,Arquitectura y construcción — media básica (destino 23),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",Sí
+22362,"Agricultura, silvicultura y pesca — media básica (destino 23)",2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+22372,Medicina — media básica (destino 23),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,72,Medicina,7,Salud y servicios sociales,Sí
+22381,Servicios personales — media básica (destino 23),2,Primer ciclo de educación secundaria. Ciclo básico de UTU,23,Programas que solamente habilitan el acceso al mercado laboral,81,Servicios personales,8,Servicios,Sí
+22999,Cursos de programas básicos que no se dictan actualmente,2,Primer ciclo de educación secundaria. Ciclo básico de UTU,29,,99,Sectores desconocidos y no especificados,9,Sectores desconocidos o no especificados,Sí
+33000,"Media superior: área, curso o carrera sin especificar",3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,,,,,,,No
+33101,Bachillerato diversificado,3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,31,Programas que permiten acceder directamente a los programas del nivel siguiente,01,Programas básicos,0,Programas generales,Sí
+33122,Humanidades — media superior (destino 31),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,31,Programas que permiten acceder directamente a los programas del nivel siguiente,22,Humanidades,2,Humanidades y artes,Sí
+33184,Servicios de transporte — media superior (destino 31),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,31,Programas que permiten acceder directamente a los programas del nivel siguiente,84,Servicios de transporte,8,Servicios,Sí
+33214,Formación de personal docente y ciencias de la educación — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,14,Formación de personal docente y ciencias de la educación,1,Educación,Sí
+33221,Artes — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,21,Artes,2,Humanidades y artes,Sí
+33234,Enseñanza comercial y administración — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+33244,Ciencias físicas — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,44,Ciencias físicas,4,Ciencias,Sí
+33248,Informática — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,48,Informática,4,Ciencias,Sí
+33252,Ingeniería y profesiones afines — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+33254,Industria y producción — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+33258,Arquitectura y construcción — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",Sí
+33262,"Agricultura, silvicultura y pesca — media superior (destino 32)",3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+33281,Servicios personales — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,81,Servicios personales,8,Servicios,Sí
+33284,Servicios de transporte — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,84,Servicios de transporte,8,Servicios,Sí
+33285,Protección del medio ambiente — media superior (destino 32),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,32,Programas que permiten acceder a determinado tipo de programas de nivel superior,85,Protección del medio ambiente,8,Servicios,Sí
+33321,Artes — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,21,Artes,2,Humanidades y artes,Sí
+33332,Periodismo e información — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,32,Periodismo e información,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+33334,Enseñanza comercial y administración — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+33338,Derecho — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,38,Derecho,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+33348,Informática — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,48,Informática,4,Ciencias,Sí
+33352,Ingeniería y profesiones afines — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+33354,Industria y producción — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+33358,Arquitectura y construcción — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",Sí
+33362,"Agricultura, silvicultura y pesca — media superior (destino 33)",3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+33372,Medicina — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,72,Medicina,7,Salud y servicios sociales,Sí
+33381,Servicios personales — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,81,Servicios personales,8,Servicios,Sí
+33384,Servicios de transporte — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,84,Servicios de transporte,8,Servicios,Sí
+33385,Protección del medio ambiente — media superior (destino 33),3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,33,Programas que solamente habilitan el acceso al mercado laboral,85,Protección del medio ambiente,8,Servicios,Sí
+33888,Código sin correspondencia en el CNED_08,,,,,,,,,No
+33999,Cursos de programas intermedios que no se dictan actualmente,3,Segundo ciclo de educación secundaria. Educación media tecnológica o profesional,39,,99,Sectores desconocidos y no especificados,9,Sectores desconocidos o no especificados,Sí
+55000,"Terciaria: área, curso o carrera sin especificar",5,Educación terciaria,,,,,,,No
+55114,Formación de personal docente y ciencias de la educación — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,14,Formación de personal docente y ciencias de la educación,1,Educación,Sí
+55121,Artes — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,21,Artes,2,Humanidades y artes,Sí
+55122,Humanidades — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,22,Humanidades,2,Humanidades y artes,Sí
+55131,Ciencias sociales y del comportamiento — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,31,Ciencias sociales y del comportamiento,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55132,Periodismo e información — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,32,Periodismo e información,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55134,Enseñanza comercial y administración — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55138,Derecho — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,38,Derecho,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55142,Ciencias de la vida — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,42,Ciencias de la vida,4,Ciencias,Sí
+55144,Ciencias físicas — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,44,Ciencias físicas,4,Ciencias,Sí
+55146,Matemáticas y estadística — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,46,Matemáticas y estadística,4,Ciencias,Sí
+55148,Informática — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,48,Informática,4,Ciencias,Sí
+55152,Ingeniería y profesiones afines — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+55154,Industria y producción — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+55158,Arquitectura y construcción — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",Sí
+55162,"Agricultura, silvicultura y pesca — terciaria (destino 51)",5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+55164,Veterinaria — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,64,Veterinaria,6,Agricultura,Sí
+55172,Medicina — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,72,Medicina,7,Salud y servicios sociales,Sí
+55176,Servicios sociales — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,76,Servicios sociales,7,Salud y servicios sociales,Sí
+55181,Servicios personales — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,81,Servicios personales,8,Servicios,Sí
+55184,Servicios de transporte — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,84,Servicios de transporte,8,Servicios,Sí
+55185,Protección del medio ambiente — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,85,Protección del medio ambiente,8,Servicios,Sí
+55186,Servicios de seguridad — terciaria (destino 51),5,Educación terciaria,51,Programas que permiten acceder directamente a los programas del nivel siguiente,86,Servicios de seguridad,8,Servicios,Sí
+55214,Formación de personal docente y ciencias de la educación — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,14,Formación de personal docente y ciencias de la educación,1,Educación,Sí
+55221,Artes — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,21,Artes,2,Humanidades y artes,Sí
+55222,Humanidades — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,22,Humanidades,2,Humanidades y artes,Sí
+55231,Ciencias sociales y del comportamiento — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,31,Ciencias sociales y del comportamiento,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55232,Periodismo e información — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,32,Periodismo e información,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55234,Enseñanza comercial y administración — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55238,Derecho — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,38,Derecho,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55242,Ciencias de la vida — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,42,Ciencias de la vida,4,Ciencias,Sí
+55244,Ciencias físicas — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,44,Ciencias físicas,4,Ciencias,Sí
+55248,Informática — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,48,Informática,4,Ciencias,Sí
+55252,Ingeniería y profesiones afines — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+55254,Industria y producción — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+55264,Veterinaria — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,64,Veterinaria,6,Agricultura,Sí
+55272,Medicina — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,72,Medicina,7,Salud y servicios sociales,Sí
+55281,Servicios personales — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,81,Servicios personales,8,Servicios,Sí
+55285,Protección del medio ambiente — terciaria (destino 52),5,Educación terciaria,52,Programas que solamente habilitan el acceso al mercado laboral,85,Protección del medio ambiente,8,Servicios,Sí
+55322,Humanidades — terciaria (destino 53),5,Educación terciaria,53,,22,Humanidades,2,Humanidades y artes,Sí
+55332,Periodismo e información — terciaria (destino 53),5,Educación terciaria,53,,32,Periodismo e información,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55334,Enseñanza comercial y administración — terciaria (destino 53),5,Educación terciaria,53,,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+55344,Ciencias físicas — terciaria (destino 53),5,Educación terciaria,53,,44,Ciencias físicas,4,Ciencias,Sí
+55348,Informática — terciaria (destino 53),5,Educación terciaria,53,,48,Informática,4,Ciencias,Sí
+55352,Ingeniería y profesiones afines — terciaria (destino 53),5,Educación terciaria,53,,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+55354,Industria y producción — terciaria (destino 53),5,Educación terciaria,53,,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+55358,Arquitectura y construcción — terciaria (destino 53),5,Educación terciaria,53,,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",Sí
+55362,"Agricultura, silvicultura y pesca — terciaria (destino 53)",5,Educación terciaria,53,,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+55381,Servicios personales — terciaria (destino 53),5,Educación terciaria,53,,81,Servicios personales,8,Servicios,Sí
+55384,Servicios de transporte — terciaria (destino 53),5,Educación terciaria,53,,84,Servicios de transporte,8,Servicios,Sí
+5555,Secreto estadístico,,,,,,,,,No
+55999,Cursos de programas terciarios que no se dictan actualmente,5,Educación terciaria,59,,99,Sectores desconocidos y no especificados,9,Sectores desconocidos o no especificados,Sí
+65268,Código sin correspondencia en el CNED_08,,,,,,,,,No
+66000,"Terciaria superior (posgrado): área, curso o carrera sin especificar",6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",,,,,,,No
+66131,Ciencias sociales y del comportamiento — terciaria superior (posgrado) (destino 61),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",61,,31,Ciencias sociales y del comportamiento,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+66142,Ciencias de la vida — terciaria superior (posgrado) (destino 61),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",61,,42,Ciencias de la vida,4,Ciencias,Sí
+66214,Formación de personal docente y ciencias de la educación — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,14,Formación de personal docente y ciencias de la educación,1,Educación,Sí
+66221,Artes — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,21,Artes,2,Humanidades y artes,Sí
+66222,Humanidades — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,22,Humanidades,2,Humanidades y artes,Sí
+66231,Ciencias sociales y del comportamiento — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,31,Ciencias sociales y del comportamiento,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+66232,Periodismo e información — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,32,Periodismo e información,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+66234,Enseñanza comercial y administración — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+66238,Derecho — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,38,Derecho,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+66242,Ciencias de la vida — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,42,Ciencias de la vida,4,Ciencias,Sí
+66244,Ciencias físicas — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,44,Ciencias físicas,4,Ciencias,Sí
+66246,Matemáticas y estadística — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,46,Matemáticas y estadística,4,Ciencias,Sí
+66248,Informática — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,48,Informática,4,Ciencias,Sí
+66252,Ingeniería y profesiones afines — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+66258,Arquitectura y construcción — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",Sí
+66262,"Agricultura, silvicultura y pesca — terciaria superior (posgrado) (destino 62)",6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+66264,Veterinaria — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,64,Veterinaria,6,Agricultura,Sí
+66272,Medicina — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,72,Medicina,7,Salud y servicios sociales,Sí
+66276,Servicios sociales — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,76,Servicios sociales,7,Salud y servicios sociales,Sí
+66284,Servicios de transporte — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,84,Servicios de transporte,8,Servicios,Sí
+66285,Protección del medio ambiente — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,85,Protección del medio ambiente,8,Servicios,Sí
+66286,Servicios de seguridad — terciaria superior (posgrado) (destino 62),6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",62,,86,Servicios de seguridad,8,Servicios,Sí
+66999,Cursos de programas superiores que no se dictan actualmente,6,"Educación terciaria superior, conduce a postgrados, maestrías y doctorados",69,,99,Sectores desconocidos y no especificados,9,Sectores desconocidos o no especificados,Sí
+88214,Formación de personal docente y ciencias de la educación — no formal (destino 82),8,Educación no formal,82,,14,Formación de personal docente y ciencias de la educación,1,Educación,Sí
+88221,Artes — no formal (destino 82),8,Educación no formal,82,,21,Artes,2,Humanidades y artes,Sí
+88222,Humanidades — no formal (destino 82),8,Educación no formal,82,,22,Humanidades,2,Humanidades y artes,Sí
+88231,Ciencias sociales y del comportamiento — no formal (destino 82),8,Educación no formal,82,,31,Ciencias sociales y del comportamiento,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+88234,Enseñanza comercial y administración — no formal (destino 82),8,Educación no formal,82,,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+88242,Ciencias de la vida — no formal (destino 82),8,Educación no formal,82,,42,Ciencias de la vida,4,Ciencias,Sí
+88244,Ciencias físicas — no formal (destino 82),8,Educación no formal,82,,44,Ciencias físicas,4,Ciencias,Sí
+88248,Informática — no formal (destino 82),8,Educación no formal,82,,48,Informática,4,Ciencias,Sí
+88252,Ingeniería y profesiones afines — no formal (destino 82),8,Educación no formal,82,,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+88254,Industria y producción — no formal (destino 82),8,Educación no formal,82,,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+88258,Arquitectura y construcción — no formal (destino 82),8,Educación no formal,82,,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",Sí
+88262,"Agricultura, silvicultura y pesca — no formal (destino 82)",8,Educación no formal,82,,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+88281,Servicios personales — no formal (destino 82),8,Educación no formal,82,,81,Servicios personales,8,Servicios,Sí
+88286,Servicios de seguridad — no formal (destino 82),8,Educación no formal,82,,86,Servicios de seguridad,8,Servicios,Sí
+88314,Formación de personal docente y ciencias de la educación — no formal (destino 83),8,Educación no formal,83,,14,Formación de personal docente y ciencias de la educación,1,Educación,Sí
+88321,Artes — no formal (destino 83),8,Educación no formal,83,,21,Artes,2,Humanidades y artes,Sí
+88332,Periodismo e información — no formal (destino 83),8,Educación no formal,83,,32,Periodismo e información,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+88334,Enseñanza comercial y administración — no formal (destino 83),8,Educación no formal,83,,34,Enseñanza comercial y administración,3,"Ciencias sociales, enseñanza comercial y derecho",Sí
+88346,Matemáticas y estadística — no formal (destino 83),8,Educación no formal,83,,46,Matemáticas y estadística,4,Ciencias,Sí
+88352,Ingeniería y profesiones afines — no formal (destino 83),8,Educación no formal,83,,52,Ingeniería y profesiones afines,5,"Ingeniería, industria y construcción",Sí
+88354,Industria y producción — no formal (destino 83),8,Educación no formal,83,,54,Industria y producción,5,"Ingeniería, industria y construcción",Sí
+88358,Arquitectura y construcción — no formal (destino 83),8,Educación no formal,83,,58,Arquitectura y construcción,5,"Ingeniería, industria y construcción",Sí
+88362,"Agricultura, silvicultura y pesca — no formal (destino 83)",8,Educación no formal,83,,62,"Agricultura, silvicultura y pesca",6,Agricultura,Sí
+88364,Veterinaria — no formal (destino 83),8,Educación no formal,83,,64,Veterinaria,6,Agricultura,Sí
+88372,Medicina — no formal (destino 83),8,Educación no formal,83,,72,Medicina,7,Salud y servicios sociales,Sí
+88376,Servicios sociales — no formal (destino 83),8,Educación no formal,83,,76,Servicios sociales,7,Salud y servicios sociales,Sí
+88381,Servicios personales — no formal (destino 83),8,Educación no formal,83,,81,Servicios personales,8,Servicios,Sí
+88384,Servicios de transporte — no formal (destino 83),8,Educación no formal,83,,84,Servicios de transporte,8,Servicios,Sí
+88399,Sectores desconocidos y no especificados — no formal (destino 83),8,Educación no formal,83,,99,Sectores desconocidos y no especificados,9,Sectores desconocidos o no especificados,Sí
+98299,Información insuficientemente o no especificada,9,No especificado,82,,99,Sectores desconocidos y no especificados,9,Sectores desconocidos o no especificados,Sí
+99999,No relevado,,,,,,,,,No

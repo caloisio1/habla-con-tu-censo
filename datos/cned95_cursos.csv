@@ -1,0 +1,920 @@
+codigo,curso
+10800,Alfabetización
+20100,Secundaria primer ciclo
+20100,ciclo básico UTU
+21412,Auxiliar de jardín
+21412,Ayudante del docente
+23401,Contabilidad
+23401,Principios básicos de costos y contabilidad
+23404,Taquigrafía
+23404,Taquigrafía al tacto
+23404,Redacción comercial
+23404,Dactilografía
+23404,Dactilografía al tacto
+23499,Secretariado comercial
+23499,Secretariado con computación
+23499,Oficinista
+23499,Oficinista con computación
+23499,Peritaje mercantil
+24626,Computación
+25000,Instrumentista
+25000,Primeros auxilios
+25212,Cocinero
+25212,Panadero
+25212,Repostero
+25216,Operario calificado en albañilería
+25216,Operario calificado en herrería de obra
+25216,Operario calificado en hormigón armado
+25216,Operario calificado en pintura de obra
+25216,Tallado piedra de cantera
+25216,Oficial de la construcción
+25216,Albañilería
+25216,Operario calificado en instalaciones sanitarias
+25222,Operario calificado en instalaciones eléctricas
+25222,Operario calificado en electricidad
+25222,Operario calificado en electricidad automotriz
+25222,Electricidad automotriz
+25232,Operario calificado en soldadura y forja de metales
+25232,Operario calificado en soldadura electrooxiacetilénica
+25232,Trabajador calificado en moldeado para fundición
+25232,Fundición de metales
+25232,Zinguería.(Hojalatería)
+25232,Matricería para metales
+25232,Soldadura eléctrica y autógena
+25242,Operario calificado en mecánica
+25242,Operario calificado en mecánica automotriz
+25242,Operario calificado en chapa y pintura
+25242,Operario calificado en mantenimiento de motores diesel livianos
+25242,Operario calificado en mantenimiento y reparación de maquinaria agrícola
+25242,Idóneo en mecánica agrícola
+25242,Mecánico automotriz
+25242,Mecánico de autos
+25242,Chapa y pintura
+25242,Afinado de motores
+25242,Curso de bombas diesel
+25242,Mecánico tornero con cepillo mecánico
+25262,Carpintero
+25262,Operario calificado en talla en madera
+25262,"Operario calificado en lustrado, laqueado y dorado a la hoja"
+25264,Operario calificado en refrigeración
+25264,Calefaccionista
+25264,Instalación de calefacción
+25264,Refrigeración industrial
+25272,Certificado en aparado de calzado
+25272,Certificado en armado de calzado
+25272,Certificado en cortado de calzado
+25272,Certificado en terminación de calzado
+25272,Certificado en bolsas y carteras
+25272,Certificado en billeteras
+25272,Certificado en talabartería
+25272,Certificado en compostura de calzado
+25272,Repujado y marroquinería
+25272,Zapatería
+25274,Bordado a mano
+25274,Bordado a mano y máquina
+25274,Bordado a máquina
+25274,Bordado industrial
+25274,Operario calificado en tapices
+25274,Operario calificado en alfombras
+25274,Operario calificado en tejido
+25274,Operario calificado en tejido y lana rústica
+25274,Tejido artesanal
+25274,Tejido industrial
+25276,Operario calificado en corte y confección
+25276,Operario calificado en sastrería
+25276,Operario calificado en ropa de trabajo
+25276,Curso de corsetería
+25276,Corte y costura
+25276,Curso de lencería
+25276,Curso de lencería fina y bordado a mano
+25276,Manualidades de la aguja
+25276,Sombrerería
+25276,Alta costura
+25276,Dibujo y diseño de modas
+25276,Diseño de modas
+25276,Modelaje industrial
+25276,Maquinista de costura recta
+25276,Modelista profesional femenino
+25276,Modelista profesional infantil
+25276,Modelista profesional masculino
+25276,Overlockista
+25276,Moldes de medida
+25276,Moldes y escalas
+25276,Figurinista
+25276,Confecciones en cuero
+25276,Confecciones en pieles
+25276,Corte y confección
+25276,Creaciones
+25278,Operario calificado en armado en frío
+25278,Operario calificado en encuadernación y dorado
+25278,Operario calificado en impresión tipográfica
+25278,Operario calificado en linotipia
+25278,Operario calificado en tipografía
+25278,Encuadernación elemental
+25278,Publicaciones gráficas
+25278,Operario calificado en serigrafía
+25282,Aparatos industriales y de laboratorio
+25286,Operario calificado en grabado de joyas
+25286,Operario calificado en joyería
+25286,Operario calificado en talado y pulido de piedras preciosas y semipreciosas
+25286,Operario calificado en engarzado de piedras preciosas y semipreciosas
+25289,Operario calificado en pintura de tela
+25289,Operario calificado en manualidades decorativas
+25289,Operario calificado en cerámica
+25289,Operario calificado en cestería
+25289,Operario calificado en escultura
+25289,Plástica decorativa
+25289,Pintura decorativa
+25289,Decoración
+25289,Juguetes
+25299,Operario calificado en violería
+25299,Operario calificado en metales
+25299,Operario calificado en talla en vidrio
+25299,Relojería
+25299,Relojería electrónica
+25299,Relojes especiales
+25299,"Dibujo publicitario, artístico y pintura"
+25299,Dibujo
+25299,Radio y TV
+26202,Práctico agropecuario
+26202,Idóneo agropecuario
+26202,Práctico granjero agrícola
+26202,Idóneo granjero agrícola
+26202,Práctico granjero citrisilvicultor
+26202,Idóneo granjero citrisilvicultor
+26202,Práctico granjero general
+26202,Idóneo granjero general
+26202,Práctico granjero hortifruticultor
+26202,Idóneo granjero hortifruticultor
+26202,Práctico granjero lechero
+26202,Idóneo granjero lechero
+26202,Idóneo agropecuario
+26202,Práctico ganadero
+26202,Idóneo en avicultura
+26202,Experto en avicultura
+26202,Experto enólogo
+26202,Idóneo en enología
+26262,Práctico forestal
+26262,Idóneo forestal
+26262,Práctico granjero silvicultor
+26262,Idóneo granjero silvicultor
+26262,Trabajador calificado en viveros y plantaciones forestales
+26262,Trabajador calificado en manejo de bosques
+26262,Trabajador calificado en prevención forestal
+26262,Experto aserrador
+26262,Experto forestal
+26299,Idóneo en botánica
+26600,Labores
+26600,Curso del hogar
+27812,Práctico en manicuría
+27812,Ayudante de peluquería
+27812,Peluquería básica
+27812,Peluquería profesional
+27812,Peluquería completa
+27812,Curso de cortes unisex
+27812,Moños y apliques
+27812,Moños y trenzas
+27812,Práctico en peluquería y maquillaje
+27812,Idóneo en belleza
+27812,Práctico en maquillaje integral
+27812,Maquillaje
+27812,Maquillaje artístico
+27812,Maquillaje estético
+27812,"Maquillaje de cine, teatro y T.V"
+27812,Peinadora
+27812,Permanentista
+27812,Posticería
+27812,Belleza integral
+27812,Manícura
+27812,Manicuría completa
+27812,Pedícura
+27812,Pedicuría completa
+27812,Masaje terapéutico
+27812,Masaje estético
+27812,Cosmetología
+27812,Cosmetología científica
+27899,Babysitter
+27899,Nursery
+28962,Técnico deportivo
+28962,Guardavidas
+28999,Aprendiz de banda del ejército
+28999,Capacitación laboral
+30101,Cuarto año de secundaria
+30104,Quinto humanístico
+30105,Quinto biológico
+30106,Quinto científico
+30114,Preparatorio naval
+30211,Sexto de derecho
+30212,Sexto de economía
+30221,Sexto de medicina
+30222,Sexto de agronomía
+30231,Sexto de ingeniería
+30232,Sexto de arquitectura
+30239,Bachillerato en el exterior
+30240,Preparatorio naval
+31412,Puericultura y educación preescolar
+31412,Puericultura
+31412,Educación preescolar
+31422,Premagisterio
+31804,Dibujo artístico
+31804,Dibujo humorístico
+31804,Pintura al óleo
+31804,Dibujo de chistes
+31804,Dibujo de caricaturas
+31804,Dibujo y pintura
+31804,Diseñador gráfico
+31804,Operador de diseño gráfico
+31842,Curso de fotografía
+31842,Curso de video
+31899,Especialista en danzas tradicionales
+31899,Certificado ciclo básico de la ENAL
+31899,Diploma ciclo diversificado de la ENAL
+31899,Diploma curso superior de la ENAL
+32600,Catequista
+33401,Bachiller técnico administrativo comercial
+33401,Auxiliar administrativo contable
+33401,Auxiliar administrativo calificado
+33401,Curso de administración
+33401,Técnico bachiller en administración
+33401,Bachiller en administración
+33401,Administrador contable
+33401,Administrador financiero
+33401,Administrador de recursos humanos
+33401,Auxiliar en comercio
+33401,Idóneo para el comercio
+33401,Administración intensiva
+33401,Auxiliar administrativo en P.C
+33401,Técnico en contabilidad y administración de empresas
+33401,Administración de empresas
+33401,Auxiliar administrativo
+33401,Gerencia y dirección de empresas
+33401,Dirección de empresas
+33401,Auxiliar de empresas
+33401,Jefe administrativo
+33401,Auxiliar contable
+33401,Auxiliar administrativo contable
+33401,Auxiliar contable de PC
+33404,Secretaria
+33404,Secretaria junior
+33404,Secretaria unilingüe
+33404,Secretaria unilingüe con conocimientos de inglés
+33404,Secretario bilingüe
+33404,Secretaria trilingüe
+33404,Idóneo en secretariado comercial
+33404,Taquigrafía
+33404,Taquigrafía comercial y parlamentaria
+33404,Taquigrafía empresarial
+33404,Taquigrafía parlamentaria
+33404,Secretariado comercial
+33404,Secretariado comercial bilingüe
+33404,Secretariado ejecutivo de empresas
+33404,Secretariado ejecutivo bilingüe
+33404,Secretariado ejecutivo
+33404,Secretariado auxiliar
+33404,Secretariado informático
+33404,Recepcionista profesional
+33422,Dactilografía
+33422,Dactilografía mecánica
+33422,Dactilografía eléctrica
+33422,Dactilografía electrónica
+33422,Dactilografía integral
+33422,Correspondencia comercial
+33422,Correspondencia y ortografía
+33432,Teneduría de libros
+33432,Técnica contable
+33432,Contabilidad general
+33432,Contabilidad
+33432,Contabilidad mecanizada
+33439,Preparaciones bancarias
+33439,Importación y exportación
+33439,Cálculo comercial
+33439,Banco y oficina
+33439,Ingreso a banco
+33439,Comercio exterior
+33439,Legislación impositiva y laboral
+33439,Analista en marketing
+34626,Operador PC
+34626,Operador PC/PS
+34626,Operador PC avanzado
+34626,Operador PC contable
+34626,Operador PC básico
+34626,Operador PC intensivo
+34626,Digitador profesional PC
+34626,Operador PC profesional
+34626,Auxiliar PC
+34626,Operador de redes
+34626,Operador PC y operador de redes
+34626,Programas contables y operación PC
+34626,Programador PC
+34626,Operador de microcomputador
+34626,Operador WINDOWS
+34641,Bachiller técnico en informática
+34641,Técnico en informática
+34641,Técnico bachiller en informática
+34641,Técnico medio superior en informática
+34641,Técnico programador
+34641,Analista programador
+34641,Programador PC
+34641,Programador UNIX
+34641,Programación clipper
+34641,Programador de aplicaciones multimedia
+34641,Programador PC WINDOWS
+34641,Programador PC junior
+34641,Programador PC senior
+35002,Auxiliar de enfermería
+35012,Enfermera
+35052,Idóneo en farmacia
+35058,Visitador médico
+35058,Visitador sanitarista
+35099,Prótesis dental
+35212,Confitero
+35216,Auxiliar técnico en construcción
+35216,Técnico constructor
+35216,Técnico bachiller constructor
+35216,Constructor de obra
+35216,Sobrestante
+35216,Técnico en instalaciones sanitarias
+35216,Bachiller técnico en instalaciones sanitarias
+35216,Construcción naval
+35216,Ayudante de ingeniero naval
+35216,Técnico en construcción
+35216,Maestro albañil
+35216,Fontanería
+35222,Auxiliar técnico en instalaciones eléctricas
+35222,Técnico en instalaciones eléctricas
+35222,Técnico bachiller en instalaciones eléctricas
+35222,Operador altamente calificado en instalaciones eléctricas
+35222,Operador altamente calificado en radio y TV
+35222,Electricista
+35222,Técnico electricista
+35222,Electricista automotriz
+35222,Trabajador altamente calificado en electrónica del automóvil
+35222,Instalaciones eléctricas
+35222,Instalaciones eléctricas generales
+35222,Instalaciones eléctricas de viviendas
+35222,Instalaciones eléctricas de industrias
+35222,Marinero de 1era especializado en electrónica
+35222,Electrónica y electricidad del automóvil
+35222,Electrónica y microelectrónica
+35222,Electrónica digital
+35222,Mantenimiento de PC
+35222,Reparación de PC
+35232,Trabajador calificado en herrería de obra y metalurgia
+35232,Calderero soldador
+35232,Soldador naval
+35232,Chapa y pintura del automóvil
+35242,Auxiliar técnico mecánico en producción
+35242,Técnico mecánico en producción
+35242,Técnico bachiller en mecánica de producción
+35242,Auxiliar técnico mecánico en mantenimiento industrial
+35242,Técnico bachiller en mecánica de mantenimiento industrial
+35242,Auxiliar técnico mecánico en vehículos y motores
+35242,Técnico bachiller en mecánica de vehículos y motores
+35242,Trabajador calificado especializado en matricería básica
+35242,Trabajador calificado en mecánica
+35242,Mecánico en mantenimiento industrial
+35242,Mecánico operador de máquinas y herramientas
+35242,Mecánico de automóviles
+35242,Mecánico automotriz
+35242,Mecánico de motos
+35242,Jefe taller de automóviles
+35242,Trabajador calificado en bombas de inyección
+35242,Trabajador calificado en mecánica de motores diesel livianos
+35242,Trabajador calificado en alineación de dirección y tren delantero
+35242,Mecánico tornero
+35242,Tornero mecánico
+35242,Mecánico naval
+35242,Mecánico naval especializado en máquinas auxiliares
+35242,Mecánico naval en motores de propulsión y auxiliares
+35242,Mecánico naval especializado en motores diesel
+35242,Mecánico de motores diesel
+35262,Auxiliar técnico en carpintería de obra y equipamiento
+35262,Técnico en carpintería de obra blanca y equipamiento
+35262,Técnico bachiller en carpintería de obra blanca y equipamiento
+35262,Trabajador calificado en carpintería de obra y equipamiento
+35262,Carpintero general
+35262,Trabajador calificado en modelo para fundición
+35262,Ebanista
+35262,Artesanía del mueble
+35262,Carpintería metálica
+35262,Carpintero de ribera
+35262,Carpintero ribera especializado en embarcaciones de más de cuatro toneladas métricas de arqueo
+35264,Técnico calefaccionista
+35274,Tejidos máquina
+35276,Auxiliar técnico en vestimenta
+35276,Técnico en vestimenta
+35276,Técnico bachiller en vestimenta
+35276,Confeccionista común
+35276,Confeccionista industrial en cueros y pieles
+35276,Confeccionista industrial en telas
+35276,Patronista común
+35276,Patronista cortador
+35276,Patronista modelista
+35276,Oficial tejedor
+35276,Modista
+35276,Sastre
+35276,Tejedor de punto artesanal
+35276,Trabajador calificado en camisería
+35276,Trabajador calificado en ropa de niño
+35276,Trabajador calificado en pantalonera
+35276,Trabajador calificado en modelaje para prendas de cuero
+35276,Diseño de modas
+35276,Corte y confección
+35278,Publicista gráfico
+35282,Técnico óptico
+35299,Dibujante de muebles
+35406,Dibujante naval
+35406,Delineante general
+35406,Delineante construcción
+35416,Ayudante de ingeniero
+35416,Técnico bachiller ayudante de ingeniero
+35422,Técnico bachiller en mantenimiento industrial
+35422,Técnico en electrotecnia
+35422,Técnico electrotécnico especializado en instalaciones industriales
+35422,Técnico en electrónica
+35422,Técnico básico en electrónica
+35422,Técnico en T.V
+35422,Técnico superior en comunicaciones
+35422,Técnico superior digital
+35422,Licenciado en electrónica
+35422,Electrónica digital
+35499,Curso de preventista
+35499,Control de calidad
+35499,Técnico energía solar
+35499,Técnico petrolero
+36201,Bachiller técnico agrario agrícola ganadero
+36201,Bachiller técnico agrícola granjero
+36201,Bachiller técnico agrícola lechero
+36201,Técnico agropecuario lechero
+36201,Técnico agropecuario
+36201,Técnico granjero
+36201,Técnico en lechería
+36201,Perito agropecuario
+36206,Técnico en hortifruticultura
+36206,Jardinería
+36232,Ayudante veterinario
+36249,Idóneo en riego
+36249,Experto en riego
+36249,Técnico enólogo
+36249,Técnico en maquinaria agrícola
+36249,Técnico en vitivinicultura
+36249,Técnico en avicultura
+36262,Bachiller técnico agrícola forestal
+36262,Técnico forestal
+36262,Técnico en silvicultura
+36600,Decoración del hogar
+37004,Conductor de máquinas marinas
+37004,Conductor de máquinas de vapor y combustión
+37004,Práctico marinero pescador
+37004,Patrón de cabotaje y pesca costera
+37004,Patrón de cabotaje y pesca de altura
+37006,Maquinista de tren
+37008,Conductor de vehículos de transporte carretero
+37026,Técnico postal
+37029,Telegrafista
+37099,Piloto aviador civil
+37812,Peluquería
+37812,Esteticista
+37812,Pedícuro
+37812,Masajista
+37812,Técnico en belleza
+37822,Técnico especializado en servicios de empresa turística
+37822,Técnico especializado en servicios de cocina
+37822,Técnico especializado en servicios de sala-bar
+37822,Técnico especializado en servicios secretaría y recepción
+37822,Ayudante de cocina
+37822,Mozo/a
+37822,Supervisor de áreas de servicios
+37822,Recepcionista de hotel
+37822,Técnico en hotelería
+37872,Azafata
+37872,Guía turístico
+37872,Azafata y guía turístico
+37872,Técnico medio en turismo
+37872,Técnico superior en turismo
+37882,Promotor de seguros
+37899,Rematador
+38400,Técnico en comunicación social
+38400,Especialista en comunicaciones
+38400,Relaciones públicas
+38400,Técnico en relaciones públicas
+38400,Consultor en relaciones públicas
+38400,Manager en relaciones públicas
+38400,Técnico en congresos
+38904,Periodismo deportivo
+38904,Periodismo general
+38999,Operador de diseño técnico
+51412,Educador preescolar
+51412,Técnico en jardines maternales
+51412,Técnico en educación inicial
+51414,Maestra
+51414,Maestro
+51414,Maestro de primer grado
+51414,Maestro de educación común
+51414,Maestro de educación inicial
+51424,Ayudante adscrito
+51452,Maestro técnico en mecánica general
+51452,Maestro técnico en mecánica automotriz
+51452,Maestro técnico en electrónica
+51452,Maestro técnico en electrotecnia
+51452,Maestro técnico en carpintería
+51452,Maestro técnico en gastronomía
+51452,Maestro técnico en confección de vestimenta
+51452,Maestro técnico en dibujo técnico polivalente
+51452,Maestro técnico en dibujo técnico construcción
+51452,Maestro técnico en dibujo técnico área metalmecánica
+51468,Profesor de astronomía
+51468,Profesor de física
+51468,Profesor de biología
+51468,Profesor en dibujo
+51468,Profesor de educación musical
+51468,Profesor de idioma español
+51468,Profesor de literatura
+51468,Profesor de inglés
+51468,Profesor de italiano
+51468,Profesor de francés
+51468,Profesor de historia
+51468,Profesor de filosofía
+51468,Profesor de sociología
+51468,Profesor de educación cívica
+51468,Profesor de geografía
+51468,Profesor de química
+51468,Profesor de matemáticas
+51468,Profesor de educación física
+51499,Psicopedagogía
+51801,Bellas Artes
+51832,Actor de teatro
+51832,Actriz de teatro
+51832,Técnico teatral
+51899,Diseñador gráfico
+52200,Bachiller en filosofía
+52600,Bachiller en teología
+52600,Licenciado en teología de la evangelización
+52600,Maestría en teología
+53012,Perito en economía y administración
+53052,Psicólogo
+53052,Psicólogo psicoterapeuta
+53052,Auxiliar de psicología
+53052,Psicólogo humanista
+53099,Sexología
+53404,Secretariado
+53404,Secretariado bilingüe
+53404,Secretariado con conocimiento de inglés
+53434,Licenciatura en marketing
+53434,Gerente de marketing
+53434,Graduado en marketing
+53434,Experto en marketing
+53434,Graduado en dirección de empresas
+53434,Dirección de empresas
+53434,Graduado en comercialización
+53434,Administración de empresas
+53434,Técnico en administración de empresas
+53434,Técnico en administración pública
+53434,Graduado en relaciones laborales
+53434,Experto en gestión de empresas
+53434,Experto en publicidad
+53434,Analista universitario en administración y contabilidad
+53499,Licenciatura en recursos humanos
+53800,Técnico en relaciones laborales
+54253,Ayudante preparador de laboratorio en biología
+54253,Ayudante preparador de laboratorio en física
+54253,Ayudante preparador de laboratorio en química
+54299,Análisis bromatológico de alimentos
+54641,Ingeniero tecnológico computador
+54699,Técnico en procesamientos estadísticos
+55008,Fisioterapeuta
+55012,Enfermería
+55015,Partera
+55017,Técnico en radiología
+55017,Técnico en radioisótopos
+55017,Técnico en radioterapia
+55019,Técnico en anatomía patológica
+55019,Técnico en archivo médico
+55019,Técnico en electroencefalografía
+55019,Técnico en laboratorio clínico
+55019,Técnico en transfusiones
+55019,Técnico en cosmetología médica
+55019,Técnico en fonoaudiología
+55019,Técnico en neumocardiología
+55019,Técnico en oftalmología
+55019,Psicomotricista
+55019,Técnico en podología
+55046,Higienista dental
+55046,Asistente dental
+55046,Laboratorista dental
+55099,Técnico electrocardiólogo
+55216,Técnico medio superior en instalaciones sanitarias
+55222,Perito en ingeniería electrónica
+55222,Perito en ingeniería eléctrica
+55222,Técnico medio superior en instalaciones eléctricas especializado en montaje
+55222,Operación y mantenimiento de subestaciones
+55222,Técnico medio superior inst. eléct. esp. montaje mant. generación auxiliar
+55242,Tecnólogo mecánico
+55242,Perito en ingeniería mecánica
+55242,Técnico medio superior en mecánica
+55242,Técnico mecánico en producción especializado en soldadura
+55242,Técnico mecánico en mantenimiento industrial especializado en soldadura
+55242,Técnico mecánico en vehículos y motores especializado en soldadura
+55262,Técnico medio superior en el área de la madera
+55299,Master en offset
+55406,Dibujo técnico
+55412,Perito químico
+55416,Técnico medio superior en administración de obras
+55422,Técnico electrónico especializado en automatismo
+55422,Técnico electrotécnico especializado en generación y transmisión de energía
+55422,Técnico electrónico especializado en audio y video
+55422,Técnico electrónico especializado en control
+55422,Ingeniero tecnológico electrónico
+55426,Técnico prevencionista en seguridad industrial
+55499,Técnico agrimensura
+55800,Cartógrafo
+56232,Practicante de veterinaria
+56299,Apicultura
+56601,Curso de educación para el hogar
+56601,Administración del hogar
+56601,Desarrollo humano
+56601,Alimentación y nutrición
+56601,Primeros auxilios
+56601,Puericultura
+56601,"Selección, cuidado y confección de la ropa"
+56601,Cocina experimental
+56601,Cocina para jóvenes
+56601,Artesanía
+56601,Decoración de interiores
+56612,Nutricionista dietista
+57008,Ingeniería en transporte
+57016,Técnico de la armada
+57020,Técnico del ejército
+57022,Técnico de la aeronáutica
+58404,Periodismo
+58404,Asistente en comunicación social
+58404,Ejecutivo en comunicación social
+58404,Técnico en comunicación social
+58429,Archivólogo
+58499,Museología
+58912,Oficial sub ayudante
+58915,Oficial bombero
+58918,Piloto mercante
+58918,Ingeniero mercante
+58932,Visitador social
+61459,Licenciado en ciencias de la educación
+61459,Licenciado en educación
+61459,Licenciado en educación inicial
+61459,Profesor en ciencias de la educación
+61468,Profesor agregado de secundaria
+61801,Licenciado Bellas Artes
+61804,Licenciado en diseño gráfico
+61822,Licenciado en musicología
+61822,Licenciado en canto
+61822,Licenciado en composición
+61822,Licenciado en dirección coral
+61822,Licenciado en dirección orquestal
+61822,Licenciado en interpretación
+61899,Diseñador industrial
+62202,Traductor público
+62202,Traductorado
+62211,Licenciado en lenguas
+62231,Licenciado en lingüística
+62251,Licenciado en historia
+62261,Arqueología
+62271,Licenciado en filosofía
+62299,Licenciado en Museología
+63012,Licenciado en economía
+63022,Licenciado en ciencias políticas
+63032,Licenciado en sociología
+63042,Licenciado en ciencias antropológicas
+63052,Licenciado en psicología
+63052,Psicólogo
+63062,Licenciado en geografía
+63401,Licenciado en ciencias empresariales
+63432,Contador público
+63434,Licenciado en gerencia y administración de empresas
+63434,Técnico en dirección de empresas
+63434,Licenciado en dirección de empresas
+63434,Dirección empresarial y negocios
+63434,Dirección empresarial
+63434,Licenciado en administración
+63439,Licenciado en marketing
+63439,Analista en marketing
+63801,Doctor en derecho y ciencias sociales
+63801,Doctor en derecho
+63804,Licenciado en relaciones internacionales
+63804,Licenciado en estudios internacionales
+63812,Escribano público
+64202,Licenciado en ciencias biológicas
+64204,Licenciado en bioquímica
+64212,Químico
+64212,Químico farmacéutico
+64212,Doctor en química
+64222,Licenciado en geología
+64232,Licenciado en física
+64242,Licenciado en astronomía
+64252,Licenciado en meteorología
+64262,Oceanografía
+64299,Licenciado en botánica
+64601,Licenciado en matemáticas
+64601,Licenciado en matemática estadística
+64641,Ingeniería en informática
+64641,Licenciado en informática
+64641,Analista de sistemas de comunicación
+64641,Analista de sistemas
+65006,Doctor en medicina
+65012,Licenciado en enfermería
+65042,Doctor en odontología
+65099,Paramédicos
+65401,Ingeniería
+65412,Ingeniero químico
+65416,Ingeniero civil
+65422,Ingeniero electricista
+65422,Licenciado en electrónica
+65442,Ingeniero industrial mecánico
+65453,Ingeniero agrónomo
+65453,Ingeniero agrónomo agrícola ganadero
+65453,Ingeniero agrónomo granjero
+65453,Ingeniero agrónomo forestal
+65499,Ingeniero agrimensor
+65499,Ingeniero en telecomunicaciones
+65499,Ingeniero naval
+65800,Arquitecto
+66232,Doctor en medicina y tecnología veterinaria
+67872,Licenciado en turismo
+68401,Licenciado en ciencias de la comunicación
+68401,Técnico en comunicación social
+68401,Licenciado en comunicación social
+68402,Licenciado en comunicación periodística
+68404,Licenciado en comunicación publicitaria
+68404,Licenciado en comunicación audiovisual
+68404,Licenciado en producción audiovisual
+68404,Analista en comunicación publicitaria
+68422,Licenciado en bibliotecología
+68916,Guardiamarina del cuerpo general
+68916,Guardiamarina del cuerpo de ingenieros en máquinas y electricidad
+68916,Guardiamarina del cuerpo de aprovisionamiento y administración
+68916,Guardiamarina del cuerpo de prefectura
+68920,Alférez del ejército nacional en infantería
+68920,Alférez del ejército nacional en artillería
+68920,Alférez del ejército nacional en caballería
+68920,Alférez del ejército nacional en ingenieros
+68920,Alférez del ejército nacional en comunicaciones
+68922,Alférez aviador
+68922,Alférez navegante
+68932,Asistente social universitario
+68932,Licenciado en trabajo social
+68962,Licenciatura en educación física
+68999,Licenciado cargas marítimas y embarques
+71400,Posgrado en ciencias de la educación
+71400,Posgrado de gestión de centros educativos
+71800,Master educación musical
+72200,Maestría en estudios latinoamericanos
+72211,Doctorado en Lenguas
+72231,Doctorado en Lingüística
+72251,Doctorado en Historia
+72261,Doctorado en Arqueología
+72271,Doctorado en Filosofía
+72299,Doctorado en Humanidades
+73012,Doctorado en economía
+73012,Maestría en economía internacional
+73035,Doctorado en sociología
+73035,Posgrado en familia
+73035,Posgrado en organizaciones para el desarrollo
+73052,Doctorado en psicología
+73052,Especialización educacional
+73052,Especialización laboral
+73062,Doctorado en geografía
+73099,Posgrado en antropología
+73401,Maestría de administración de empresas
+73401,Posgrado en dirección y administración de empresas
+73401,Master profesional en dirección y administración de empresas
+73401,Maestría en administración de negocios
+73434,Posgrado en marketing
+73439,Posgrado en consultoría
+73439,Diploma en gestión agroindustrial
+73439,Diploma en recursos humanos
+73439,Diploma en gerencia
+73439,Diploma en finanzas
+73439,Diploma en negocios internacionales
+73439,Master en asesoramiento tributario de empresas
+73804,Especialista en derecho internacional público
+73899,Posgrado en derecho
+73899,Master en derecho de la empresa
+74201,Doctor en Bioquímica
+74202,Magister en Ciencias Biológicas
+74202,Doctor en Ciencias Biológicas
+74212,Magister en Química
+74212,Doctorado en Química
+74232,Magister en Física
+74232,Doctor en Física
+74242,Doctor en Astronomía
+74601,Magister en Matemáticas
+74601,Doctor en Matemáticas
+74641,Postgrado en informática
+74641,Ingeniería de software y comunicaciones
+74641,Master en computación
+74641,Diploma en sistemas de información
+75006,Médico especializado en anatomía patológica
+75006,Médico especializado en anestesiología
+75006,Médico especializado en cardiología
+75006,Médico especializado en cirugía
+75006,Médico especializado en cirugía cardíaca
+75006,Médico especializado en cirugía infantil
+75006,Médico especializado en cirugía plástica
+75006,Médico especializado en cuidados intensivos para niños
+75006,Médico especializado en dermatosifilografía
+75006,Médico especializado en endocrinología
+75006,Médico especializado en enfermedades infecciosas
+75006,Médico especializado en farmacología y terapéutica
+75006,Médico especializado en fisiatría
+75006,Médico especializado en gastroenterología
+75006,Médico especializado en geriatría y gerontología
+75006,Médico especializado en ginecología
+75006,Médico especializado en hematología
+75006,Médico especializado en hemoterapia
+75006,Médico especializado en laboratorio clínico
+75006,Médico especializado en medicina del deporte
+75006,Médico especializado en medicina interna
+75006,Médico especializado en medicina intensiva
+75006,Médico especializado en medicina laboral
+75006,Médico especializado en medicina legal
+75006,Médico especializado en medicina nuclear
+75006,Médico especializado en microbiología
+75006,Médico especializado en maestría en administración de servicios de salud
+75006,Médico especializado en nefrología
+75006,Médico especializado en neuropediatría
+75006,Médico especializado en neonatología
+75006,Médico especializado en oncología médica
+75006,Médico especializado en oncología radioterápica
+75006,Médico especializado en ortopedia y traumatología
+75006,Médico especializado en oftalmología
+75006,Médico especializado en otorrinolaringología
+75006,Médico especializado en parasitología
+75006,Médico especializado en pediatría
+75006,Médico especializado en psiquiatría
+75006,Médico especializado en psiquiatría infantil
+75006,Médico especializado en radiodiagnóstico
+75006,Médico especializado en radioterapia
+75006,Médico especializado en reumatología
+75006,Médico especializado en toxicología
+75006,Médico especializado en urología
+75012,Odontólogo especializado en paradentología
+75012,Odontólogo especializado en odontología restauradora
+75012,Odontólogo especializado en odontología pediátrica
+75012,Odontólogo especializado en ortopedia y ortodoncia
+75099,Maestría en enfermería
+75400,Doctorado en ingeniería
+75800,Master en arquitectura
+76200,Doctorado en veterinaria
+76600,Master en economía doméstica
+78400,Maestría en comunicación social
+78900,Maestría en medio ambiente
+90100,Lenguaje de señas
+91400,Instructor sordomudos
+91400,Profesor dificultades de aprendizaje
+91801,Pintura
+91801,Artes plásticas
+91812,Arte floral
+91822,Piano clásico
+91822,Piano moderno
+91822,Flauta dulce
+91822,"Armonía jazz, popular"
+91822,"Rearmonización jazz, popular"
+91822,Análisis de forma blues
+91822,"Improvisación, composición jazz, popular"
+91822,"Orquestación, popular y registración"
+91822,Órgano electrónico
+91822,Guitarra clásica
+91822,Guitarra eléctrica
+91822,Bajo eléctrico
+91899,Ballet
+91899,Danza moderna
+91899,Bailes populares
+92210,Español para extranjeros
+92211,Inglés
+92212,Francés
+92213,Italiano
+92214,Alemán
+92215,Portugués
+92216,Hebreo
+92216,Griego
+92216,Japonés
+92216,Ruso
+92216,Sueco
+92216,Profesor de idiomas
+92219,Otros idiomas
+92299,Literatura infantil
+92600,Teología
+93000,Higiene ambiental
+93400,Introducción a la microempresa
+93800,Cursos de diplomacia
+94200,Introducción a la biología
+94600,Curso de matemática superior
+95000,Digitopuntura
+95001,Curso de vacunación
+95200,Curso libre de tejido
+95400,Hidrología
+95800,Restaurador de monumentos históricos
+96200,Inseminación artificial
+96600,Conservación de alimentos
+97000,Control tránsito aéreo
+97800,Modelo
+98900,Profesora de yoga
+99999,Información insuficientemente descrita o no especificada X9999 - Mala utilización del espacio. X9999 - Mala utilización del espacio
