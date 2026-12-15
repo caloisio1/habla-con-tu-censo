@@ -148,7 +148,16 @@
  ],
  "cnuo96": [
   "codigo",
-  "descripcion"
+  "descripcion",
+  "gran_grupo",
+  "gran_grupo_nombre",
+  "subgrupo_principal",
+  "subgrupo_principal_nombre",
+  "subgrupo",
+  "subgrupo_nombre",
+  "grupo_primario",
+  "grupo_primario_nombre",
+  "en_clasificador"
  ],
  "cota70": [
   "codigo",

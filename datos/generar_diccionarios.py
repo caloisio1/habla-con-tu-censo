@@ -513,6 +513,47 @@ def aplicar_cned(censo, tablas):
                          % (censo, sorted(faltan)))
 
 
+# Clasificador de ocupaciones de 1996 (CNUO-95). Igual que con educación: el esquema del
+# modelo no lista los códigos (se resuelven por JOIN con cnuo96), pero el diccionario
+# público sí muestra los que la base usa de verdad (datos/ocup_presentes.json, que
+# escribe datos/cargar_ocupaciones.py) con la denominación completa del manual.
+OCUPACIONES = {
+    "1996": ("cnuo95", "Clasificación Nacional Uniforme de Ocupaciones CNUO-95, adaptación "
+                       "uruguaya de la CIUO-88 (5 dígitos: gran grupo, subgrupo principal, "
+                       "subgrupo, grupo primario y ocupación). Catálogo completo en la "
+                       "tabla cnuo96"),
+}
+
+_SIN_OCUPACION = ("No declara ocupación", "Código ")
+
+
+def aplicar_ocupaciones(censo, tablas):
+    if censo not in OCUPACIONES:
+        return
+    import csv
+    catalogo, nota = OCUPACIONES[censo]
+    with open(os.path.join(RAIZ, "datos", catalogo + ".csv"), encoding="utf-8") as fh:
+        filas = {r["codigo"]: r for r in csv.DictReader(fh)}
+    with open(os.path.join(RAIZ, "datos", "ocup_presentes.json"), encoding="utf-8") as fh:
+        presentes = json.load(fh).get(censo, {})
+    hechas = set()
+    for tb in tablas:
+        for v in tb["variables"]:
+            if v["nombre"] not in presentes or tb["tabla"] == "nomenclátor":
+                continue
+            v["codigos"] = [{"codigo": c, "etiqueta": filas[c]["descripcion"],
+                             # perdido = sin denominación (no declara, o código que no
+                             # está ni en el manual ni en la tabla del INE)
+                             "perdido": filas[c]["descripcion"].startswith(_SIN_OCUPACION)}
+                            for c in presentes[v["nombre"]]]
+            v["descripcion"] = nota
+            hechas.add(v["nombre"])
+    faltan = set(presentes) - hechas
+    if faltan:
+        raise SystemExit("%s: variables con clasificador que no están en el diccionario: %s"
+                         % (censo, sorted(faltan)))
+
+
 def main():
     os.makedirs(SALIDA, exist_ok=True)
     for censo in ("1996", "2004", "2011", "2023"):
@@ -535,6 +576,7 @@ def main():
                 if completo and completo != corto:
                     v["descripcion"] = completo
         aplicar_cned(censo, tablas)
+        aplicar_ocupaciones(censo, tablas)
         doc = dict(DOC[censo])
         doc["comun"] = COMUN
         doc["notas_esquema"] = notas

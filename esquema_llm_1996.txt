@@ -25,9 +25,38 @@ Censo COMPLETO, SIN ponderación: todas las cifras son conteos EXACTOS.
 (g) La geografía es por CÓDIGO TEXTO con ceros a la izquierda ('01', '020'). Para responder por
     NOMBRE, unir al nomenclátor: personas_1996.dpto = cod_departamentos.dpto ; para localidad,
     cod_localidades_1963_2023 ON (dpto, cod_1996 = loc).
-(h) OCUPACIÓN: cota70 y ciuo88 son códigos; para narrar con descripción unir a las tablas
-    cota70(codigo, descripcion) y cnuo96(codigo, descripcion). ciuo88='99999' es ocupación
-    ignorada: excluilo.
+(h) OCUPACIÓN (clasificador CNUO-95, adaptación uruguaya de la CIUO-88): ciuo88 es un
+    código de 5 dígitos; cota70 es la misma ocupación en el clasificador anterior (3 dígitos,
+    tabla cota70(codigo, descripcion)). Tienen ocupación 1.414.005 personas; el resto es NULL.
+    JOIN cnuo96 ON personas_1996.ciuo88 = cnuo96.codigo   (una fila por código).
+    · cnuo96.descripcion es la ocupación ('Albañil de construcción'), con tildes y casi
+      siempre en singular masculino.
+    · Para agrupar hay cuatro niveles, cada uno con su código y su nombre:
+      gran_grupo (1 dígito) y gran_grupo_nombre; subgrupo_principal (2) y
+      subgrupo_principal_nombre; subgrupo (3) y subgrupo_nombre; grupo_primario (4) y
+      grupo_primario_nombre. Los nombres de los tres primeros niveles están EN MAYÚSCULAS.
+    · GRANDES GRUPOS (cnuo96.gran_grupo):
+      0 = FUERZAS ARMADAS
+      1 = MIEMBROS DEL PODER EJECUTIVO Y DE LOS CUERPOS LEGISLATIVOS Y PERSONAL DIRECTIVO DE LA ADMINISTRACIÓN PUBLICA Y DE EMPRESAS
+      2 = PROFESIONALES, CIENTÍFICOS E INTELECTUALES
+      3 = TÉCNICOS Y PROFESIONALES DE NIVEL MEDIO
+      4 = EMPLEADOS DE OFICINA
+      5 = TRABAJADORES DE LOS SERVICIOS Y VENDEDORES DE COMERCIOS Y MERCADOS
+      6 = AGRICULTORES Y TRABAJADORES CALIFICADOS AGROPECUARIOS Y PESQUEROS
+      7 = OFICIALES, OPERARIOS Y ARTESANOS DE ARTES MECÁNICAS Y DE OTROS OFICIOS
+      8 = OPERADORES DE INSTALACIONES Y MAQUINAS Y MONTADORES
+      9 = TRABAJADORES NO CALIFICADOS
+      X = TRABAJADORES QUE NO PUEDEN SER CLASIFICADOS SEGUN LA OCUPACIÓN (sin personas en la base)
+    · Si preguntan por una ocupación concreta, NO adivines el código de 5 dígitos y NO
+      busques por texto (LIKE no está permitido): filtrá por cnuo96.subgrupo, que sigue la
+      estructura de la CIUO-88 a 3 dígitos ('222' médicos y afines, '232' profesores de
+      secundaria, '712' oficiales de la construcción, '832' conductores de vehículos de
+      motor, '913' personal doméstico y limpiadores), o por gran_grupo si dudás, y desglosá
+      por cnuo96.descripcion, para que la respuesta elija la fila.
+    · ciuo88='99999' es "No declara ocupación" (126.100 personas): excluilo de
+      distribuciones y porcentajes, y decilo. cnuo96.en_clasificador='No' marca ese código y
+      otros 11 que la base usa y el manual no trae (63 personas); tienen gran_grupo NULL.
+      Para repartir por grupos filtrá cnuo96.en_clasificador='Sí'.
 (i) ESTUDIOS CURSADOS (clasificador CNED-95): carrerc (orientación o carrera; solo quienes
     tienen nivel 5 a 8) y tecnsc (estudio técnico o comercial; solo quienes tienen tecnicos
     1, 2 o 3) son códigos de 5 dígitos. La descripción está en la tabla cned95:
@@ -190,7 +219,7 @@ NOMENCLÁTOR (solo para JOIN por nombre, nunca como tabla de hechos):
 - cod_localidades_1963_2023(dpto, cod_2023, iso, nom_2023, cod_2011, nom_2011, cod_2004, nom_2004, cod_1996, nom_1996, cod_1985, nom_1985, cod_6375, nom_6375)
 - cod_localidad_1996(cod_loc, nombre, cod_continente)
 - cod_barrios_mvd(dpto, barrio, nombre)
-- cnuo96(codigo, descripcion)
+- cnuo96(codigo, descripcion, gran_grupo, gran_grupo_nombre, subgrupo_principal, subgrupo_principal_nombre, subgrupo, subgrupo_nombre, grupo_primario, grupo_primario_nombre, en_clasificador)
 - cota70(codigo, descripcion)
 - cned95(codigo, descripcion, grado, grado_nombre, sector, sector_nombre, area, area_nombre, en_clasificador, incluye)
 - paises_1996(codigo, nombre, otros_nombres, continente, continente_nombre)

@@ -2198,7 +2198,7 @@
     },
     {
      "nombre": "PERAL06",
-     "descripcion": "Tipo de ocupación (según CIUO-08)|",
+     "descripcion": "Tipo de ocupación (según CIUO-08)",
      "tipo": "TEXT",
      "value_labels": {
       "0": "Ocupaciones militares",
@@ -2336,7 +2336,18 @@
      "nombre": "I_PERAL06",
      "descripcion": "Tipo de ocupación (según CIUO-08)",
      "tipo": "TEXT",
-     "value_labels": {},
+     "value_labels": {
+      "0": "Ocupaciones militares",
+      "1": "Directores y gerentes",
+      "2": "Profesionales científicos e intelectuales",
+      "3": "Técnicos y profesionales de nivel medio",
+      "4": "Personal de apoyo administrativo",
+      "5": "Trabajadores de los servicios y vendedores de comercios y mercados",
+      "6": "Agricultores y trabajadores calificados agropecuarios, forestales y pesqueros",
+      "7": "Oficiales, operarios y artesanos de artes mecánicas y de otros oficios",
+      "8": "Operadores de instalaciones y máquinas y ensambladores",
+      "9": "Ocupaciones elementales"
+     },
      "perdidos": {
       "7777": "NC",
       "8888": "NR",

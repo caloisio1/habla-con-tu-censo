@@ -62,7 +62,22 @@ ANCLAS = {
              ("carrerc: medicina y cirugía (65006)",
               "SELECT COUNT(*) FROM personas_1996 p JOIN cned95 c ON p.carrerc = c.codigo "
               "WHERE c.grado = '6' AND c.area = '50' AND c.descripcion = 'Programas de medicina y cirugía'",
-              20609)],
+              20609),
+             # 14-dic-2026: clasificador de ocupaciones CNUO-95 (tabla cnuo96), una fila por
+             # código. Antes el 31199 estaba repetido y faltaban el 99999 y otros 9 códigos:
+             # el JOIN daba 1.288.575 en vez de las 1.414.005 personas con ocupación.
+             ("ciuo88: todos los códigos están en cnuo96 y el JOIN no multiplica",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo",
+              1414005),
+             ("ocupación: no declara (99999), fuera de los grupos",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.descripcion = 'No declara ocupación' AND k.gran_grupo IS NULL", 126100),
+             ("ocupación: gran grupo 2, profesionales",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.gran_grupo = '2' AND k.en_clasificador = 'Sí'", 100811),
+             ("ocupación: albañil de construcción (denominación completa)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.descripcion = 'Albañil de construcción'", 37981)],
     "2004": [("personas", "SELECT COUNT(*) FROM censo2004 WHERE per=1", 3241003),
              ("viviendas", "SELECT COUNT(*) FROM censo2004 WHERE viv=1", 1279741),
              ("hogares", "SELECT COUNT(*) FROM censo2004 WHERE hog=1", 1065677)],
@@ -498,6 +513,11 @@ PREGUNTAS_B = [
     ("edu-medicina-1996", "1996",
      "¿Cuántas personas cursaron la carrera universitaria de medicina?", "cifra:20609"),
     ("pais-italia-1996", "1996", "¿Cuántos italianos viven en Uruguay?", "cifra:10300"),
+    # 14-dic-2026: clasificador de ocupaciones CNUO-95 (tabla cnuo96 con jerarquía).
+    ("ocup-profesionales-1996", "1996",
+     "¿Cuántas personas tienen una ocupación del gran grupo de profesionales, "
+     "científicos e intelectuales?", "cifra:100811"),
+    ("ocup-albanil-1996", "1996", "¿Cuántos albañiles de construcción hay?", "cifra:37981"),
     ("edu-posgrado-derecho-2011", "2011",
      "¿Cuántas personas tienen un posgrado del área de derecho?", "cifra:813"),
     ("edu-posgrado-derecho-2023", "2023",
