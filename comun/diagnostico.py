@@ -28,6 +28,7 @@ from sqlglot import exp
 
 from comun import ejecutor
 from comun import nomenclator as nom
+from comun import presentacion
 
 # Cuántos valores válidos se listan antes de resumir. Más que esto no ayuda a
 # leer: la idea es que se vea de un vistazo qué se podía haber escrito.
@@ -172,7 +173,8 @@ def _es_categorica(base, tabla, columna, escritos):
 
 
 def _listar(validos):
-    return "; ".join(("%s = %s" % (c, n)) if n else str(c) for c, n in validos)
+    return "; ".join(("%s = %s" % (c, presentacion.texto(n))) if n else str(presentacion.texto(str(c)))
+                     for c, n in validos)
 
 
 def explicar(diag):

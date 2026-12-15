@@ -28,6 +28,7 @@
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/excel.js?v=__V__"></script>
 </head>
 <body>
 
@@ -199,13 +200,13 @@ const f = document.getElementById('f'), q = document.getElementById('q'),
 // nivel de mapa -> geojson (estático público) + propiedad de join + nombre + encuadre
 const MAPA_CFG = {
   departamento: { archivo: '/static/departamentos.geojson', prop: 'departamento',
-                  nombre: p => p.departamento, centro: null },
+                  nombre: p => np(p.departamento), centro: null },
   seccion:      { archivo: '/static/secciones_censales.geojson', prop: 'codsec',
-                  nombre: p => `Sección ${p.seccion} (${p.depto})`, centro: null },
+                  nombre: p => `Sección ${p.seccion} (${np(p.depto)})`, centro: null },
   barrio:       { archivo: '/static/barrios_montevideo.geojson', prop: 'barrio',
-                  nombre: p => p.barrio, centro: [-34.86, -56.17], zoom: 11 },
+                  nombre: p => np(p.barrio), centro: null, capaEntera: true },
   ccz:          { archivo: '/static/ccz_montevideo.geojson', prop: 'ccz',
-                  nombre: p => `CCZ ${p.ccz}`, centro: [-34.86, -56.17], zoom: 11 },
+                  nombre: p => `CCZ ${p.ccz}`, centro: null, capaEntera: true },
   // Localidades del Censo 2011: polígonos del INE (mapas vectoriales 2011, ine_loc11_pg),
   // 615 localidades. El join es por 'codloc' = departamento*1000 + localidad. La
   // población rural no pertenece a ninguna localidad y no tiene polígono.
@@ -213,12 +214,12 @@ const MAPA_CFG = {
   // es un punto a escala de país; si la pregunta es de un departamento, encuadrar el
   // país entero deja el resultado invisible.
   localidad_2011: { archivo: '/static/localidades_2011.geojson', prop: 'codloc',
-                    nombre: p => `${p.nombre} (${p.depto})`, centro: null, encuadrarDatos: true },
+                    nombre: p => `${np(p.nombre)} (${np(p.depto)})`, centro: null, encuadrarDatos: true },
   // Censos 1996 y 2004: mismos polígonos de barrios (la clasificación es de 1985 y
   // no cambió), pero el join va por el CÓDIGO 'nro', no por el nombre: cada base
   // abrevia los nombres compuestos distinto ('Pque. Batlle' / 'PARQUE BATLLE').
   barrio_hist:  { archivo: '/static/barrios_montevideo.geojson', prop: 'nro',
-                  nombre: p => p.barrio, centro: [-34.86, -56.17], zoom: 11 },
+                  nombre: p => np(p.barrio), centro: null, capaEntera: true },
   // Segmentos de 1996 y 2004: cartografía propia, reconstruida desde las planchas
   // PDF del INE. Va acotada a las localidades que salieron enteras y sin solapes
   // (1.238 segmentos en 2004, 586 en 1996); si la consulta toca uno sin polígono,
@@ -230,15 +231,15 @@ const MAPA_CFG = {
   // Niveles del Censo 2023: GeoJSON estáticos públicos servidos desde /static/geo_2023/.
   // Join por 'codigo' (código compuesto) que emite construir_mapa_2023.
   depto_2023:     { archivo: '/static/geo_2023/geo_2023_departamentos.json', prop: 'codigo',
-                    nombre: p => p.nombre, centro: null },
+                    nombre: p => np(p.nombre), centro: null },
   seccion_2023:   { archivo: '/static/geo_2023/geo_2023_secciones.json', prop: 'codigo',
-                    nombre: p => p.nombre, centro: null },
+                    nombre: p => np(p.nombre), centro: null },
   localidad_2023: { archivo: '/static/geo_2023/geo_2023_localidades.json', prop: 'codigo',
-                    nombre: p => p.nombre, centro: null, encuadrarDatos: true },
+                    nombre: p => np(p.nombre), centro: null, encuadrarDatos: true },
   segmento_2023:  { archivo: '/static/geo_2023/geo_2023_segmentos', prop: 'codigo',
-                    nombre: p => p.nombre, centro: null },
+                    nombre: p => np(p.nombre), centro: null },
   barrio_2023:    { archivo: '/static/geo_2023/geo_2023_barrios_mvd.json', prop: 'codigo',
-                    nombre: p => p.nombre, centro: [-34.86, -56.17], zoom: 11 },
+                    nombre: p => np(p.nombre), centro: null, capaEntera: true },
 };
 
 const SUPR_MSG = 'Suprimido por confidencialidad: menos de 5 casos.';
@@ -273,6 +274,34 @@ function esc(s){ const d=document.createElement('div'); d.textContent=s; return 
 const ICO_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 const ICO_OK   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
+const ICO_DESCARGA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M5 19h14"/></svg>';
+
+// Botón "Excel": baja el resultado de la consulta como libro .xlsx (excel.js lo
+// arma en el navegador con j.datos). Va en el rincón superior derecho de la
+// tarjeta, donde antes estaba la hora (que pasó a la barra de abajo). No
+// aparece cuando no hay filas que bajar (rechazos, respuestas del diccionario).
+function botonExcel(card, ans, pregunta, j, censo){
+  if (!window.CensoExcel || !CensoExcel.hayDatos(j)) return;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'act excel';
+  btn.title = 'Descargar la tabla en Excel';
+  btn.setAttribute('aria-label', 'Descargar la tabla en Excel');
+  btn.innerHTML = ICO_DESCARGA + ' Excel';
+  btn.onclick = async () => {
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    try {
+      await CensoExcel.descargarExcel(j, { pregunta, censo,
+        texto: t => capitalizarNombre(t) || t });   // mismos nombres que la tabla de la página
+      btn.innerHTML = ICO_OK + ' Descargado'; btn.classList.add('ok');
+    } catch (_) {
+      btn.textContent = 'No se pudo generar';
+    }
+    setTimeout(()=>{ btn.innerHTML = orig; btn.classList.remove('ok'); btn.disabled = false; }, 1800);
+  };
+  card.querySelector('.q-head').appendChild(btn);
+}
+
 function copiar(btn, texto, etiqueta){
   navigator.clipboard.writeText(texto).then(()=>{
     const orig = btn.innerHTML;
@@ -292,8 +321,30 @@ const DEPTOS_TILDE = {
   'TACUAREMBO':'Tacuarembó',
 };
 const MINUSCULAS = new Set(['de','del','la','las','los','el','y','e','en','a']);
+// Tabla de presentación (app/static/presentacion.json): la forma prolija de cada
+// nombre y etiqueta que en las bases viene en MAYÚSCULAS. Es la MISMA que usa el
+// backend para las respuestas; acá sirve para los nombres que salen de la
+// cartografía (el cartel al pasar por el mapa). Si no llegó a cargar, queda la
+// regla de abajo como red.
+let PRES = {nombres:{}, etiquetas:{}};
+const PRES_LISTA = fetch('/static/presentacion.json?v=__V__')
+  .then(r => r.ok ? r.json() : null).then(d => { if (d) PRES = d; }).catch(() => {});
+// Nombre para mostrar: el de la tabla, o la regla general, o el texto tal cual.
+function np(txt){
+  if (txt === null || txt === undefined) return '';
+  const t = String(txt).trim();
+  const sinTilde = t.replace(/[ÁÉÍÓÚÜ]/g, c => 'AEIOUU'['ÁÉÍÓÚÜ'.indexOf(c)]);   // 'PAYSANDÚ'
+  const entero = (PRES.nombres && (PRES.nombres[t] || PRES.nombres[sinTilde]))
+      || (PRES.etiquetas && (PRES.etiquetas[t] || PRES.etiquetas[sinTilde]))
+      || capitalizarNombre(t);
+  if (entero) return entero;
+  // Rótulo compuesto que ya trae la cartografía: 'Secc 08 (MALDONADO)'.
+  return t.replace(/\(([A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ. ]+)\)/g, (_, dentro) => '(' + np(dentro) + ')');
+}
 function capitalizarNombre(txt){
   const t = (txt || '').trim();
+  if (PRES.nombres && PRES.nombres[t]) return PRES.nombres[t];
+  if (PRES.etiquetas && PRES.etiquetas[t]) return PRES.etiquetas[t];
   if (!/^[A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ'’. -]*$/.test(t)) return null;   // no es MAYÚSCULA sostenida
   if (t.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length < 4) return null;    // sigla corta: se deja
   if (DEPTOS_TILDE[t]) return DEPTOS_TILDE[t];
@@ -347,6 +398,26 @@ const CARTO_KEY = __CARTO_KEY__;
 const URL_TESELAS = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
   + (CARTO_KEY ? '?key=' + encodeURIComponent(CARTO_KEY) : '');
 
+// LÍNEAS BLANCAS ENTRE TESELAS. El mapa base son imágenes de 256 px puestas una al
+// lado de la otra. Cuando la pantalla tiene una escala que no es entera (Windows al
+// 125 % o 150 %, o el zoom del navegador) o el mapa está en un zoom intermedio, el
+// borde de cada imagen cae en medio píxel y entre dos teselas queda una rendija por
+// la que se ve el fondo: una línea blanca fina, que se nota sobre el agua. Cada
+// tesela se dibuja 1 px más grande, así pisa a la vecina y la rendija desaparece.
+(function(){
+  if (!window.L || L.GridLayer.prototype._censoSolapa) return;
+  const original = L.GridLayer.prototype._initTile;
+  L.GridLayer.include({
+    _censoSolapa: true,
+    _initTile: function(tile){
+      original.call(this, tile);
+      const t = this.getTileSize();
+      tile.style.width = (t.x + 1) + 'px';
+      tile.style.height = (t.y + 1) + 'px';
+    },
+  });
+})();
+
 async function renderMapa(el, m){
   const cfg = MAPA_CFG[m.nivel];
   if (!cfg) return;
@@ -355,7 +426,11 @@ async function renderMapa(el, m){
   // DOM por polígono y el navegador se arrastra al mover el mapa. En canvas es un
   // solo elemento. Debajo de ese volumen conviene SVG, que da bordes más nítidos.
   const denso = (m.datos || []).length > 400;
-  const mapa = L.map(el, {scrollWheelZoom:false, preferCanvas: denso});
+  // zoomSnap: el zoom deja de ir de a pasos enteros, así el encuadre se ajusta al
+  // contorno en vez de quedarse en el paso anterior con borde de sobra (Uruguay
+  // entero entraba en el zoom 7 con un tercio del recuadro vacío, y el 8 no entraba).
+  // Los botones + y − siguen moviendo un paso entero.
+  const mapa = L.map(el, {scrollWheelZoom:false, preferCanvas: denso, zoomSnap: 0.05, zoomDelta: 1});
   L.tileLayer(URL_TESELAS,
     { attribution: '© OpenStreetMap, © CARTO', subdomains: 'abcd', maxZoom: 19 }).addTo(mapa);
 
@@ -365,6 +440,7 @@ async function renderMapa(el, m){
   m.datos.forEach(d => { lookup[String(d.clave)] = d.valor; });
 
   const gj = await cargarGeoJSON(cfg, m);
+  await PRES_LISTA;        // los carteles del mapa usan la tabla de presentación
   const conDato = [];
   const capa = L.geoJSON(gj, {
     style: feat => {
@@ -389,11 +465,39 @@ async function renderMapa(el, m){
     },
   }).addTo(mapa);
 
-  if (cfg.centro) mapa.setView(cfg.centro, cfg.zoom);
-  else if (cfg.encuadrarDatos && conDato.length)
-    mapa.fitBounds(L.featureGroup(conDato).getBounds(), {padding:[12,12]});
-  else mapa.fitBounds(capa.getBounds(), {padding:[12,12]});
-  setTimeout(()=>mapa.invalidateSize(), 60);
+  // ENCUADRE. El mapa se centra SIEMPRE en el contorno de lo que dibuja, medido
+  // contra el tamaño real del contenedor. Antes fallaba por dos lados:
+  // - los barrios y CCZ de Montevideo usaban un centro y un zoom FIJOS
+  //   ([-34.86, -56.17], zoom 11), corridos unos 4 km al sur y 5 km al este del
+  //   centro real del departamento: el norte salía cortado y sobraba Río de la
+  //   Plata; en celular, con el mismo zoom, además se cortaban los costados;
+  // - el encuadre se calculaba una vez y después se corregía el TAMAÑO
+  //   (invalidateSize) sin volver a encuadrar, así que un contenedor que cambiaba
+  //   de medida dejaba el mapa corrido.
+  // Ahora se reencuadra cada vez que el contenedor cambia de tamaño, hasta que la
+  // persona mueve o acerca el mapa: desde ahí manda ella.
+  // Qué se encuadra: los polígonos que traen dato (una consulta por sección de un
+  // solo departamento no tiene por qué mostrar el país entero con el resultado
+  // hecho un punto). La excepción son las capas que son UNA ciudad completa
+  // (barrios y CCZ de Montevideo): ahí se muestra siempre la ciudad entera, aunque
+  // a algún barrio le falte el dato.
+  const limites = (!cfg.capaEntera && conDato.length)
+    ? L.featureGroup(conDato).getBounds() : capa.getBounds();
+  let tocado = false;
+  const encuadrar = () => {
+    if (tocado || !el.isConnected || !el.clientWidth || !el.clientHeight) return;
+    mapa.invalidateSize({animate:false});
+    if (limites.isValid()) mapa.fitBounds(limites, {padding:[14,14], animate:false, maxZoom:14});
+  };
+  encuadrar();
+  setTimeout(encuadrar, 60);
+  if (window.ResizeObserver) {
+    let espera = null;
+    new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(encuadrar, 80); }).observe(el);
+  }
+  // Solo los gestos de la persona cuentan: fitBounds también dispara movestart.
+  ['mousedown','touchstart','wheel','keydown'].forEach(ev =>
+    el.addEventListener(ev, () => { tocado = true; }, {passive:true, capture:true}));
   return {min, max};
 }
 
@@ -644,7 +748,6 @@ async function rellenarOK(card, pregunta, j, censo){
       <div class="q-head">
         <span class="qmark">?</span>
         <span class="qtext">${esc(pregunta)}</span>
-        <span class="qtime">${ahora()}</span>
       </div>
       ${cifraDestacada(j)}
       <div class="answer" id="ans-${id}"></div>
@@ -654,6 +757,7 @@ async function rellenarOK(card, pregunta, j, censo){
     ${opcionesHTML(j)}
     <div class="meta">
       ${metaPills}
+      <span class="qtime">${ahora()}</span>
       <span class="spacer"></span>
       <button class="act copy-ans" type="button">${ICO_COPY} Copiar respuesta</button>
     </div>
@@ -664,6 +768,7 @@ async function rellenarOK(card, pregunta, j, censo){
   ans.innerHTML = marked.parse(j.respuesta || '');
   envolverTablas(ans);
   normalizarNombres(ans);
+  botonExcel(card, ans, pregunta, j, censo);
 
   conectarOpciones(card, pregunta, j);
   card.querySelector('.copy-ans').onclick = e => copiar(e.currentTarget, j.respuesta || '');

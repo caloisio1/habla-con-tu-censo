@@ -309,6 +309,11 @@ button.ask:disabled{opacity:.6; cursor:default;}
 /* mapa */
 .map{height:clamp(340px,52vh,480px); margin-top:16px; background:var(--inset); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
 .leaflet-container{font-family:inherit; background:var(--inset);}
+/* Teselas del mapa base: van solapadas 1 px (ver renderMapa en index.html) para que no
+   queden rendijas blancas entre ellas. Leaflet 1.9 las mezcla con 'plus-lighter', que
+   SUMA los colores donde dos teselas se pisan: con el solape eso dibujaría una línea
+   clara justo donde se quiere taparla. Mezcla normal: la de arriba tapa a la de abajo. */
+.leaflet-container img.leaflet-tile{mix-blend-mode:normal;}
 .legend{
   display:flex; align-items:center; flex-wrap:wrap; gap:12px 18px; padding:11px 20px;
   font-size:.79rem; color:var(--ink-2); background:var(--inset); border-bottom:1px solid var(--line);
@@ -350,6 +355,13 @@ button.ask:disabled{opacity:.6; cursor:default;}
 .act:hover{border-color:var(--azul); color:var(--azul-600);}
 .act.ok{border-color:var(--azul); color:var(--azul-600); background:var(--azul-50);}
 .act svg{width:14px; height:14px;}
+/* Descarga en Excel: rincón superior derecho de la tarjeta; la hora va en la barra de abajo. */
+.act.excel{color:var(--azul-600); border-color:var(--line-strong); padding:7px 13px; font-size:.86rem;}
+.act.excel svg{width:16px; height:16px;}
+.act.excel:hover{background:var(--azul-50);}
+.act[disabled]{cursor:default; opacity:.75;}
+.q-head .act.excel{margin-left:auto; flex-shrink:0; margin-top:-3px;}
+.meta .qtime{color:var(--ink-3); font-size:.74rem; font-variant-numeric:tabular-nums; white-space:nowrap;}
 
 /* SQL desplegable */
 details.sql{border-top:1px solid var(--line);}

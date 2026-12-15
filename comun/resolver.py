@@ -26,6 +26,7 @@ no de la resolución de un nombre.
 from collections import defaultdict, namedtuple
 
 from comun import nomenclator as nom
+from comun import presentacion
 from comun import sinonimos
 from comun.texto import (fonetico, normalizar, normalizar_compat, similitud,
                          variantes_numero)
@@ -388,6 +389,12 @@ _MINUSCULAS = {"DE", "DEL", "LA", "LAS", "EL", "LOS", "Y", "A"}
 def _titulo(nombre):
     """'PASO DE LOS TOROS' -> 'Paso de los Toros'. Los nombres del nomenclátor
     están en mayúsculas sostenidas y así no se muestran a nadie."""
+    # Primero la tabla de presentación: es la que sabe de tildes ('RIO NEGRO' ->
+    # 'Río Negro') y la que usan las respuestas, así la aclaración y la tabla dicen
+    # lo mismo. Lo de abajo queda para lo que la tabla no conozca.
+    prolijo = presentacion.texto(str(nombre))
+    if prolijo != str(nombre):
+        return prolijo
     palabras = str(nombre).split()
     salida = []
     for i, p in enumerate(palabras):

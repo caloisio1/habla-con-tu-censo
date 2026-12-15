@@ -31,6 +31,7 @@ SALIDA = os.path.join(RAIZ, "app", "static", "dicc")
 # de 'se la prestaron': 107 códigos de 2011 discrepaban del motor.
 sys.path.insert(0, RAIZ)
 from app.dicc import es_label_perdido  # noqa: E402
+from comun import presentacion  # noqa: E402
 
 
 def _codigos(texto):
@@ -583,6 +584,13 @@ def main():
         tablas = [tb for tb in tablas if tb["variables"] or tb.get("tablas_ref")]
         n = sum(len(t["variables"]) for t in tablas)
         data = {"censo": censo, "doc": doc, "tablas": tablas, "n_variables": n}
+        # Presentación: las etiquetas de código que en la base vienen en MAYÚSCULAS
+        # sostenidas ('CASA', 'FUERZAS ARMADAS', 'MAMPOSTERIA') se muestran en su forma
+        # prolija, la misma que usan las respuestas (comun/presentacion.py).
+        for t in tablas:
+            for v in t["variables"]:
+                for c in v.get("codigos") or []:
+                    c["etiqueta"] = presentacion.texto(c.get("etiqueta"))
         ruta = os.path.join(SALIDA, "dicc_%s.json" % censo)
         with open(ruta, "w", encoding="utf-8") as fh:
             json.dump(data, fh, ensure_ascii=False)

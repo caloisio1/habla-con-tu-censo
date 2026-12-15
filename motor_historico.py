@@ -39,6 +39,7 @@ import re
 import usage_log
 import registro
 from sql_guard_historicos import SQLNoSeguro, UMBRAL_SUPRESION, LIMITE_MAXIMO
+from comun import presentacion
 from comun import (codigos, ejecutor, formato, llm, mapa_resumen, no_respondible, pipeline,
                    rechazos, sinonimos)
 
@@ -299,6 +300,18 @@ class Motor:
     # persona = Sí") y la respuesta queda hablando de la estructura del dato.
     INTERNAS = {"viv", "hog", "per", "hogar_key", "vivienda_key", "n_crudo"}
 
+    @staticmethod
+    def _leyenda_prolija(linea):
+        """La línea '- variable | etiqueta | 01=CASA; 02=APTO' con las etiquetas de
+        código en su forma de presentación. Es lo que lee el REDACTOR: si las ve en
+        mayúsculas, las copia en mayúsculas. El esquema del generador de SQL no se toca."""
+        partes = linea.split("|")
+        if len(partes) < 3:
+            return linea
+        codigos_ = re.sub(r"=([^;=]+)", lambda m: "=" + (presentacion.texto(m.group(1).strip()) or ""),
+                          partes[-1])
+        return "|".join(partes[:-1] + [codigos_])
+
     def leyenda_codificaciones(self, sql):
         sql_low = sql.lower()
         out = []
@@ -307,7 +320,7 @@ class Motor:
             if nombre.lower() in self.INTERNAS:
                 continue
             if nombre and re.search(r"\b%s\b" % re.escape(nombre.lower()), sql_low):
-                out.append(ln)
+                out.append(self._leyenda_prolija(ln))
         return "\n".join(out)
 
     def unidad_conteo(self, columnas_conteo, sql):
@@ -328,6 +341,9 @@ class Motor:
         asegura el pipeline: el fragmento sirve para mostrar el avance, no como
         respuesta final.
         """
+        # Presentación: nombres propios y etiquetas dejan las MAYÚSCULAS sostenidas de la
+        # base antes de llegar al redactor (ver comun/presentacion.py).
+        filas = presentacion.filas(filas)
         unidad = self.unidad_conteo(columnas_conteo, sql)
         nota = ("\nNota: %d celda(s) con menos de %d %s fueron suprimidas por "
                 "confidencialidad." % (suprimidas, UMBRAL_SUPRESION, unidad)
@@ -641,7 +657,7 @@ class Motor:
                                                 contexto=contexto,
                                                 emitir=(lambda f: _av("delta", f))
                                                        if avisar else None),
-                     "datos": self._ocultar_n_crudo(filas, columnas_conteo),
+                     "datos": presentacion.filas(self._ocultar_n_crudo(filas, columnas_conteo)),
                      "celdas_suprimidas": suprimidas}
         # Otras lecturas posibles del nombre consultado (departamento vs ciudad):
         # se ofrecen junto a la respuesta, no en lugar de ella.

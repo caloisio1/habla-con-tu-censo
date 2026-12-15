@@ -12,6 +12,7 @@ sys.path.insert(0, AQUI)
 from sql_guard_2023 import validar, suprimir_celdas_chicas, SQLNoSeguro, UMBRAL_SUPRESION, LIMITE_MAXIMO
 import registro
 import usage_log
+from comun import presentacion
 from comun import (ejecutor, formato, llm, mapa_resumen, no_respondible, pipeline, rechazos,
                    sinonimos, universo)
 
@@ -333,6 +334,9 @@ def redactar(pregunta, sql, filas, suprimidas, columnas_conteo, truncado=False,
     quien consuma el stream debe reemplazarlo por el texto que devuelve esta
     función cuando termina.
     """
+    # Presentación: nombres propios y etiquetas dejan las MAYÚSCULAS sostenidas de la
+    # base antes de llegar al redactor (ver comun/presentacion.py).
+    filas = presentacion.filas(filas)
     unidad = unidad_conteo(columnas_conteo)
     palabra = unidad if unidad in ("hogares", "viviendas") else "registros"
     nota = (f"\nNota: {suprimidas} celda(s) con menos de {UMBRAL_SUPRESION} {palabra} "
@@ -559,7 +563,7 @@ def preguntar(texto, verbose=False, avisar=None):
         return dict(rechazos.a_respuesta(rechazo, sql=sql_seguro),
                     veredicto="OK", celdas_suprimidas=suprimidas)
 
-    salida = _ocultar_n_crudo(filas, columnas_conteo)
+    salida = presentacion.filas(_ocultar_n_crudo(filas, columnas_conteo))
     _av("etapa", "redactando")
     resultado = {"ok": True, "sql": sql_seguro, "veredicto": "OK",
                  "respuesta": redactar(texto, sql_seguro, filas, suprimidas, columnas_conteo,

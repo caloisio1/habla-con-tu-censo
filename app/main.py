@@ -33,6 +33,7 @@ import consultar_2004   # motor Censo 2004 Fase 1 (conteo, sin ponderar)
 MOTORES_HISTORICOS = {"1996": consultar_1996, "2004": consultar_2004}
 import usage_log         # registro de métricas de tokens (solo métricas, sin contenido)
 import registro          # rastro de las consultas rechazadas (pregunta + SQL + motivo)
+from comun import presentacion
 from comun import (ejecutor, llm, mapa_resumen, no_respondible, perdidos, pipeline,
                    formato, precalentar, presupuesto, rechazos, sinonimos)  # módulo compartido
 
@@ -558,6 +559,9 @@ def redactar_respuesta(pregunta: str, sql: str, filas: list, suprimidas: int,
     además la nota de supresión y la declaración que asegura el pipeline: el
     fragmento sirve para mostrar el avance, no como respuesta final.
     """
+    # Presentación: nombres propios y etiquetas dejan las MAYÚSCULAS sostenidas de la
+    # base antes de llegar al redactor (ver comun/presentacion.py).
+    filas = presentacion.filas(filas)
     unidad = unidad_conteo(columnas_conteo)
     nota = (
         f"\nNota: {suprimidas} celda(s) con menos de {UMBRAL_SUPRESION} {unidad} "
@@ -812,7 +816,7 @@ def responder_2011(texto: str, avisar=None) -> dict:
                                         truncado, interpretaciones, contexto,
                                         emitir=(lambda f: _av("delta", f)) if avisar else None),
         "sql": sql_seguro,   # transparency: the executed SQL is always shown
-        "datos": filas,
+        "datos": presentacion.filas(filas),
         "celdas_suprimidas": suprimidas,
     }
 
@@ -1063,6 +1067,8 @@ INDEX = "app/static/index.html"
 CARTO_BASEMAP_KEY = os.environ.get("CARTO_BASEMAP_KEY", "").strip()
 VERSIONADOS = (
     "app/static/censo.css",
+    "app/static/excel.js",
+    "app/static/presentacion.json",   # nombres y etiquetas: forma de presentación
     "app/static/dicc/dicc_2023.json",   # si cambia el diccionario, cambia el ?v=
     "app/static/logo_ine.png",
     "app/static/logo_censo.png",
