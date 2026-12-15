@@ -238,8 +238,13 @@ const MAPA_CFG = {
                     nombre: p => np(p.nombre), centro: null, encuadrarDatos: true },
   segmento_2023:  { archivo: '/static/geo_2023/geo_2023_segmentos', prop: 'codigo',
                     nombre: p => np(p.nombre), centro: null },
+  // 'fueraDeEncuadre': la capa del INE trae un polígono 63, 'N/A' (código 1000000), que no
+  // es un barrio: es la isla de Flores, 10 km mar adentro frente a la Ciudad de la Costa.
+  // Se dibuja, pero no cuenta para encuadrar: con ella adentro, la ciudad quedaba corrida
+  // hacia la izquierda y con una franja de agua de más a la derecha y abajo.
   barrio_2023:    { archivo: '/static/geo_2023/geo_2023_barrios_mvd.json', prop: 'codigo',
-                    nombre: p => np(p.nombre), centro: null, capaEntera: true },
+                    nombre: p => np(p.nombre), centro: null, capaEntera: true,
+                    fueraDeEncuadre: p => String(p.codigo) === '1000000' },
 };
 
 const SUPR_MSG = 'Suprimido por confidencialidad: menos de 5 casos.';
@@ -441,7 +446,7 @@ async function renderMapa(el, m){
 
   const gj = await cargarGeoJSON(cfg, m);
   await PRES_LISTA;        // los carteles del mapa usan la tabla de presentación
-  const conDato = [];
+  const conDato = [], enCuadro = [];
   const capa = L.geoJSON(gj, {
     style: feat => {
       const v = lookup[String(feat.properties[cfg.prop])];
@@ -458,6 +463,7 @@ async function renderMapa(el, m){
       const v = lookup[String(feat.properties[cfg.prop])];
       const nombre = cfg.nombre(feat.properties);
       if (v !== undefined) conDato.push(lyr);
+      if (!(cfg.fueraDeEncuadre && cfg.fueraDeEncuadre(feat.properties))) enCuadro.push(lyr);
       lyr.bindTooltip(
         v !== undefined ? `<b>${esc(nombre)}</b><br>${fmt(v)}`
                         : `<b>${esc(nombre)}</b><br><span style="opacity:.75">${SUPR_MSG}</span>`,
@@ -482,7 +488,8 @@ async function renderMapa(el, m){
   // (barrios y CCZ de Montevideo): ahí se muestra siempre la ciudad entera, aunque
   // a algún barrio le falte el dato.
   const limites = (!cfg.capaEntera && conDato.length)
-    ? L.featureGroup(conDato).getBounds() : capa.getBounds();
+    ? L.featureGroup(conDato).getBounds()
+    : (enCuadro.length ? L.featureGroup(enCuadro).getBounds() : capa.getBounds());
   let tocado = false;
   const encuadrar = () => {
     if (tocado || !el.isConnected || !el.clientWidth || !el.clientHeight) return;
