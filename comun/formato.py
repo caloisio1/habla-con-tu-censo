@@ -79,4 +79,27 @@ def aplicar_formato_miles(texto: str, datos) -> str:
         return bien if bien and tok != bien else tok
 
     texto = re.sub(r"(?<![\d.,])\d[\d., \u00a0\u202f]*\d(?![\d.,]|[ \u00a0\u202f]?%)", _corregir, texto)
-    return texto
+    return _redondear_volcados(texto, datos)
+
+
+def _redondear_volcados(texto: str, datos) -> str:
+    """El redactor a veces vuelca un promedio o un porcentaje con todos los decimales del
+    resultado ('6,777109473416571 años'). Si un número del texto con muchos decimales es
+    EXACTAMENTE el comienzo de un valor decimal del resultado, se deja con dos decimales
+    y coma. Dirigido por los datos: no toca ningún número que no venga del resultado."""
+    valores = [v for fila in datos if isinstance(fila, dict) for v in fila.values()
+               if isinstance(v, float) and not v.is_integer()]
+    if not valores:
+        return texto
+
+    def _redondear(m):
+        tok = m.group(0)
+        if "," not in tok and len(tok.split(".")[1]) < 4:
+            return tok                    # '12.345' puede ser un entero con separador de miles
+        crudo = tok.replace(",", ".")
+        for v in valores:
+            if repr(abs(v)).startswith(crudo):
+                return ("%.2f" % abs(v)).replace(".", ",")
+        return tok
+
+    return re.sub(r"(?<![\d.,])\d+[.,]\d{3,}(?![\d.,])", _redondear, texto)

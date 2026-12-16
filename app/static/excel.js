@@ -193,10 +193,17 @@
       ' t="inlineStr"><is><t xml:space="preserve">' + xml(texto) + '</t></is></c>';
   }
 
-  function celdaValor(ref, v, esCodigo, texto) {
+  // Un porcentaje, una tasa o un promedio llevan siempre dos decimales, también cuando
+  // el valor es entero: 3,00 % no se muestra como 3.
+  function esColumnaDecimal(col) {
+    return /(^|_)(pct|porc|porcentaje|porcentual|tasa|proporcion|promedio|media)(_|$)/
+      .test(String(col).toLowerCase());
+  }
+
+  function celdaValor(ref, v, esCodigo, texto, esDecimal) {
     if (v === null || v === undefined) return '';
     if (typeof v === 'number' && Number.isFinite(v)) {
-      const estilo = esCodigo ? 0 : (Number.isInteger(v) ? 2 : 3);
+      const estilo = esCodigo ? 0 : (esDecimal ? 3 : (Number.isInteger(v) ? 2 : 3));
       return '<c r="' + ref + '"' + (estilo ? ' s="' + estilo + '"' : '') + '><v>' + v + '</v></c>';
     }
     if (typeof v === 'boolean') return celdaTexto(ref, v ? 'Sí' : 'No', 0);
@@ -222,6 +229,7 @@
     const filas = Array.isArray(j && j.datos) ? j.datos.filter(f => f && typeof f === 'object') : [];
     const cols = columnasDe(filas);
     const codigo = cols.map(esColumnaCodigo);
+    const decimal = cols.map(esColumnaDecimal);
     const anchos = cols.map(c => rotulo(c).length);
 
     const xmlFilas = [];
@@ -232,7 +240,7 @@
       let celdas = '';
       cols.forEach((c, i) => {
         const v = f[c];
-        celdas += celdaValor(letraCol(i) + r, v, codigo[i], o.texto);
+        celdas += celdaValor(letraCol(i) + r, v, codigo[i], o.texto, decimal[i]);
         if (v !== null && v !== undefined) {
           const largo = typeof v === 'number'
             ? (Number.isInteger(v) ? String(v).length + Math.floor(String(Math.abs(v)).length / 3) : 12)
@@ -336,7 +344,7 @@
   }
 
   const api = { libroExcel, partesLibro, descargarExcel, nombreArchivo, rotulo, notasDe,
-                hayDatos, zip, crc32 };
+                esColumnaDecimal, hayDatos, zip, crc32 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.CensoExcel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -154,3 +154,18 @@ def test_el_criterio_metodologico_va_en_las_notas_del_excel():
     assert r.returncode == 0, r.stderr
     todo = r.stdout
     assert "es una estimaci" in todo and todo.index("es una estimaci") < todo.index("Fuente: Censo 1996")
+
+
+def test_un_porcentaje_entero_lleva_dos_decimales():
+    """3,00 % no se muestra como 3: el formato depende del indicador, no del valor."""
+    j = {"datos": [{"porcentaje": 3.0, "personas": 3}], "respuesta": "x"}
+    r = subprocess.run(
+        ["node", "-e",
+         "const E=require(process.argv[1]);const p=E.partesLibro(JSON.parse(process.argv[2]),"
+         "{pregunta:'x',censo:'1996'});console.log(JSON.stringify(p))",
+         os.path.abspath(JS), json.dumps(j)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    import re
+    hoja = next(p["datos"] for p in json.loads(r.stdout) if p["nombre"].endswith("sheet1.xml"))
+    celdas = dict(re.findall(r'<c r="([AB]2)" s="(\d)"', hoja))
+    assert celdas == {"A2": "3", "B2": "2"}

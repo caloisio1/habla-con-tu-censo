@@ -339,6 +339,11 @@ def generar():
     if os.path.exists(CORRECCIONES):
         with open(CORRECCIONES, encoding="utf-8") as fh:
             corr = json.load(fh)
+    # No son nombres propios: son la marca de un código que el catálogo del INE no trae
+    # (datos/cargar_paises_1996.py). Van como oración, no con Mayúsculas De Nombre.
+    for crudo in list(salida_n):
+        if crudo.startswith("PAÍS SIN CATALOGAR (CÓDIGO "):
+            salida_n[crudo] = "País sin catalogar (código %s" % crudo.split("CÓDIGO ")[1]
     for crudo, prolijo in (corr.get("nombres") or {}).items():
         salida_n[crudo] = prolijo
     for crudo, prolijo in (corr.get("etiquetas") or {}).items():

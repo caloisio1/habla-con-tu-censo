@@ -46,6 +46,22 @@ NO_DOCUMENTADOS = {"cant_nbi": [("9", "IGNORADO", "Ignorado")]}
 # (INACTIVO S/DATO) no es perdido: la persona es inactiva; el 9 no tiene dato de actividad.
 PERDIDOS = {"IGNORADO", "SIN DATO ACTIVI"}
 
+# Variables numéricas en las que solo se declara el código de «ignorado». No están entre
+# las once del catálogo: el valor se observó en el archivo y se verificó contra las otras
+# variables (informes/codigos_faltantes_1996_20261216/actualizacion_migracion/).
+#   llegada = 99 (97.335 personas): 18.546 nacidas en el exterior con año de llegada
+#   ignorado y 78.789 con LUGAR DE NACIMIENTO ignorado (nacdepc = 99). Los años válidos
+#   van de 00 a 96, así que 99 no puede ser un año.
+SOLO_IGNORADO = {
+    "llegada": ("99", "IGNORADO",
+                "10G-Si reside en Uruguay y nació en el extranjero, ¿en qué año llegó al "
+                "Uruguay para vivir en él? Dos últimos dígitos del año (precedido de 19 en el "
+                "formulario). Solo tiene dato en residentes habituales en Uruguay. El 99 es "
+                "año IGNORADO: aparece en nacidos en el exterior que no declararon el año y "
+                "también cuando se desconoce el lugar de nacimiento.",
+                "Migración", "Numérica"),
+}
+
 # Denominación que lee el generador de SQL: (texto, sección, tipo de dato).
 _SIN_CASOS = (" El código 2 (ignorado) está documentado por el INE y no tiene casos en el "
               "archivo.")
@@ -155,6 +171,12 @@ def main():
         for c, e, p in filas:
             print("   %-3s %-18s %s %10d registros" % (c, e, "perdido" if p else "       ",
                                                       observados.get(c, 0)))
+    for var, (c, e, _d, _s, _t) in SOLO_IGNORADO.items():
+        n = cx.execute('SELECT COUNT(*) FROM %s WHERE "%s" = ?' % (TABLA, var), [c]).fetchone()[0]
+        print(var)
+        print("   %-3s %-18s perdido %10d registros" % (c, e, n))
+        if not n:
+            problemas.append("%s: el código %s no aparece en los datos" % (var, c))
     if problemas:
         raise SystemExit("NO cargo nada:\n  " + "\n  ".join(problemas))
     if not escribir:
@@ -167,6 +189,13 @@ def main():
             cx.execute("INSERT INTO diccionario_valores VALUES (?, ?, ?, ?, ?, ?)",
                        [TABLA, var, c, e, orden, p])
         desc, seccion, tipo = VARIABLES[var]
+        cx.execute("DELETE FROM diccionario_variables WHERE tabla = ? AND variable = ?", [TABLA, var])
+        cx.execute("INSERT INTO diccionario_variables VALUES (?, ?, ?, ?, ?)",
+                   [TABLA, var, desc, seccion, tipo])
+    for var, (c, e, desc, seccion, tipo) in SOLO_IGNORADO.items():
+        cx.execute("DELETE FROM diccionario_valores WHERE tabla = ? AND variable = ?", [TABLA, var])
+        cx.execute("INSERT INTO diccionario_valores VALUES (?, ?, ?, ?, ?, ?)",
+                   [TABLA, var, c, e, 1, 1])
         cx.execute("DELETE FROM diccionario_variables WHERE tabla = ? AND variable = ?", [TABLA, var])
         cx.execute("INSERT INTO diccionario_variables VALUES (?, ?, ?, ?, ?)",
                    [TABLA, var, desc, seccion, tipo])

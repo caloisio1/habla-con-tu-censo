@@ -185,7 +185,16 @@ Censo COMPLETO, SIN ponderación: todas las cifras son conteos EXACTOS.
     OTRO PAÍS (30=América del Sur, 31=Caribe, 32=América Central, 35=América del Norte,
     40=Europa, 60=Asia occidental, 70=Asia, 80=Oceanía, 90=África); '99' = no declarado
     (81.368 personas en nacimiento): nunca lo cuentes como nacido en el exterior.
-    · Nacidos en el exterior: WHERE nacdepc >= '30' AND nacdepc <> '99'.
+    · Nacidos en el exterior: WHERE nacdepc >= '30' AND nacdepc <> '99'. El censo registró
+      también a personas con residencia habitual en el exterior: por defecto agregá
+      habdepc < '30' (residentes habituales en Uruguay); si piden a TODAS las personas
+      censadas no filtres habdepc; si piden solo a los no residentes, habdepc >= '30'.
+      En un porcentaje el denominador lleva el mismo criterio de residencia.
+    · Nacidos en Uruguay: nacdepc BETWEEN '01' AND '19' OR nacioaqui = '1' (quien «nació aquí»
+      nació en Uruguay aunque su departamento venga ignorado; 74 personas). nacdepc = '00'
+      (1 persona) es origen indeterminado: ni Uruguay ni exterior.
+    · Año de llegada: llegada (dos dígitos del año, 19xx). Solo en residentes habituales.
+      llegada = '99' es IGNORADO (nunca un año): excluilo de años, promedios y períodos.
     · Por país: JOIN paises_1996 k ON personas_1996.nacdepc || personas_1996.naclocc = k.codigo
       y filtrá o agrupá por k.nombre (un país por fila; NUNCA uses cod_localidad_1996 para
       países: repite códigos y multiplica personas). Por continente: k.continente_nombre.

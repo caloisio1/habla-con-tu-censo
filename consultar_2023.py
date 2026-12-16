@@ -395,7 +395,7 @@ def redactar(pregunta, sql, filas, suprimidas, columnas_conteo, truncado=False,
     # (1600) es justamente ese margen: no bajarlo sin volver a medir.
     # La muestra va con su cartel: sin él, el modelo lee 60 filas y narra "los
     # departamentos son 60". Los totales de abajo son sobre TODAS las filas.
-    totales = (pipeline.totales_para_redactor(filas, columnas_conteo)
+    totales = (pipeline.totales_para_redactor(filas, columnas_conteo, suprimidas)
                + _total_metrica(filas, columnas_conteo))
     if len(filas) > FILAS_AL_REDACTOR:
         muestra = filas[:FILAS_AL_REDACTOR]
@@ -571,6 +571,10 @@ def preguntar(texto, verbose=False, avisar=None):
                                        interpretaciones=interpretaciones, contexto=contexto,
                                        emitir=(lambda f: _av("delta", f)) if avisar else None),
                  "datos": salida, "celdas_suprimidas": suprimidas}
+    # El criterio declarado viaja también como campo, para las notas del Excel.
+    criterio = pipeline.nota_final(interpretaciones, contexto)
+    if criterio:
+        resultado["criterio"] = criterio
     # Otras lecturas posibles del nombre consultado: se ofrecen junto a la respuesta.
     if alternativas:
         resultado["opciones"] = alternativas

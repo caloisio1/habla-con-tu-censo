@@ -390,7 +390,7 @@ class Motor:
                 % (FILAS_AL_REDACTOR, len(filas), FILAS_AL_REDACTOR))
         _usuario = ("Pregunta: %s\nSQL: %s\nResultados: %s%s%s"
                     % (pregunta, sql, muestra, aviso_muestra,
-                       pipeline.totales_para_redactor(filas, columnas_conteo)))
+                       pipeline.totales_para_redactor(filas, columnas_conteo, suprimidas)))
         _comun = dict(modelo=MODELO_REDACTOR, esfuerzo=ESFUERZO_REDACTOR,
                       cache_key="censo%s-redactor" % self.censo,
                       tope=TOPE_REDACTOR, sistema=sys_prompt, usuario=_usuario)

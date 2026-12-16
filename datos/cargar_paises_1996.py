@@ -61,6 +61,22 @@ def main():
             raise SystemExit("principal de %s no está en el catálogo: %s" % (cod, principal))
         otros = "; ".join(n for n in nombres if n != principal) or None
         filas.append((cod, principal, otros, cont, CONTINENTE[cont]))
+    # Códigos de país que aparecen en los microdatos y NO están en el catálogo del INE
+    # (31027: 142 personas en nacimiento). No se les inventa un nombre: se agregan con su
+    # código y su continente, que sí se conoce, para que una distribución por país no
+    # pierda personas. No se tocan los microdatos.
+    catalogados = {f[0] for f in filas}
+    sueltos = set()
+    for dep, loc in (("nacdepc", "naclocc"), ("habdepc", "hablocc"), ("hac5depc", "hac5loc")):
+        for (cod,) in con.execute(
+                "SELECT DISTINCT %s || %s FROM personas_1996 WHERE %s >= '30' AND %s <> '99' "
+                "AND %s IS NOT NULL" % (dep, loc, dep, dep, loc)).fetchall():
+            if cod not in catalogados:
+                sueltos.add(cod)
+    for cod in sorted(sueltos):
+        filas.append((cod, "PAÍS SIN CATALOGAR (CÓDIGO %s)" % cod, None, cod[:2],
+                      CONTINENTE[cod[:2]]))
+    print("códigos sin correspondencia en el catálogo, agregados:", sorted(sueltos))
     con.execute("CREATE OR REPLACE TABLE paises_1996 (codigo VARCHAR, nombre VARCHAR, "
                 "otros_nombres VARCHAR, continente VARCHAR, continente_nombre VARCHAR)")
     con.executemany("INSERT INTO paises_1996 VALUES (?, ?, ?, ?, ?)", filas)

@@ -327,11 +327,13 @@ construida con CASE o con aritmética). Tres reglas que van juntas:
    entera no da el mismo resultado en todos los motores y el tramo sale '20.0-24.0'.
 Mal:  SELECT PRINTF('%d-%d', (edad/5)*5, (edad/5)*5+4) AS tramo, COUNT(*) AS personas
       FROM personas GROUP BY (edad/5)*5 ORDER BY (edad/5)*5
-Bien: SELECT CASE WHEN edad >= 95 THEN '95 y más'
+Bien: SELECT CASE WHEN edad >= 100 THEN '100 o más'
              ELSE CAST(CAST(FLOOR(edad/5.0) AS INTEGER)*5 AS TEXT) || '-' ||
                   CAST(CAST(FLOOR(edad/5.0) AS INTEGER)*5+4 AS TEXT) END AS tramo,
              COUNT(*) AS personas
       FROM personas WHERE edad IS NOT NULL GROUP BY 1 ORDER BY MIN(edad)
+   En grupos QUINQUENALES de edad el último grupo abierto es '100 o más' y '95-99' va
+   aparte, como en los cuadros del INE (no cierres en '95 y más').
 Para tramos de 10 en 10 es lo mismo cambiando 5.0 por 10.0 y el +4 por +9.
 
 LOCALIDADES: preguntas por una localidad -> JOIN localidades por codloc y filtro por
@@ -646,7 +648,7 @@ def redactar_respuesta(pregunta: str, sql: str, filas: list, suprimidas: int,
         ),
         usuario=f"Pregunta: {pregunta}\nSQL ejecutado: {sql}\nResultados: {muestra}"
                 + aviso_muestra
-                + pipeline.totales_para_redactor(filas, columnas_conteo),
+                + pipeline.totales_para_redactor(filas, columnas_conteo, suprimidas),
     )
     r = (llm.completar_stream(emitir=emitir, **_comun) if emitir
          else llm.completar(**_comun))
@@ -819,6 +821,10 @@ def responder_2011(texto: str, avisar=None) -> dict:
         "datos": presentacion.filas(filas),
         "celdas_suprimidas": suprimidas,
     }
+    # El criterio declarado viaja también como campo, para las notas del Excel.
+    criterio = pipeline.nota_final(interpretaciones, contexto)
+    if criterio:
+        respuesta["criterio"] = criterio
 
     # Otras lecturas posibles del nombre consultado: se ofrecen junto a la respuesta.
     if alternativas:

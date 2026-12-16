@@ -54,7 +54,7 @@ ANCLAS = {
              # no puede multiplicar personas (cod_localidad_1996 repite 21 códigos).
              ("país de nacimiento: el JOIN a paises_1996 no multiplica",
               "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k "
-              "ON p.nacdepc || p.naclocc = k.codigo WHERE p.nacdepc >= '30'", 176329),
+              "ON p.nacdepc || p.naclocc = k.codigo WHERE p.nacdepc >= '30'", 176474),
              ("nacidos en China (las tres denominaciones)",
               "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k "
               "ON p.nacdepc || p.naclocc = k.codigo WHERE k.nombre IN ('CHINA CONTINENTAL', "
@@ -105,6 +105,95 @@ ANCLAS = {
               "SELECT COUNT(*) FROM personas_1996 WHERE nivel IN ('6','7','8') AND ultimo <> '9' "
               "AND aestudio <> '99' AND CAST(aestudio AS INTEGER) - CAST(ultimo AS INTEGER) = 12",
               264065),
+             ("migración: nacidos en el exterior, todas las personas censadas",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc >= '30' AND nacdepc <> '99'", 95443),
+             ("migración: nacidos en el exterior con residencia habitual en Uruguay (INE)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc >= '30' AND nacdepc <> '99' AND habdepc < '30'", 92378),
+             ("migración: residentes nacidos en el exterior, hombres (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc >= '30' AND nacdepc <> '99' AND habdepc < '30' "
+              "AND sexo = '1'", 42703),
+             ("migración: residentes nacidos en el exterior, mujeres (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc >= '30' AND nacdepc <> '99' AND habdepc < '30' "
+              "AND sexo = '2'", 49675),
+             ("migración: nacidos en el exterior con residencia habitual en el exterior",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc >= '30' AND nacdepc <> '99' AND habdepc >= '30'", 3065),
+             ("migración: la residencia habitual nunca es nula ni ignorada",
+              "SELECT COUNT(*) FROM personas_1996 WHERE habdepc IS NULL OR habdepc = '99'", 0),
+             ("migración: residentes habituales en Uruguay (denominador)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE habdepc < '30'", 3158098),
+             ("migración: residentes nacidos en Argentina (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k ON p.nacdepc || p.naclocc = k.codigo WHERE p.habdepc < '30' AND k.nombre = 'ARGENTINA'", 26256),
+             ("migración: residentes nacidos en Brasil (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k ON p.nacdepc || p.naclocc = k.codigo WHERE p.habdepc < '30' AND k.nombre = 'BRASIL'", 13521),
+             ("migración: residentes nacidos en España (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k ON p.nacdepc || p.naclocc = k.codigo WHERE p.habdepc < '30' AND k.nombre = 'ESPAÑA'", 21594),
+             ("migración: residentes nacidos en Italia (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k ON p.nacdepc || p.naclocc = k.codigo WHERE p.habdepc < '30' AND k.nombre = 'ITALIA'", 10193),
+             ("migración: residentes nacidos en Alemania, tres denominaciones (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k ON p.nacdepc || p.naclocc "
+              "= k.codigo WHERE p.habdepc < '30' AND k.nombre IN ('ALEMANIA FEDERAL', "
+              "'ALEMANIA RPCA.DEMOC.', 'ALEMANIA (SIN ESPECIFICAR)')", 1666),
+             ("migración: residentes nacidos en Medio Oriente (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc = '60' AND habdepc < '30'", 1797),
+             ("migración: residentes nacidos en el resto de las regiones (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc IN ('70','80','90') "
+              "AND habdepc < '30'", 1069),
+             ("migración: la distribución por país conserva a todos los residentes",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k ON p.nacdepc || p.naclocc = k.codigo WHERE p.nacdepc >= '30' AND p.nacdepc <> '99' AND p.habdepc < '30'", 92378),
+             ("migración: la distribución por país conserva a todos los censados",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k ON p.nacdepc || p.naclocc = k.codigo WHERE p.nacdepc >= '30' AND p.nacdepc <> '99'", 95443),
+             ("migración: residentes con país sin catalogar, conservados con su código",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN paises_1996 k ON p.nacdepc || p.naclocc = k.codigo WHERE p.nacdepc >= '30' AND p.nacdepc <> '99' AND p.habdepc < '30' AND SUBSTR(k.nombre, 1, 18) = 'PAÍS SIN CATALOGAR'", 142),
+             ("migración: el catálogo de países no repite códigos",
+              "SELECT COUNT(*) - COUNT(DISTINCT codigo) FROM paises_1996", 0),
+             ("migración: los 74 con «nació aquí» y departamento ignorado son residentes sin llegada",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacioaqui = '1' AND nacdepc = '99' "
+              "AND habdepc < '30' AND llegada IS NULL", 74),
+             ("migración: residentes nacidos en América (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc IN ('30','31','32','35') "
+              "AND habdepc < '30'", 48242),
+             ("migración: residentes nacidos en Europa (cifra oficial)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc = '40' AND habdepc < '30'", 41270),
+             ("migración: % de residentes nacidos en el exterior (INE publica 2,9)",
+              "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE nacdepc >= '30' AND nacdepc <> '99') "
+              "/ COUNT(*), 2) FROM personas_1996 WHERE habdepc < '30'", 2.93),
+             ("migración: llegada = 99 (ignorado)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE llegada = '99'", 97335),
+             ("migración: llegada = 99 en nacidos en el exterior",
+              "SELECT COUNT(*) FROM personas_1996 WHERE llegada = '99' AND nacdepc >= '30' "
+              "AND nacdepc <> '99'", 18546),
+             ("migración: llegada = 99 con lugar de nacimiento ignorado",
+              "SELECT COUNT(*) FROM personas_1996 WHERE llegada = '99' AND nacdepc = '99'", 78789),
+             ("migración: residentes con nacimiento ignorado (78.789 + 2.291 + 74)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE nacdepc = '99' AND habdepc < '30'", 81154),
+             ("migración: llegada solo tiene dato en residentes habituales",
+              "SELECT COUNT(*) FROM personas_1996 WHERE llegada IS NOT NULL AND habdepc >= '30'", 0),
+             ("migración: los años de llegada válidos nunca superan 96",
+              "SELECT COUNT(*) FROM personas_1996 WHERE llegada <> '99' AND llegada > '96'", 0),
+             ("diccionario: llegada declara el 99 como perdido",
+              "SELECT COUNT(*) FROM diccionario_valores WHERE variable = 'llegada' AND "
+              "codigo = '99' AND es_perdido = 1", 1),
+             ("migración: residentes con ORIGEN conocido (74 «nació aquí» dentro, el 00 fuera)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE habdepc < '30' AND ((nacdepc <> '99' AND nacdepc <> '00') OR nacioaqui = '1')", 3077017),
+             ("migración: % sobre residentes con origen conocido",
+              "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE nacdepc >= '30' AND nacdepc <> '99') "
+              "/ COUNT(*), 2) FROM personas_1996 WHERE habdepc < '30' AND ((nacdepc <> '99' AND nacdepc <> '00') OR nacioaqui = '1')", 3.0),
+             ("migración: residentes nacidos en Uruguay (con los 74 de «nació aquí»)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE habdepc < '30' AND "
+              "(nacdepc BETWEEN '01' AND '19' OR nacioaqui = '1')", 2984639),
+             ("migración: residentes con origen indeterminado",
+              "SELECT COUNT(*) FROM personas_1996 WHERE habdepc < '30' AND nacdepc IN ('99', '00') "
+              "AND COALESCE(nacioaqui, '') <> '1'", 81081),
+             ("migración: % sobre todas las personas censadas",
+              "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE nacdepc >= '30' AND nacdepc <> '99') "
+              "/ COUNT(*), 2) FROM personas_1996", 3.02),
+             ("educación: años de estudio, valores efectivos de 0 a 21 (sin el 99)",
+              "SELECT MAX(CAST(aestudio AS INTEGER)) FROM personas_1996 WHERE aestudio <> '99'", 21),
+             ("educación: años de estudio con el 99 (NS/NC), fuera de los cálculos",
+              "SELECT COUNT(*) FROM personas_1996 WHERE aestudio = '99'", 406561),
+             ("migración: residentes con lugar de nacimiento conocido (denominador del %)",
+              "SELECT COUNT(*) FROM personas_1996 WHERE habdepc < '30' AND nacdepc <> '99'",
+              3076944),
              ("NBI: personas sin carencias en hogares particulares (sin colectivos)",
               "SELECT COUNT(*) FROM personas_1996 WHERE cant_nbi = '0' AND hogarviv <> '00'", 2497840),
              ("NBI: esas personas = integrantes de hogares cuyo jefe tiene totnbi 0",
@@ -216,6 +305,25 @@ ANCLAS = {
     # completos): cuentan en la población aunque no aporten a ningún otro corte.
     # Ver datos/NOTAS_CALIDAD.md.
     "2011": [("personas", "SELECT COUNT(*) FROM personas", 3285877),
+             # Edad: el archivo público trae 53 personas bajo secreto estadístico
+             # (PERNA01 = 5555), sin edad. Por eso los menores de 15 dan 714.952 y no los
+             # 714.965 de «Uruguay en cifras 2012» (p. 19): la diferencia de 13 está dentro
+             # de esas 53 (informes/.../controles_ine/salida_2011_edad.txt).
+             ("edad: personas bajo secreto estadístico, sin edad",
+              "SELECT COUNT(*) FROM personas WHERE PERNA01 = 5555", 53),
+             ("edad: sin edad = exactamente las de secreto estadístico",
+              "SELECT COUNT(*) FROM personas WHERE (edad IS NULL) <> (PERNA01 = 5555)", 0),
+             ("edad: 65 años o más con edad publicada (el 5555 no entra como edad)",
+              "SELECT COUNT(*) FROM personas WHERE edad >= 65", 463715),
+             ("edad: los tres grandes grupos más las 53 dan la población",
+              "SELECT COUNT(*) FILTER (WHERE edad < 15) + COUNT(*) FILTER (WHERE edad BETWEEN "
+              "15 AND 64) + COUNT(*) FILTER (WHERE edad >= 65) + COUNT(*) FILTER (WHERE edad "
+              "IS NULL) FROM personas", 3285877),
+             ("edad: menores de 15 con edad publicada en los microdatos",
+              "SELECT COUNT(*) FROM personas WHERE edad < 15", 714952),
+             ("edad: la diferencia con el cuadro del INE (714.965) cabe en las 53",
+              "SELECT (714965 - COUNT(*) FILTER (WHERE edad < 15)) BETWEEN 0 AND "
+              "COUNT(*) FILTER (WHERE edad IS NULL) FROM personas", True),
              ("hogares", "SELECT COUNT(DISTINCT hogar_key) FROM personas", 1166270),
              ("viviendas", "SELECT COUNT(DISTINCT vivienda_key) FROM personas", 1136432),
              # 14-dic-2026: clasificador de educación CNED_08 (tabla cned08). Los 97
@@ -260,6 +368,18 @@ ANCLAS = {
     # justamente lo que faltaba: durante meses el único control era el crudo, así que el
     # motor podía contestar el crudo y la batería daba verde.
     "2023": [("personas (ponderadas)", "SELECT ROUND(SUM(W)) FROM personas_2023", 3499451),
+             # Universidad, con la lista de niveles válidos del INE (Uso de los microdatos,
+             # noviembre 2026, cuadro 6): 404.677,86 / 3.273.167,07 = 12,3635 %.
+             ("universidad: ponderado de «Universidad o similar»",
+              "SELECT ROUND(SUM(W)) FROM personas_2023 WHERE NIVELEDU_4_MAS = 9", 404678),
+             ("universidad: base ponderada, 4 años o más con nivel válido",
+              "SELECT ROUND(SUM(W)) FROM personas_2023 WHERE NIVELEDU_4_MAS IN (1,2,4,5,6,7,8,9,10,12)", 3273167),
+             ("universidad: porcentaje con los ponderadores del INE",
+              "SELECT ROUND(100.0 * SUM(W) FILTER (WHERE NIVELEDU_4_MAS = 9) / SUM(W), 2) "
+              "FROM personas_2023 WHERE NIVELEDU_4_MAS IN (1,2,4,5,6,7,8,9,10,12)", 12.36),
+             ("universidad: no hay niveles fuera de la lista del INE, salvo 0 y sin dato",
+              "SELECT COUNT(*) FROM personas_2023 WHERE NIVELEDU_4_MAS IS NOT NULL AND "
+              "NIVELEDU_4_MAS <> 0 AND NOT (NIVELEDU_4_MAS IN (1,2,4,5,6,7,8,9,10,12))", 0),
              ("hogares censados (control de carga, NO se publica)",
               "SELECT COUNT(DISTINCT hogar_key) FROM personas_2023 "
               "WHERE hogar_key IS NOT NULL", 1255062),
@@ -642,7 +762,7 @@ PREGUNTAS_B = [
     # grado y por área, en lugar de adivinar un código de cinco dígitos.
     ("edu-medicina-1996", "1996",
      "¿Cuántas personas cursaron la carrera universitaria de medicina?", "cifra:20609"),
-    ("pais-italia-1996", "1996", "¿Cuántos italianos viven en Uruguay?", "cifra:10300"),
+    ("pais-italia-1996", "1996", "¿Cuántos italianos viven en Uruguay?", "cifra:10193"),
     # 14-dic-2026: clasificador de ocupaciones CNUO-95 (tabla cnuo96 con jerarquía).
     ("ocup-profesionales-1996", "1996",
      "¿Cuántas personas tienen una ocupación del gran grupo de profesionales, "

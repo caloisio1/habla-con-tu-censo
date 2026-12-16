@@ -179,7 +179,7 @@ def declaraciones(pregunta, censo="1996"):
         return ["se contó a quienes declararon haber finalizado %s" % nombre]
     if modo == NO_TERMINARON:
         return ["las personas de las que no se puede determinar si terminaron %s van "
-                "aparte y no están incluidas en el total de quienes no lo terminaron" % nombre]
+                "aparte y no están incluidas en el total de quienes no terminaron ese nivel" % nombre]
     if nivel == "primaria":
         return ["es una estimación: incluye a quienes declararon haber finalizado primaria "
                 "y a quienes asistieron a un nivel posterior, para lo que era necesario "

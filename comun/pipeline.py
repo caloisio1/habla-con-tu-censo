@@ -19,7 +19,8 @@ import re
 
 import usage_log   # telemetría: marcar los aciertos de caché (solo métricas)
 
-from comun import (cache, diagnostico, edad, indicadores, nbi_personas, nivel_terminado,
+from comun import (cache, diagnostico, edad, edad_no_publicada, indicadores, nacidos_exterior, nbi_personas,
+                   nivel_terminado,
                    nivel_universitario, rechazos, supresion)
 from comun.sql_entidades import (EntidadNoResuelta, canonizar, preparar_1996,
                                  resolver_en_sql)
@@ -48,6 +49,11 @@ def antes(texto, censo):
         "declaraciones_terminado": nivel_terminado.declaraciones(texto, censo),
         "instruccion_nbi": nbi_personas.instruccion(texto, censo),
         "declaraciones_nbi": nbi_personas.declaraciones(texto, censo),
+        "instruccion_exterior": nacidos_exterior.instruccion(texto, censo),
+        "instruccion_sin_edad": edad_no_publicada.instruccion(texto, censo),
+        "declaraciones_sin_edad": edad_no_publicada.declaraciones(texto, censo),
+        "declaraciones_exterior": nacidos_exterior.declaraciones(texto, censo),
+        "redactor_exterior": nacidos_exterior.para_el_redactor(texto, censo),
     }
     return None, contexto
 
@@ -56,9 +62,11 @@ def antes(texto, censo):
 # en la respuesta. Agregar una es agregarla acá y en `antes()`: el resto del pipeline
 # no necesita saber cuántas hay.
 INSTRUCCIONES = ("instruccion_edad", "instruccion_nivel", "instruccion_terminado",
-                 "instruccion_nbi")
+                 "instruccion_nbi", "instruccion_exterior",
+                 "instruccion_sin_edad")
 DECLARACIONES = ("declaraciones_edad", "declaraciones_nivel", "declaraciones_terminado",
-                 "declaraciones_nbi")
+                 "declaraciones_nbi", "declaraciones_exterior",
+                 "declaraciones_sin_edad")
 
 
 def mensaje_usuario(texto, contexto):
@@ -98,7 +106,7 @@ def _fila_aparte(fila):
         isinstance(v, str) and v.strip().lower() == FILA_APARTE for v in fila.values())
 
 
-def totales_para_redactor(filas, columnas_conteo):
+def totales_para_redactor(filas, columnas_conteo, suprimidas=0):
     """Línea con los totales YA SUMADOS de cada columna de conteo.
 
     El redactor sumaba las filas de cabeza para dar el total y a veces erraba: en
@@ -129,6 +137,14 @@ def totales_para_redactor(filas, columnas_conteo):
     if aparte:
         detalle += ("; el total NO incluye la fila «%s», que va aparte y no se suma: "
                     "nombrala por separado" % FILA_APARTE.capitalize())
+    if suprimidas:
+        # Con celdas suprimidas la suma de lo publicado NO es el total del universo:
+        # presentarla como «en total» afirma una cifra menor que la real.
+        return ("\nSUMA DE LAS FILAS PUBLICADAS, calculada por el sistema (%s). ATENCIÓN: hay %d "
+                "celda(s) suprimida(s) por confidencialidad que NO están en esa suma, así que "
+                "NO es el total del universo. No escribas «en total» ni «total» para ese "
+                "número: si lo mencionás, decí «suma de las categorías publicadas». NO sumes "
+                "las filas vos." % (detalle, suprimidas))
     return ("\nTOTALES ya calculados por el sistema (%s). Si narrás un total, usá EXACTAMENTE "
             "estos números: NO sumes las filas vos." % detalle)
 
@@ -247,9 +263,16 @@ def nota_final(interpretaciones, contexto):
     partes = []
     for i in dict.fromkeys(interpretaciones or []):
         partes.append("Se interpretó como %s." % i)
-    for d in dict.fromkeys(_declaraciones(contexto)):
-        partes.append("Criterio: %s." % d)
+    partes += _criterios(dict.fromkeys(_declaraciones(contexto)))
     return " ".join(partes)
+
+
+def _criterios(declaraciones):
+    """«Criterio:» una sola vez; las demás declaraciones siguen como oraciones."""
+    salida = []
+    for d in declaraciones:
+        salida.append(("Criterio: %s." % d) if not salida else (d[0].upper() + d[1:] + "."))
+    return salida
 
 
 def _declaraciones(contexto):
@@ -264,10 +287,11 @@ def instruccion_redactor(interpretaciones, contexto):
     """Instrucción para el redactor: la interpretación y el criterio no son
     opcionales, se declaran siempre en el texto de la respuesta."""
     nota = nota_final(interpretaciones, contexto)
+    extra = (contexto or {}).get("redactor_exterior") or ""
     if not nota:
-        return ""
+        return extra
     return ("\nDECLARÁ SIEMPRE, en la primera oración, cómo se interpretó la "
-            "pregunta y qué población se contó, con estas palabras: " + nota)
+            "pregunta y qué población se contó, con estas palabras: " + nota + extra)
 
 
 def asegurar_declaracion(respuesta, interpretaciones, contexto):
@@ -282,11 +306,19 @@ def asegurar_declaracion(respuesta, interpretaciones, contexto):
     if not nota:
         return respuesta
     texto = respuesta or ""
-    faltan = [frase for frase in _claves(interpretaciones, contexto)
-              if frase.lower() not in texto.lower()]
-    if not faltan:
+    bajo = texto.lower()
+    # Solo se antepone lo que FALTA: si el redactor ya dijo un criterio y se anteponía
+    # la nota entera, ese criterio quedaba escrito dos veces.
+    partes = ["Se interpretó como %s." % i for i in dict.fromkeys(interpretaciones or [])
+              if i.lower() not in bajo]
+    faltan = [d for d in _declaraciones(contexto) if d.lower() not in bajo]
+    if "criterio:" in bajo:            # el redactor ya abrió con «Criterio:»
+        partes += [d[0].upper() + d[1:] + "." for d in faltan]
+    else:
+        partes += _criterios(faltan)
+    if not partes:
         return respuesta
-    return nota + " " + texto.lstrip()
+    return " ".join(partes) + " " + texto.lstrip()
 
 
 def _claves(interpretaciones, contexto):

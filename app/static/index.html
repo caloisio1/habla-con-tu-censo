@@ -281,6 +281,13 @@ function color(t){
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 function fmt(v){ return Number.isInteger(v) ? v.toLocaleString('es-UY') : v.toFixed(2).replace('.',','); }
+// Un porcentaje, una tasa o un promedio llevan dos decimales también cuando el valor es
+// entero (3,00 %, no 3 %): el formato lo decide el tipo de indicador, igual que en el Excel.
+function fmtIndicador(v, clave){
+  const decimal = /porcentaje|pct|porc|proporcion/i.test(clave) ||
+    (window.CensoExcel && CensoExcel.esColumnaDecimal && CensoExcel.esColumnaDecimal(clave));
+  return decimal && Number.isInteger(v) ? v.toFixed(2).replace('.',',') : fmt(v);
+}
 function ahora(){ const d = new Date(); return d.toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit'}); }
 function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
 
@@ -609,7 +616,7 @@ function cifraDestacada(j){
            || cand[0];
   const [clave, valor] = par;
   const etiqueta = clave.replace(/_/g,' ').replace(/^porcentaje/,'porcentaje');
-  const texto = esPct(clave) ? `${fmt(valor)} %` : fmt(valor);
+  const texto = esPct(clave) ? `${fmtIndicador(valor, clave)} %` : fmtIndicador(valor, clave);
   // La ponderación se lee del SQL: SUM(W) => estimación; el resto, conteo exacto.
   const ponderada = /sum\s*\(\s*[^)]*\bw\b/i.test(j.sql || '');
   const sello = ponderada ? 'Estimación ponderada' : 'Conteo exacto';

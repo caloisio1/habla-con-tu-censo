@@ -93,6 +93,29 @@ def declaraciones(pregunta, censo="2023"):
     if alcance is None:
         return []
     if alcance == SOLO:
-        return ["se contó «Universidad o similar»; el posgrado es una categoría aparte "
-                "del máximo nivel alcanzado y no está incluido"]
-    return ["se contó «Universidad o similar» y también «Posgrado»"]
+        salida = ["se contó «Universidad o similar»; el posgrado es una categoría aparte "
+                  "del máximo nivel alcanzado y no está incluido"]
+    else:
+        salida = ["se contó «Universidad o similar» y también «Posgrado»"]
+    return salida + _precisiones_2023(pregunta, censo, alcance)
+
+
+# Censo 2023: lo que el INE documenta de NIVELEDU_4_MAS (Uso de los microdatos,
+# noviembre 2026, cuadro 6): es el MÁXIMO NIVEL ALCANZADO, haya terminado o no; el 0
+# son los menores de 4 años y quedan fuera. Verificado el 16-dic-2026 con los
+# ponderadores: 404.677,86 / 3.273.167,07 = 12,3635 %.
+_RX_PORCENTAJE = re.compile(r"\bPORCENTAJE|\bPORCIENTO|\bPOR CIENTO|\bPROPORCION")
+
+
+def _precisiones_2023(pregunta, censo, alcance):
+    if censo != "2023":
+        return []
+    salida = ["es el máximo nivel alcanzado: incluye estudios completos e incompletos "
+              "de ese nivel"]
+    if _RX_PORCENTAJE.search(normalizar(pregunta)) or "%" in pregunta:
+        base = ("el porcentaje se calcula sobre las personas de 4 años o más con nivel "
+                "educativo válido del grupo consultado")
+        if alcance == SOLO:
+            base += "; quienes alcanzaron un posgrado integran esa base"
+        salida.append(base)
+    return salida
