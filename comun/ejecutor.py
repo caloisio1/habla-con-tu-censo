@@ -283,6 +283,46 @@ def _levantar(db, sql, e):
     raise ConsultaRechazada(str(e).split("\n")[0]) from e
 
 
+def _alias_del_orden_expandido(sql, e):
+    """El SQL con los alias del SELECT expandidos dentro del ORDER BY, o None.
+
+    DuckDB acepta un alias del SELECT como término del ORDER BY, pero no DENTRO de
+    una función: `ORDER BY MIN(CASE continente WHEN 'América' THEN 1 ... END)` falla
+    con «Referenced column "continente" not found in FROM clause». El modelo lo
+    escribe de vez en cuando para ordenar categorías derivadas, y la pregunta se
+    quedaba sin respuesta.
+
+    Solo se intenta DESPUÉS de ese fallo exacto, así que ninguna consulta que hoy
+    funciona cambia: se reemplaza el nombre que el motor no encontró, y solo dentro
+    del ORDER BY, por la expresión que el SELECT llama así. El resultado es la misma
+    consulta que el modelo quiso escribir."""
+    if type(e).__name__ != "BinderException":
+        return None
+    m = re.search(r'Referenced column "([^"]+)" not found in FROM clause', str(e))
+    if not m:
+        return None
+    faltante = m.group(1).lower()
+    try:
+        import sqlglot
+        from sqlglot import exp
+        arbol = sqlglot.parse_one(sql, read="duckdb")
+    except Exception:
+        return None
+    if not isinstance(arbol, exp.Select):
+        return None
+    definicion = next((s.this for s in arbol.expressions
+                       if isinstance(s, exp.Alias) and s.alias.lower() == faltante), None)
+    orden = arbol.args.get("order")
+    if definicion is None or orden is None:
+        return None
+    cambios = 0
+    for col in list(orden.find_all(exp.Column)):
+        if not col.table and col.name.lower() == faltante:
+            col.replace(exp.paren(definicion.copy()))
+            cambios += 1
+    return arbol.sql(dialect="duckdb") if cambios else None
+
+
 def _cursor(db, sql, params):
     """Cursor con el SQL ya ejecutado, o la excepción que corresponda.
 
@@ -309,6 +349,17 @@ def _cursor(db, sql, params):
     except ConsultaIncoherente:
         raise
     except Exception as e:
+        reescrita = _alias_del_orden_expandido(sql, e)
+        if reescrita:
+            try:
+                res = (cur.execute(reescrita, list(params)) if params
+                       else cur.execute(reescrita))
+                _avisar("%s: ORDER BY con alias dentro de una función, resuelto "
+                        "expandiendo el alias | SQL: %s"
+                        % (db, " ".join(sql.split())[:600]))
+                return res
+            except Exception:
+                pass          # no era eso: se informa el fallo ORIGINAL
         _levantar(os.path.abspath(db), sql, e)
 
 

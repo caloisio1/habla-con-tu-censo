@@ -351,3 +351,29 @@ def test_el_ejecutor_ya_no_importa_sqlite():
                        if not l.strip().startswith("#"))
     assert "import sqlite3" not in codigo
     assert "sqlite3.connect" not in codigo
+
+
+# ── alias del SELECT dentro de una función en el ORDER BY ────────────────────
+_SQL_ALIAS_EN_ORDEN = (
+    "SELECT CASE WHEN edad < 18 THEN 'Menores' WHEN edad < 60 THEN 'Adultos' "
+    "ELSE 'Mayores' END AS grupo, COUNT(*) AS personas FROM p WHERE edad IS NOT NULL "
+    "GROUP BY 1 ORDER BY MIN(CASE grupo WHEN 'Menores' THEN 1 WHEN 'Adultos' THEN 2 "
+    "ELSE 3 END)")
+
+
+def test_alias_dentro_de_funcion_en_order_by_se_responde(base):
+    """El modelo ordena a veces una categoría derivada con MIN(CASE <alias> ...).
+    DuckDB no resuelve el alias ahí adentro; antes la pregunta quedaba sin respuesta."""
+    antes = dict(ejecutor.estado()["rechazos"])
+    assert ejecutor.filas(base, _SQL_ALIAS_EN_ORDEN) == [
+        {"grupo": "Menores", "personas": 2}, {"grupo": "Adultos", "personas": 1},
+        {"grupo": "Mayores", "personas": 1}]
+    iguales(base, _SQL_ALIAS_EN_ORDEN)
+    assert ejecutor.estado()["rechazos"] == antes        # no cuenta como rechazo
+
+
+def test_columna_inexistente_sigue_siendo_un_rechazo(base):
+    """La expansión solo vale para un alias del SELECT: lo demás se rechaza como siempre."""
+    with pytest.raises(ejecutor.ConsultaRechazada):
+        ejecutor.filas(base, "SELECT depto, COUNT(*) AS n FROM p GROUP BY 1 "
+                             "ORDER BY MIN(no_existe)")
