@@ -51,8 +51,59 @@ def _cargar():
             d = {}
         conocidos = dict(d.get("etiquetas") or {})
         conocidos.update(d.get("nombres") or {})        # ante la duda, nombre propio
-        _tabla = (conocidos, d.get("tildes") or {})
+        por_variable = {censo: {str(var).lower(): dict(cods) for var, cods in variables.items()}
+                        for censo, variables in (d.get("por_variable") or {}).items()}
+        _tabla = (conocidos, d.get("tildes") or {}, por_variable, d.get("denominaciones") or {})
     return _tabla
+
+
+def etiqueta_de_codigo(censo, variable, codigo, defecto=None):
+    """La etiqueta corregida de un código de una variable, si la hay; si no, `defecto`.
+
+    Hay etiquetas que no se pueden corregir por su texto porque dicen cosas distintas
+    según la variable ('8 o más' habitaciones / años aprobados; 'Aquí'). Esas están
+    declaradas por variable y código. El código se prueba como viene y sin ceros a la
+    izquierda ('02' y '2')."""
+    cods = _cargar()[2].get(str(censo), {}).get(str(variable).strip().lower())
+    if not cods:
+        return defecto
+    c = str(codigo).strip()
+    sin_ceros = c.lstrip("0") or "0"
+    for clave, etiqueta in cods.items():
+        if clave == c or (clave.lstrip("0") or "0") == sin_ceros:
+            return etiqueta
+    return defecto
+
+
+def codigos_que_faltan(censo, variable, presentes):
+    """{código: etiqueta} corregidos de la variable que no están entre `presentes`.
+
+    Hay variables cuyo esquema no enumera códigos porque son una cantidad con tope
+    (nhogar: 1 a 9 y '10 o más hogares'): la única etiqueta que tienen es la del tope, y
+    sin esto se mostraría un 10 pelado."""
+    cods = _cargar()[2].get(str(censo), {}).get(str(variable).strip().lower()) or {}
+    vistos = {(str(c).strip().lstrip("0") or "0") for c in presentes}
+    return {c: e for c, e in cods.items() if (c.lstrip("0") or "0") not in vistos}
+
+
+def corregir_mapa(censo, mapa):
+    """Copia de {variable: {código: etiqueta}} con las etiquetas corregidas por variable,
+    más los códigos corregidos que el mapa no traía."""
+    declaradas = _cargar()[2].get(str(censo))
+    if not declaradas:
+        return mapa
+    nuevo = {var: {cod: etiqueta_de_codigo(censo, var, cod, etq) for cod, etq in cods.items()}
+             for var, cods in mapa.items()}
+    for var in declaradas:
+        faltan = codigos_que_faltan(censo, var, nuevo.get(var, {}))
+        if faltan:
+            nuevo[var] = dict(nuevo.get(var, {}), **faltan)
+    return nuevo
+
+
+def denominacion(censo, tabla, variable, defecto=None):
+    """La denominación corregida de una variable, si la hay; si no, `defecto`."""
+    return _cargar()[3].get(str(censo), {}).get(str(tabla), {}).get(str(variable), defecto)
 
 
 def _regla_general(texto, tildes):
@@ -79,7 +130,7 @@ def texto(valor):
     """La forma de presentación de un valor; lo que no es texto vuelve igual."""
     if not isinstance(valor, str) or not valor:
         return valor
-    conocidos, tildes = _cargar()
+    conocidos, tildes = _cargar()[:2]
     limpio = valor.strip()
     if limpio in _SUELTAS:
         return _SUELTAS[limpio]

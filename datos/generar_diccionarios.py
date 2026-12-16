@@ -587,10 +587,32 @@ def main():
         # Presentación: las etiquetas de código que en la base vienen en MAYÚSCULAS
         # sostenidas ('CASA', 'FUERZAS ARMADAS', 'MAMPOSTERIA') se muestran en su forma
         # prolija, la misma que usan las respuestas (comun/presentacion.py).
+        # Encima van las correcciones declaradas: la etiqueta de un código de una
+        # variable y la denominación de la variable.
         for t in tablas:
             for v in t["variables"]:
+                v["etiqueta"] = presentacion.denominacion(censo, t["tabla"], v["nombre"], v["etiqueta"])
+                # códigos corregidos que el esquema no enumera (nhogar: '10 o más hogares')
+                ya = [c.get("codigo") for c in v.get("codigos") or []]
+                ya += re.findall(r"\b(\d+)\s*=", " ".join(
+                    c.get("etiqueta") or "" for c in v.get("codigos") or [] if c.get("codigo") == "PERDIDOS"))
+                nuevos = [{"codigo": cod, "etiqueta": etq, "perdido": False}
+                          for cod, etq in sorted(presentacion.codigos_que_faltan(censo, v["nombre"], ya).items())]
                 for c in v.get("codigos") or []:
-                    c["etiqueta"] = presentacion.texto(c.get("etiqueta"))
+                    if c.get("codigo") == "PERDIDOS":
+                        # 'PERDIDOS: 15=IGNOPARTI, 16=IGNOCOLE' llega como una sola
+                        # entrada con la lista adentro: se corrige cada código de la lista
+                        c["etiqueta"] = re.sub(
+                            r"(\b\d+)(\s*=\s*)([^,;=]+)",
+                            lambda m, var=v["nombre"]: m.group(1) + m.group(2) + (
+                                presentacion.etiqueta_de_codigo(censo, var, m.group(1))
+                                or presentacion.texto(m.group(3).strip()) or ""),
+                            c.get("etiqueta") or "")
+                        continue
+                    c["etiqueta"] = (presentacion.etiqueta_de_codigo(censo, v["nombre"], c.get("codigo"))
+                                     or presentacion.texto(c.get("etiqueta")))
+                if nuevos:
+                    v["codigos"] = (v.get("codigos") or []) + nuevos
         ruta = os.path.join(SALIDA, "dicc_%s.json" % censo)
         with open(ruta, "w", encoding="utf-8") as fh:
             json.dump(data, fh, ensure_ascii=False)

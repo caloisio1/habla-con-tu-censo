@@ -12,6 +12,12 @@ mayúsculas que puede llegar a una respuesta y escribe su forma de presentación
 
     app/static/presentacion.json   {"nombres": {crudo: prolijo}, "etiquetas": {...}}
 
+Encima de las reglas van las correcciones hechas a mano (datos/correcciones_presentacion.json):
+por texto (nombres y etiquetas), por variable y código cuando la etiqueta depende de la
+variable ('8 o más' no dice lo mismo en habitaciones que en años aprobados) y las
+denominaciones de variable. Esas dos últimas se copian a la tabla en "por_variable" y
+"denominaciones".
+
 - nombres propios (departamentos, localidades, barrios, municipios, países):
   mayúscula inicial en cada palabra, artículos y preposiciones en minúscula;
 - etiquetas de categoría: mayúscula solo al comienzo ('No tiene');
@@ -33,6 +39,10 @@ import unicodedata
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, AQUI)
 SALIDA = os.path.join(AQUI, "app", "static", "presentacion.json")
+# Correcciones hechas a mano, caso por caso, sobre lo que arman las reglas de abajo
+# (revisión del 16-dic-2026). Las escribe datos/importar_correcciones.py desde los
+# Excel de revisión; acá mandan sobre la regla.
+CORRECCIONES = os.path.join(AQUI, "datos", "correcciones_presentacion.json")
 
 # ── de dónde salen los valores ──────────────────────────────────────────
 # (censo, base, tabla, columna). Nombres propios.
@@ -322,8 +332,25 @@ def generar():
         salida_e[crudo] = prolijo
         revision.append(("etiqueta", crudo, prolijo, "; ".join(sorted(origen[crudo]))))
 
+    # Correcciones declaradas: mandan sobre la regla. Un texto corregido que esta base
+    # no trae (un catálogo todavía sin cargar) se agrega igual, para que la tabla sea la
+    # misma en todos los árboles.
+    corr = {}
+    if os.path.exists(CORRECCIONES):
+        with open(CORRECCIONES, encoding="utf-8") as fh:
+            corr = json.load(fh)
+    for crudo, prolijo in (corr.get("nombres") or {}).items():
+        salida_n[crudo] = prolijo
+    for crudo, prolijo in (corr.get("etiquetas") or {}).items():
+        (salida_n if crudo in salida_n else salida_e)[crudo] = prolijo
+    corregidos = dict(corr.get("etiquetas") or {}, **(corr.get("nombres") or {}))
+    revision = [(clase, crudo, corregidos.get(crudo, prolijo), donde)
+                for clase, crudo, prolijo, donde in revision]
+
     with open(SALIDA, "w", encoding="utf-8") as fh:
-        json.dump({"nombres": salida_n, "etiquetas": salida_e, "tildes": tildes},
+        json.dump({"nombres": salida_n, "etiquetas": salida_e, "tildes": tildes,
+                   "por_variable": corr.get("por_variable") or {},
+                   "denominaciones": corr.get("denominaciones") or {}},
                   fh, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return salida_n, salida_e, revision, del_ine
 

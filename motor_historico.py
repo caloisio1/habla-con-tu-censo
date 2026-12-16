@@ -300,16 +300,30 @@ class Motor:
     # persona = Sí") y la respuesta queda hablando de la estructura del dato.
     INTERNAS = {"viv", "hog", "per", "hogar_key", "vivienda_key", "n_crudo"}
 
-    @staticmethod
-    def _leyenda_prolija(linea):
+    def _leyenda_prolija(self, linea):
         """La línea '- variable | etiqueta | 01=CASA; 02=APTO' con las etiquetas de
         código en su forma de presentación. Es lo que lee el REDACTOR: si las ve en
         mayúsculas, las copia en mayúsculas. El esquema del generador de SQL no se toca."""
         partes = linea.split("|")
         if len(partes) < 3:
             return linea
-        codigos_ = re.sub(r"=([^;=]+)", lambda m: "=" + (presentacion.texto(m.group(1).strip()) or ""),
-                          partes[-1])
+        variable = partes[0].lstrip("- ").strip()
+
+        def prolija(m):
+            # primero la corrección declarada para ESE código de ESA variable; si no hay,
+            # la forma de presentación del texto
+            etq = m.group(3).strip()
+            return m.group(1) + m.group(2) + (
+                presentacion.etiqueta_de_codigo(self.censo, variable, m.group(1))
+                or presentacion.texto(etq) or "")
+        codigos_ = re.sub(r"(\b\d+)(\s*=\s*)([^;=]+)", prolija, partes[-1])
+        # códigos corregidos que el esquema no enumera (nhogar: '10 o más hogares')
+        faltan = presentacion.codigos_que_faltan(self.censo, variable,
+                                                 re.findall(r"\b(\d+)\s*=", partes[-1]))
+        if faltan:
+            codigos_ = "; ".join([codigos_.strip()] * bool(codigos_.strip())
+                                 + ["%s=%s" % par for par in sorted(faltan.items())])
+            codigos_ = " " + codigos_
         return "|".join(partes[:-1] + [codigos_])
 
     def leyenda_codificaciones(self, sql):
@@ -543,7 +557,9 @@ class Motor:
     def mapa_codigos(self):
         """{variable: {código: etiqueta}} de este censo, leído una sola vez."""
         if self._mapa_codigos is None:
-            self._mapa_codigos = codigos.mapa_desde_lineas(self._lineas)
+            # con las etiquetas corregidas por variable (ver comun/presentacion.py)
+            self._mapa_codigos = presentacion.corregir_mapa(
+                self.censo, codigos.mapa_desde_lineas(self._lineas))
         return self._mapa_codigos
 
     def _ocultar_n_crudo(self, filas, columnas_conteo):
