@@ -106,6 +106,22 @@ def denominacion(censo, tabla, variable, defecto=None):
     return _cargar()[3].get(str(censo), {}).get(str(tabla), {}).get(str(variable), defecto)
 
 
+# Censo 2023: los perdidos se nombran SIEMPRE con su nombre completo, nunca con la
+# sigla. Son los cuatro códigos genéricos del INE (7777 No corresponde, 8888 No
+# relevado, 9898 Ignorado, 99 / 9999 No recuerda) y los mismos cuatro nombres valen
+# cuando el perdido usa un código propio de la variable (DIFICULTAD 5 y 6,
+# ASISTENCIA 7, 8 y 9). La sigla sigue en el esquema que lee el generador de SQL.
+PERDIDOS_2023 = {"NC": "No corresponde", "NR": "No relevado", "IG": "Ignorado",
+                 "NREC": "No recuerda"}
+
+
+def nombre_perdido(censo, etiqueta):
+    """Nombre completo de un perdido de 2023 que viene anotado con su sigla."""
+    if str(censo) != "2023" or not isinstance(etiqueta, str):
+        return etiqueta
+    return PERDIDOS_2023.get(etiqueta.strip().upper(), etiqueta)
+
+
 def _regla_general(texto, tildes):
     partes, inicio = [], True
     for trozo in re.split(r"([%s]+)" % _LETRA, texto):

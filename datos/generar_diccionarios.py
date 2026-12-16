@@ -579,7 +579,9 @@ def main():
         aplicar_cned(censo, tablas)
         aplicar_ocupaciones(censo, tablas)
         doc = dict(DOC[censo])
-        doc["comun"] = COMUN
+        doc["comun"] = COMUN if censo != "2023" else [
+            x.replace("(NC, NR, IG, no relevado…)",
+                      "(No corresponde, No relevado, Ignorado, No recuerda)") for x in COMUN]
         doc["notas_esquema"] = notas
         tablas = [tb for tb in tablas if tb["variables"] or tb.get("tablas_ref")]
         n = sum(len(t["variables"]) for t in tablas)
@@ -609,6 +611,9 @@ def main():
                                 or presentacion.texto(m.group(3).strip()) or ""),
                             c.get("etiqueta") or "")
                         continue
+                    if c.get("perdido"):
+                        # 2023: el perdido va con su nombre, no con la sigla del esquema
+                        c["etiqueta"] = presentacion.nombre_perdido(censo, c.get("etiqueta"))
                     c["etiqueta"] = (presentacion.etiqueta_de_codigo(censo, v["nombre"], c.get("codigo"))
                                      or presentacion.texto(c.get("etiqueta")))
                 if nuevos:
