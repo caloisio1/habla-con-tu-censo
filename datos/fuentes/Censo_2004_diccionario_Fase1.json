@@ -1,0 +1,1001 @@
+{
+ "fuente": "Diccionario de variables del Censo 2004, Fase 1 (libro de Excel entregado el 16-dic-2026; hojas «Censo 2004 - Fase 1» y «Valores especiales»). Fuentes del INE que cita: Diccionario de variables del Censo 2004, Fase 1; Manual del enumerador de 2004, páginas 14 a 16; Toponimia y categorización de localidades urbanas de 2004, entrada 98 (Montevideo).",
+ "variables": [
+  {
+   "variable": "dpto",
+   "descripcion": "Código del departamento",
+   "valores": [
+    {
+     "codigo": "1 a 19",
+     "etiqueta": "El nombre del departamento figura en nom_dpto",
+     "tipo": "rango"
+    }
+   ]
+  },
+  {
+   "variable": "secc",
+   "descripcion": "Código de la sección censal",
+   "valores": [
+    {
+     "codigo": "01 a 25, 27 y 37",
+     "etiqueta": "Código de dos dígitos. Se conserva el cero inicial",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "Sección censal de Montevideo",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "segm",
+   "descripcion": "Código del segmento censal",
+   "valores": [
+    {
+     "codigo": "001 a 909",
+     "etiqueta": "Código de tres dígitos. Se interpreta junto con dpto y secc",
+     "tipo": "rango"
+    }
+   ]
+  },
+  {
+   "variable": "loc",
+   "descripcion": "Código de la localidad censal",
+   "valores": [
+    {
+     "codigo": "020 a 896",
+     "etiqueta": "Área urbana. El código se interpreta junto con dpto",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "900",
+     "etiqueta": "Área rural del departamento",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "910 a 998",
+     "etiqueta": "Área urbana. El código se interpreta junto con dpto",
+     "tipo": "rango"
+    }
+   ]
+  },
+  {
+   "variable": "urb_rur",
+   "descripcion": "Área en que se ubica la vivienda",
+   "valores": [
+    {
+     "codigo": "U",
+     "etiqueta": "Área amanzanada (urbana)",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "R",
+     "etiqueta": "Área no amanzanada (rural)",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "barrio",
+   "descripcion": "Código del barrio de Montevideo",
+   "valores": [
+    {
+     "codigo": "1 a 62",
+     "etiqueta": "El nombre del barrio figura en nom_barrio",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde fuera de Montevideo",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "nom_dpto",
+   "descripcion": "Nombre del departamento",
+   "valores": [],
+   "nota": "Nombre asociado al código dpto"
+  },
+  {
+   "variable": "nom_loc",
+   "descripcion": "Nombre de la localidad censal",
+   "valores": [
+    {
+     "codigo": "RURAL",
+     "etiqueta": "Área rural del departamento (loc = 900)",
+     "tipo": "codigo"
+    }
+   ],
+   "nota": "Nombre asociado a la combinación de dpto y loc"
+  },
+  {
+   "variable": "nom_barrio",
+   "descripcion": "Nombre del barrio de Montevideo",
+   "valores": [
+    {
+     "codigo": "En blanco",
+     "etiqueta": "No corresponde fuera de Montevideo",
+     "tipo": "blanco"
+    }
+   ],
+   "nota": "Nombre asociado al código barrio"
+  },
+  {
+   "variable": "ccz",
+   "descripcion": "Número del Centro Comunal Zonal de Montevideo",
+   "valores": [
+    {
+     "codigo": "1 a 18",
+     "etiqueta": "Centro Comunal Zonal al que pertenece la vivienda",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde fuera de Montevideo",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "secpol",
+   "descripcion": "Número de la seccional policial",
+   "valores": [
+    {
+     "codigo": "1 a 27",
+     "etiqueta": "Seccional policial dentro del departamento",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "Seccional sin identificar. Código sin etiqueta en el diccionario",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "asentamien",
+   "descripcion": "¿La vivienda está en un asentamiento irregular?",
+   "valores": [
+    {
+     "codigo": "0",
+     "etiqueta": "Fuera de un asentamiento irregular",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "1",
+     "etiqueta": "En un asentamiento irregular",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "id_viv",
+   "descripcion": "Identificador de la vivienda",
+   "valores": [
+    {
+     "codigo": "1 a 1.279.741",
+     "etiqueta": "Se repite en las filas de una misma vivienda",
+     "tipo": "rango"
+    }
+   ]
+  },
+  {
+   "variable": "uso_viv",
+   "descripcion": "Uso principal de la vivienda",
+   "valores": [
+    {
+     "codigo": "1",
+     "etiqueta": "Vivienda particular",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Vivienda colectiva",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "tipviv_p",
+   "descripcion": "Tipo de vivienda particular",
+   "valores": [
+    {
+     "codigo": "1",
+     "etiqueta": "Casa",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Apartamento",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "En un local no destinado a vivienda",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Otro tipo de vivienda particular",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde en viviendas colectivas",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Posible dato perdido. Código sin etiqueta en el diccionario",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "nhogarp",
+   "descripcion": "Cantidad de hogares particulares en la vivienda",
+   "valores": [
+    {
+     "codigo": "1 a 49",
+     "etiqueta": "Cantidad de hogares particulares residentes",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "Vivienda particular desocupada o vivienda colectiva",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "desocupada",
+   "descripcion": "Motivo de desocupación de la vivienda particular",
+   "valores": [
+    {
+     "codigo": "1",
+     "etiqueta": "Para alquilar o vender",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "En la etapa final de construcción o reparación",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "De uso temporal",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Por otras causas",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde si es una vivienda particular ocupada o colectiva",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Posible dato perdido. Código sin etiqueta en el diccionario",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "tipviv_c",
+   "descripcion": "Tipo de vivienda colectiva",
+   "valores": [
+    {
+     "codigo": "1",
+     "etiqueta": "Hotel o similar",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Hospital o sanatorio con internación",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Residencial de ancianos",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Residencial de estudiantes",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Casa de peones",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Internado religioso",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Establecimiento de reclusión",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Asilo",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Cuartel militar o policial",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "Otro tipo de vivienda colectiva",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde en viviendas particulares",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "habitual_c",
+   "descripcion": "¿Residen habitualmente en la vivienda personas que integran el hogar colectivo?",
+   "valores": [
+    {
+     "codigo": "1",
+     "etiqueta": "Sí",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "No",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde en viviendas particulares",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "habitual_n",
+   "descripcion": "¿Residen habitualmente en la vivienda personas que no integran el hogar colectivo?",
+   "valores": [
+    {
+     "codigo": "1",
+     "etiqueta": "Sí",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "No",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde en viviendas particulares. En dos viviendas colectivas no consta la respuesta",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "nfondo_com",
+   "descripcion": "Cantidad de hogares particulares en la vivienda colectiva",
+   "valores": [
+    {
+     "codigo": "1 a 45",
+     "etiqueta": "Cantidad de hogares particulares residentes",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "En viviendas colectivas no hay hogares particulares registrados. En viviendas particulares no corresponde",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "viv_hog",
+   "descripcion": "Cantidad de hogares en la vivienda",
+   "valores": [
+    {
+     "codigo": "0 a 49",
+     "etiqueta": "El cero indica que la vivienda no tiene hogares registrados",
+     "tipo": "rango"
+    }
+   ]
+  },
+  {
+   "variable": "viv_pers",
+   "descripcion": "Cantidad de personas en la vivienda",
+   "valores": [
+    {
+     "codigo": "0 a 2.923",
+     "etiqueta": "El cero indica que la vivienda no tiene residentes habituales",
+     "tipo": "rango"
+    }
+   ]
+  },
+  {
+   "variable": "viv_homb",
+   "descripcion": "Cantidad de hombres en la vivienda",
+   "valores": [
+    {
+     "codigo": "0 a 2.923",
+     "etiqueta": "El cero indica que no hay hombres registrados en la vivienda",
+     "tipo": "rango"
+    }
+   ]
+  },
+  {
+   "variable": "viv_muj",
+   "descripcion": "Cantidad de mujeres en la vivienda",
+   "valores": [
+    {
+     "codigo": "0 a 246",
+     "etiqueta": "El cero indica que no hay mujeres registradas en la vivienda",
+     "tipo": "rango"
+    }
+   ]
+  },
+  {
+   "variable": "tipohogar",
+   "descripcion": "Tipo de hogar",
+   "valores": [
+    {
+     "codigo": "P",
+     "etiqueta": "Hogar particular",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "C",
+     "etiqueta": "Hogar colectivo",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "En blanco",
+     "etiqueta": "No corresponde en filas sin hogar (per = 0)",
+     "tipo": "blanco"
+    }
+   ]
+  },
+  {
+   "variable": "nhogar",
+   "descripcion": "Número de orden del hogar dentro de la vivienda",
+   "valores": [
+    {
+     "codigo": "1 a 49",
+     "etiqueta": "Hogar particular, según su orden dentro de la vivienda",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "88",
+     "etiqueta": "Hogar colectivo",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "89",
+     "etiqueta": "Identificador observado en dos hogares particulares de viviendas colectivas",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde en filas sin hogar (per = 0)",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "hog_pers",
+   "descripcion": "Cantidad de personas en el hogar",
+   "valores": [
+    {
+     "codigo": "1 a 2.923",
+     "etiqueta": "Personas que residen habitualmente en el hogar",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde en filas sin hogar (per = 0)",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "hog_homb",
+   "descripcion": "Cantidad de hombres en el hogar",
+   "valores": [
+    {
+     "codigo": "1 a 2.923",
+     "etiqueta": "Hombres que residen habitualmente en el hogar",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "Hogar sin hombres registrados (per = 1) o fila sin hogar (per = 0)",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "hog_muj",
+   "descripcion": "Cantidad de mujeres en el hogar",
+   "valores": [
+    {
+     "codigo": "1 a 246",
+     "etiqueta": "Mujeres que residen habitualmente en el hogar",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "Hogar sin mujeres registradas (per = 1) o fila sin hogar (per = 0)",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "nro_person",
+   "descripcion": "Número de orden de la persona dentro del hogar",
+   "valores": [
+    {
+     "codigo": "1 a 2.923",
+     "etiqueta": "Se interpreta junto con id_viv y nhogar",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde en filas sin persona (per = 0)",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "sexo",
+   "descripcion": "Sexo de la persona",
+   "valores": [
+    {
+     "codigo": "1",
+     "etiqueta": "Hombre",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Mujer",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "No corresponde en filas sin persona (per = 0)",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "edad",
+   "descripcion": "Edad de la persona en años cumplidos",
+   "valores": [
+    {
+     "codigo": "1 a 118",
+     "etiqueta": "Años cumplidos al momento del censo",
+     "tipo": "rango"
+    },
+    {
+     "codigo": "0",
+     "etiqueta": "Menor de un año si per = 1. Si per = 0, no corresponde",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "viv",
+   "descripcion": "Registro para contar viviendas",
+   "valores": [
+    {
+     "codigo": "0",
+     "etiqueta": "No",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "1",
+     "etiqueta": "Sí",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "hog",
+   "descripcion": "Registro para contar hogares",
+   "valores": [
+    {
+     "codigo": "0",
+     "etiqueta": "No",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "1",
+     "etiqueta": "Sí",
+     "tipo": "codigo"
+    }
+   ]
+  },
+  {
+   "variable": "per",
+   "descripcion": "Registro para contar personas",
+   "valores": [
+    {
+     "codigo": "0",
+     "etiqueta": "No",
+     "tipo": "codigo"
+    },
+    {
+     "codigo": "1",
+     "etiqueta": "Sí",
+     "tipo": "codigo"
+    }
+   ]
+  }
+ ],
+ "valores_especiales": [
+  {
+   "variable": "tipviv_p",
+   "codigo": "9",
+   "tratamiento": "Posible faltante",
+   "interpretacion": "El código no identifica un tipo de vivienda en el diccionario.",
+   "filas": 1089,
+   "unidad": "Vivienda",
+   "casos": 481
+  },
+  {
+   "variable": "desocupada",
+   "codigo": "9",
+   "tratamiento": "Posible faltante",
+   "interpretacion": "El código no identifica un motivo de desocupación.",
+   "filas": 48,
+   "unidad": "Vivienda",
+   "casos": 48
+  },
+  {
+   "variable": "habitual_n",
+   "codigo": "0",
+   "tratamiento": "Posible faltante",
+   "interpretacion": "Vivienda colectiva sin respuesta afirmativa o negativa.",
+   "filas": 17,
+   "unidad": "Vivienda",
+   "casos": 2
+  },
+  {
+   "variable": "secpol",
+   "codigo": "0",
+   "tratamiento": "Sin definición",
+   "interpretacion": "Seccional sin identificar. Todos los casos son de Montevideo.",
+   "filas": 243,
+   "unidad": "Vivienda",
+   "casos": 57
+  },
+  {
+   "variable": "barrio",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda fuera de Montevideo (dpto distinto de 1).",
+   "filas": 2099137,
+   "unidad": "Vivienda",
+   "casos": 780489
+  },
+  {
+   "variable": "nom_barrio",
+   "codigo": "En blanco",
+   "tratamiento": "No corresponde",
+   "interpretacion": "El nombre está en blanco fuera de Montevideo.",
+   "filas": 2099137,
+   "unidad": "Vivienda",
+   "casos": 780489
+  },
+  {
+   "variable": "ccz",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "El Centro Comunal Zonal solo se identifica en Montevideo.",
+   "filas": 2099137,
+   "unidad": "Vivienda",
+   "casos": 780489
+  },
+  {
+   "variable": "tipviv_p",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda colectiva (uso_viv = 2).",
+   "filas": 45279,
+   "unidad": "Vivienda",
+   "casos": 5689
+  },
+  {
+   "variable": "nhogarp",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda colectiva. El recuento figura en nfondo_com.",
+   "filas": 45279,
+   "unidad": "Vivienda",
+   "casos": 5689
+  },
+  {
+   "variable": "nhogarp",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Vivienda particular desocupada. No hay hogares.",
+   "filas": 240239,
+   "unidad": "Vivienda",
+   "casos": 240239
+  },
+  {
+   "variable": "desocupada",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda particular ocupada o vivienda colectiva.",
+   "filas": 3242511,
+   "unidad": "Vivienda",
+   "casos": 1039502
+  },
+  {
+   "variable": "tipviv_c",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda particular (uso_viv = 1).",
+   "filas": 3437471,
+   "unidad": "Vivienda",
+   "casos": 1274052
+  },
+  {
+   "variable": "habitual_c",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda particular (uso_viv = 1).",
+   "filas": 3437471,
+   "unidad": "Vivienda",
+   "casos": 1274052
+  },
+  {
+   "variable": "habitual_n",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda particular (uso_viv = 1).",
+   "filas": 3437471,
+   "unidad": "Vivienda",
+   "casos": 1274052
+  },
+  {
+   "variable": "nfondo_com",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda particular. El recuento figura en nhogarp.",
+   "filas": 3437471,
+   "unidad": "Vivienda",
+   "casos": 1274052
+  },
+  {
+   "variable": "nfondo_com",
+   "codigo": "0",
+   "tratamiento": "Cero registrado",
+   "interpretacion": "Vivienda colectiva sin hogares particulares registrados.",
+   "filas": 39862,
+   "unidad": "Vivienda",
+   "casos": 5128
+  },
+  {
+   "variable": "viv_hog",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Vivienda sin hogares registrados.",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "viv_pers",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Vivienda sin residentes habituales.",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "viv_homb",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Vivienda sin hombres registrados, incluso si está vacía.",
+   "filas": 485932,
+   "unidad": "Vivienda",
+   "casos": 406153
+  },
+  {
+   "variable": "viv_muj",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Vivienda sin mujeres registradas, incluso si está vacía.",
+   "filas": 390494,
+   "unidad": "Vivienda",
+   "casos": 352378
+  },
+  {
+   "variable": "tipohogar",
+   "codigo": "En blanco",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda sin hogar ni persona registrados (per = 0).",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "nhogar",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda sin hogar ni persona registrados (per = 0).",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "hog_pers",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda sin hogar ni persona registrados (per = 0).",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "hog_homb",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda sin hogar ni persona registrados (per = 0).",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "hog_muj",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda sin hogar ni persona registrados (per = 0).",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "nro_person",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda sin hogar ni persona registrados (per = 0).",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "sexo",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda sin hogar ni persona registrados (per = 0).",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "edad",
+   "codigo": "0",
+   "tratamiento": "No corresponde",
+   "interpretacion": "Vivienda sin hogar ni persona registrados (per = 0).",
+   "filas": 241747,
+   "unidad": "Vivienda",
+   "casos": 241747
+  },
+  {
+   "variable": "hog_homb",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Hogar sin hombres registrados (per = 1).",
+   "filas": 254081,
+   "unidad": "Hogar",
+   "casos": 174150
+  },
+  {
+   "variable": "hog_muj",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Hogar sin mujeres registradas (per = 1).",
+   "filas": 156623,
+   "unidad": "Hogar",
+   "casos": 118750
+  },
+  {
+   "variable": "edad",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Persona menor de un año (per = 1).",
+   "filas": 43908,
+   "unidad": "Persona",
+   "casos": 43908
+  },
+  {
+   "variable": "edad",
+   "codigo": "99",
+   "tratamiento": "Válido",
+   "interpretacion": "Persona de 99 años cumplidos (per = 1).",
+   "filas": 289,
+   "unidad": "Persona",
+   "casos": 289
+  },
+  {
+   "variable": "secc",
+   "codigo": "99",
+   "tratamiento": "Válido",
+   "interpretacion": "Sección censal del departamento de Montevideo.",
+   "filas": 71766,
+   "unidad": "Vivienda",
+   "casos": 22706
+  },
+  {
+   "variable": "loc",
+   "codigo": "900",
+   "tratamiento": "Válido",
+   "interpretacion": "Área rural. Coincide con urb_rur = R en toda la base.",
+   "filas": 296792,
+   "unidad": "Vivienda",
+   "casos": 114416
+  },
+  {
+   "variable": "asentamien",
+   "codigo": "0",
+   "tratamiento": "Válido",
+   "interpretacion": "Vivienda fuera de un asentamiento irregular.",
+   "filas": 3305512,
+   "unidad": "Vivienda",
+   "casos": 1232218
+  },
+  {
+   "variable": "tipviv_c",
+   "codigo": "9",
+   "tratamiento": "Válido",
+   "interpretacion": "Cuartel militar o policial.",
+   "filas": 2426,
+   "unidad": "Vivienda",
+   "casos": 143
+  },
+  {
+   "variable": "nhogar",
+   "codigo": "88",
+   "tratamiento": "Válido",
+   "interpretacion": "El manual asigna este número a los hogares colectivos.",
+   "filas": 41856,
+   "unidad": "Hogar",
+   "casos": 3915
+  },
+  {
+   "variable": "nhogar",
+   "codigo": "89",
+   "tratamiento": "Observado",
+   "interpretacion": "Hogares particulares en viviendas colectivas. El manual no precisa este número.",
+   "filas": 6,
+   "unidad": "Hogar",
+   "casos": 2
+  }
+ ],
+ "notas": [
+  "Lectura del diccionario: Los intervalos muestran el mínimo y el máximo observados. Puede haber valores intermedios que no aparecen en la base.",
+  "Viviendas con código 9: Hay 528 viviendas con código 9 en tipviv_p o desocupada. Una de ellas tiene el código en ambas variables.",
+  "Control de hogares: En un hogar, hog_pers indica 2 personas, pero hog_homb y hog_muj suman 1. Se mantienen los datos de la base.",
+  "Base de SPSS: Censo_2004.sav contiene 3.482.750 filas y 36 variables. Una fila puede representar a la vez una vivienda, un hogar y una persona.",
+  "Fuentes del INE: Diccionario de variables del Censo 2004, Fase 1",
+  "Manual del enumerador de 2004, páginas 14 a 16",
+  "Toponimia y categorización de localidades urbanas de 2004, entrada 98 (Montevideo)"
+ ]
+}

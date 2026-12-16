@@ -163,7 +163,11 @@ def _etiquetas(censo):
     if censo in ("1996", "2004"):
         sql = ("SELECT variable, codigo, etiqueta FROM diccionario_valores WHERE es_perdido=0"
                if censo == "1996" else
-               "SELECT variable, codigo, etiqueta FROM diccionario_valores")
+               "SELECT variable, codigo, etiqueta FROM diccionario_valores "
+               "WHERE es_perdido=0 AND tipo='codigo' AND variable NOT IN ("
+               # geografía, nombres y recuentos: el diccionario trae de ellas un intervalo
+               # o una aclaración, no la lista de valores; no son un dominio de etiquetas
+               "SELECT variable FROM diccionario_valores WHERE tipo IN ('rango','nota'))")
         for var, cod, et in _consultar(censo, sql):
             salida.append(Entidad(censo, ETIQUETA, str(cod), et, None, var))
     elif censo == "2011":

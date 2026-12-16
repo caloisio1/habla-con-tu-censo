@@ -81,6 +81,28 @@ def titulo_tabla(nombre):
     return base[:1].upper() + base[1:]
 
 
+def _diccionario_2004_tal_cual(tablas):
+    """El desplegable de 2004 muestra el diccionario de la base TAL CUAL se cargó
+    (datos/cargar_codigos_2004.py): denominación de la variable y, en el orden del libro,
+    códigos, intervalos observados y blancos. El esquema del modelo no trae los
+    intervalos ni enumera la geografía, así que acá no se lee de ahí sino de la base."""
+    import duckdb
+    cx = duckdb.connect(os.path.join(AQUI, "censo2004.duckdb"), read_only=True)
+    nombres = dict(cx.execute("SELECT variable, descripcion FROM diccionario_variables").fetchall())
+    valores = {}
+    for var, cod, etq, perdido in cx.execute(
+            "SELECT variable, codigo, etiqueta, es_perdido FROM diccionario_valores "
+            "ORDER BY variable, orden").fetchall():
+        valores.setdefault(var, []).append(
+            {"codigo": cod, "etiqueta": etq, "perdido": bool(perdido)})
+    cx.close()
+    for t in tablas:
+        for v in t["variables"]:
+            if v["nombre"] in nombres:
+                v["etiqueta"] = nombres[v["nombre"]]
+                v["codigos"] = valores.get(v["nombre"], [])
+
+
 def desde_esquema(censo):
     """Lee esquema_llm_<censo>.txt y devuelve (notas, tablas)."""
     ruta = os.path.join(RAIZ, "esquema_llm_%s.txt" % censo)
@@ -625,6 +647,8 @@ def main():
                                      or presentacion.texto(c.get("etiqueta")))
                 if nuevos:
                     v["codigos"] = (v.get("codigos") or []) + nuevos
+        if censo == "2004":
+            _diccionario_2004_tal_cual(tablas)
         ruta = os.path.join(SALIDA, "dicc_%s.json" % censo)
         with open(ruta, "w", encoding="utf-8") as fh:
             json.dump(data, fh, ensure_ascii=False)

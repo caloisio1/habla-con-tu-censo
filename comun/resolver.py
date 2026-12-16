@@ -87,6 +87,40 @@ def _indices(censo, tipos):
     return entidades, por_norm, por_compat, por_fon, por_num
 
 
+# Abreviaturas del listado de barrios del INE, desplegadas como se dicen. Las claves
+# van normalizadas (sin puntuación), que es como quedan las partes del nombre.
+_PARTES_DECLARADAS = {
+    "PQUE BATLLE": ("PARQUE BATLLE",), "V DOLORES": ("VILLA DOLORES",),
+    "PTA RIELES": ("PUNTA DE RIELES", "PUNTA RIELES"),
+    "P CASTELLANOS": ("PEREZ CASTELLANOS", "CASTELLANOS"),
+    "MANGA RUR": ("MANGA RURAL",),
+}
+
+
+def _plegar_enie(s):
+    """Clave que no distingue Ñ de N: el SQL suele llegar sin la Ñ ('PENAROL')."""
+    return s.replace("Ñ", "N")
+
+
+def _barrios_por_parte(entidades):
+    """{clave: [barrios]} por nombre entero y por cada parte de un nombre compuesto."""
+    indice = defaultdict(list)
+    for e in entidades:
+        if e.tipo != nom.BARRIO:
+            continue
+        claves = {normalizar(e.nombre)}
+        partes = [normalizar(p) for p in e.nombre.split(",")] if "," in e.nombre else []
+        for p in partes:
+            claves.add(p)
+            claves.update(_PARTES_DECLARADAS.get(p, ()))
+        if partes:      # el nombre entero con las abreviaturas desplegadas
+            claves.add(" ".join(_PARTES_DECLARADAS.get(p, (p,))[0] for p in partes))
+        for c in claves:
+            if e not in indice[_plegar_enie(c)]:
+                indice[_plegar_enie(c)].append(e)
+    return indice
+
+
 def _clasificar(candidatos, interpretacion=None):
     """Con la lista de entidades que matchearon, decide el estado."""
     if len(candidatos) == 1:
@@ -182,6 +216,16 @@ def resolver(texto, tipo=None, censo="2023", variable=None):
     if nucleo and nucleo != consulta and nucleo in por_norm:
         cands = _filtrar_por_calificador(por_norm[nucleo], original, censo)
         return _clasificar(cands, interpretacion=_frase(cands[0]) if len(cands) == 1 else None)
+
+    # 1c. barrio nombrado por una de sus partes. Dieciséis de los 62 barrios del INE
+    # son dos zonas en un nombre ('PEÑAROL, LAVALLEJA', 'PQUE. BATLLE, V. DOLORES'), y
+    # la gente nombra una sola: «Peñarol», «Parque Batlle». Solo se mira cuando el SQL
+    # ya fijó que se habla de un barrio, y solo se acepta si la parte nombrada es de un
+    # único barrio; la respuesta declara el barrio entero que se contó.
+    if tuple(tipos) == (nom.BARRIO,):
+        cands = _barrios_por_parte(entidades).get(_plegar_enie(consulta), [])
+        if len(cands) == 1:
+            return _r(UNICO, entidad=cands[0], interpretacion=_frase(cands[0]))
 
     # 2. sinónimos declarados
     sin_geo = sinonimos.geografico(consulta)

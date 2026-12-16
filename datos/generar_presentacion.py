@@ -56,6 +56,9 @@ NOMBRES_EN = [
     ("1996", "censo1996", "geo_barrios_segmento_mvd", "nombre"),
     ("1996", "censo1996", "paises_1996", "nombre"), ("1996", "censo1996", "paises_1996", "otros_nombres"),
     ("2004", "censo2004", "censo2004", "nom_dpto"), ("2004", "censo2004", "censo2004", "nom_barrio"),
+    # nom_loc trae diez localidades con la Ñ rota ('LAS CA-AS'): sin esta línea no se
+    # reparaban, porque solo se leía el listado de referencia, que las trae bien.
+    ("2004", "censo2004", "censo2004", "nom_loc"),
     ("2004", "censo2004", "cod_barrios_mvd", "nombre"), ("2004", "censo2004", "cod_departamentos", "nombre"),
     ("2004", "censo2004", "cod_localidad_1996", "nombre"),
     ("2004", "censo2004", "cod_localidades_1963_2023", "nom_1996"),

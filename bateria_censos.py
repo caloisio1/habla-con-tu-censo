@@ -299,7 +299,29 @@ ANCLAS = {
               "WHERE k.descripcion = 'Albañil de construcción'", 37981)],
     "2004": [("personas", "SELECT COUNT(*) FROM censo2004 WHERE per=1", 3241003),
              ("viviendas", "SELECT COUNT(*) FROM censo2004 WHERE viv=1", 1279741),
-             ("hogares", "SELECT COUNT(*) FROM censo2004 WHERE hog=1", 1065677)],
+             ("hogares", "SELECT COUNT(*) FROM censo2004 WHERE hog=1", 1065677),
+             # 16-dic-2026: diccionario de la Fase 1 (datos/cargar_codigos_2004.py), con los
+             # recuentos de su hoja «Valores especiales».
+             ("diccionario: las 36 variables tienen denominación",
+              "SELECT COUNT(*) FROM diccionario_variables WHERE descripcion <> ''", 36),
+             ("diccionario: códigos con etiqueta",
+              "SELECT COUNT(*) FROM diccionario_valores WHERE tipo = 'codigo'", 62),
+             ("diccionario: códigos que no son una categoría",
+              "SELECT COUNT(*) FROM diccionario_valores WHERE es_perdido = 1", 16),
+             ("viviendas particulares con tipo sin etiqueta (código 9)",
+              "SELECT COUNT(*) FROM censo2004 WHERE viv=1 AND tipviv_p = 9", 481),
+             ("viviendas desocupadas con motivo sin etiqueta (código 9)",
+              "SELECT COUNT(*) FROM censo2004 WHERE viv=1 AND desocupada = 9", 48),
+             ("viviendas colectivas (tipviv_p = 0)",
+              "SELECT COUNT(*) FROM censo2004 WHERE viv=1 AND tipviv_p = 0", 5689),
+             ("viviendas fuera de Montevideo (barrio = 0)",
+              "SELECT COUNT(*) FROM censo2004 WHERE viv=1 AND barrio = 0", 780489),
+             ("cuarteles (tipviv_c = 9 es una categoría)",
+              "SELECT COUNT(*) FROM censo2004 WHERE viv=1 AND tipviv_c = 9", 143),
+             ("hogares colectivos (nhogar = 88)",
+              "SELECT COUNT(*) FROM censo2004 WHERE hog=1 AND nhogar = 88", 3915),
+             ("menores de un año (edad = 0 con per = 1)",
+              "SELECT COUNT(*) FROM censo2004 WHERE per=1 AND edad = 0", 43908)],
     # 28-jul-2026: +53 personas, +19 hogares y +19 viviendas. Se dejaron de descartar
     # las 53 personas con el cuestionario bajo secreto estadístico (19 hogares
     # completos): cuentan en la población aunque no aporten a ningún otro corte.

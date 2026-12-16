@@ -90,12 +90,23 @@ def cargar_diccionario_1996(cx):
 def cargar_diccionario_2004(cx, tabla):
     var = {(tabla, v): d for v, d in cx.execute(
         "SELECT variable, descripcion FROM diccionario_variables")}
-    val = {}
-    for v, c, e in cx.execute(
-            "SELECT variable, codigo, etiqueta FROM diccionario_valores "
+    # El diccionario de 2004 (datos/cargar_codigos_2004.py) guarda tres clases de fila:
+    # códigos, intervalos observados ('1 a 19') y blancos. Al generador de SQL le sirven
+    # los códigos; los que no son una categoría (0 = no corresponde, 9 = posible dato
+    # perdido, vacío) van como PERDIDOS, igual que en 1996. Los intervalos son una nota
+    # de lectura para el desplegable y no entran al esquema.
+    val, perd = {}, {}
+    for v, c, e, p, t in cx.execute(
+            "SELECT variable, codigo, etiqueta, es_perdido, tipo FROM diccionario_valores "
             "ORDER BY variable, orden"):
-        val.setdefault((tabla, v), []).append((c, e))
-    return var, val, {}
+        if t == "rango":
+            continue
+        if p:
+            perd.setdefault((tabla, v), []).append(
+                "%s=%s" % ("NULL" if t == "blanco" else c, e.replace(",", "")))
+        elif t == "codigo":
+            val.setdefault((tabla, v), []).append((c, e))
+    return var, val, perd
 
 
 CABECERA_1996 = """CENSO 1996 (VII Censo General de Población, III de Hogares y V de Viviendas, INE Uruguay).
@@ -216,11 +227,24 @@ Hay UNA sola tabla, censo2004, con una fila por PERSONA y banderas de registro:
     Las tres banderas marcan exactamente una fila por unidad: NUNCA cuentes personas sin
     filtrar per=1, ni viviendas sin viv=1, porque la tabla repite los datos de la vivienda
     en cada persona.
-(d) El 0 significa NO APLICA, no una categoría: tipviv_p=0 en viviendas colectivas,
-    tipviv_c=0 en particulares, sexo=0 en filas que no son de persona. Excluilo.
-(e) El código 9 en tipviv_p y desocupada es un centinela no documentado (sin dato): excluilo.
+(d) Los códigos marcados abajo como PERDIDOS no son una categoría: van SIEMPRE excluidos
+    de conteos, totales y denominadores. Casi todos son el 0 de «no corresponde»
+    (tipviv_p=0 en viviendas colectivas, tipviv_c=0 en particulares, sexo=0 en filas que
+    no son de persona, barrio=0 y ccz=0 fuera de Montevideo).
+(e) El código 9 en tipviv_p y desocupada no tiene etiqueta en el diccionario del INE
+    (posible dato perdido): excluilo. En tipviv_c el 9 SÍ es una categoría (cuartel).
+    edad=0 con per=1 es una persona menor de un año: es un valor válido, no un perdido.
+    nhogar=88 identifica a los hogares colectivos.
+    VIVIENDAS DESOCUPADAS: desocupada <> 0 (240.239). Las 48 con código 9 ESTÁN desocupadas,
+    solo les falta el motivo: se cuentan en el total y se dejan fuera únicamente al
+    distribuir POR MOTIVO (códigos 1 a 4), avisando que 48 no tienen motivo registrado.
+    VIVIENDAS PARTICULARES: uso_viv = 1 (1.274.052). Las 481 con tipviv_p = 9 SON
+    particulares: se cuentan en el total y se dejan fuera únicamente al distribuir POR TIPO.
 (f) La geografía es por CÓDIGO TEXTO con ceros a la izquierda ('01', '020'). Los nombres ya
     vienen en la tabla (nom_dpto, nom_loc, nom_barrio) en MAYÚSCULAS y SIN tildes.
+    Para un barrio o una localidad filtrá con IGUALDAD y el nombre como lo dijo el usuario
+    (nom_barrio = 'PEÑAROL', nom_loc = 'JOSE BATLLE Y ORDOÑEZ'): el sistema lo traduce al
+    valor exacto que guarda la tabla. NUNCA uses LIKE, REPLACE ni comodines para nombres.
 Supresión de confidencialidad: SIEMPRE agregá COUNT(*) AS n_crudo por celda.
 """
 

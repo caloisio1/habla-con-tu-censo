@@ -9,51 +9,64 @@ Hay UNA sola tabla, censo2004, con una fila por PERSONA y banderas de registro:
     Las tres banderas marcan exactamente una fila por unidad: NUNCA cuentes personas sin
     filtrar per=1, ni viviendas sin viv=1, porque la tabla repite los datos de la vivienda
     en cada persona.
-(d) El 0 significa NO APLICA, no una categoría: tipviv_p=0 en viviendas colectivas,
-    tipviv_c=0 en particulares, sexo=0 en filas que no son de persona. Excluilo.
-(e) El código 9 en tipviv_p y desocupada es un centinela no documentado (sin dato): excluilo.
+(d) Los códigos marcados abajo como PERDIDOS no son una categoría: van SIEMPRE excluidos
+    de conteos, totales y denominadores. Casi todos son el 0 de «no corresponde»
+    (tipviv_p=0 en viviendas colectivas, tipviv_c=0 en particulares, sexo=0 en filas que
+    no son de persona, barrio=0 y ccz=0 fuera de Montevideo).
+(e) El código 9 en tipviv_p y desocupada no tiene etiqueta en el diccionario del INE
+    (posible dato perdido): excluilo. En tipviv_c el 9 SÍ es una categoría (cuartel).
+    edad=0 con per=1 es una persona menor de un año: es un valor válido, no un perdido.
+    nhogar=88 identifica a los hogares colectivos.
+    VIVIENDAS DESOCUPADAS: desocupada <> 0 (240.239). Las 48 con código 9 ESTÁN desocupadas,
+    solo les falta el motivo: se cuentan en el total y se dejan fuera únicamente al
+    distribuir POR MOTIVO (códigos 1 a 4), avisando que 48 no tienen motivo registrado.
+    VIVIENDAS PARTICULARES: uso_viv = 1 (1.274.052). Las 481 con tipviv_p = 9 SON
+    particulares: se cuentan en el total y se dejan fuera únicamente al distribuir POR TIPO.
 (f) La geografía es por CÓDIGO TEXTO con ceros a la izquierda ('01', '020'). Los nombres ya
     vienen en la tabla (nom_dpto, nom_loc, nom_barrio) en MAYÚSCULAS y SIN tildes.
+    Para un barrio o una localidad filtrá con IGUALDAD y el nombre como lo dijo el usuario
+    (nom_barrio = 'PEÑAROL', nom_loc = 'JOSE BATLLE Y ORDOÑEZ'): el sistema lo traduce al
+    valor exacto que guarda la tabla. NUNCA uses LIKE, REPLACE ni comodines para nombres.
 Supresión de confidencialidad: SIEMPRE agregá COUNT(*) AS n_crudo por celda.
 
 
 TABLA censo2004:
-- dpto | Código de departamento | 
-- secc | Código de sección censal | 
-- segm | Código de segmento censal | 
-- loc | Código de localidad | 
-- urb_rur | Tipo de área de ubicación de la vivienda | U=Vivienda ubicada en área amanzanada; R=Vivienda ubicada en área no amanzanada
-- barrio | Código de barrio (solo Montevideo) | 
-- nom_dpto | Nombre de departamento | 
-- nom_loc | Nombre de localidad censal | 
-- nom_barrio | Nombre de barrio (solo Montevideo) | 
-- ccz | Número de Centro Comunal Zonal (solo Montevideo) | 
-- secpol | Número de seccional policial | 
-- asentamien | Ubicación de la vivienda respecto de un asentamiento irregular | 0=Vivienda ubicada en área que no es asentamiento irregular; 1=Vivienda ubicada en área de asentamiento irregular
-- id_viv | Identificador de vivienda | 
-- uso_viv | Clase de vivienda | 1=Vivienda particular; 2=Vivienda colectiva
-- tipviv_p | Tipo de vivienda particular | 1=Casa; 2=Apartamento; 3=En local no destinado a vivienda; 4=Otro tipo de vivienda particular
-- nhogarp | Cantidad de hogares particulares en la vivienda | 
-- desocupada | Motivo de desocupación de la vivienda | 1=Vivienda desocupada para alquilar o vender; 2=Vivienda desocupada terminando de construir o reparar; 3=Vivienda desocupada de uso temporal; 4=Vivienda desocupada por otras causas
-- tipviv_c | Tipo de vivienda colectiva | 1=Hotel o similar; 2=Hospital o sanatorio (con internación); 3=Residencial de ancianos; 4=Residencial de estudiantes; 5=Casa de peones; 6=Internado religioso; 7=Establecimiento de reclusión; 8=Asilo; 9=Cuartel militar o policial; 10=Otro tipo de vivienda colectiva
-- habitual_c | Presencia habitual de personas que integran el hogar colectivo | 1=Actualmente viven aquí en forma habitual personas que integran el hogar colectivo; 2=Actualmente no viven aquí en forma habitual personas que integran el hogar colectivo
-- habitual_n | Presencia habitual de personas que no integran el hogar colectivo | 1=Actualmente viven aquí en forma habitual personas que no integran el hogar colectivo; 2=Actualmente no viven aquí en forma habitual personas que no integran el hogar colectivo
-- nfondo_com | Cantidad de hogares particulares en vivienda colectiva | 
+- dpto | Código del departamento | 
+- secc | Código de la sección censal | 
+- segm | Código del segmento censal | 
+- loc | Código de la localidad censal | 
+- urb_rur | Área en que se ubica la vivienda | U=Área amanzanada (urbana); R=Área no amanzanada (rural)
+- barrio | Código del barrio de Montevideo | PERDIDOS: 0=No corresponde fuera de Montevideo
+- nom_dpto | Nombre del departamento | 
+- nom_loc | Nombre de la localidad censal | 
+- nom_barrio | Nombre del barrio de Montevideo | PERDIDOS: NULL=No corresponde fuera de Montevideo
+- ccz | Número del Centro Comunal Zonal de Montevideo | PERDIDOS: 0=No corresponde fuera de Montevideo
+- secpol | Número de la seccional policial | PERDIDOS: 0=Seccional sin identificar. Código sin etiqueta en el diccionario
+- asentamien | ¿La vivienda está en un asentamiento irregular? | 0=Fuera de un asentamiento irregular; 1=En un asentamiento irregular
+- id_viv | Identificador de la vivienda | 
+- uso_viv | Uso principal de la vivienda | 1=Vivienda particular; 2=Vivienda colectiva
+- tipviv_p | Tipo de vivienda particular | 1=Casa; 2=Apartamento; 3=En un local no destinado a vivienda; 4=Otro tipo de vivienda particular; PERDIDOS: 0=No corresponde en viviendas colectivas, 9=Posible dato perdido. Código sin etiqueta en el diccionario
+- nhogarp | Cantidad de hogares particulares en la vivienda | 0=Vivienda particular desocupada o vivienda colectiva
+- desocupada | Motivo de desocupación de la vivienda particular | 1=Para alquilar o vender; 2=En la etapa final de construcción o reparación; 3=De uso temporal; 4=Por otras causas; PERDIDOS: 0=No corresponde si es una vivienda particular ocupada o colectiva, 9=Posible dato perdido. Código sin etiqueta en el diccionario
+- tipviv_c | Tipo de vivienda colectiva | 1=Hotel o similar; 2=Hospital o sanatorio con internación; 3=Residencial de ancianos; 4=Residencial de estudiantes; 5=Casa de peones; 6=Internado religioso; 7=Establecimiento de reclusión; 8=Asilo; 9=Cuartel militar o policial; 10=Otro tipo de vivienda colectiva; PERDIDOS: 0=No corresponde en viviendas particulares
+- habitual_c | ¿Residen habitualmente en la vivienda personas que integran el hogar colectivo? | 1=Sí; 2=No; PERDIDOS: 0=No corresponde en viviendas particulares
+- habitual_n | ¿Residen habitualmente en la vivienda personas que no integran el hogar colectivo? | 1=Sí; 2=No; PERDIDOS: 0=No corresponde en viviendas particulares. En dos viviendas colectivas no consta la respuesta
+- nfondo_com | Cantidad de hogares particulares en la vivienda colectiva | 0=En viviendas colectivas no hay hogares particulares registrados. En viviendas particulares no corresponde
 - viv_hog | Cantidad de hogares en la vivienda | 
 - viv_pers | Cantidad de personas en la vivienda | 
 - viv_homb | Cantidad de hombres en la vivienda | 
 - viv_muj | Cantidad de mujeres en la vivienda | 
-- tipohogar | Tipo de hogar | P=Hogar particular; C=Hogar colectivo
-- nhogar | Identificador de hogar en la vivienda | 
-- hog_pers | Cantidad de personas en el hogar | 
-- hog_homb | Cantidad de hombres en el hogar | 
-- hog_muj | Cantidad de mujeres en el hogar | 
-- nro_person | Identificador de la persona en el hogar | 
-- sexo | Sexo de la persona | 1=Hombre; 2=Mujer
-- edad | Edad de la persona, en años cumplidos | 
-- viv | Indicador de registro de vivienda | 0=Registro de vivienda = No; 1=Registro de vivienda = Sí
-- hog | Indicador de registro de hogar | 0=Registro de hogar = No; 1=Registro de hogar = Sí
-- per | Indicador de registro de persona | 0=Registro de persona = No; 1=Registro de persona = Sí
+- tipohogar | Tipo de hogar | P=Hogar particular; C=Hogar colectivo; PERDIDOS: NULL=No corresponde en filas sin hogar (per = 0)
+- nhogar | Número de orden del hogar dentro de la vivienda | PERDIDOS: 0=No corresponde en filas sin hogar (per = 0)
+- hog_pers | Cantidad de personas en el hogar | PERDIDOS: 0=No corresponde en filas sin hogar (per = 0)
+- hog_homb | Cantidad de hombres en el hogar | 0=Hogar sin hombres registrados (per = 1) o fila sin hogar (per = 0)
+- hog_muj | Cantidad de mujeres en el hogar | 0=Hogar sin mujeres registradas (per = 1) o fila sin hogar (per = 0)
+- nro_person | Número de orden de la persona dentro del hogar | PERDIDOS: 0=No corresponde en filas sin persona (per = 0)
+- sexo | Sexo de la persona | 1=Hombre; 2=Mujer; PERDIDOS: 0=No corresponde en filas sin persona (per = 0)
+- edad | Edad de la persona en años cumplidos | 
+- viv | Registro para contar viviendas | 0=No; 1=Sí
+- hog | Registro para contar hogares | 0=No; 1=Sí
+- per | Registro para contar personas | 0=No; 1=Sí
 - fuente |  | 
 
 NOMENCLÁTOR (solo para JOIN por nombre, nunca como tabla de hechos):

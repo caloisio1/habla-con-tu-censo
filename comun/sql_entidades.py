@@ -172,8 +172,48 @@ def _literales(arbol, censo, mapa=None, por_defecto=True):
                    else list(cmp_.expressions))
         for v in valores:
             if isinstance(v, exp.Literal) and v.is_string:
+                v.meta["columna"] = col.name.lower()
                 salida.append((v, tipo))
     return salida
+
+
+# ── 2004: el nombre guardado en la tabla no siempre es el del catálogo ────────
+# censo2004 trae el nombre del barrio y de la localidad en la propia fila
+# (nom_barrio, nom_loc), tal como vino en el archivo del INE: con la Ñ rota
+# ('BA-ADOS DE CARRASCO', 'LAS CA-AS') y con otra redacción que el catálogo
+# ('PARQUE BATLLE, VILLA DOLORES' por 'PQUE. BATLLE, V. DOLORES'). Son 17 de los 62
+# barrios y 48 de las 547 localidades. El resolver devuelve el nombre del catálogo;
+# si ese nombre se compara contra nom_barrio o nom_loc no coincide con nada y la
+# consulta vuelve vacía. Acá se traduce, POR CÓDIGO, al valor que la columna guarda.
+_CRUDOS_2004 = {}
+_SQL_CRUDOS_2004 = {
+    nom.BARRIO: ("nom_barrio", "SELECT DISTINCT CAST(barrio AS INTEGER), nom_barrio "
+                               "FROM censo2004 WHERE nom_barrio IS NOT NULL"),
+    nom.LOCALIDAD: ("nom_loc", "SELECT DISTINCT CAST(dpto AS INTEGER) * 1000 + "
+                               "CAST(loc AS INTEGER), nom_loc FROM censo2004 "
+                               "WHERE nom_loc IS NOT NULL"),
+}
+
+
+def _crudo_2004(entidad, columna):
+    """El valor que `columna` guarda para esa entidad, o None si no corresponde."""
+    par = _SQL_CRUDOS_2004.get(entidad.tipo)
+    if par is None or par[0] != columna:
+        return None
+    if entidad.tipo not in _CRUDOS_2004:
+        from comun import ejecutor
+        mapa, repetidos = {}, set()
+        for codigo, nombre in ejecutor.tuplas(nom.BASES["2004"], par[1]):
+            if codigo in mapa and mapa[codigo] != nombre:
+                repetidos.add(codigo)          # un código con dos nombres: no se adivina
+            mapa[codigo] = nombre
+        for codigo in repetidos:
+            del mapa[codigo]
+        _CRUDOS_2004[entidad.tipo] = mapa
+    try:
+        return _CRUDOS_2004[entidad.tipo].get(int(entidad.codigo))
+    except (TypeError, ValueError):
+        return None
 
 
 def resolver_en_sql(sql, censo, pregunta=None):
@@ -223,9 +263,13 @@ def resolver_en_sql(sql, censo, pregunta=None):
                         interpretaciones.append(_frase_tipo(r.entidad))
                 if r.interpretacion:
                     interpretaciones.append(r.interpretacion)
-                if r.entidad and r.entidad.nombre != escrito:
-                    literal.set("this", r.entidad.nombre)
-                    cambiado = True
+                if r.entidad:
+                    nombre = r.entidad.nombre
+                    if censo == "2004":
+                        nombre = _crudo_2004(r.entidad, literal.meta.get("columna")) or nombre
+                    if nombre != escrito:
+                        literal.set("this", nombre)
+                        cambiado = True
                 continue
 
             if r.estado in (AMBIGUO, FRAGMENTADO):
