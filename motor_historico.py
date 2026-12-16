@@ -675,6 +675,12 @@ class Motor:
                                                        if avisar else None),
                      "datos": presentacion.filas(self._ocultar_n_crudo(filas, columnas_conteo)),
                      "celdas_suprimidas": suprimidas}
+        # El criterio declarado (estimación, universo, interpretación) viaja también
+        # como campo: el Excel descargado lo lleva en sus notas aunque el redactor lo
+        # haya integrado en la oración.
+        criterio = pipeline.nota_final(interpretaciones, contexto)
+        if criterio:
+            respuesta["criterio"] = criterio
         # Otras lecturas posibles del nombre consultado (departamento vs ciudad):
         # se ofrecen junto a la respuesta, no en lugar de ella.
         if alternativas:

@@ -19,8 +19,8 @@ import re
 
 import usage_log   # telemetría: marcar los aciertos de caché (solo métricas)
 
-from comun import (cache, diagnostico, edad, indicadores, nivel_universitario, rechazos,
-                   supresion)
+from comun import (cache, diagnostico, edad, indicadores, nbi_personas, nivel_terminado,
+                   nivel_universitario, rechazos, supresion)
 from comun.sql_entidades import (EntidadNoResuelta, canonizar, preparar_1996,
                                  resolver_en_sql)
 
@@ -44,6 +44,10 @@ def antes(texto, censo):
         "declaraciones_edad": edad.declaraciones(texto),
         "instruccion_nivel": nivel_universitario.instruccion(texto, censo),
         "declaraciones_nivel": nivel_universitario.declaraciones(texto, censo),
+        "instruccion_terminado": nivel_terminado.instruccion(texto, censo),
+        "declaraciones_terminado": nivel_terminado.declaraciones(texto, censo),
+        "instruccion_nbi": nbi_personas.instruccion(texto, censo),
+        "declaraciones_nbi": nbi_personas.declaraciones(texto, censo),
     }
     return None, contexto
 
@@ -51,8 +55,10 @@ def antes(texto, censo):
 # Las convenciones que se leen de la pregunta, se le imponen al modelo y se declaran
 # en la respuesta. Agregar una es agregarla acá y en `antes()`: el resto del pipeline
 # no necesita saber cuántas hay.
-INSTRUCCIONES = ("instruccion_edad", "instruccion_nivel")
-DECLARACIONES = ("declaraciones_edad", "declaraciones_nivel")
+INSTRUCCIONES = ("instruccion_edad", "instruccion_nivel", "instruccion_terminado",
+                 "instruccion_nbi")
+DECLARACIONES = ("declaraciones_edad", "declaraciones_nivel", "declaraciones_terminado",
+                 "declaraciones_nbi")
 
 
 def mensaje_usuario(texto, contexto):
@@ -84,6 +90,14 @@ def sql_generado(texto):
     return _RX_CERCA.sub("", (texto or "").strip()).strip()
 
 
+FILA_APARTE = "no se puede determinar"
+
+
+def _fila_aparte(fila):
+    return isinstance(fila, dict) and any(
+        isinstance(v, str) and v.strip().lower() == FILA_APARTE for v in fila.values())
+
+
 def totales_para_redactor(filas, columnas_conteo):
     """Línea con los totales YA SUMADOS de cada columna de conteo.
 
@@ -97,7 +111,12 @@ def totales_para_redactor(filas, columnas_conteo):
         return ""
     conteo = {c.lower() for c in columnas_conteo}
     sumas = {}
+    # Una fila rotulada como indeterminada va APARTE: no forma parte del total (p. ej.
+    # quienes no se sabe si terminaron un nivel no son "los que no lo terminaron").
+    aparte = [f for f in filas if _fila_aparte(f)]
     for fila in filas:
+        if fila in aparte:
+            continue
         for col, valor in fila.items():
             if isinstance(valor, bool) or not isinstance(valor, (int, float)):
                 continue
@@ -107,6 +126,9 @@ def totales_para_redactor(filas, columnas_conteo):
     if not sumas:
         return ""
     detalle = "; ".join("%s=%d" % (c, v) for c, v in sumas.items())
+    if aparte:
+        detalle += ("; el total NO incluye la fila «%s», que va aparte y no se suma: "
+                    "nombrala por separado" % FILA_APARTE.capitalize())
     return ("\nTOTALES ya calculados por el sistema (%s). Si narrás un total, usá EXACTAMENTE "
             "estos números: NO sumes las filas vos." % detalle)
 

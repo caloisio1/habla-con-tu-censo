@@ -43,6 +43,12 @@
   }
  },
  "etiquetas": {
+  "1 CARENCIA": "1 carencia",
+  "2 CARENCIAS": "2 carencias",
+  "3 CARENCIAS": "3 carencias",
+  "4 CARENCIAS": "4 carencias",
+  "5 CARENCIAS": "5 carencias",
+  "ABANDONO": "Abandonó los estudios",
   "ACTIVIDADES AUXILIARES DE LA INTERMEDIACION FINANCIERA.": "Actividades auxiliares de la intermediación financiera",
   "ACTIVIDADES DE ENCUADERNACION, IMPRESION, EDICION Y REPRODUCCION DE GRABACIONES.": "Actividades de encuadernación, impresión, edición y reproducción de grabaciones",
   "ACTIVIDADES DE TRANSPORTE, COMPLEMENTARIAS Y AUXILIARES, ACTIVIDADES DE AGENCIAS DE VIAJES": "Actividades complementarias y auxiliares del transporte y actividades de agencias de viajes",
@@ -53,10 +59,14 @@
   "ALQUILER": "Desocupada, en alquiler o venta",
   "ALQUILER DE MAQUINARIA Y EQUIPO, EFECTOS PERSONALES Y ENSERES DOMESTICOS.": "Alquiler de maquinaria y equipo, efectos personales y enseres domésticos",
   "APTO": "Apartamento",
+  "ASISTE PRIVADO": "Asiste a un establecimiento privado",
+  "ASISTE PUBLICO": "Asiste a un establecimiento público",
+  "ASISTE_IGNORADO": "Asiste, sin especificar si el establecimiento es público o privado",
   "ASOCIACIONES COMERCIALES, PROFESIONALES, LABORALES Y OTRAS.": "Asociaciones comerciales, profesionales, laborales y otras",
   "BARR/TECHLIV PNR": "Paredes de barro o adobe, techo liviano y piso no resistente",
   "BARR/TECHLIV PR": "Paredes de barro o adobe, techo liviano y piso resistente",
   "BARRO": "Barro (terrón, adobe o fajina)",
+  "BUSCA 1A VEZ": "Busca trabajo por primera vez",
   "CAMINANTE": "Persona sin vivienda (caminante)",
   "CASA PEONES": "Casa de peones",
   "CAÑERIA DENTRO": "Por cañería dentro de la vivienda",
@@ -65,6 +75,8 @@
   "COMERCIO AL POR MENOR EXCEPTO EL COMERCIO DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS; REPARACION DE EFECTOS PERSONALES Y ENSERES DOMESTICOS": "Comercio al por menor, excepto el comercio de vehículos automotores y motocicletas; reparación de efectos personales y enseres domésticos",
   "COMERCIO AL POR MENOR EXCEPTO EL COMERCIO DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS; REPARACION DE EFECTOS PERSONALES Y ENSERES DOMESTICOS.": "Comercio al por menor, excepto el comercio de vehículos automotores y motocicletas; reparación de efectos personales y enseres domésticos",
   "COMERCIO, MANTENIMIENTO Y REPARACION DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS. COMERCIO AL POR MENOR DE COMBUSTIBLES PARA AUTOMOTORES.": "Comercio, mantenimiento y reparación de vehículos automotores y motocicletas. Comercio al por menor de combustibles para automotores",
+  "COMPUESTO": "Compuesto",
+  "CON CARENCIAS": "Con carencias",
   "CON CIELORRASO": "Chapas de zinc, fibrocemento, aluminio, cartón asfáltico o tejas sobre entramado, con cielorraso",
   "CONSTRUCCION DE MAQUINARIA EXCEPTUANDO LA MAQUINARIA ELECTRICA": "Construcción de maquinaria, excepto la maquinaria eléctrica",
   "CONSTRUCCION DE MAQUINARIA EXCEPTUANDO LA MAQUINARIA ELECTRICA.": "Construcción de maquinaria, excepto la maquinaria eléctrica",
@@ -73,13 +85,21 @@
   "CUARTO": "Apartamento o cuarto en una escuela, fábrica u otro establecimiento",
   "CURTIEMBRES Y TALLERES DE ACABADO; FABRICACI0N DE PRODUCTOS DE CUERO EXCEPTO PRENDAS DE VESTIR; FABRICACI0N DE CALZADO DE CUERO": "Curtiembres y talleres de acabado; fabricación de productos de cuero, excepto prendas de vestir; fabricación de calzado de cuero",
   "CURTIEMBRES Y TALLERES DE ACABADO; FABRICACI0N DE PRODUCTOS DE CUERO EXCEPTO PRENDAS DE VESTIR; FABRICACI0N DE CALZADO DE CUERO.": "Curtiembres y talleres de acabado; fabricación de productos de cuero, excepto prendas de vestir; fabricación de calzado de cuero",
+  "DESO PROPO DICHO": "Desocupado propiamente dicho",
   "DESOC.CONSTRUCC.": "Desocupada, en etapa final de construcción o en reparación",
   "DESOC.TEMPORADA": "Desocupada, de uso por temporada o los fines de semana",
   "ELABORACION DE PRODUCTOS ALIMENTICIOS Y BEBIDAS.": "Elaboración de productos alimenticios y bebidas",
   "EMPLEADOS ENCARGADOS DE REGISTRO DE MATERIALES Y DE TRANSPORTES": "Empleados encargados del registro de materiales y de transportes",
   "ENSEÑANZA.": "Enseñanza",
+  "EST JUB/PENSIONI": "Estudiante que también es jubilado o pensionista",
   "ESTABLECIMIENTOS FINANCIEROS, EXCEPTO LA FINANCIACION DE PLANES DE SEGUROS Y DE PENSIONES.": "Establecimientos financieros, excepto la financiación de planes de seguros y de pensiones",
+  "ESTUDIANTE": "Estudiante",
+  "ESTUDIANTE JUBILADO/PENSIONISTA": "Estudiante que también es jubilado o pensionista",
   "EXPLOTACION DE OTRAS MINAS Y CANTERAS.": "Explotación de otras minas y canteras",
+  "EXT NUCLEAR C/H": "Extendido con núcleo con hijos",
+  "EXT NUCLEAR MONO": "Extendido con núcleo monoparental",
+  "EXT NUCLEAR S/H": "Extendido con núcleo sin hijos",
+  "EXT SIN NUCLEAR": "Extendido sin núcleo",
   "EXTRACCION DE MINERALES METALIFEROS.": "Extracción de minerales metalíferos",
   "EXTRACCION DE PETROLEO CRUDO Y GAS NATURAL; SERVICIOS RELACIONADOS CON LA EXTRACCION.": "Extracción de petróleo crudo y gas natural; servicios relacionados con la extracción",
   "FABRICACION DE MAQUINARIA Y APARATOS ELECTRICOS N.C.P": "Fabricación de maquinaria y aparatos eléctricos no clasificados en otra parte",
@@ -93,6 +113,7 @@
   "FABRICACION DE PRODUCTOS METALICOS, MAQUINARIAS Y EQUIPOS.": "Fabricación de productos metálicos, maquinarias y equipos",
   "FABRICACION DE PRODUCTOS TEXTILES.": "Fabricación de productos textiles",
   "FABRICACION DE SUSTANCIAS Y DE PRODUCTOS QUIMICOS.": "Fabricación de sustancias y de productos químicos",
+  "FINALIZO": "Finalizó el nivel",
   "FUERZAS ARMADAS": "Fuerzas Armadas",
   "HIJO": "Hijo o hija",
   "HIJO.CONYUGE": "Hijo o hija del cónyuge o de la pareja",
@@ -102,8 +123,12 @@
   "HOTELES Y RESTORANES.": "Hoteles y restaurantes",
   "IGNOCOLE": "Vivienda colectiva de tipo ignorado",
   "IGNOPARTI": "Vivienda particular de tipo ignorado",
+  "IGNORADO": "Ignorado",
+  "INACTIVO S/DATO": "Inactivo sin dato",
   "INFORMATICA Y ACTIVIDADES CONEXAS.": "Informática y actividades conexas",
   "JEFE": "Jefe o jefa del hogar",
+  "JUBILADO/PENSION": "Jubilado o pensionista",
+  "JUBILADO/PENSIONISTA": "Jubilado o pensionista",
   "LATA": "Lata o material de desecho",
   "LIV PAR_TECH/PNR": "Paredes livianas, techo liviano y piso no resistente",
   "LIV PAR_TECH/P_R": "Paredes livianas, techo liviano y piso resistente",
@@ -117,12 +142,18 @@
   "MOVIL": "Vivienda móvil (carpa, casa rodante u otra similar)",
   "MÉDICOS Y PROFESIONALES AFINES (EXCEPTO EL PERSONAL DE ENFERMERÍA Y PARTERÍA)": "Médicos y profesionales afines (excepto el personal de enfermería y partería)",
   "NIETO": "Nieto o nieta",
+  "NOASIS_IGNORADO": "No asiste, sin especificar si abandonó los estudios o finalizó el nivel",
   "NS/NC": "No sabe o no contesta",
+  "NUCLEAR C/HIJOS": "Nuclear con hijos",
+  "NUCLEAR MONOPARE": "Nuclear monoparental",
+  "NUCLEAR S/HIJOS": "Nuclear sin hijos",
   "OCUP.MOR.AUSENT": "Ocupada con moradores ausentes",
   "OCUP.MOR.PRES": "Ocupada con moradores presentes",
+  "OCUPADO": "Ocupado",
   "OFICIALES DE LAS FUERZAS ARMADAS.": "Oficiales de las Fuerzas Armadas",
   "OPERADORES DE INSTALACIONES DE PROCESAMIENTO DE LA MADERA Y LA FABRICACION DE PAPEL": "Operadores de instalaciones de procesamiento de la madera y de fabricación de papel",
   "OTRA RAZON": "Desocupada por otra razón",
+  "OTRO": "Otro",
   "OTRO COLE": "Otra vivienda colectiva",
   "OTRO PARTICU": "Otra vivienda particular",
   "OTROS MEDIOS": "Por otros medios",
@@ -150,12 +181,15 @@
   "SERVICIOS DE DIVERSION, DE ESPARCIMIENTO Y CULTURALES.": "Servicios de diversión, de esparcimiento y culturales",
   "SERVICIOS PRESTADOS A LAS EMPRESAS, EXCEPTUANDO EL ALQUILER Y ARRENDAMIENTO DE MAQUINARIA Y EQUIPO": "Servicios prestados a las empresas, excepto el alquiler y el arrendamiento de maquinaria y equipo",
   "SERVICIOS PRESTADOS A LAS EMPRESAS, EXCEPTUANDO EL ALQUILER Y ARRENDAMIENTO DE MAQUINARIA Y EQUIPO.": "Servicios prestados a las empresas, excepto el alquiler y el arrendamiento de maquinaria y equipo",
+  "SIN CARENCIAS": "Sin carencias",
   "SIN CIELORRASO": "Chapas de zinc, fibrocemento, aluminio, cartón asfáltico o tejas sobre entramado, sin cielorraso",
+  "SIN DATO ACTIVI": "Sin dato de actividad",
   "SUMINISTRO DE ELECTRICIDAD, GAS, VAPOR Y AGUA CALIENTE.": "Suministro de electricidad, gas, vapor y agua caliente",
   "TRANSPORTE ALMACENAMIENTO Y COMUNICACIONES": "Transporte, almacenamiento y comunicaciones",
   "TRANSPORTE POR VIA ACUATICA.": "Transporte por vía acuática",
   "TRANSPORTE POR VIA AEREA.": "Transporte por vía aérea",
   "TRANSPORTE POR VIA TERRESTRE Y POR TUBERIA.": "Transporte por vía terrestre y por tubería",
+  "UNIPERSONAL": "Unipersonal",
   "YERNO": "Yerno o nuera"
  },
  "nombres": {
@@ -427,6 +461,20 @@
    "aestudio": {
     "99": "No sabe o no contesta"
    },
+   "agponbi": {
+    "0": "Sin carencias",
+    "1": "Con carencias",
+    "9": "Ignorado"
+   },
+   "cant_nbi": {
+    "0": "Sin carencias",
+    "1": "1 carencia",
+    "2": "2 carencias",
+    "3": "3 carencias",
+    "4": "4 carencias",
+    "5": "5 carencias",
+    "9": "Ignorado"
+   },
    "categoria": {
     "1": "Patrón con obreros o empleados a su cargo"
    },
@@ -438,9 +486,28 @@
     "5": "Desocupada, en alquiler o venta",
     "6": "Desocupada por otra razón"
    },
+   "enernbi": {
+    "0": "Sin carencias",
+    "1": "Con carencias",
+    "2": "Ignorado"
+   },
+   "evacnbi": {
+    "0": "Sin carencias",
+    "1": "Con carencias",
+    "2": "Ignorado"
+   },
    "evacserhig": {
     "2": "Fosa séptica o pozo negro",
     "3": "Otra forma de evacuación, como un hueco en el suelo o el vertido en superficie"
+   },
+   "finalizo": {
+    "1": "Asiste a un establecimiento público",
+    "2": "Asiste a un establecimiento privado",
+    "3": "Abandonó los estudios",
+    "4": "Finalizó el nivel",
+    "5": "Asiste, sin especificar si el establecimiento es público o privado",
+    "6": "No asiste, sin especificar si abandonó los estudios o finalizó el nivel",
+    "9": "Ignorado"
    },
    "fintec": {
     "8": "8 o más años aprobados en estudios técnicos o comerciales"
@@ -482,6 +549,11 @@
    },
    "hace5aqui": {
     "2": "Hace cinco años vivía en esta localidad o paraje"
+   },
+   "hacinbi": {
+    "0": "Sin carencias",
+    "1": "Con carencias",
+    "2": "Ignorado"
    },
    "hijosvivos": {
     "14": "14 o más hijos nacidos vivos"
@@ -548,6 +620,39 @@
     "1": "Propietario de la vivienda y del terreno",
     "2": "Propietario solo de la vivienda"
    },
+   "tipo85": {
+    "1": "Unipersonal",
+    "2": "Nuclear sin hijos",
+    "3": "Nuclear con hijos",
+    "4": "Nuclear monoparental",
+    "5": "Extendido con núcleo sin hijos",
+    "6": "Extendido con núcleo con hijos",
+    "7": "Extendido con núcleo monoparental",
+    "8": "Extendido sin núcleo",
+    "9": "Compuesto"
+   },
+   "tipoacti": {
+    "1": "Ocupado",
+    "2": "Desocupado propiamente dicho",
+    "3": "Busca trabajo por primera vez",
+    "4": "Estudiante",
+    "5": "Estudiante que también es jubilado o pensionista",
+    "6": "Jubilado o pensionista",
+    "7": "Otro",
+    "8": "Inactivo sin dato",
+    "9": "Sin dato de actividad"
+   },
+   "tipohogar": {
+    "1": "Unipersonal",
+    "2": "Nuclear sin hijos",
+    "3": "Nuclear con hijos",
+    "4": "Nuclear monoparental",
+    "5": "Extendido con núcleo sin hijos",
+    "6": "Extendido con núcleo con hijos",
+    "7": "Extendido con núcleo monoparental",
+    "8": "Extendido sin núcleo",
+    "9": "Compuesto"
+   },
    "tipoviv": {
     "01": "Paredes y techo de materiales pesados y piso resistente",
     "02": "Paredes de materiales pesados, techo liviano y piso resistente",
@@ -576,8 +681,18 @@
     "16": "Vivienda colectiva de tipo ignorado",
     "20": "Persona sin vivienda (caminante)"
    },
+   "totnbi": {
+    "0": "Sin carencias",
+    "1": "Con carencias",
+    "9": "Ignorado"
+   },
    "ultimo": {
     "8": "8 o más años aprobados en el nivel indicado"
+   },
+   "vivnbi": {
+    "0": "Sin carencias",
+    "1": "Con carencias",
+    "9": "Ignorado"
    },
    "vivosactua": {
     "14": "14 o más hijos que siguen vivos"

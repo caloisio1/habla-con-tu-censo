@@ -462,6 +462,13 @@ NOMBRE_CORTO = {"1996": {
 }}
 
 
+# Las once variables de 1996 cargadas desde el catálogo del INE: su título es la
+# denominación de esa misma fuente (datos/cargar_codigos_1996.py).
+sys.path.insert(0, AQUI)
+import cargar_codigos_1996  # noqa: E402
+NOMBRE_CORTO["1996"].update(cargar_codigos_1996.denominaciones_app())
+
+
 COMUN = [
     "Solo se publican resultados agregados: nunca registros individuales.",
     "Las celdas con menos de 5 casos se suprimen, en tablas y en mapas. (En el censo "

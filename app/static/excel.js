@@ -245,6 +245,9 @@
 
     // Notas: debajo de los datos, tras una fila en blanco.
     const notas = notasDe(j && j.respuesta);
+    // El criterio metodológico de la respuesta va primero: quien baja la tabla tiene
+    // que saber qué se contó sin volver a la pantalla.
+    if (j && j.criterio) notas.unshift(String(j.criterio));
     const supr = (j && j.celdas_suprimidas) || 0;
     if (supr) {
       notas.unshift(supr + (supr === 1 ? ' celda' : ' celdas') +

@@ -1,0 +1,475 @@
+{
+  "pais": "Uruguay",
+  "censo": 1996,
+  "organismo": "Instituto Nacional de Estadística",
+  "estudio": "URY-INE-CPV96-1996-v02",
+  "archivo": "POB_96",
+  "fuente": "https://www4.ine.gub.uy/anda/index.php/catalog/45/data-dictionary/F7?file_name=POB_96",
+  "metadatos_ine": "https://www4.ine.gub.uy/anda/index.php/metadata/export/45/json",
+  "alcance": "11 variables y 58 categorías. Las etiquetas de origen corresponden al INE. Las denominaciones para la app son propuestas editoriales. Los recuentos disponibles proceden del diagnóstico compartido y no se verificaron sobre la base local.",
+  "notas_de_uso": [
+    "Importar por variable y código. Conservar los valores originales y auditar los que no figuren en el catálogo.",
+    "El valor nulo, el valor ignorado y los casos fuera del universo deben tratarse por separado.",
+    "Para hogares particulares, PARENTESCO = 1 identifica la jefatura. Antes de contar personas por una característica del hogar, identificar la clave del hogar y verificar una sola jefatura por hogar."
+  ],
+  "variables": [
+    {
+      "variable": "finalizo",
+      "id_ine": "V396",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V396?name=FINALIZO",
+      "denominacion_app": "Asistencia y finalización del nivel educativo declarado",
+      "unidad": "persona",
+      "universo_ine": "PARA TODAS LAS PERSONAS DE 3 AÑOS O MÁS DE EDAD.",
+      "nota": "La pregunta 12 deriva a la 16 a quien nunca asistió. Para el nivel declarado, los códigos 1, 2 y 5 indican asistencia. El 6 carece de detalle para distinguir entre abandono y finalización. El 9 es ignorado en el archivo del INE.",
+      "categorias": [
+        {
+          "codigo": 1,
+          "etiqueta_ine": "ASISTE PUBLICO",
+          "etiqueta_app": "Asiste a un establecimiento público",
+          "frecuencia_diagnostico": 432859
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "ASISTE PRIVADO",
+          "etiqueta_app": "Asiste a un establecimiento privado",
+          "frecuencia_diagnostico": 86402
+        },
+        {
+          "codigo": 3,
+          "etiqueta_ine": "ABANDONO",
+          "etiqueta_app": "Abandonó los estudios",
+          "frecuencia_diagnostico": 907219
+        },
+        {
+          "codigo": 4,
+          "etiqueta_ine": "FINALIZO",
+          "etiqueta_app": "Finalizó el nivel",
+          "frecuencia_diagnostico": 995812
+        },
+        {
+          "codigo": 5,
+          "etiqueta_ine": "ASISTE_IGNORADO",
+          "etiqueta_app": "Asiste, sin especificar si el establecimiento es público o privado",
+          "frecuencia_diagnostico": 41018
+        },
+        {
+          "codigo": 6,
+          "etiqueta_ine": "NOASIS_IGNORADO",
+          "etiqueta_app": "No asiste, sin especificar si abandonó los estudios o finalizó el nivel",
+          "frecuencia_diagnostico": 156040
+        },
+        {
+          "codigo": 9,
+          "etiqueta_ine": "IGNORADO",
+          "etiqueta_app": "Ignorado",
+          "frecuencia_diagnostico": 254173
+        }
+      ]
+    },
+    {
+      "variable": "tipohogar",
+      "id_ine": "V443",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V443?name=TIPOHOGAR",
+      "denominacion_app": "Tipo de hogar según el criterio de 1996",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "El criterio de 1996 excluye al servicio doméstico para clasificar el hogar. El 9 identifica una categoría válida.",
+      "categorias": [
+        {
+          "codigo": 1,
+          "etiqueta_ine": "UNIPERSONAL",
+          "etiqueta_app": "Unipersonal",
+          "frecuencia_diagnostico": 164246
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "NUCLEAR S/HIJOS",
+          "etiqueta_app": "Nuclear sin hijos",
+          "frecuencia_diagnostico": 143019
+        },
+        {
+          "codigo": 3,
+          "etiqueta_ine": "NUCLEAR C/HIJOS",
+          "etiqueta_app": "Nuclear con hijos",
+          "frecuencia_diagnostico": 330696
+        },
+        {
+          "codigo": 4,
+          "etiqueta_ine": "NUCLEAR MONOPARE",
+          "etiqueta_app": "Nuclear monoparental",
+          "frecuencia_diagnostico": 93235
+        },
+        {
+          "codigo": 5,
+          "etiqueta_ine": "EXT NUCLEAR S/H",
+          "etiqueta_app": "Extendido con núcleo sin hijos",
+          "frecuencia_diagnostico": 23496
+        },
+        {
+          "codigo": 6,
+          "etiqueta_ine": "EXT NUCLEAR C/H",
+          "etiqueta_app": "Extendido con núcleo con hijos",
+          "frecuencia_diagnostico": 82577
+        },
+        {
+          "codigo": 7,
+          "etiqueta_ine": "EXT NUCLEAR MONO",
+          "etiqueta_app": "Extendido con núcleo monoparental",
+          "frecuencia_diagnostico": 45754
+        },
+        {
+          "codigo": 8,
+          "etiqueta_ine": "EXT SIN NUCLEAR",
+          "etiqueta_app": "Extendido sin núcleo",
+          "frecuencia_diagnostico": 43043
+        },
+        {
+          "codigo": 9,
+          "etiqueta_ine": "COMPUESTO",
+          "etiqueta_app": "Compuesto",
+          "frecuencia_diagnostico": 43971
+        }
+      ]
+    },
+    {
+      "variable": "tipo85",
+      "id_ine": "V444",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V444?name=TIPO85",
+      "denominacion_app": "Tipo de hogar según el criterio de 1985",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "Se aplica el criterio de 1985 a los hogares censados en 1996. El 9 identifica una categoría válida.",
+      "categorias": [
+        {
+          "codigo": 1,
+          "etiqueta_ine": "UNIPERSONAL",
+          "etiqueta_app": "Unipersonal"
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "NUCLEAR S/HIJOS",
+          "etiqueta_app": "Nuclear sin hijos"
+        },
+        {
+          "codigo": 3,
+          "etiqueta_ine": "NUCLEAR C/HIJOS",
+          "etiqueta_app": "Nuclear con hijos"
+        },
+        {
+          "codigo": 4,
+          "etiqueta_ine": "NUCLEAR MONOPARE",
+          "etiqueta_app": "Nuclear monoparental"
+        },
+        {
+          "codigo": 5,
+          "etiqueta_ine": "EXT NUCLEAR S/H",
+          "etiqueta_app": "Extendido con núcleo sin hijos"
+        },
+        {
+          "codigo": 6,
+          "etiqueta_ine": "EXT NUCLEAR C/H",
+          "etiqueta_app": "Extendido con núcleo con hijos"
+        },
+        {
+          "codigo": 7,
+          "etiqueta_ine": "EXT NUCLEAR MONO",
+          "etiqueta_app": "Extendido con núcleo monoparental"
+        },
+        {
+          "codigo": 8,
+          "etiqueta_ine": "EXT SIN NUCLEAR",
+          "etiqueta_app": "Extendido sin núcleo"
+        },
+        {
+          "codigo": 9,
+          "etiqueta_ine": "COMPUESTO",
+          "etiqueta_app": "Compuesto"
+        }
+      ]
+    },
+    {
+      "variable": "tipoacti",
+      "id_ine": "V445",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V445?name=TIPOACTI",
+      "denominacion_app": "Condición de actividad",
+      "unidad": "persona",
+      "universo_ine": "PARA TODAS LAS PERSONAS DE 12 AÑOS O MÁS DE EDAD.",
+      "nota": "El código 5 corresponde a la combinación de ambas condiciones en una misma persona. El diagnóstico compartido registra cero casos bajo ese código. Para estudiar la coincidencia de asistencia y titularidad de una jubilación o pensión, cruzar las respuestas individuales sin reasignar los códigos de actividad. El 7 no identifica tareas del hogar y el 8 no equivale al 9.",
+      "categorias": [
+        {
+          "codigo": 1,
+          "etiqueta_ine": "OCUPADO",
+          "etiqueta_app": "Ocupado",
+          "frecuencia_diagnostico": 1283295
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "DESO PROPO DICHO",
+          "etiqueta_app": "Desocupado propiamente dicho",
+          "frecuencia_diagnostico": 130710
+        },
+        {
+          "codigo": 3,
+          "etiqueta_ine": "BUSCA 1A VEZ",
+          "etiqueta_app": "Busca trabajo por primera vez",
+          "frecuencia_diagnostico": 26484
+        },
+        {
+          "codigo": 4,
+          "etiqueta_ine": "ESTUDIANTE",
+          "etiqueta_app": "Estudiante",
+          "frecuencia_diagnostico": 174120
+        },
+        {
+          "codigo": 5,
+          "etiqueta_ine": "EST JUB/PENSIONI",
+          "etiqueta_app": "Estudiante que también es jubilado o pensionista",
+          "frecuencia_diagnostico": 0
+        },
+        {
+          "codigo": 6,
+          "etiqueta_ine": "JUBILADO/PENSION",
+          "etiqueta_app": "Jubilado o pensionista",
+          "frecuencia_diagnostico": 442206
+        },
+        {
+          "codigo": 7,
+          "etiqueta_ine": "OTRO",
+          "etiqueta_app": "Otro",
+          "frecuencia_diagnostico": 356809
+        },
+        {
+          "codigo": 8,
+          "etiqueta_ine": "INACTIVO S/DATO",
+          "etiqueta_app": "Inactivo sin dato",
+          "frecuencia_diagnostico": 60034
+        },
+        {
+          "codigo": 9,
+          "etiqueta_ine": "SIN DATO ACTIVI",
+          "etiqueta_app": "Sin dato de actividad",
+          "frecuencia_diagnostico": 51993
+        }
+      ]
+    },
+    {
+      "variable": "vivnbi",
+      "id_ine": "V447",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V447?name=VIVNBI",
+      "denominacion_app": "NBI por condiciones de la vivienda",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "El 9 corresponde a ignorado. La etiqueta alude a la dimensión. El catálogo no detalla la regla de cálculo.",
+      "categorias": [
+        {
+          "codigo": 0,
+          "etiqueta_ine": "SIN CARENCIAS",
+          "etiqueta_app": "Sin carencias"
+        },
+        {
+          "codigo": 1,
+          "etiqueta_ine": "CON CARENCIAS",
+          "etiqueta_app": "Con carencias"
+        },
+        {
+          "codigo": 9,
+          "etiqueta_ine": "IGNORADO",
+          "etiqueta_app": "Ignorado"
+        }
+      ]
+    },
+    {
+      "variable": "hacinbi",
+      "id_ine": "V448",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V448?name=HACINBI",
+      "denominacion_app": "NBI por hacinamiento",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "El 2 corresponde a ignorado en ANDA. Verificar el dominio observado.",
+      "categorias": [
+        {
+          "codigo": 0,
+          "etiqueta_ine": "SIN CARENCIAS",
+          "etiqueta_app": "Sin carencias"
+        },
+        {
+          "codigo": 1,
+          "etiqueta_ine": "CON CARENCIAS",
+          "etiqueta_app": "Con carencias"
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "IGNORADO",
+          "etiqueta_app": "Ignorado"
+        }
+      ]
+    },
+    {
+      "variable": "agponbi",
+      "id_ine": "V449",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V449?name=AGPONBI",
+      "denominacion_app": "NBI por agua potable",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "ANDA documenta 2 para ignorado. El 9 comunicado en la base queda pendiente de conciliación.",
+      "categorias": [
+        {
+          "codigo": 0,
+          "etiqueta_ine": "SIN CARENCIAS",
+          "etiqueta_app": "Sin carencias"
+        },
+        {
+          "codigo": 1,
+          "etiqueta_ine": "CON CARENCIAS",
+          "etiqueta_app": "Con carencias"
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "IGNORADO",
+          "etiqueta_app": "Ignorado"
+        }
+      ]
+    },
+    {
+      "variable": "evacnbi",
+      "id_ine": "V450",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V450?name=EVACNBI",
+      "denominacion_app": "NBI por sistema de evacuación",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "El 2 corresponde a ignorado en ANDA. Verificar el dominio observado.",
+      "categorias": [
+        {
+          "codigo": 0,
+          "etiqueta_ine": "SIN CARENCIAS",
+          "etiqueta_app": "Sin carencias"
+        },
+        {
+          "codigo": 1,
+          "etiqueta_ine": "CON CARENCIAS",
+          "etiqueta_app": "Con carencias"
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "IGNORADO",
+          "etiqueta_app": "Ignorado"
+        }
+      ]
+    },
+    {
+      "variable": "enernbi",
+      "id_ine": "V451",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V451?name=ENERNBI",
+      "denominacion_app": "NBI por energía eléctrica",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "El 2 corresponde a ignorado en ANDA. Verificar el dominio observado.",
+      "categorias": [
+        {
+          "codigo": 0,
+          "etiqueta_ine": "SIN CARENCIAS",
+          "etiqueta_app": "Sin carencias"
+        },
+        {
+          "codigo": 1,
+          "etiqueta_ine": "CON CARENCIAS",
+          "etiqueta_app": "Con carencias"
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "IGNORADO",
+          "etiqueta_app": "Ignorado"
+        }
+      ]
+    },
+    {
+      "variable": "totnbi",
+      "id_ine": "V452",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V452?name=TOTNBI",
+      "denominacion_app": "Indicador total de necesidades básicas insatisfechas",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "El catálogo documenta los códigos. Antes de habilitar consultas por carencias, cotejar contra cant_nbi y los componentes en las jefaturas de hogares particulares. La fórmula de derivación queda por verificar.",
+      "categorias": [
+        {
+          "codigo": 0,
+          "etiqueta_ine": "SIN CARENCIAS",
+          "etiqueta_app": "Sin carencias"
+        },
+        {
+          "codigo": 1,
+          "etiqueta_ine": "CON CARENCIAS",
+          "etiqueta_app": "Con carencias"
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "IGNORADO",
+          "etiqueta_app": "Ignorado"
+        }
+      ]
+    },
+    {
+      "variable": "cant_nbi",
+      "id_ine": "V453",
+      "url_ine": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V453?name=CANT_NBI",
+      "denominacion_app": "Cantidad de necesidades básicas insatisfechas",
+      "unidad": "hogar particular",
+      "universo_ine": "DATOS DEL HOGAR PARTICULAR. JEFE=1",
+      "nota": "Solo se documentan 0 a 5. El 9 comunicado en la base queda pendiente de conciliación. Limitar el recuento de una a cinco carencias a los valores 1 a 5.",
+      "categorias": [
+        {
+          "codigo": 0,
+          "etiqueta_ine": "SIN CARENCIAS",
+          "etiqueta_app": "Sin carencias"
+        },
+        {
+          "codigo": 1,
+          "etiqueta_ine": "1 CARENCIA",
+          "etiqueta_app": "1 carencia"
+        },
+        {
+          "codigo": 2,
+          "etiqueta_ine": "2 CARENCIAS",
+          "etiqueta_app": "2 carencias"
+        },
+        {
+          "codigo": 3,
+          "etiqueta_ine": "3 CARENCIAS",
+          "etiqueta_app": "3 carencias"
+        },
+        {
+          "codigo": 4,
+          "etiqueta_ine": "4 CARENCIAS",
+          "etiqueta_app": "4 carencias"
+        },
+        {
+          "codigo": 5,
+          "etiqueta_ine": "5 CARENCIAS",
+          "etiqueta_app": "5 carencias"
+        }
+      ]
+    }
+  ],
+  "referencias_complementarias": [
+    {
+      "tema": "Parentesco y fila de jefatura",
+      "url": "https://www4.ine.gub.uy/anda/index.php/catalog/45/variable/F7/V377?name=PARENTESCO"
+    },
+    {
+      "tema": "Cuestionario censal y manual del empadronador",
+      "url": "https://www.gub.uy/instituto-nacional-estadistica/datos-y-estadisticas/estadisticas/censo-1996"
+    },
+    {
+      "tema": "Tipos de hogar y servicio doméstico. INE, La familia y el hogar, cuadros 6 y 8",
+      "url": "https://www5.ine.gub.uy/documents/Demograf%C3%ADayEESS/PDF/Informes%20Demogr%C3%A1ficos/Variables%20Estad%C3%ADsticas%20Relevantes%20Durante%20el%20Siglo%20XX%20-%203%20La%20Familia%20y%20el%20Hogar.pdf#page=29"
+    },
+    {
+      "tema": "Asistencia escolar. IPUMS, UY1996A_SCHOOL. Usar solo como referencia interpretativa para 5 y 6 porque los valores faltantes se recodificaron en esa muestra.",
+      "url": "https://datacatalog.ihsn.org/catalog/2642/variable/P/UY1996A_SCHOOL?name=UY1996A_SCHOOL"
+    },
+    {
+      "tema": "TIPOACTI, código 5. Intendencia de Montevideo, Plan Especial Arroyo Miguelete, Memoria informativa, p. 86, cuadros I.31 e I.32. La denominación completa figura en el quinto renglón de ambas tablas del Censo de 1996.",
+      "url": "https://montevideo.gub.uy/sites/default/files/documentos/memoriainformativa.pdf#page=86"
+    }
+  ]
+}

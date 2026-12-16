@@ -125,7 +125,7 @@ TABLA personas_1996:
 - llegada | 10G-Si reside en Uruguay y nació en el extranjero, ¿en qué año llegó al Uruguay para vivir en él? Dos últimos dígitos del año (precedido de 19 en el formulario). | 
 - leeryesc | 11G-¿Sabe leer y escribir? (si sólo lee o sólo escribe, NO) Universo: personas de 3 años o más. | 1=SI; 2=NO; PERDIDOS: 9=IGNORADO
 - nivel | 12G-De los siguientes niveles de enseñanza, ¿cuál es el más alto al que asistió? Universo: personas de 3 años o más. | 1=Nunca asistió; 2=Preescolar; 3=Primaria; 4=Liceo o Ciclo Básico secundario; 5=Preparatorios o Secundaria, 2º ciclo; 6=Universidad; 7=Formación docente; 8=Carrera militar o policial; PERDIDOS: 9=IGNORADO
-- finalizo |  | 
+- finalizo | 13G-Con respecto a ese nivel, ¿actualmente Ud...? Universo: personas de 3 años o más. | 1=ASISTE PUBLICO; 2=ASISTE PRIVADO; 3=ABANDONO; 4=FINALIZO; 5=ASISTE_IGNORADO; 6=NOASIS_IGNORADO; PERDIDOS: 9=IGNORADO
 - ultimo | 14G-¿Cuántos años aprobó en ese nivel? Universo: personas de 3 años o más. | 0=0; 1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7; 8=8 o más; PERDIDOS: 9=IGNORADO
 - carrerc | 15G-¿Cuál es la orientación o carrera cursada? Codificada según el manual UY96EDUCCO. Sólo para quienes marcaron el grupo B en la pregunta 12. | 
 - tecnicos | 16G-¿Cursa o cursó estudios técnicos o comerciales, de 6 meses o más de duración? Universo: personas de 12 años o más. | 1=SI, en U.T.U.; 2=SI, en otro instituto público; 3=SI, en instituto privado; 4=NO
@@ -172,17 +172,17 @@ TABLA personas_1996:
 - totalper | 13F-¿Cuántas personas en total se alojaron aquí anoche? Se completa sólo en la primera fila del hogar. | 
 - tothombres | 14F-De ese total, ¿cuántos son hombres? Se completa sólo en la primera fila del hogar. | 
 - totmujeres | 14F-De ese total, ¿cuántas son mujeres? Se completa sólo en la primera fila del hogar. | 
-- tipohogar |  | 
-- tipo85 |  | 
-- tipoacti |  | 
+- tipohogar | Tipo de hogar según el criterio de 1996. Variable DERIVADA del parentesco de los miembros; el servicio doméstico no se considera para clasificar. Informada solo en la fila del jefe o jefa. Universo: hogares particulares. | 1=UNIPERSONAL; 2=NUCLEAR S/HIJOS; 3=NUCLEAR C/HIJOS; 4=NUCLEAR MONOPARE; 5=EXT NUCLEAR S/H; 6=EXT NUCLEAR C/H; 7=EXT NUCLEAR MONO; 8=EXT SIN NUCLEAR; 9=COMPUESTO
+- tipo85 | Tipo de hogar según el criterio de 1985. Variable DERIVADA. Informada solo en la fila del jefe o jefa. Universo: hogares particulares. | 1=UNIPERSONAL; 2=NUCLEAR S/HIJOS; 3=NUCLEAR C/HIJOS; 4=NUCLEAR MONOPARE; 5=EXT NUCLEAR S/H; 6=EXT NUCLEAR C/H; 7=EXT NUCLEAR MONO; 8=EXT SIN NUCLEAR; 9=COMPUESTO
+- tipoacti | Condición de actividad. Variable DERIVADA de las preguntas de trabajo. Universo: personas de 12 años o más. El código 5 está documentado por el INE y no tiene casos en el archivo. | 1=OCUPADO; 2=DESO PROPO DICHO; 3=BUSCA 1A VEZ; 4=ESTUDIANTE; 5=EST JUB/PENSIONI; 6=JUBILADO/PENSION; 7=OTRO; 8=INACTIVO S/DATO; PERDIDOS: 9=SIN DATO ACTIVI
 - aestudio | Años de estudio. Se aplica a todas las personas de 3 años o más de edad. | 00=0 años de estudio; 01=1 año de estudio; 02=2 años de estudio; 03=3 años de estudio; 04=4 años de estudio; 05=5 años de estudio; 06=6 años de estudio; 07=7 años de estudio; 08=8 años de estudio; 09=9 años de estudio; 10=10 años de estudio; 11=11 años de estudio; 12=12 años de estudio; 13=13 años de estudio; 14=14 años de estudio; 15=15 años de estudio; 16=16 años de estudio; 17=17 años de estudio; 18=18 años de estudio; 19=19 años de estudio; 20=20 años de estudio; 21=21 años de estudio; PERDIDOS: 99=NS/NC
-- vivnbi |  | 
-- hacinbi |  | 
-- agponbi |  | 
-- evacnbi |  | 
-- enernbi |  | 
-- totnbi |  | 
-- cant_nbi |  | 
+- vivnbi | NBI por condiciones de la vivienda. Variable DERIVADA del hogar particular; el valor se repite en todas las filas del hogar (las personas en hogares colectivos traen 0). | 0=SIN CARENCIAS; 1=CON CARENCIAS; PERDIDOS: 9=IGNORADO
+- hacinbi | NBI por hacinamiento. Variable DERIVADA del hogar particular; el valor se repite en todas las filas del hogar (las personas en hogares colectivos traen 0). El código 2 (ignorado) está documentado por el INE y no tiene casos en el archivo. | 0=SIN CARENCIAS; 1=CON CARENCIAS; PERDIDOS: 2=IGNORADO
+- agponbi | NBI por agua potable. Variable DERIVADA del hogar particular; el valor se repite en todas las filas del hogar (las personas en hogares colectivos traen 0). El ignorado viene con código 9 en el archivo del INE; su catálogo (ANDA) documenta el 2. | 0=SIN CARENCIAS; 1=CON CARENCIAS; PERDIDOS: 9=IGNORADO
+- evacnbi | NBI por sistema de evacuación. Variable DERIVADA del hogar particular; el valor se repite en todas las filas del hogar (las personas en hogares colectivos traen 0). El código 2 (ignorado) está documentado por el INE y no tiene casos en el archivo. | 0=SIN CARENCIAS; 1=CON CARENCIAS; PERDIDOS: 2=IGNORADO
+- enernbi | NBI por energía eléctrica. Variable DERIVADA del hogar particular; el valor se repite en todas las filas del hogar (las personas en hogares colectivos traen 0). El código 2 (ignorado) está documentado por el INE y no tiene casos en el archivo. | 0=SIN CARENCIAS; 1=CON CARENCIAS; PERDIDOS: 2=IGNORADO
+- totnbi | Indicador total de necesidades básicas insatisfechas del hogar. Variable DERIVADA. Válida solo en la fila del jefe o jefa (parentesco = 01); en las demás filas trae 0 y no significa nada. Universo: hogares particulares. El ignorado viene con código 9 en el archivo del INE; su catálogo (ANDA) documenta el 2. | 0=SIN CARENCIAS; 1=CON CARENCIAS; PERDIDOS: 9=IGNORADO
+- cant_nbi | Cantidad de necesidades básicas insatisfechas del hogar (0 a 5). Variable DERIVADA del hogar particular; el valor se repite en todas las filas del hogar (las personas en hogares colectivos traen 0). El 9 (ignorado) viene en el archivo del INE y no está en su catálogo (ANDA), que documenta 0 a 5. | 0=SIN CARENCIAS; 1=1 CARENCIA; 2=2 CARENCIAS; 3=3 CARENCIAS; 4=4 CARENCIAS; 5=5 CARENCIAS; PERDIDOS: 9=IGNORADO
 - vivienda_key |  | 
 - hogar_key |  | 
 

@@ -138,3 +138,19 @@ def test_muchas_filas_y_nombre_de_archivo():
                         "console.log(X.hayDatos({datos:[]}), X.hayDatos({datos:[{a:1}]}), X.hayDatos({}))",
                         os.path.abspath(JS)], capture_output=True, text=True, check=True)
     assert r.stdout.split() == ["censo_1996_cuantas_empleadas_domesticas_habia.xlsx", "false", "true", "false"]
+
+
+def test_el_criterio_metodologico_va_en_las_notas_del_excel():
+    """La advertencia metodológica acompaña a la tabla descargada."""
+    j = {"datos": [{"componente": "Declararon haberlo finalizado", "personas": 45101},
+                   {"componente": "Cursaron universidad", "personas": 203100}],
+         "respuesta": "Texto.\n\n_Fuente: Censo 1996, INE Uruguay._",
+         "criterio": "Criterio: es una estimación: incluye a quienes cursaron estudios posteriores."}
+    r = subprocess.run(
+        ["node", "-e",
+         "const E=require(process.argv[1]);const p=E.partesLibro(JSON.parse(process.argv[2]),"
+         "{pregunta:'x',censo:'1996'});console.log(JSON.stringify(p))",
+         os.path.abspath(JS), json.dumps(j)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    todo = r.stdout
+    assert "es una estimaci" in todo and todo.index("es una estimaci") < todo.index("Fuente: Censo 1996")

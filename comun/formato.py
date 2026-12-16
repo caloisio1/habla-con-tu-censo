@@ -67,4 +67,16 @@ def aplicar_formato_miles(texto: str, datos) -> str:
     for v in seguros:
         s = re.escape(str(v))
         texto = re.sub(rf"(?<![\d.]){s}(?![\d.])", fmt_miles(v), texto)
+    # El redactor a veces escribe la cifra con el separador corrido ('646.08' por 64.608,
+    # '64,608', '64 608'). Si los dígitos de un número del texto son EXACTAMENTE los de una
+    # métrica del resultado y la forma no es la canónica, se pone la canónica. No se toca
+    # lo que va seguido de % (un porcentaje) ni lo que coincide con un código.
+    canon = {str(abs(v)): fmt_miles(abs(v)) for v in seguros}
+
+    def _corregir(m):
+        tok = m.group(0)
+        bien = canon.get(re.sub(r"[^\d]", "", tok))
+        return bien if bien and tok != bien else tok
+
+    texto = re.sub(r"(?<![\d.,])\d[\d., \u00a0\u202f]*\d(?![\d.,]|[ \u00a0\u202f]?%)", _corregir, texto)
     return texto

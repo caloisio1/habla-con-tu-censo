@@ -32,6 +32,15 @@ AJUSTES = [("(excepto el personal de Enfermería y partería)",
             "(excepto el personal de enfermería y partería)")]
 
 
+# Códigos de 1996 cargados DESPUÉS de los Excel de revisión: cómo se muestra cada uno
+# sale de la misma fuente que los carga (datos/cargar_codigos_1996.py).
+sys.path.insert(0, AQUI)
+import cargar_codigos_1996  # noqa: E402
+
+POR_VARIABLE_EXTRA = {"1996": cargar_codigos_1996.etiquetas_app()}
+ETIQUETAS_EXTRA = cargar_codigos_1996.etiquetas_por_texto()
+
+
 def _filas(carpeta, patron, hoja):
     rutas = sorted(glob.glob(os.path.join(carpeta, patron)))
     if len(rutas) != 1:
@@ -72,6 +81,15 @@ def importar(carpeta):
     for f in _filas(carpeta, "Revisar_4_*corregido*.xlsx", "Denominaciones"):
         _poner(denominaciones.setdefault(str(f["Censo"]), {}).setdefault(str(f["Tabla"]), {}),
                str(f["Variable"]), f["Corrección"], problemas, "denominaciones")
+    for crudo, prolijo in ETIQUETAS_EXTRA.items():
+        # una etiqueta que ya corrigió Carlos en los Excel manda; si dice otra cosa, se avisa
+        destino = nombres if crudo in nombres else etiquetas
+        _poner(destino, crudo, prolijo, problemas, "códigos 1996 (etiqueta del INE)")
+    for censo, variables in POR_VARIABLE_EXTRA.items():
+        for variable, codigos in variables.items():
+            var = por_variable.setdefault(censo, {}).setdefault(variable, {})
+            for codigo, texto in codigos.items():
+                _poner(var, codigo, texto, problemas, "extra %s (%s)" % (censo, variable))
     return {"nombres": nombres, "etiquetas": etiquetas, "por_variable": por_variable,
             "denominaciones": denominaciones}, problemas
 
