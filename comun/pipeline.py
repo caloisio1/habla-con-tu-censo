@@ -17,6 +17,9 @@ Orden de una consulta, con el paso compartido entre paréntesis:
 """
 import re
 
+import sqlglot
+from sqlglot import exp
+
 import usage_log   # telemetría: marcar los aciertos de caché (solo métricas)
 
 from comun import (cache, diagnostico, edad, edad_no_publicada, indicadores, nacidos_exterior, nbi_personas,
@@ -106,7 +109,7 @@ def _fila_aparte(fila):
         isinstance(v, str) and v.strip().lower() == FILA_APARTE for v in fila.values())
 
 
-def totales_para_redactor(filas, columnas_conteo, suprimidas=0):
+def totales_para_redactor(filas, columnas_conteo, suprimidas=0, sin_dato=""):
     """Línea con los totales YA SUMADOS de cada columna de conteo.
 
     El redactor sumaba las filas de cabeza para dar el total y a veces erraba: en
@@ -145,6 +148,11 @@ def totales_para_redactor(filas, columnas_conteo, suprimidas=0):
                 "NO es el total del universo. No escribas «en total» ni «total» para ese "
                 "número: si lo mencionás, decí «suma de las categorías publicadas». NO sumes "
                 "las filas vos." % (detalle, suprimidas))
+    if sin_dato:
+        # Igual que con la supresión: hay unidades del universo que no están en
+        # ninguna fila (ver comun/sin_dato.py), así que la suma no es el total.
+        return ("\nSUMA DE LAS CATEGORÍAS MOSTRADAS, calculada por el sistema (%s). NO sumes "
+                "las filas vos.%s" % (detalle, sin_dato))
     return ("\nTOTALES ya calculados por el sistema (%s). Si narrás un total, usá EXACTAMENTE "
             "estos números: NO sumes las filas vos." % detalle)
 
@@ -197,6 +205,32 @@ def recordar_resultado(sql_seguro, censo, valor):
     cache.guardar(cache.RESULTADO_DE_SQL, censo, canonizar(sql_seguro), limpio)
 
 
+def _sin_alias_huerfano(sql):
+    """Quita el calificador de una columna cuando nombra una tabla que no está.
+
+    El modelo a veces escribe `t.dpto` en una consulta sobre una sola tabla a la que
+    no le puso el alias `t`: el motor la rechaza y la pregunta terminaba en «No pude
+    procesar». Con una sola tabla y sin subconsultas la columna no puede ser de otro
+    lado, así que el calificador sobra. En cualquier otro caso no se toca nada.
+    """
+    try:
+        arbol = sqlglot.parse_one(sql, read="sqlite")
+    except Exception:
+        return sql
+    tablas = list(arbol.find_all(exp.Table))
+    if (not isinstance(arbol, exp.Select) or len(tablas) != 1
+            or arbol.find(exp.Subquery) or arbol.find(exp.CTE)):
+        return sql
+    validos = {tablas[0].name.lower(), (tablas[0].alias or "").lower()}
+    huerfanas = [c for c in arbol.find_all(exp.Column)
+                 if c.table and c.table.lower() not in validos]
+    if not huerfanas:
+        return sql
+    for c in huerfanas:
+        c.set("table", None)
+    return arbol.sql(dialect="sqlite")
+
+
 def sobre_sql(sql, censo, pregunta=None):
     """Correcciones deterministas sobre el SQL generado.
 
@@ -204,7 +238,7 @@ def sobre_sql(sql, censo, pregunta=None):
     lecturas posibles de un nombre ambiguo, que se ofrecen como chips junto a la
     respuesta. Lanza EntidadNoResuelta si hay que preguntar en vez de ejecutar.
     """
-    corregido = sql
+    corregido = _sin_alias_huerfano(sql)
     if censo == "1996":
         corregido, _ = preparar_1996(corregido)
     corregido, interpretaciones, alternativas = resolver_en_sql(corregido, censo, pregunta)

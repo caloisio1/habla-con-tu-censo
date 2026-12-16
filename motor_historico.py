@@ -39,7 +39,7 @@ import re
 import usage_log
 import registro
 from sql_guard_historicos import SQLNoSeguro, UMBRAL_SUPRESION, LIMITE_MAXIMO
-from comun import presentacion
+from comun import presentacion, sin_dato
 from comun import (codigos, ejecutor, formato, llm, mapa_resumen, no_respondible, pipeline,
                    rechazos, sinonimos)
 
@@ -347,7 +347,7 @@ class Motor:
         return self.unidad_por_defecto
 
     def redactar(self, pregunta, sql, filas, suprimidas, columnas_conteo, truncado=False,
-                 interpretaciones=(), contexto=None, emitir=None):
+                 interpretaciones=(), contexto=None, emitir=None, fuera=()):
         """Si emitir no es None, se la llama con cada fragmento a medida que llega.
 
         Lo que se emite es SOLO lo que escribe el modelo. El texto definitivo
@@ -390,7 +390,9 @@ class Motor:
                 % (FILAS_AL_REDACTOR, len(filas), FILAS_AL_REDACTOR))
         _usuario = ("Pregunta: %s\nSQL: %s\nResultados: %s%s%s"
                     % (pregunta, sql, muestra, aviso_muestra,
-                       pipeline.totales_para_redactor(filas, columnas_conteo, suprimidas)))
+                       pipeline.totales_para_redactor(
+                           filas, columnas_conteo, suprimidas,
+                           sin_dato.instruccion(fuera, unidad))))
         _comun = dict(modelo=MODELO_REDACTOR, esfuerzo=ESFUERZO_REDACTOR,
                       cache_key="censo%s-redactor" % self.censo,
                       tope=TOPE_REDACTOR, sistema=sys_prompt, usuario=_usuario)
@@ -400,7 +402,8 @@ class Motor:
                             MODELO_REDACTOR, ESFUERZO_REDACTOR)
         narrado = formato.aplicar_formato_miles(r.texto, filas)
         texto = pipeline.asegurar_declaracion(narrado, interpretaciones, contexto)
-        return texto + nota
+        return sin_dato.sin_total_falso(texto, filas, columnas_conteo, fuera) \
+            + sin_dato.nota(fuera, unidad) + nota
 
     def _contar_filas_reales(self, sql_seguro):
         """Cuántas filas devolvería la consulta SIN el resguardo, para el aviso.
@@ -671,6 +674,8 @@ class Motor:
                                                 truncado=n_raw >= LIMITE_MAXIMO,
                                                 interpretaciones=interpretaciones,
                                                 contexto=contexto,
+                                                fuera=sin_dato.fuera_de_la_suma(
+                                                    sql_seguro, self.db, self.censo),
                                                 emitir=(lambda f: _av("delta", f))
                                                        if avisar else None),
                      "datos": presentacion.filas(self._ocultar_n_crudo(filas, columnas_conteo)),

@@ -87,3 +87,46 @@ def test_penarol_en_2004_llega_al_valor_guardado():
         "SELECT COUNT(*) FROM censo2004 WHERE per = 1 AND nom_barrio = 'PENAROL'", "2004")
     assert "'PE-AROL, LAVALLEJA'" in sql and ejecutor.escalar(BASE, sql) == 33732
     assert any("Lavalleja" in i for i in interp)       # se declara el barrio entero
+
+
+# ── nombres buscados con LIKE o con funciones (los cuatro censos) ─────────────
+from comun.sql_entidades import EntidadNoResuelta      # noqa: E402
+
+
+@pytest.mark.parametrize("condicion, cifra", [
+    ("nom_barrio LIKE '%PEÑAROL%'", 33732),
+    ("nom_barrio LIKE 'PENAROL%'", 33732),
+    ("UPPER(nom_barrio) = 'PARQUE BATLLE'", 32292),
+    ("REPLACE(nom_loc, 'Ñ', 'N') = 'JOSE BATLLE Y ORDONEZ'", 2424),
+    ("UPPER(TRIM(nom_barrio)) IN ('BAÑADOS DE CARRASCO')", 7057),
+    ("nom_barrio ILIKE '%bañados de carrasco%'", 7057),
+])
+def test_un_nombre_buscado_con_like_o_funciones_se_resuelve_igual(condicion, cifra):
+    sql, _i, _a = resolver_en_sql(
+        "SELECT COUNT(*) FROM censo2004 WHERE per = 1 AND " + condicion, "2004")
+    for prohibido in ("LIKE", "UPPER", "REPLACE", "TRIM"):
+        assert prohibido not in sql.upper()
+    assert ejecutor.escalar(BASE, sql) == cifra
+
+
+def test_like_en_2023_con_join_al_catalogo():
+    sql, interp, _a = resolver_en_sql(
+        "SELECT ROUND(SUM(p.W)) AS personas, COUNT(*) AS n_crudo FROM personas_2023 AS p "
+        "JOIN barrios_mvd_2023 AS b ON p.BARRIO85 = b.nombre WHERE b.nombre LIKE '%PEÑAROL%'",
+        "2023")
+    assert "LIKE" not in sql.upper() and "b.nombre = 'PEÑAROL, LAVALLEJA'" in sql
+    assert any("Lavalleja" in i for i in interp)
+
+
+def test_like_que_no_nombra_un_lugar_no_se_toca():
+    for condicion in ("nom_barrio NOT LIKE '%CARRASCO%'", "NOT nom_barrio LIKE '%CARRASCO%'",
+                      "NOT (nom_barrio LIKE '%CARRASCO%')", "nom_barrio LIKE 'A%O'",
+                      "sexo LIKE '%1%'"):
+        sql = "SELECT COUNT(*) FROM censo2004 WHERE per = 1 AND " + condicion
+        assert resolver_en_sql(sql, "2004")[0] == sql
+
+
+def test_like_con_un_nombre_que_no_existe_pregunta_en_vez_de_fallar():
+    with pytest.raises(EntidadNoResuelta):
+        resolver_en_sql("SELECT COUNT(*) FROM censo2004 WHERE per = 1 AND "
+                        "nom_barrio LIKE '%XYZW%'", "2004")

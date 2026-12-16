@@ -177,6 +177,62 @@ def _literales(arbol, censo, mapa=None, por_defecto=True):
     return salida
 
 
+# ── nombres buscados con LIKE o con funciones ────────────────────────────────
+# A veces el modelo no compara el nombre con igualdad: escribe nom_barrio LIKE
+# '%PEÑAROL%', UPPER(nombre) = 'RIVERA' o REPLACE(nom_loc, 'Ñ', 'N') = '...'. El
+# ejecutor rechaza LIKE, UPPER y LOWER (dan distinto resultado según el motor) y la
+# pregunta terminaba en «No pude procesar esa consulta»; el REPLACE no se rechaza pero
+# compara contra un texto que la tabla no guarda y vuelve vacío. Ninguna de esas formas
+# hace falta: acá se llevan a una igualdad contra la columna, y el nombre lo resuelve el
+# resolver como cualquier otro (y lo DECLARA, o pregunta si no lo encuentra).
+_ENVOLTORIOS = (exp.Upper, exp.Lower, exp.Trim, exp.Replace)
+
+
+def _columna_de_nombre(nodo, alias, censo):
+    """La columna de nombre que hay en `nodo`, sola o envuelta en funciones de texto."""
+    while isinstance(nodo, _ENVOLTORIOS + (exp.Paren,)):
+        nodo = nodo.this
+    if not isinstance(nodo, exp.Column):
+        return None
+    mapa = COLUMNAS_NOMBRE.get(censo, {})
+    if not nodo.table:
+        candidatos = {t for (tb, c), t in mapa.items() if c == nodo.name.lower()}
+        tipo = candidatos.pop() if len(candidatos) == 1 else None
+    else:
+        tabla_real = alias.get(nodo.table.lower(), nodo.table)
+        tipo = (mapa.get(((tabla_real or "").lower(), nodo.name.lower()))
+                or _tipo_de(nodo.name, tabla_real, censo))
+    return nodo if tipo is not None else None
+
+
+def _igualar_nombres(arbol, censo):
+    """Lleva a `columna = 'NOMBRE'` las búsquedas de nombre hechas con LIKE o con
+    funciones. Devuelve True si cambió algo. No toca NOT LIKE ni un patrón con
+    comodines en el medio: eso no es nombrar un lugar."""
+    alias = _alias_a_tabla(arbol)
+    cambiado = False
+    for nodo in list(arbol.find_all(exp.Like, exp.ILike, exp.EQ, exp.In)):
+        col = _columna_de_nombre(nodo.this, alias, censo)
+        if col is None:
+            continue
+        if isinstance(nodo, (exp.Like, exp.ILike)):
+            patron = nodo.expression
+            # sqlglot guarda el NOT LIKE como negate=True, y NOT (x LIKE ..) como Not
+            if nodo.args.get("negate") or nodo.find_ancestor(exp.Not) \
+                    or nodo.args.get("escape") \
+                    or not (isinstance(patron, exp.Literal) and patron.is_string):
+                continue
+            nombre = patron.this.strip("%").strip()
+            if not nombre or "%" in nombre or "_" in nombre:
+                continue
+            nodo.replace(exp.EQ(this=col.copy(), expression=exp.Literal.string(nombre)))
+            cambiado = True
+        elif nodo.this is not col:              # UPPER(col) = ..., REPLACE(col, ..) IN (..)
+            nodo.set("this", col.copy())
+            cambiado = True
+    return cambiado
+
+
 # ── 2004: el nombre guardado en la tabla no siempre es el del catálogo ────────
 # censo2004 trae el nombre del barrio y de la localidad en la propia fila
 # (nom_barrio, nom_loc), tal como vino en el archivo del INE: con la Ñ rota
@@ -238,6 +294,7 @@ def resolver_en_sql(sql, censo, pregunta=None):
 
     interpretaciones, alternativas, cambiado = [], [], False
     for arbol in arboles:
+        cambiado = _igualar_nombres(arbol, censo) or cambiado
         for literal, tipo in _literales(arbol, censo):
             escrito = literal.this
             r = resolver(escrito, tipo, censo)
