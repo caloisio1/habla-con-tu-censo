@@ -180,7 +180,8 @@ header .wrap.hd{max-width:1000px;}
   padding:9px 12px; border-radius:8px; cursor:pointer; display:inline-flex;
   align-items:center; gap:7px;
 }
-.hd nav a:hover,.hd nav button:hover{background:var(--surface-2); color:var(--azul-600);}
+/* Al pasar el mouse: resaltado en amarillo (pedido de Carlos, 17-dic-2026); el texto no cambia de color. */
+.hd nav a:hover,.hd nav button:hover{background:var(--dorado-tint); color:var(--ink); box-shadow:inset 0 -3px 0 var(--dorado);}
 .hd nav svg{width:19px; height:19px;}
 
 /* ---------- Portada: banda azul institucional + panel de consulta ----------
