@@ -121,6 +121,8 @@ def _diccionario_2023_del_libro(tablas):
     especiales SOLO donde aparecen. La denominación oficial del INE queda debajo."""
     ruta = os.path.join(AQUI, "fuentes", "Censo_2023_diccionario.json")
     libro = json.load(open(ruta, encoding="utf-8"))
+    ine = json.load(open(os.path.join(AQUI, "fuentes", "Censo_2023_denominaciones_INE.json"),
+                         encoding="utf-8"))
     perdido = {(e["Base"].lower(), e["Variable"], e["Código"])
                for e in libro["valores_especiales"] if e["Categoría"] in PERDIDO_2023}
     for t in tablas:
@@ -132,10 +134,10 @@ def _diccionario_2023_del_libro(tablas):
             e = del_libro.get(v["nombre"])
             if not e:
                 continue
-            ine = (v.get("etiqueta") or "").strip()
+            del_ine = (ine.get(t["tabla"], {}).get(v["nombre"]) or "").strip()
             v["etiqueta"] = e["descripcion"]
-            if ine and ine.lower() != e["descripcion"].lower():
-                nota = "Denominación del INE: %s." % ine.rstrip(".")
+            if del_ine and del_ine.lower() != e["descripcion"].lower():
+                nota = "Denominación del INE: %s." % sentencia(del_ine).rstrip(".")
                 v["descripcion"] = (nota + " " + v["descripcion"]) if v.get("descripcion") else nota
             if v["nombre"] in CATALOGO_2023:
                 continue

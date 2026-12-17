@@ -19,7 +19,7 @@
    "variables": [
     {
      "nombre": "ID_CENSO",
-     "descripcion": "Identificación de la persona",
+     "descripcion": "Identificador de la persona censada",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -31,7 +31,7 @@
     },
     {
      "nombre": "DIRECCION_ID",
-     "descripcion": "Identificación de la dirección",
+     "descripcion": "Identificador de la dirección",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -43,7 +43,7 @@
     },
     {
      "nombre": "DEPARTAMENTO",
-     "descripcion": "Departamento",
+     "descripcion": "Código del departamento",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -55,7 +55,7 @@
     },
     {
      "nombre": "LOCALIDAD",
-     "descripcion": "Localidad",
+     "descripcion": "Código de la localidad censal",
      "tipo": "TEXT",
      "value_labels": {
       "900": "Área rural y localidades agrupadas por el INE",
@@ -70,7 +70,7 @@
     },
     {
      "nombre": "LOCALIDAD_AGRUP",
-     "descripcion": "Localidad agrupada",
+     "descripcion": "¿La localidad se agrupó con otra área?",
      "tipo": "TEXT",
      "value_labels": {
       "0": "No",
@@ -85,7 +85,7 @@
     },
     {
      "nombre": "SECCION",
-     "descripcion": "Sección censal",
+     "descripcion": "Código de la sección censal",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -97,7 +97,7 @@
     },
     {
      "nombre": "SECCION_AGRUP",
-     "descripcion": "Sección censal agrupada",
+     "descripcion": "¿La sección censal fue agrupada?",
      "tipo": "TEXT",
      "value_labels": {
       "0": "No",
@@ -112,7 +112,7 @@
     },
     {
      "nombre": "SEGMENTO",
-     "descripcion": "Segmento censal",
+     "descripcion": "Código del segmento censal",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -124,7 +124,7 @@
     },
     {
      "nombre": "SEGMENTO_AGRUP",
-     "descripcion": "Segmento censal agrupado",
+     "descripcion": "¿El segmento censal fue agrupado?",
      "tipo": "TEXT",
      "value_labels": {
       "0": "No",
@@ -139,7 +139,7 @@
     },
     {
      "nombre": "VIVID",
-     "descripcion": "Número de vivienda",
+     "descripcion": "Número de vivienda dentro de la dirección",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -151,7 +151,7 @@
     },
     {
      "nombre": "HOGID",
-     "descripcion": "Número de hogar",
+     "descripcion": "Número de hogar dentro de la vivienda",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -163,7 +163,7 @@
     },
     {
      "nombre": "PERID",
-     "descripcion": "Número de persona",
+     "descripcion": "Número de persona dentro del hogar",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -175,7 +175,7 @@
     },
     {
      "nombre": "REGION_4",
-     "descripcion": "Región de 4 categorías",
+     "descripcion": "Región de residencia en cuatro categorías",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Montevideo",
@@ -192,7 +192,7 @@
     },
     {
      "nombre": "AREA",
-     "descripcion": "Área",
+     "descripcion": "Área urbana o rural",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Urbano",
@@ -207,7 +207,7 @@
     },
     {
      "nombre": "BARRIO85",
-     "descripcion": "Área aproximada a barrio (def. 1985) Montevideo",
+     "descripcion": "Barrio aproximado de Montevideo según la delimitación de 1985",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -219,7 +219,7 @@
     },
     {
      "nombre": "CCZ",
-     "descripcion": "Centro comunal zonal (Montevideo)",
+     "descripcion": "Centro Comunal Zonal de Montevideo",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -231,7 +231,7 @@
     },
     {
      "nombre": "MUNICIPIO_136",
-     "descripcion": "Municipio",
+     "descripcion": "Municipio según la división en 136 municipios",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -243,7 +243,7 @@
     },
     {
      "nombre": "VIV_AST",
-     "descripcion": "RESIDENTE EN VIVIENDA UBICADA EN ASENTAMIENTO IRREGULAR",
+     "descripcion": "¿La persona reside en un asentamiento irregular?",
      "tipo": "TEXT",
      "value_labels": {
       "0": "No",
@@ -259,7 +259,7 @@
     },
     {
      "nombre": "FUENTE_EXT",
-     "descripcion": "Modalidad de relevamiento",
+     "descripcion": "Fuente de la información de la persona",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Cuestionario Censal",
@@ -274,7 +274,7 @@
     },
     {
      "nombre": "SIT_CALLE",
-     "descripcion": "Persona en situación de calle (intemperie o refugios)",
+     "descripcion": "¿La persona está en situación de calle, a la intemperie o en un refugio?",
      "tipo": "TEXT",
      "value_labels": {
       "0": "No",
@@ -289,7 +289,7 @@
     },
     {
      "nombre": "RELEVAMIENTO",
-     "descripcion": "Modalidad de relevamiento",
+     "descripcion": "Modalidad de relevamiento de la persona",
      "tipo": "TEXT",
      "value_labels": {
       "1": "CAPI",
@@ -308,7 +308,7 @@
     },
     {
      "nombre": "CUESTIONARIO_COMPLETO",
-     "descripcion": "Personas que responden el cuestionario censal completo",
+     "descripcion": "¿Se aplicó el cuestionario completo?",
      "tipo": "TEXT",
      "value_labels": {
       "0": "No",
@@ -323,7 +323,7 @@
     },
     {
      "nombre": "CUESTIONARIO_BASICO",
-     "descripcion": "Personas que responden el cuestionario censal reducido o básico",
+     "descripcion": "¿Se aplicó el cuestionario básico o reducido?",
      "tipo": "TEXT",
      "value_labels": {
       "0": "No",
@@ -338,7 +338,7 @@
     },
     {
      "nombre": "UNIVERSO",
-     "descripcion": "Universo",
+     "descripcion": "Grupo de población según el tipo de residencia",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Viviendas particulares",
@@ -354,7 +354,7 @@
     },
     {
      "nombre": "AGREGADO_A_HOGAR_CENSADO",
-     "descripcion": "Agregado a hogar censado",
+     "descripcion": "¿Se incorporó al hogar una persona de hasta 15 años a partir de registros administrativos?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -369,7 +369,7 @@
     },
     {
      "nombre": "MADRE_PERID",
-     "descripcion": "Número de persona de la madre",
+     "descripcion": "Número de persona de la madre del menor incorporado al hogar",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -396,7 +396,7 @@
     },
     {
      "nombre": "VIVVO01",
-     "descripcion": "Tipo de vivienda",
+     "descripcion": "Tipo de vivienda detallado",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Casa",
@@ -429,7 +429,7 @@
     },
     {
      "nombre": "VIVVO02",
-     "descripcion": "Condición de ocupación resumido",
+     "descripcion": "Condición de ocupación de la vivienda",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Ocupada",
@@ -444,7 +444,7 @@
     },
     {
      "nombre": "VIVVO03",
-     "descripcion": "Condición de ocupación",
+     "descripcion": "Situación de ocupación o motivo de desocupación",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Ocupada con residentes presentes",
@@ -465,7 +465,7 @@
     },
     {
      "nombre": "VIVVO04",
-     "descripcion": "Residentes habituales que no integran el hogar colectivo",
+     "descripcion": "¿Hay residentes habituales que no integran el hogar colectivo?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -480,7 +480,7 @@
     },
     {
      "nombre": "VIVDV01",
-     "descripcion": "Material predominante en paredes exteriores",
+     "descripcion": "Material predominante en las paredes exteriores",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Ladrillos, ticholos, piedras o bloques CON terminación",
@@ -502,7 +502,7 @@
     },
     {
      "nombre": "VIVDV02",
-     "descripcion": "Material predominante de los techos",
+     "descripcion": "Material predominante del techo",
      "tipo": "TEXT",
      "value_labels": {
       "7": "Planchada de hormigón  o bovedilla CON protección (tejas u otros)",
@@ -524,7 +524,7 @@
     },
     {
      "nombre": "VIVDV03",
-     "descripcion": "Material predominante de los pisos",
+     "descripcion": "Material predominante del piso",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Cerámica, baldosas, piedra laja, madera, moqueta, linóleo, vinílico",
@@ -542,7 +542,7 @@
     },
     {
      "nombre": "VIVDV11",
-     "descripcion": "Eventos adversos en los últimos 5 años",
+     "descripcion": "¿Debieron dejar la vivienda por inundaciones o temporales en los últimos cinco años?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, por inundaciones",
@@ -560,7 +560,7 @@
     },
     {
      "nombre": "VIVDV05",
-     "descripcion": "Origen del agua",
+     "descripcion": "Origen del agua para beber y cocinar",
      "tipo": "TEXT",
      "value_labels": {
       "1": "OSE o red general",
@@ -580,7 +580,7 @@
     },
     {
      "nombre": "I_VIVDV05",
-     "descripcion": "Origen del agua imputada",
+     "descripcion": "Origen del agua para beber y cocinar tras la imputación",
      "tipo": "TEXT",
      "value_labels": {
       "1": "OSE o red general",
@@ -600,7 +600,7 @@
     },
     {
      "nombre": "I_VIVDV05_TIPO",
-     "descripcion": "ORIGEN DEL AGUA IMPUTADA",
+     "descripcion": "Procedencia del dato sobre el origen del agua",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -612,7 +612,7 @@
     },
     {
      "nombre": "VIVDV06",
-     "descripcion": "Llegada de agua",
+     "descripcion": "Forma de llegada del agua a la vivienda",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Por cañería dentro de la vivienda",
@@ -648,7 +648,7 @@
     },
     {
      "nombre": "VIVHV01",
-     "descripcion": "Cantidad de hogares en la vivienda",
+     "descripcion": "Cantidad de hogares particulares en la vivienda",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad de hogares particulares que comparten la vivienda"
@@ -662,7 +662,7 @@
     },
     {
      "nombre": "MATERIALIDAD",
-     "descripcion": "NBI materialidad",
+     "descripcion": "Combinación de materiales de paredes, techo y piso",
      "tipo": "TEXT",
      "value_labels": {
       "Materiales pesados en paredes y techos y piso resistente": "Materiales pesados en paredes y techos y piso resistente",
@@ -685,7 +685,7 @@
     },
     {
      "nombre": "ID_HOGAR",
-     "descripcion": "Identificador unico de hogar",
+     "descripcion": "Identificador del hogar en la base de personas",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -697,7 +697,7 @@
     },
     {
      "nombre": "HOGTE01",
-     "descripcion": "Tenencia de la vivienda",
+     "descripcion": "Régimen de tenencia de la vivienda",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Propietario",
@@ -714,7 +714,7 @@
     },
     {
      "nombre": "HOGTE02",
-     "descripcion": "Características propietario",
+     "descripcion": "Qué posee el propietario y si aún lo está pagando",
      "tipo": "TEXT",
      "value_labels": {
       "1": "De la vivienda y el terreno y la está pagando",
@@ -731,7 +731,7 @@
     },
     {
      "nombre": "HOGTE03",
-     "descripcion": "Características usufructuario u ocupante",
+     "descripcion": "Condición del usufructuario u ocupante",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Por relación de dependencia (trabajo)",
@@ -748,7 +748,7 @@
     },
     {
      "nombre": "I_HOGTE02",
-     "descripcion": "Características propietario imputada",
+     "descripcion": "Situación del propietario tras la imputación",
      "tipo": "TEXT",
      "value_labels": {
       "1": "De la vivienda y el terreno y la está pagando",
@@ -765,7 +765,7 @@
     },
     {
      "nombre": "I_HOGTE02_TIPO",
-     "descripcion": "Características propietario imputada tipo",
+     "descripcion": "Procedencia del dato sobre la situación del propietario",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -777,7 +777,7 @@
     },
     {
      "nombre": "HOGSH01",
-     "descripcion": "Disponibilidad de baño",
+     "descripcion": "Disponibilidad de baño en el hogar",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, con cisterna",
@@ -793,7 +793,7 @@
     },
     {
      "nombre": "HOGSH02",
-     "descripcion": "Uso del baño",
+     "descripcion": "Uso exclusivo o compartido del baño",
      "tipo": "TEXT",
      "value_labels": {
       "1": "De uso exclusivo del hogar",
@@ -808,7 +808,7 @@
     },
     {
      "nombre": "HOGSH03",
-     "descripcion": "Evacuación del servicio sanitario",
+     "descripcion": "Forma de evacuación del servicio sanitario",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Red general o saneamiento",
@@ -825,7 +825,7 @@
     },
     {
      "nombre": "I_HOGSH03",
-     "descripcion": "Evacuación del servicio sanitario imputada",
+     "descripcion": "Evacuación del servicio sanitario tras la imputación",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Red general o saneamiento",
@@ -842,7 +842,7 @@
     },
     {
      "nombre": "I_HOGSH03_TIPO",
-     "descripcion": "Evacuación del servicio sanitario imputada tipo",
+     "descripcion": "Procedencia del dato sobre la evacuación sanitaria",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -854,7 +854,7 @@
     },
     {
      "nombre": "HOGSC01",
-     "descripcion": "Lugar para cocinar",
+     "descripcion": "Disponibilidad de un lugar para cocinar",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, privado de este hogar",
@@ -870,7 +870,7 @@
     },
     {
      "nombre": "HOGHD00",
-     "descripcion": "Habitaciones totales",
+     "descripcion": "Cantidad de habitaciones, sin contar baños ni cocinas",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad de habitaciones que no son baños ni cocinas"
@@ -884,7 +884,7 @@
     },
     {
      "nombre": "HOGHD01",
-     "descripcion": "Habitaciones para dormir",
+     "descripcion": "Cantidad de habitaciones para dormir",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad de habitaciones para dormir"
@@ -898,7 +898,7 @@
     },
     {
      "nombre": "HOGSC02",
-     "descripcion": "Fuente principal de energía para cocinar",
+     "descripcion": "Principal fuente de energía para cocinar",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Electricidad",
@@ -918,7 +918,7 @@
     },
     {
      "nombre": "HOGCA01",
-     "descripcion": "Fuente principal de energía para calefaccionar",
+     "descripcion": "Principal fuente de energía para calefaccionar",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Electricidad",
@@ -940,7 +940,7 @@
     },
     {
      "nombre": "HOGRS01",
-     "descripcion": "Disposición de residuos",
+     "descripcion": "Forma de eliminación de residuos del hogar",
      "tipo": "TEXT",
      "value_labels": {
       "1": "La tiran en un contenedor o depósito",
@@ -960,7 +960,7 @@
     },
     {
      "nombre": "HOGCE27",
-     "descripcion": "Calefón, termofón, caldereta o calentador instantáneo",
+     "descripcion": "¿Tiene calefón, termofón, caldereta o calentador instantáneo?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -975,7 +975,7 @@
     },
     {
      "nombre": "HOGCE26",
-     "descripcion": "Colector solar",
+     "descripcion": "¿Tiene colector solar?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -990,7 +990,7 @@
     },
     {
      "nombre": "HOGCE03",
-     "descripcion": "Refrigerador o freezer",
+     "descripcion": "¿Tiene refrigerador o freezer?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1005,7 +1005,7 @@
     },
     {
      "nombre": "HOGCE04",
-     "descripcion": "Secadora de ropa",
+     "descripcion": "¿Tiene secadora de ropa?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1020,7 +1020,7 @@
     },
     {
      "nombre": "HOGCE17",
-     "descripcion": "Equipo de aire acondicionado",
+     "descripcion": "¿Tiene aire acondicionado?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1049,7 +1049,7 @@
     },
     {
      "nombre": "HOGCE28",
-     "descripcion": "Computadora, laptop, notebook o tablet",
+     "descripcion": "¿Tiene computadora, laptop, notebook o tableta?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1064,7 +1064,7 @@
     },
     {
      "nombre": "HOGCE11",
-     "descripcion": "Acceso a internet",
+     "descripcion": "¿Tiene acceso a internet?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1079,7 +1079,7 @@
     },
     {
      "nombre": "HOGCE22",
-     "descripcion": "Servicio de streaming",
+     "descripcion": "¿Tiene servicio de streaming?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1094,7 +1094,7 @@
     },
     {
      "nombre": "HOGCE12_1",
-     "descripcion": "Ciclomotores o motocicletas",
+     "descripcion": "¿Tiene ciclomotores o motocicletas?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1109,7 +1109,7 @@
     },
     {
      "nombre": "HOGCE13",
-     "descripcion": "Automóviles o camionetas",
+     "descripcion": "Cantidad de automóviles o camionetas disponibles para el hogar",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad de automóviles o camionetas"
@@ -1123,7 +1123,7 @@
     },
     {
      "nombre": "HOGMA01",
-     "descripcion": "Mascotas en el hogar (tiene mascotas)",
+     "descripcion": "¿El hogar tiene perros o gatos como mascotas?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1138,7 +1138,7 @@
     },
     {
      "nombre": "HOGMA01_1",
-     "descripcion": "Perros",
+     "descripcion": "¿Tiene perros como mascotas?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1167,7 +1167,7 @@
     },
     {
      "nombre": "HOGMA01_2",
-     "descripcion": "Gatos",
+     "descripcion": "¿Tiene gatos como mascotas?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1196,7 +1196,7 @@
     },
     {
      "nombre": "HOGPR01",
-     "descripcion": "Cantidad total de personas",
+     "descripcion": "Cantidad de personas en el hogar",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad total de personas incluyendo población enumerada por registros administrativos"
@@ -1210,7 +1210,7 @@
     },
     {
      "nombre": "HOGPR01_1",
-     "descripcion": "Cantidad de personas 0-2 años",
+     "descripcion": "Integrantes del hogar de 0 a 2 años",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad de personas 0 a 2 años incluyendo población enumerada por registros administrativos"
@@ -1224,7 +1224,7 @@
     },
     {
      "nombre": "HOGPR01_2",
-     "descripcion": "Cantidad de personas 3-70 años",
+     "descripcion": "Integrantes del hogar de 3 a 70 años",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad de personas 3 a 70 años incluyendo población enumerada por registros administrativos"
@@ -1238,7 +1238,7 @@
     },
     {
      "nombre": "HOGPR01_3",
-     "descripcion": "Cantidad de personas 71 años o más",
+     "descripcion": "Integrantes del hogar de 71 años o más",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad de personas 71 y más años incluyendo población enumerada por registros administrativos"
@@ -1267,7 +1267,7 @@
     },
     {
      "nombre": "PERNA01",
-     "descripcion": "Edad",
+     "descripcion": "Edad en años cumplidos",
      "tipo": "INTEGER",
      "value_labels": {
       "Años": "Edad en años cumplidos."
@@ -1281,7 +1281,7 @@
     },
     {
      "nombre": "PERNA02_R_ANO",
-     "descripcion": "",
+     "descripcion": "Año de nacimiento",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1293,7 +1293,7 @@
     },
     {
      "nombre": "PERPA01",
-     "descripcion": "Relación de parentesco",
+     "descripcion": "Parentesco con la persona de referencia del hogar",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Jefe/a o persona de referencia",
@@ -1322,7 +1322,7 @@
     },
     {
      "nombre": "PERPA02",
-     "descripcion": "Madre vive en el hogar",
+     "descripcion": "¿La madre vive en el hogar?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, vive en el hogar",
@@ -1337,7 +1337,7 @@
     },
     {
      "nombre": "PERPA02_1",
-     "descripcion": "Número de persona si madre vive en el hogar (PERPA02=1)",
+     "descripcion": "Número de persona de la madre en el hogar (PERPA02=1)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1349,7 +1349,7 @@
     },
     {
      "nombre": "PERPA03",
-     "descripcion": "Padre vive en el hogar",
+     "descripcion": "¿El padre vive en el hogar?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1364,7 +1364,7 @@
     },
     {
      "nombre": "PERPA03_1",
-     "descripcion": "Número de persona si padre vive en el hogar (PERPA03=1)",
+     "descripcion": "Número de persona del padre en el hogar (PERPA03=1)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1376,7 +1376,7 @@
     },
     {
      "nombre": "PERER01_1",
-     "descripcion": "Afro o negra",
+     "descripcion": "¿Declara ascendencia afro o negra?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1391,7 +1391,7 @@
     },
     {
      "nombre": "PERER01_2",
-     "descripcion": "Asiática",
+     "descripcion": "¿Declara ascendencia asiática?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1406,7 +1406,7 @@
     },
     {
      "nombre": "PERER01_3",
-     "descripcion": "Blanca",
+     "descripcion": "¿Declara ascendencia blanca?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1421,7 +1421,7 @@
     },
     {
      "nombre": "PERER01_4",
-     "descripcion": "Indígena",
+     "descripcion": "¿Declara ascendencia indígena?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1436,7 +1436,7 @@
     },
     {
      "nombre": "PERER01_5",
-     "descripcion": "Otra",
+     "descripcion": "¿Declara otra ascendencia?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1451,7 +1451,7 @@
     },
     {
      "nombre": "PERER02",
-     "descripcion": "Ascendencia principal",
+     "descripcion": "Ascendencia étnico-racial principal",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Afro o Negra",
@@ -1572,7 +1572,7 @@
     },
     {
      "nombre": "DISC_TIENE",
-     "descripcion": "Tiene discapacidad",
+     "descripcion": "Discapacidad según los seis dominios funcionales",
      "tipo": "TEXT",
      "value_labels": {
       "0": "No tiene",
@@ -1588,7 +1588,7 @@
     },
     {
      "nombre": "DIFICULTAD",
-     "descripcion": "Grado de dificultad",
+     "descripcion": "Mayor grado de dificultad declarado en los seis dominios",
      "tipo": "TEXT",
      "value_labels": {
       "0": "Menor de 5 años",
@@ -1608,7 +1608,7 @@
     },
     {
      "nombre": "PERTEA",
-     "descripcion": "Diagnóstico de autismo",
+     "descripcion": "¿Recibió un diagnóstico de autismo?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, fue diagnosticado",
@@ -1623,7 +1623,7 @@
     },
     {
      "nombre": "PEREC01",
-     "descripcion": "Cónyuge o pareja en el hogar",
+     "descripcion": "¿Tiene cónyuge o pareja en el hogar?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, tiene cónyuge o pareja en el hogar",
@@ -1638,7 +1638,7 @@
     },
     {
      "nombre": "PEREC02",
-     "descripcion": "Número de persona si cónyuge o pareja en el hogar (PEREC01=1)",
+     "descripcion": "Número de persona del cónyuge o pareja (PEREC01=1)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1650,7 +1650,7 @@
     },
     {
      "nombre": "PEREC03",
-     "descripcion": "Tipo de unión",
+     "descripcion": "Tipo de unión con el cónyuge o pareja",
      "tipo": "TEXT",
      "value_labels": {
       "4": "Casamiento civil con pareja de otro sexo",
@@ -1667,7 +1667,7 @@
     },
     {
      "nombre": "PEREC04",
-     "descripcion": "Estado actual",
+     "descripcion": "Situación conyugal actual",
      "tipo": "TEXT",
      "value_labels": {
       "2": "Divorciado/a de casamiento",
@@ -1702,7 +1702,7 @@
     },
     {
      "nombre": "PERMI01_2",
-     "descripcion": "Código de departamento asociado a lugar de nacimiento (PERMI01=3)",
+     "descripcion": "Departamento de nacimiento si nació en otro departamento (PERMI01=3)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1714,7 +1714,7 @@
     },
     {
      "nombre": "PERMI01_4",
-     "descripcion": "Código de país asociado a lugar de nacimiento (PERMI01=4)",
+     "descripcion": "País de nacimiento si nació en el exterior (PERMI01=4)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1726,7 +1726,7 @@
     },
     {
      "nombre": "PERMI02",
-     "descripcion": "Año de llegada a uruguay",
+     "descripcion": "Año de llegada a Uruguay para residir en el país",
      "tipo": "INTEGER",
      "value_labels": {
       "Año": ""
@@ -1740,7 +1740,7 @@
     },
     {
      "nombre": "PERMI05",
-     "descripcion": "Tiempo de residencia sin interrupciones en esta localidad",
+     "descripcion": "¿Siempre residió en esta localidad?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Siempre residió aquí",
@@ -1755,7 +1755,7 @@
     },
     {
      "nombre": "PERMI05_1",
-     "descripcion": "Cantidad de años que hace que reside aquí",
+     "descripcion": "Años de residencia ininterrumpida en la localidad actual",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Cantidad de años que hace que reside aquí",
@@ -1787,7 +1787,7 @@
     },
     {
      "nombre": "PERMI06_2",
-     "descripcion": "Código de departamento asociado a lugar de residencia anterior (PERMI06=2)",
+     "descripcion": "Departamento de residencia anterior (PERMI06=2)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1799,7 +1799,7 @@
     },
     {
      "nombre": "PERMI06_4",
-     "descripcion": "Código de país asociado a residencia en el extranjero al menos un año (PERMI06=3)",
+     "descripcion": "País de residencia anterior (PERMI06=3)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1811,7 +1811,7 @@
     },
     {
      "nombre": "PERMI07",
-     "descripcion": "Lugar de residencia en 2018 (cinco años antes)",
+     "descripcion": "Lugar de residencia en 2018",
      "tipo": "TEXT",
      "value_labels": {
       "1": "En este departamento",
@@ -1827,7 +1827,7 @@
     },
     {
      "nombre": "PERMI07_2",
-     "descripcion": "Código de departamento asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=3)",
+     "descripcion": "Departamento de residencia en 2018 (PERMI07=3)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -1839,7 +1839,7 @@
     },
     {
      "nombre": "PERMI07_4",
-     "descripcion": "Código de país asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=4)",
+     "descripcion": "País de residencia en 2018 (PERMI07=4)",
      "tipo": "TEXT",
      "value_labels": {
       "0": "Residía en el exterior. País no identificable en el listado",
@@ -1854,7 +1854,7 @@
     },
     {
      "nombre": "PERMI03",
-     "descripcion": "Residencia en el extranjero al menos un año",
+     "descripcion": "¿Residió en el exterior al menos un año?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -1869,7 +1869,7 @@
     },
     {
      "nombre": "PERMI04",
-     "descripcion": "Año de regreso a uruguay",
+     "descripcion": "Año de regreso a Uruguay",
      "tipo": "INTEGER",
      "value_labels": {
       "Año": ""
@@ -1883,7 +1883,7 @@
     },
     {
      "nombre": "DEPTO_RES_2018",
-     "descripcion": "Departamento de residencia 2018",
+     "descripcion": "Departamento de residencia en 2018 para personas de 5 años o más",
      "tipo": "TEXT",
      "value_labels": {
       "1 a 19": "Código del departamento de residencia en 2018 y 20 para los residentes en el extranjero"
@@ -1897,7 +1897,7 @@
     },
     {
      "nombre": "DEPTO_NACIM",
-     "descripcion": "Departamento de nacimiento",
+     "descripcion": "Departamento de nacimiento o exterior",
      "tipo": "TEXT",
      "value_labels": {
       "1 a 19": "Código del departamento de nacimiento y 20 para los nacidos en el extranjero"
@@ -1911,7 +1911,7 @@
     },
     {
      "nombre": "ASISTENCIA",
-     "descripcion": "Asistencia a centro educativo",
+     "descripcion": "Asistencia a un centro educativo tras contrastar los registros",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Asiste",
@@ -1929,7 +1929,7 @@
     },
     {
      "nombre": "ASISTENCIA_TIPO",
-     "descripcion": "ASISTENCIA A CENTRO EDUCATIVO TIPO",
+     "descripcion": "Origen del dato de asistencia educativa",
      "tipo": "TEXT",
      "value_labels": {
       "0": "Censo",
@@ -1944,7 +1944,7 @@
     },
     {
      "nombre": "PERED00",
-     "descripcion": "ASISTENCIA A CENTRO DE EDUACION EN LA PRIMERA INFANCIA",
+     "descripcion": "Asistencia a un centro de educación en la primera infancia",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, asiste a un establecimiento público",
@@ -1961,7 +1961,7 @@
     },
     {
      "nombre": "PERED01",
-     "descripcion": "ASISTENCIA A ESTABLECIMIENTO DE ENSEÑANZA",
+     "descripcion": "Asistencia a un establecimiento de enseñanza",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, asiste a un establecimiento público",
@@ -1979,7 +1979,7 @@
     },
     {
      "nombre": "PERED02",
-     "descripcion": "UBICACIÓN DEL CENTRO DE ENSEÑANZA",
+     "descripcion": "Ubicación del centro de enseñanza",
      "tipo": "TEXT",
      "value_labels": {
       "1": "En la misma localidad",
@@ -1997,7 +1997,7 @@
     },
     {
      "nombre": "PERED03",
-     "descripcion": "NIVEL QUE CURSA ACTUALMENTE",
+     "descripcion": "Nivel educativo que cursa actualmente",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Educación Inicial o Educación Preescolar",
@@ -2020,7 +2020,7 @@
     },
     {
      "nombre": "PERED05_1",
-     "descripcion": "TIENE AÑOS APROBADOS EN EL NIVEL QUE CURSA ACTUALMENTE - PARA ASISTENTES ACTUALES",
+     "descripcion": "¿Aprobó algún año del nivel que cursa?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -2035,7 +2035,7 @@
     },
     {
      "nombre": "PERED05_1_1",
-     "descripcion": "CANTIDAD DE AÑOS APROBADOS EN EL NIVEL ALCANZADO - PARA ASISTENTES ACTUALES",
+     "descripcion": "Años aprobados en el nivel que cursa",
      "tipo": "TEXT",
      "value_labels": {
       "1 a 9": "Cantidad de años aprobado en el máximo nivel educativo alcanzado"
@@ -2049,7 +2049,7 @@
     },
     {
      "nombre": "PERED03_1",
-     "descripcion": "NIVEL MAS ALTO QUE CURSÓ",
+     "descripcion": "Nivel educativo más alto que cursó",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Educación Inicial o Educación Preescolar",
@@ -2072,7 +2072,7 @@
     },
     {
      "nombre": "PERED04",
-     "descripcion": "FINALIZÓ EL NIVEL",
+     "descripcion": "¿Finalizó ese nivel educativo?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -2087,7 +2087,7 @@
     },
     {
      "nombre": "PERED05_2",
-     "descripcion": "TIENE AÑOS APROBADOS EN EL NIVEL MAS ALTO QUE CURSÓ  - PARA QUIENES NO ASISTEN PERO ASISTIERON",
+     "descripcion": "¿Aprobó años en el nivel más alto que cursó? Personas que ya no asisten",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -2102,7 +2102,7 @@
     },
     {
      "nombre": "PERED05_2_1",
-     "descripcion": "CANTIDAD DE AÑOS APROBADOS EN EL NIVEL MAS ALTO CURSADO - PARA QUIENES NO ASISTEN PERO ASISTIERON",
+     "descripcion": "Años aprobados en el nivel más alto cursado por quienes ya no asisten",
      "tipo": "TEXT",
      "value_labels": {
       "1 a 9": "Cantidad de años aprobado en el máximo nivel educativo alcanzado"
@@ -2116,7 +2116,7 @@
     },
     {
      "nombre": "CODIGO_CARRERA",
-     "descripcion": "AREA, ORIENTACIÓN o CARRERA DEL NIVEL EDUCATIVO MAS ALTO ALCANZADO",
+     "descripcion": "Área, orientación o carrera del nivel educativo más alto",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2128,7 +2128,7 @@
     },
     {
      "nombre": "NIVELEDU_4_MAS",
-     "descripcion": "MAXIMO NIVEL ALCANZADO",
+     "descripcion": "Máximo nivel educativo alcanzado",
      "tipo": "TEXT",
      "value_labels": {
       "0": "Menor de 4 años",
@@ -2152,7 +2152,7 @@
     },
     {
      "nombre": "TOTAL_ANIOS_ESTUDIO",
-     "descripcion": "TOTAL DE AÑOS DE ESTUDIO ACUMULADOS",
+     "descripcion": "Años de educación formal aprobados",
      "tipo": "TEXT",
      "value_labels": {
       "0 a 24": "Cantidad total de años de educación formal aprobados por la persona"
@@ -2166,7 +2166,7 @@
     },
     {
      "nombre": "PERAL01",
-     "descripcion": "Trabajó algún día de la semana pasada",
+     "descripcion": "¿Trabajó algún día de la semana anterior?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, trabajó",
@@ -2181,7 +2181,7 @@
     },
     {
      "nombre": "PERAL13",
-     "descripcion": "Actividad durante la semana pasada, al menos 1 hora",
+     "descripcion": "Actividad realizada durante al menos una hora la semana anterior",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Realizó algún trabajo puntual y concreto a cambio de remuneración en dinero o en especie",
@@ -2198,7 +2198,7 @@
     },
     {
      "nombre": "PERAL03",
-     "descripcion": "Trabajo o negocio al que seguro volverá",
+     "descripcion": "¿Tiene un trabajo o negocio al que volverá?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, tiene un trabajo o negocio al que volverá",
@@ -2213,7 +2213,7 @@
     },
     {
      "nombre": "PERAL04",
-     "descripcion": "Las últimas cuatro semanas buscó trabajo",
+     "descripcion": "¿Buscó trabajo en las últimas cuatro semanas?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -2228,7 +2228,7 @@
     },
     {
      "nombre": "PERAL06",
-     "descripcion": "Tipo de ocupación (según CIUO-08)",
+     "descripcion": "Gran grupo de ocupación según la CIUO-08",
      "tipo": "TEXT",
      "value_labels": {
       "0": "Ocupaciones militares",
@@ -2251,7 +2251,7 @@
     },
     {
      "nombre": "PERAL08",
-     "descripcion": "Categoría de ocupación",
+     "descripcion": "Categoría de la ocupación",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Asalariado/a privado/a",
@@ -2271,7 +2271,7 @@
     },
     {
      "nombre": "PERAL09",
-     "descripcion": "Lugar dónde realiza el trabajo",
+     "descripcion": "Lugar o modalidad de trabajo",
      "tipo": "TEXT",
      "value_labels": {
       "7": "Teletrabajo (exclusivo)",
@@ -2292,7 +2292,7 @@
     },
     {
      "nombre": "PERAL09_2",
-     "descripcion": "Código de departamento asociado a lugar dónde realiza el trabajo (PERAL09=4)",
+     "descripcion": "Departamento de trabajo si trabaja en otro departamento (PERAL09=4)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2304,7 +2304,7 @@
     },
     {
      "nombre": "PERAL09_4",
-     "descripcion": "Código de país asociado a lugar dónde realiza el trabajo (atención: en la base esta columna repite los códigos de PERAL09 y no trae códigos de país)",
+     "descripcion": "País de trabajo previsto por el INE. Esta versión no permite identificarlo (atención: en la base esta columna repite los códigos de PERAL09 y no trae códigos de país; para quienes trabajan en otro país usar PERAL09=5)",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2316,7 +2316,7 @@
     },
     {
      "nombre": "PERAL11",
-     "descripcion": "Jubilado/a o pensionista",
+     "descripcion": "¿Es jubilado o pensionista?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -2331,7 +2331,7 @@
     },
     {
      "nombre": "PERAL14_4",
-     "descripcion": "Realiza las tareas domésticas",
+     "descripcion": "Participación en las tareas domésticas",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, de forma exclusiva",
@@ -2347,7 +2347,7 @@
     },
     {
      "nombre": "PERAL14_5",
-     "descripcion": "Realiza las tareas de cuidado a algún miembro del hogar",
+     "descripcion": "Cuidado de integrantes del hogar",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí, de forma exclusiva",
@@ -2364,7 +2364,7 @@
     },
     {
      "nombre": "I_PERAL06",
-     "descripcion": "Tipo de ocupación (según CIUO-08)",
+     "descripcion": "Gran grupo de ocupación tras la imputación (CIUO-08)",
      "tipo": "TEXT",
      "value_labels": {
       "0": "Ocupaciones militares",
@@ -2387,7 +2387,7 @@
     },
     {
      "nombre": "I_PERAL06_TIPO",
-     "descripcion": "Clasificación de tipo de ocupación",
+     "descripcion": "Método de clasificación de la ocupación",
      "tipo": "TEXT",
      "value_labels": {
       "svm": "Clasificación incial",
@@ -2421,7 +2421,7 @@
     },
     {
      "nombre": "PERFM01",
-     "descripcion": "Cantidad de hijas e hijos nacidos vivos",
+     "descripcion": "Total de hijas e hijos nacidos vivos",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Total de hijas e hijos nacidos vivos"
@@ -2435,7 +2435,7 @@
     },
     {
      "nombre": "PERFM01_2",
-     "descripcion": "Cantidad de hijas nacidas vivas",
+     "descripcion": "Hijas nacidas vivas",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Total mujeres"
@@ -2449,7 +2449,7 @@
     },
     {
      "nombre": "PERFM01_3",
-     "descripcion": "Cantidad de hijos nacidas vivos",
+     "descripcion": "Hijos varones nacidos vivos",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Total varones"
@@ -2463,7 +2463,7 @@
     },
     {
      "nombre": "PERFM02",
-     "descripcion": "Cantidad de hijas e hijos vivos actualmente",
+     "descripcion": "Hijas e hijos que siguen vivos",
      "tipo": "INTEGER",
      "value_labels": {
       "Nº": "Total de hijos/as vivos actualmente"
@@ -2477,7 +2477,7 @@
     },
     {
      "nombre": "PERFM04_1",
-     "descripcion": "Año de nacimiento del último hijo/a",
+     "descripcion": "Año de nacimiento del último hijo o hija",
      "tipo": "INTEGER",
      "value_labels": {
       "Año": "Año de nacimiento del último hijo/a"
@@ -2491,7 +2491,7 @@
     },
     {
      "nombre": "PERFM05",
-     "descripcion": "Año de nacimiento del primer hijo/a",
+     "descripcion": "Año de nacimiento del primer hijo o hija",
      "tipo": "INTEGER",
      "value_labels": {
       "Año": "Año de nacimiento del primer hijo/a"
@@ -2505,7 +2505,7 @@
     },
     {
      "nombre": "ID_UPM",
-     "descripcion": "IDENTIFICADOR UNICO DE LA UNIDAD PRIMARIA DE MUESTREO (UPM)",
+     "descripcion": "Identificador de la unidad primaria de muestreo",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2517,7 +2517,7 @@
     },
     {
      "nombre": "W",
-     "descripcion": "Ponderador",
+     "descripcion": "Ponderador de la persona",
      "tipo": "REAL",
      "value_labels": {},
      "perdidos": {
@@ -2529,7 +2529,7 @@
     },
     {
      "nombre": "ESTRATO",
-     "descripcion": "Estrato",
+     "descripcion": "Estrato del diseño muestral",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2541,7 +2541,7 @@
     },
     {
      "nombre": "TR",
-     "descripcion": "Tasa de muestreo",
+     "descripcion": "Tasa de muestreo para la corrección por población finita",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2553,7 +2553,7 @@
     },
     {
      "nombre": "PERED08",
-     "descripcion": "SABE LEER O ESCRIBR",
+     "descripcion": "¿Sabe leer y escribir?",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Sí",
@@ -2577,7 +2577,7 @@
    "variables": [
     {
      "nombre": "DIRECCION_ID",
-     "descripcion": "Identificación de la dirección",
+     "descripcion": "Identificador de la dirección",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2589,7 +2589,7 @@
     },
     {
      "nombre": "VIVID",
-     "descripcion": "Número de vivienda",
+     "descripcion": "Número de vivienda dentro de la dirección",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2601,7 +2601,7 @@
     },
     {
      "nombre": "DEPARTAMENTO",
-     "descripcion": "Departamento",
+     "descripcion": "Código del departamento",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2613,7 +2613,7 @@
     },
     {
      "nombre": "SECCION",
-     "descripcion": "Sección censal",
+     "descripcion": "Código de la sección censal",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2625,7 +2625,7 @@
     },
     {
      "nombre": "SEGMENTO",
-     "descripcion": "Segmento censal",
+     "descripcion": "Código del segmento censal",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2637,7 +2637,7 @@
     },
     {
      "nombre": "LOCALIDAD",
-     "descripcion": "Localidad",
+     "descripcion": "Código de la localidad censal",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2649,7 +2649,7 @@
     },
     {
      "nombre": "REGION_4",
-     "descripcion": "Región en 4 categorías",
+     "descripcion": "Región de residencia en cuatro categorías",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Montevideo",
@@ -2666,7 +2666,7 @@
     },
     {
      "nombre": "AREA",
-     "descripcion": "Área",
+     "descripcion": "Área urbana o rural",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Urbano",
@@ -2681,7 +2681,7 @@
     },
     {
      "nombre": "BARRIO85",
-     "descripcion": "Área aproximada a barrio (def. 1985) Montevideo",
+     "descripcion": "Barrio aproximado de Montevideo según la delimitación de 1985",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2693,7 +2693,7 @@
     },
     {
      "nombre": "CCZ",
-     "descripcion": "Centro comunal zonal (montevideo)",
+     "descripcion": "Centro Comunal Zonal de Montevideo",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2705,7 +2705,7 @@
     },
     {
      "nombre": "MUNICIPIO_136",
-     "descripcion": "Municipio",
+     "descripcion": "Municipio según la división en 136 municipios",
      "tipo": "TEXT",
      "value_labels": {},
      "perdidos": {
@@ -2732,7 +2732,7 @@
     },
     {
      "nombre": "VIVVO01",
-     "descripcion": "Tipo de vivienda",
+     "descripcion": "Tipo de vivienda detallado",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Casa",
@@ -2765,7 +2765,7 @@
     },
     {
      "nombre": "VIVVO02",
-     "descripcion": "Condición de ocupación resumida",
+     "descripcion": "Condición de ocupación de la vivienda",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Ocupada",
@@ -2780,7 +2780,7 @@
     },
     {
      "nombre": "VIVVO03",
-     "descripcion": "Condición de ocupación",
+     "descripcion": "Situación de ocupación o motivo de desocupación",
      "tipo": "TEXT",
      "value_labels": {
       "1": "Ocupada con residentes presentes",

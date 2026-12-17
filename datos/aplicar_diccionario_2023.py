@@ -16,6 +16,12 @@ Toca SOLO las variables donde lo que lee el modelo era incompleto o distinto de 
     PERMI07_4    0 y 895 = residía en el exterior, país no identificable
     PERED01      redacción del 5
 
+Y las DESCRIPCIONES: las 178 variables pasan a llevar la descripción del libro en vez de la
+denominación del INE (que se conserva en datos/fuentes/Censo_2023_denominaciones_INE.json y
+se muestra debajo en el desplegable). Dos cosas de la denominación vieja no se pierden,
+porque el modelo las usa: la condición de las variables derivadas («(PERMI01=3)») y el
+aviso de PERAL09_4.
+
 Escribe los dos artefactos que tienen que decir lo mismo: diccionario_llm_2023.json
 (value_labels) y esquema_llm_2023.txt (la línea de la variable). Los perdidos de cada
 línea no se tocan. Idempotente. Después: datos/generar_diccionarios.py.
@@ -74,9 +80,58 @@ def etiquetas(libro):
     return out
 
 
+INE = os.path.join(AQUI, "fuentes", "Censo_2023_denominaciones_INE.json")
+_RX_CONDICION = re.compile(r"\(([A-Z0-9_]+\s*=\s*\d+)\)")
+AVISO = {"PERAL09_4": "atención: en la base esta columna repite los códigos de PERAL09 y no trae "
+                      "códigos de país; para quienes trabajan en otro país usar PERAL09=5"}
+
+
+def descripciones(libro):
+    """{tabla: {variable: descripción del libro (+ condición o aviso de la denominación vieja)}}."""
+    ine = json.load(open(INE, encoding="utf-8"))
+    out = {}
+    for hoja, tabla in (("personas", "personas_2023"), ("viviendas", "viviendas_2023")):
+        out[tabla] = {}
+        for v in libro[hoja]:
+            d = v["descripcion"].strip()
+            m = _RX_CONDICION.search(ine[tabla].get(v["variable"], ""))
+            if m:
+                d += " (%s)" % m.group(1).replace(" ", "")
+            if tabla == "personas_2023" and v["variable"] in AVISO:
+                d += " (%s)" % AVISO[v["variable"]]
+            assert "|" not in d, d          # el esquema separa los campos con |
+            out[tabla][v["variable"]] = d
+    return out
+
+
+def aplicar_descripciones(libro, dicc, esq):
+    """Reemplaza la descripción en el diccionario y en la línea del esquema. Devuelve cuántas."""
+    nuevas, cambios, tabla = descripciones(libro), 0, None
+    lineas = {}
+    for i, ln in enumerate(esq):
+        if ln.startswith("TABLA"):
+            tabla = "personas_2023" if "personas_2023" in ln else "viviendas_2023" if "viviendas_2023" in ln else None
+        if tabla and ln.startswith("- "):
+            lineas[(tabla, ln[2:].split("|")[0].strip())] = i
+    for tabla, variables in nuevas.items():
+        for v in dicc["tablas"][tabla]["variables"]:
+            d = variables.get(v["nombre"])
+            if d is None:
+                continue
+            i = lineas[(tabla, v["nombre"])]
+            partes = esq[i][2:].split("|")
+            linea = "- %s | %s |%s" % (partes[0].strip(), d, "|".join(partes[2:]))
+            if v["descripcion"] != d or esq[i] != linea:
+                cambios += 1
+                v["descripcion"] = d
+                esq[i] = linea
+    return cambios
+
+
 def main():
     escribir = "--escribir" in sys.argv
-    nuevas = etiquetas(json.load(open(FUENTE, encoding="utf-8")))
+    libro_completo = json.load(open(FUENTE, encoding="utf-8"))
+    nuevas = etiquetas(libro_completo)
     crudo = open(DICC, encoding="utf-8").read()
     dicc = json.loads(crudo)
     esq = open(ESQ, encoding="utf-8").read().split("\n")
@@ -106,6 +161,10 @@ def main():
             print("%s\n   antes: %s\n   ahora: %s" % (n, esq[idx[n]][:210], linea[:210]))
             v["value_labels"] = vl
             esq[idx[n]] = linea
+    n_desc = aplicar_descripciones(libro_completo, dicc, esq)
+    if n_desc:
+        print("descripciones del libro por aplicar: %d" % n_desc)
+    cambios += n_desc
     if not cambios:
         print("Nada que cambiar: el esquema ya coincide con el libro."); return 0
     if not escribir:
