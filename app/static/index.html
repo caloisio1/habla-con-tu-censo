@@ -378,8 +378,29 @@ function botonExcel(card, ans, pregunta, j, censo){
   card.querySelector('.q-head').appendChild(btn);
 }
 
-function copiar(btn, texto, etiqueta){
-  navigator.clipboard.writeText(texto).then(()=>{
+// La respuesta llega en Markdown (_cursiva_, **negrita**, tablas). Al portapapeles va
+// lo que se LEE, no los signos: texto plano sin marcas y, para Word o un correo, el
+// mismo contenido con formato. Si el navegador no admite las dos versiones, va el plano.
+function copiarRespuesta(btn, md){
+  // Con borde: una tabla sin líneas, pegada en Word, no se lee como tabla.
+  const html = marked.parse(md || '').replace(/<table>/g, '<table border="1" cellspacing="0" cellpadding="4">');
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  tmp.style.cssText = 'position:fixed; left:-9999px; top:0; width:600px;';
+  document.body.appendChild(tmp);
+  const plano = tmp.innerText.replace(/\n{3,}/g, '\n\n').trim();
+  tmp.remove();
+  let escribir;
+  try {
+    escribir = navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([plano], {type:'text/plain'}),
+      'text/html': new Blob([html], {type:'text/html'}) })]);
+  } catch (e) { escribir = navigator.clipboard.writeText(plano); }
+  copiar(btn, plano, null, escribir);
+}
+
+function copiar(btn, texto, etiqueta, hecho){
+  (hecho || navigator.clipboard.writeText(texto)).then(()=>{
     const orig = btn.innerHTML;
     btn.innerHTML = ICO_OK + ' Copiado';
     btn.classList.add('ok');
@@ -1046,7 +1067,7 @@ async function rellenarOK(card, pregunta, j, censo){
            (tieneMapa ? ' Sigue un mapa y la tabla con los mismos datos.' : serie ? ' Sigue un gráfico y la tabla con los mismos datos.' : ''));
 
   conectarOpciones(card, pregunta, j);
-  card.querySelector('.copy-ans').onclick = e => copiar(e.currentTarget, j.respuesta || '');
+  card.querySelector('.copy-ans').onclick = e => copiarRespuesta(e.currentTarget, j.respuesta || '');
   const cs = card.querySelector('.copysql'); if (cs) cs.onclick = e => copiar(e.currentTarget, j.sql);
 
   if (tieneMapa){
