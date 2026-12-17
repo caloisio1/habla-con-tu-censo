@@ -177,7 +177,7 @@
     </div>
     </div>
     <div class="legal">
-      <span>Las cifras de personas del Censo 2023 son estimaciones del censo ponderado; hogares y viviendas son conteos exactos.</span>
+      <span>En el Censo 2023, los totales estimados de personas y hogares usan los pesos del INE. Las cifras de la tabla de viviendas corresponden a recuentos sin ponderar.</span>
     </div>
   </div>
 </footer>
@@ -194,6 +194,12 @@
         <li><div><b>Datos reales</b> <span class="d">— se corre sobre los microdatos del censo elegido; las celdas con menos de 5 casos se suprimen.</span></div></li>
         <li><div><b>Podés verificar la respuesta</b> <span class="d">— te mostramos la fuente y la consulta exacta que usamos para obtener las cifras.</span></div></li>
       </ol>
+      <!-- Texto propuesto por la revisión QA2 (17-dic-2026). Cifras: INE, documento de
+           uso de microdatos del Censo 2023 de noviembre 2026, cuadro 2; reproducidas
+           contra la base (informes/hogares_2023_20261217). -->
+      <h3 class="mh3">¿Qué significa «estimación ponderada»?</h3>
+      <p class="mp">El Censo 2023 no llegó a todas las personas y hogares. Para tener en cuenta a quienes quedaron fuera del relevamiento, el INE asignó un peso a cada registro. Ese peso indica cuánto representa en el total estimado.</p>
+      <p class="mp">Por ejemplo, en Uruguay se registraron 1.255.062 hogares. Al aplicar los pesos del INE, se estima que había 1.376.921 hogares. Ambas cifras incluyen hogares particulares y colectivos.</p>
     </div>
   </div>
 </dialog>
@@ -509,6 +515,20 @@ function metricaMapa(j){
 let PUNTERO = null;
 document.addEventListener('mousemove', e => { PUNTERO = `${e.screenX},${e.screenY}`; }, true);
 
+// Unidad del indicador, tomada del nombre de la columna que dibuja el mapa: «%» para
+// un porcentaje, «personas», «hogares» o «viviendas» para un conteo. Si la columna
+// no dice qué cuenta, no se inventa una unidad.
+function unidadDe(col){
+  if (!col) return '';
+  if (RX_PCT.test(col)) return '%';
+  if (window.CensoExcel && CensoExcel.esColumnaDecimal && CensoExcel.esColumnaDecimal(col)) return '';   // tasa, promedio
+  const c = col.toLowerCase();
+  if (/hogar/.test(c)) return 'hogares';
+  if (/vivienda/.test(c)) return 'viviendas';
+  if (/persona|poblacion|habitante/.test(c)) return 'personas';
+  return '';
+}
+
 async function renderMapa(el, m, ui = {}){
   const cfg = MAPA_CFG[m.nivel];
   if (!cfg) return;
@@ -582,7 +602,11 @@ async function renderMapa(el, m, ui = {}){
       // con el puntero ni cerrar con Escape (WCAG 1.4.13).
       const lectura = v !== undefined ? `<b>${esc(nombre)}</b> · ${esc(fmtV(v))}`
                                       : `<b>${esc(nombre)}</b> · sin dato publicable`;
-      lyr._censo = { lectura, plano: v !== undefined ? `${nombre}: ${fmtV(v)}` : `${nombre}: sin dato publicable` };
+      // El nombre accesible lleva la unidad («Montevideo, 1325968 personas») y los
+      // enteros van SIN separador de miles: una voz que no es en español lee el punto
+      // de 1.325.968 como decimal. En pantalla la cifra sigue con sus puntos.
+      const fmtVoz = ui.fmtVoz || fmtV;
+      lyr._censo = { lectura, plano: v !== undefined ? `${nombre}, ${fmtVoz(v)}` : `${nombre}, sin dato publicable` };
       const mostrar = () => { if (ui.lectura) ui.lectura.innerHTML = lectura; };
       // REALCE. La zona señalada se marca con un contorno dibujado APARTE, encima de
       // todo, y la figura no se mueve de su lugar en el documento. Traerla al frente
@@ -743,7 +767,7 @@ function pill(texto, cls){
 // Cifra destacada: cuando la respuesta es UNA sola fila con una métrica, se muestra
 // el número en grande. No aplica a mapas ni a desgloses (ahí el protagonista es la tabla).
 const CRUDOS = ['n_crudo','n','conteo_0','conteo_1','geo_codigo','codigo','codloc','codbarrio'];
-function cifraDestacada(j){
+function cifraDestacada(j, censo){
   if (j.mapa || !Array.isArray(j.datos) || j.datos.length !== 1) return '';
   const fila = j.datos[0];
   const nums = Object.entries(fila).filter(([k,v]) =>
@@ -762,9 +786,12 @@ function cifraDestacada(j){
   const [clave, valor] = par;
   const etiqueta = clave.replace(/_/g,' ').replace(/^porcentaje/,'porcentaje');
   const texto = esPct(clave) ? `${fmtIndicador(valor, clave)} %` : fmtIndicador(valor, clave);
-  // La ponderación se lee del SQL: SUM(W) => estimación; el resto, conteo exacto.
+  // La ponderación se lee del SQL: una suma del ponderador (personas u hogares) es
+  // una estimación. Lo que no se pondera en 2023 —la tabla de viviendas, que el INE
+  // publica sin ponderador— es un recuento sin ponderar; en los otros censos, que
+  // son completos, es un conteo exacto.
   const ponderada = /sum\s*\(\s*[^)]*\bw\b/i.test(j.sql || '');
-  const sello = ponderada ? 'Estimación ponderada' : 'Conteo exacto';
+  const sello = ponderada ? 'Estimación ponderada' : (censo === '2023' ? 'Recuento sin ponderar' : 'Conteo exacto');
   return `<div class="figura"><span class="val">${esc(texto)}</span>
       <span class="uni">${esc(esPct(clave) ? etiqueta : etiqueta)}</span>
       <span class="apx">${sello}</span></div>`;
@@ -923,12 +950,12 @@ function armarTablaDatos(det, pregunta, j, censo){
   // verse sin desplazar la tabla es el nombre y su valor. Solo si hay una columna
   // de nombres; si el código es lo único que identifica la fila, queda primero.
   const esCod = k => CAT_CODIGO.test(k);
-  if (cols.some(k => !esCod(k) && j.datos.some(f => typeof f[k] === 'string')))
-    cols.sort((a, b) => esCod(a) - esCod(b));
+  const tieneNombre = cols.some(k => !esCod(k) && j.datos.some(f => typeof f[k] === 'string'));
+  if (tieneNombre) cols.sort((a, b) => esCod(a) - esCod(b));
   const esNum = cols.map(k => j.datos.some(f => typeof f[k] === 'number') && !(X.esColumnaCodigo && X.esColumnaCodigo(k)));
   const esPct = cols.map(k => RX_PCT.test(k));
   const titulo = k => { const t = X.rotulo ? X.rotulo(k) : k.replace(/_/g, ' '); return t; };
-  const cabezal = cols.map((k, i) => `<th scope="col"${esNum[i] ? ' class="num"' : ''}>${esc(titulo(k))}${esPct[i] && !/%/.test(titulo(k)) ? ' (%)' : ''}</th>`).join('');
+  const cabezal = cols.map((k, i) => `<th scope="col" class="${esNum[i] ? 'num' : ''}${esCod(k) && tieneNombre ? ' col-cod' : ''}">${esc(titulo(k))}${esPct[i] && !/%/.test(titulo(k)) ? ' (%)' : ''}</th>`).join('');
   // Encabezado de fila: la primera columna de NOMBRES (texto), no la de códigos.
   const filaCab = cols.findIndex(k => j.datos.some(f => typeof f[k] === 'string') && !esCod(k));
   const cuerpo = filas.map(f => '<tr>' + cols.map((k, i) => {
@@ -937,7 +964,14 @@ function armarTablaDatos(det, pregunta, j, censo){
     if (v === null || v === undefined || v === '') t = 'sin dato publicable';
     else if (typeof v === 'number') t = esNum[i] ? fmtIndicador(v, k) : String(v);
     else t = capitalizarNombre(String(v)) || String(v);
-    return i === filaCab ? `<th scope="row">${esc(t)}</th>` : `<td${esNum[i] ? ' class="num"' : ''}>${esc(t)}</td>`;
+    if (i === filaCab) {
+      // En pantalla angosta la columna del código se oculta y el código aparece
+      // debajo del nombre, para que el nombre no se parta en siete líneas.
+      const cods = cols.filter(esCod).map(c => f[c]).filter(x => x !== null && x !== undefined && x !== '');
+      const bajo = (filaCab >= 0 && cods.length) ? `<span class="cod-bajo">Código ${esc(cods.join(' · '))}</span>` : '';
+      return `<th scope="row">${esc(t)}${bajo}</th>`;
+    }
+    return `<td class="${esNum[i] ? 'num' : ''}${esCod(k) && filaCab >= 0 ? ' col-cod' : ''}">${esc(t)}</td>`;
   }).join('') + '</tr>').join('');
   const fuente = `Censo ${censo}${censo === '2004' ? ' Fase 1' : ''}, INE Uruguay`;
   const w = document.createElement('div'); w.className = 'tablewrap';
@@ -969,7 +1003,7 @@ async function rellenarOK(card, pregunta, j, censo){
       <div class="q-head">
         ${cabeza(id, pregunta, '?')}
       </div>
-      ${cifraDestacada(j)}
+      ${cifraDestacada(j, censo)}
       <div class="answer" id="ans-${id}"></div>
     </div>
     ${tieneMapa ? `<div class="mapa-bloque" id="mb-${id}">
@@ -1019,11 +1053,16 @@ async function rellenarOK(card, pregunta, j, censo){
     try{
       // Valores con su unidad: un porcentaje se escribe 19,03 %, no 19,03.
       const met = metricaMapa(j);
-      const fmtV = v => met ? fmtIndicador(v, met) + (RX_PCT.test(met) ? ' %' : '') : fmt(v);
+      const uni = unidadDe(met);
+      const fmtV = v => met ? fmtIndicador(v, met) + (uni ? ' ' + uni : '') : fmt(v);
+      const fmtVoz = v => (Number.isInteger(v) && uni !== '%' ? String(v) : (met ? fmtIndicador(v, met) : fmt(v))) + (uni ? ' ' + uni : '');
       const r = await renderMapa(card.querySelector(`#map-${id}`), j.mapa,
-                                 { fmtV, lectura: card.querySelector(`#lec-${id}`) });
+                                 { fmtV, fmtVoz, lectura: card.querySelector(`#lec-${id}`) });
       const leg = card.querySelector(`#leg-${id}`);
-      const rango = r ? `<b>${esc(fmtV(r.min))}</b><span class="bar"></span><b>${esc(fmtV(r.max))}</b>` : '';
+      // En la escala va la cifra con el signo %, pero sin la palabra de la unidad
+      // (personas, hogares): ahí no entra y ya la dice la línea de lectura.
+      const fmtEsc = v => met ? fmtIndicador(v, met) + (uni === '%' ? ' %' : '') : fmt(v);
+      const rango = r ? `<b>${esc(fmtEsc(r.min))}</b><span class="bar"></span><b>${esc(fmtEsc(r.max))}</b>` : '';
       // Mapa RESUMEN: el desglose pedido es más fino que lo que se distingue a esta
       // escala, así que el mapa muestra el nivel agregado. Decirlo en la leyenda y no
       // solo en el texto es lo que evita que se lea como si fuera el desglose.

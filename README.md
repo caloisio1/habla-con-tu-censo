@@ -56,9 +56,11 @@ proviene.
   nombres de lugar. Los conteos son **exactos**.
 - **2023 (ponderado)** — el censo ponderado del INE. Las cifras de personas son
   **estimaciones**: la cifra publicada es `SUM(W)` sobre el ponderador, así que la
-  interfaz las redondea y las etiqueta como estimaciones ponderadas. Los hogares
-  (`COUNT(DISTINCT hogar_key)`) y las viviendas (una tabla `viviendas_2023` aparte)
-  son **conteos exactos**. Los nombres de lugar se resuelven con el nomenclátor
+  interfaz las redondea y las etiqueta como estimaciones ponderadas. Los **hogares
+  también se ponderan** (se suma una vez el ponderador de cada hogar: 1.376.921
+  estimados contra 1.255.062 registrados, cuadro 2 del documento de uso de microdatos
+  del INE de noviembre 2026). Las viviendas (una tabla `viviendas_2023` aparte, sin
+  ponderador) son **recuentos sin ponderar**. Los nombres de lugar se resuelven con el nomenclátor
   oficial (departamentos, localidades, secciones y segmentos censales, barrios de
   Montevideo).
 

@@ -306,11 +306,19 @@ DOC = {
     "2023": {
         "titulo": "Censo 2023",
         "nombre_oficial": "Censo de Población, Hogares y Viviendas (versión ponderada)",
-        "ponderacion": "Censo PONDERADO: las cifras de personas son estimaciones publicadas por el "
-                       "INE, calculadas con el ponderador W. Hogares y viviendas son conteos exactos.",
-        "cifras": [("Personas", "3.499.451 (estimación ponderada)"), ("Hogares", "1.255.062"),
-                   ("Viviendas", "1.659.044"), ("Registros censados", "3.151.118")],
-        "unidades": "Personas: SUM(W), nunca COUNT(*). Hogares: COUNT(DISTINCT hogar_key). "
+        # Cifras: INE, «Documento para uso de microdatos del Censo 2023», noviembre de
+        # 2026, cuadros 1 y 2 y sección 3.2; reproducidas contra la base el 17-dic-2026
+        # (informes/hogares_2023_20261217). Los HOGARES también se ponderan.
+        "ponderacion": "Censo PONDERADO: las cifras de personas y de hogares son estimaciones, "
+                       "calculadas con el ponderador W del INE. Las viviendas son recuentos sin "
+                       "ponderar: la tabla de viviendas no tiene ponderador.",
+        "cifras": [("Personas", "3.499.451 (estimación ponderada)"),
+                   ("Hogares", "1.376.921 (estimación ponderada)"),
+                   ("Hogares registrados", "1.255.062 (recuento sin ponderar)"),
+                   ("Viviendas", "1.659.044 (recuento sin ponderar)"),
+                   ("Registros censados", "3.151.118")],
+        "unidades": "Personas: SUM(W), nunca COUNT(*). Hogares: se suma el ponderador de cada hogar "
+                    "una sola vez (COUNT(DISTINCT hogar_key) da el recuento sin ponderar). "
                     "Viviendas: COUNT(*) sobre viviendas_2023.",
         "mapas": "Departamento, sección, localidad, segmento y barrio de Montevideo.",
         "avisos": [

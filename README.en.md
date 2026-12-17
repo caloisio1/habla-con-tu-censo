@@ -54,9 +54,11 @@ and 2023 Censuses** (INE). A selector in the interface chooses the census;
   names. Counts are **exact**.
 - **2023 (weighted)** — the INE's weighted census. Person figures are
   **estimates**: the published number is `SUM(W)` over the weight variable, so the
-  interface rounds them and labels them as weighted estimates. Households
-  (`COUNT(DISTINCT hogar_key)`) and dwellings (a separate `viviendas_2023` table)
-  are **exact counts**. Place names resolve through the official nomenclator
+  interface rounds them and labels them as weighted estimates. **Households are
+  weighted too** (each household's weight is summed once: 1,376,921 estimated vs
+  1,255,062 enumerated, table 2 of INE's November 2026 microdata guide). Dwellings
+  (a separate `viviendas_2023` table, with no weight variable) are **unweighted
+  counts**. Place names resolve through the official nomenclator
   (departments, localities, census tracts and segments, Montevideo neighbourhoods).
 
 A question in Spanish is translated to SQL by an LLM, the SQL is validated by a

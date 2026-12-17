@@ -34,7 +34,7 @@ import consultar_2004   # motor Censo 2004 Fase 1 (conteo, sin ponderar)
 MOTORES_HISTORICOS = {"1996": consultar_1996, "2004": consultar_2004}
 import usage_log         # registro de métricas de tokens (solo métricas, sin contenido)
 import registro          # rastro de las consultas rechazadas (pregunta + SQL + motivo)
-from comun import presentacion, sin_dato, codigos
+from comun import presentacion, sin_dato, codigos, ponderacion
 from comun import (diccionario, ejecutor, llm, mapa_resumen, no_respondible, perdidos, pipeline,
                    formato, precalentar, presupuesto, rechazos, sinonimos)  # módulo compartido
 
@@ -61,12 +61,12 @@ FILAS_AL_REDACTOR = 60
 # polígonos es una mancha. Se separan, como se hizo en 2023 el 12-ago.
 LIMITE_MAPA = 1000
 
-# Línea fija que acompaña las cifras de PERSONAS del Censo 2023 (estimaciones del
-# censo ponderado). Se agrega SOLO cuando la métrica es SUM(W) — no en viviendas
-# ni hogares, que son conteos exactos.
-PONDERACION_2023 = (
-    "Cifras de personas del Censo 2023: estimaciones basadas en el censo ponderado del INE."
-)
+# Línea fija que acompaña las cifras PONDERADAS del Censo 2023. Dice de qué son las
+# estimaciones: de personas, de hogares o de las dos (comun/ponderacion.py lo lee del
+# SQL). Los hogares TAMBIÉN se ponderan: 1.376.921 estimados contra 1.255.062
+# registrados (INE, documento de uso de microdatos de noviembre 2026, cuadro 2). No
+# lleva nota la tabla de viviendas, que no tiene ponderador.
+PONDERACION_2023 = ponderacion.NOTA[frozenset({"personas"})]
 _RX_SUMW = re.compile(r"\bsum\s*\(\s*[^)]*\bw\b", re.I)
 
 # La fuente va EN EL TEXTO de toda respuesta, no solo en la etiqueta de la página.
@@ -1001,8 +1001,9 @@ def respuesta_publica(censo, r):
     if not r.get("ok"):
         return texto                # rechazos y avisos: no hay cifra que atribuir
     texto = _sin_fuente_del_modelo(texto)
-    if censo == "2023" and _RX_SUMW.search(r.get("sql") or ""):
-        texto += "\n\n_" + PONDERACION_2023 + "_"
+    nota_pond = ponderacion.nota(r.get("sql") or "") if censo == "2023" else None
+    if nota_pond:
+        texto += "\n\n_" + nota_pond + "_"
     if censo == "1996" and "ciuo08_" in (r.get("sql") or "").lower():
         texto += "\n\n_" + EQUIVALENCIA_CIUO08_1996 + "_"
     if censo == "1996" and "ciiu4_" in (r.get("sql") or "").lower():
@@ -1072,8 +1073,8 @@ def _despachar(p: Pregunta, avisar=None):
     if p.censo in MOTORES_HISTORICOS:
         return MOTORES_HISTORICOS[p.censo].preguntar(p.texto, avisar=avisar)
 
-    # Censo 2023 (ponderado). La línea de ponderación se agrega SOLO cuando la
-    # métrica es SUM(W) (personas); viviendas y hogares son conteos exactos (regla c).
+    # Censo 2023 (ponderado). La línea de ponderación se agrega cuando la métrica es
+    # una suma del ponderador (personas u hogares); las viviendas no se ponderan.
     # La agrega respuesta_publica(), que _responder() aplica a los cuatro censos.
     return consultar_2023.preguntar(p.texto, avisar=avisar)
 

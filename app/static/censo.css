@@ -789,6 +789,7 @@ details.datos th,details.datos td{padding:8px 13px; text-align:left; border-bott
 details.datos thead th{background:var(--inset); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em;
   position:sticky; top:0;}
 details.datos tbody th{font-weight:600;}
+details.datos .cod-bajo{display:none; font-weight:400; font-size:.8rem; color:var(--ink-2); font-variant-numeric:tabular-nums;}
 details.datos td.num,details.datos th.num{text-align:right;}
 details.datos .nota{margin:0 20px 14px; font-size:.84rem; color:var(--ink-2);}
 .tablewrap:focus-visible,.sql-body pre:focus-visible{outline:2.5px solid var(--focus); outline-offset:2px;}
@@ -796,11 +797,19 @@ details.datos .nota{margin:0 20px 14px; font-size:.84rem; color:var(--ink-2);}
   /* Tabla de datos en pantalla angosta: celdas más ajustadas y encabezados que pueden
      partirse, para que el nombre y su valor se vean juntos sin desplazar la tabla. */
   details.datos th,details.datos td{padding:8px 8px;}
-  details.datos thead th{text-transform:none; letter-spacing:0; font-size:.8rem; overflow-wrap:anywhere; hyphens:auto;}
-  details.datos tbody th{overflow-wrap:anywhere; hyphens:auto;}
+  details.datos thead th{text-transform:none; letter-spacing:0; font-size:.8rem; overflow-wrap:break-word; hyphens:auto;}
+  /* El código pasa debajo del nombre y su columna se oculta: así el nombre tiene
+     lugar y no se parte sílaba por sílaba. */
+  details.datos .col-cod{display:none;}
+  details.datos .cod-bajo{display:block;}
   .mapa-acc,.map-lectura,details.datos > summary{padding-left:16px; padding-right:16px;}
   details.datos .tablewrap,details.datos .nota{margin-left:16px; margin-right:16px;}
 }
 
 /* Ejemplo de pregunta, debajo del campo: se ajusta al ancho en vez de cortarse. */
 .pista{margin:8px 4px 0; font-size:.88rem; color:var(--ink-2); overflow-wrap:anywhere;}
+
+/* Explicación de la ponderación, al pie de «Cómo funciona». */
+.modal-in .mh3{font-size:.98rem; margin:20px 0 6px; padding-top:16px; border-top:1px solid var(--line);}
+.modal-in .mp{color:var(--ink-2); font-size:.9rem; margin:0 0 8px;}
+dialog{max-height:calc(100vh - 32px); overflow:auto;}
