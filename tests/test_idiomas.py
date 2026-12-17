@@ -190,3 +190,34 @@ def test_una_repregunta_que_ya_esta_en_espanol_no_se_traduce(monkeypatch):
     main._responder(main.Pregunta(texto="¿Cuánta gente vive en la ciudad de Salto?", censo="2023",
                                   idioma="fr", origen="es"))
     assert vistos["texto"] == "¿Cuánta gente vive en la ciudad de Salto?" and len(llamadas) == 1
+
+
+# ── las notas fijas ────────────────────────────────────────────────────────
+@pytest.mark.parametrize("idioma, fuente, pond", [
+    ("en", "_Source: 2023 Census, INE Uruguay._", "_Figures for households from the 2023 Census: estimates based on INE's weighted census._"),
+    ("fr", "_Source : Recensement de 2023, INE Uruguay._", "_Chiffres de ménages du Recensement de 2023 : estimations fondées sur le recensement pondéré de l'INE._"),
+    ("pt", "_Fonte: Censo de 2023, INE Uruguay._", "_Números de lares do Censo de 2023: estimativas baseadas no censo ponderado do INE._"),
+])
+def test_la_fuente_y_la_ponderacion_se_traducen_por_tabla(monkeypatch, idioma, fuente, pond):
+    """No van al modelo: en la prueba real la fuente volvió sin traducir y en otro idioma."""
+    def salida(kw):
+        enviados = json.loads(kw["usuario"])
+        assert "Fuente:" not in enviados[0] and "ponderado" not in enviados[0]
+        return json.dumps(["[x] " + t for t in enviados])
+    _modelo(monkeypatch, salida)
+    r = {"ok": True, "respuesta": "En Uruguay hay 1.376.921 hogares.\n\n"
+         "_Cifras de hogares del Censo 2023: estimaciones basadas en el censo ponderado del INE._\n\n"
+         "_Fuente: Censo 2023, INE Uruguay._"}
+    idiomas.traducir_respuesta(r, idioma, "2023")
+    cuerpo, p, f = r["respuesta"].split("\n\n")
+    assert cuerpo.startswith("[x] En Uruguay hay") and (p, f) == (pond, fuente)
+
+
+def test_todas_las_notas_que_escribe_el_codigo_tienen_traduccion():
+    from app import main
+    from comun import ponderacion
+    for idioma in ("en", "fr", "pt"):
+        for censo in main.CENSOS:
+            assert idiomas.nota_fija(main.linea_fuente(censo), idioma), (censo, idioma)
+        for nota in ponderacion.NOTA.values():
+            assert idiomas.nota_fija(nota, idioma), (nota, idioma)
