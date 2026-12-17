@@ -290,7 +290,7 @@ DOC = {
                    ("Viviendas ocupadas", "943.794")],
         "unidades": "Personas: COUNT(*) sobre personas_1996. Hogares: COUNT(DISTINCT hogar_key). "
                     "Viviendas: tabla viviendas_1996.",
-        "mapas": "Departamento, sección censal y barrio de Montevideo.",
+        "mapas": "Departamentos, secciones censales y barrios de Montevideo.",
         "avisos": [
             "No se pueden unir personas_1996 y viviendas_1996: son universos distintos. Las variables "
             "de vivienda ya están copiadas en la tabla de personas.",
@@ -306,7 +306,7 @@ DOC = {
         "cifras": [("Personas", "3.241.003"), ("Hogares", "1.065.677"), ("Viviendas", "1.279.741")],
         "unidades": "Una sola tabla (censo2004) con banderas de registro: personas WHERE per=1, "
                     "hogares WHERE hog=1, viviendas WHERE viv=1.",
-        "mapas": "Departamento, sección censal y barrio de Montevideo.",
+        "mapas": "Departamentos, secciones censales y barrios de Montevideo.",
         "avisos": [
             "Es un CONTEO: releva solo geografía, vivienda, hogar, sexo y edad. No tiene educación, "
             "ocupación, migración ni ascendencia.",

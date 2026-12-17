@@ -84,10 +84,10 @@ T.update({
         "Persons: COUNT(*) on personas_1996. Households: COUNT(DISTINCT hogar_key). Dwellings: table viviendas_1996.",
         "Personnes : COUNT(*) sur personas_1996. Ménages : COUNT(DISTINCT hogar_key). Logements : table viviendas_1996.",
         "Pessoas: COUNT(*) sobre personas_1996. Agregados familiares: COUNT(DISTINCT hogar_key). Moradias: tabela viviendas_1996."],
-    "Departamento, sección censal y barrio de Montevideo.": [
-        "Department, census section and neighbourhood of Montevideo.",
-        "Département, section de recensement et quartier de Montevideo.",
-        "Departamento, seção censitária e bairro de Montevideo."],
+    "Departamentos, secciones censales y barrios de Montevideo.": [
+        "Departments, census sections and neighbourhoods of Montevideo.",
+        "Départements, sections de recensement et quartiers de Montevideo.",
+        "Departamentos, seções censitárias e bairros de Montevideo."],
     "No se pueden unir personas_1996 y viviendas_1996: son universos distintos. Las variables de vivienda ya están copiadas en la tabla de personas.": [
         "personas_1996 and viviendas_1996 cannot be joined: they are different universes. The dwelling variables are already copied into the persons table.",
         "personas_1996 et viviendas_1996 ne peuvent pas être jointes : ce sont des univers différents. Les variables de logement sont déjà copiées dans la table des personnes.",
