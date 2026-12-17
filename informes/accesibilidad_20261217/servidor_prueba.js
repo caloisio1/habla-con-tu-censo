@@ -63,7 +63,7 @@ function respuesta(texto){
 
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
-  if (req.method === 'POST' && u.pathname === '/preguntar_stream') {
+  if (req.method === 'POST' && (u.pathname === '/preguntar_stream' || u.pathname === '/preguntar')) {
     let cuerpo = ''; req.on('data', c => cuerpo += c); req.on('end', () => {
       const { texto, idioma } = JSON.parse(cuerpo);
       // En otro idioma el servidor real manda los rótulos de los datos traducidos; acá se
@@ -76,6 +76,13 @@ http.createServer((req, res) => {
         r.idioma = 'en'; r.columnas = {}; r.valores = {};
         r.datos.forEach(f => Object.entries(f).forEach(([k, v]) => { if (EN[k]) r.columnas[k] = EN[k]; if (VAL[v]) r.valores[v] = VAL[v]; }));
         return r; };
+      if (u.pathname === '/preguntar') {
+        // La página vuelve a pedir una respuesta ya dada cuando se cambia el idioma: se
+        // simula la traducción con una marca visible y la pregunta en español de vuelta.
+        const r = conRotulos(respuesta(texto));
+        if (idioma && idioma !== 'es') { r.idioma = idioma; r.pregunta_es = texto; r.respuesta = '[' + idioma + '] ' + r.respuesta; }
+        res.writeHead(200, {'Content-Type':'application/json'}); return res.end(JSON.stringify(r));
+      }
       res.writeHead(200, {'Content-Type':'text/event-stream'});
       res.write('event: etapa\ndata: "sql"\n\n');
       setTimeout(() => { res.write('event: etapa\ndata: "consultando"\n\n'); }, 60);

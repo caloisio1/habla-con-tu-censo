@@ -1275,6 +1275,7 @@ const selIdioma = (() => {
     // el diccionario abierto se vuelve a pintar en el idioma nuevo
     const pop = document.getElementById('dicc-pop');
     if (pop && !pop.hidden) repintarDicc(censoSel(), document.getElementById('dicc-q').value).catch(() => {});
+    retraducir(idiomaActual);
   }
   boton.addEventListener('click', () => abrir(!abierto()));
   boton.addEventListener('keydown', e => {
@@ -1366,6 +1367,7 @@ async function preguntar(texto, origen, visible){
   anunciar(ETAPAS.sql);
   const askBtn = f.querySelector('button.ask'); askBtn.disabled = true;
   const censo = censoSel();   // fijar el censo del momento (el usuario puede togglear luego)
+  const idiomaPedido = idiomaSel();
   try{
     let j;
     try{
@@ -1397,6 +1399,10 @@ async function preguntar(texto, origen, visible){
     // El texto traducido declara su idioma: un lector de pantalla lo pronuncia bien
     // (WCAG 3.1.2). Si la traducción no se pudo verificar, el servidor manda 'es'.
     if (j.idioma && j.idioma !== 'es') card.querySelectorAll('.answer, .chip.opt, .chip.sug').forEach(e => { e.lang = j.idioma; });
+    // Para volver a mostrar esta respuesta en otro idioma (retraducir): la pregunta EN
+    // ESPAÑOL, que es la que el servidor tiene en caché, el censo y el idioma en que quedó.
+    card._re = { censo, ver, lang: j.idioma || 'es',
+                 es: j.pregunta_es || ((idiomaPedido === 'es' || origen === 'es') ? texto : null) };
   }catch(err){
     stop();
     // TRES casos distintos, y los tres se ven en la tarjeta. Antes todo caía en
@@ -1412,6 +1418,37 @@ async function preguntar(texto, origen, visible){
     rellenarAviso(card, ver, {respuesta: aviso});
     console.error(err);
   }finally{ askBtn.disabled = false; }
+}
+
+// Al cambiar de idioma, las respuestas que ya están en pantalla pasan al idioma nuevo.
+// Se vuelve a pedir cada una con su pregunta en español: el servidor la tiene en caché
+// (las cifras son las mismas) y solo traduce. Van de a una, la más nueva primero; si el
+// idioma cambia otra vez a mitad de camino, la tanda vieja se abandona.
+let tandaIdioma = 0;
+async function retraducir(l){
+  const tanda = ++tandaIdioma;
+  const tarjetas = [...hist.querySelectorAll('article.card')].filter(c => c._re && c._re.es && c._re.lang !== l);
+  for (const card of tarjetas){
+    if (tanda !== tandaIdioma) return;
+    const re = card._re;
+    card.setAttribute('aria-busy', 'true'); card.classList.add('retraduciendo');
+    try {
+      const res = await fetchT('/preguntar', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(l === 'es' ? {texto: re.es, censo: re.censo} : {texto: re.es, censo: re.censo, idioma: l, origen: 'es'})
+      }, 150000);
+      if (res.status === 429) return;            // tope de frecuencia: no se insiste
+      const j = await res.json();
+      if (tanda !== tandaIdioma || !card.isConnected) return;
+      if (j.tope) continue;                      // sin cupo: la tarjeta queda como estaba
+      card.classList.remove('warn');
+      if (j.columnas && j.idioma && j.idioma !== 'es') card.dataset.datosTraducidos = j.idioma; else delete card.dataset.datosTraducidos;
+      if (j.ok === false) rellenarAviso(card, re.ver, j); else await rellenarOK(card, re.ver, j, re.censo);
+      if (j.idioma && j.idioma !== 'es') card.querySelectorAll('.answer, .chip.opt, .chip.sug').forEach(e => { e.lang = j.idioma; });
+      card._re = { censo: re.censo, ver: re.ver, es: j.pregunta_es || re.es, lang: l === 'es' ? 'es' : (j.idioma || 'es') };
+    } catch (e) { console.warn('no se pudo pasar la respuesta al idioma nuevo', e); }
+    finally { card.removeAttribute('aria-busy'); card.classList.remove('retraduciendo'); }
+  }
 }
 
 f.onsubmit = e => {

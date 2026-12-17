@@ -867,3 +867,6 @@ header{border-bottom:0;}
   #lenguas .opciones button:nth-child(-n+2){border-bottom:1px solid #275981;}
 }
 @media (prefers-reduced-motion:reduce){ #btn-idioma, #btn-idioma .flecha, .desplegable, #lenguas .opciones button{transition:none !important;} }
+
+/* Una respuesta que se está pasando a otro idioma: filete dorado arriba, el texto no se atenúa. */
+.card.retraduciendo{box-shadow:inset 0 4px 0 var(--dorado), var(--shadow);}

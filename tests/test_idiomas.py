@@ -429,3 +429,23 @@ def test_favicon_ico_sirve_el_icono():
     r = TestClient(main.app).get("/favicon.ico")
     assert r.status_code == 200 and r.headers["content-type"] == "image/png"
     assert r.content[:4] == bytes([0x89]) + b"PNG"
+
+
+def test_al_cambiar_de_idioma_las_respuestas_en_pantalla_se_vuelven_a_pedir():
+    html = (RAIZ / "app" / "static" / "index.html").read_text(encoding="utf-8")
+    assert "retraducir(idiomaActual);" in html
+    # se pide con la pregunta EN ESPAÑOL (la que está en caché) y se avisa que ya lo está
+    assert "{texto: re.es, censo: re.censo, idioma: l, origen: 'es'}" in html
+    assert "c._re.lang !== l" in html                 # solo las que están en otro idioma
+
+
+def test_una_pregunta_ya_en_espanol_no_se_vuelve_a_traducir(monkeypatch):
+    """Lo que pide la página al cambiar de idioma: origen 'es' no pasa por el traductor de preguntas."""
+    from app import main
+    llamado = []
+    monkeypatch.setattr(idiomas, "pregunta_a_espanol", lambda *a, **k: llamado.append(a) or "x")
+    monkeypatch.setattr(main, "_despachar", lambda p, avisar=None: {"ok": True, "respuesta": "Hola.", "sql": None, "datos": []})
+    monkeypatch.setattr(main, "respuesta_publica", lambda censo, r: r["respuesta"])
+    monkeypatch.setattr(idiomas, "traducir_respuesta", lambda r, idioma, censo, avisar=None: r.update(idioma=idioma))
+    r = main._responder(main.Pregunta(texto="¿Cuántas personas viven en Salto?", censo="2023", idioma="en", origen="es"))
+    assert not llamado and r["pregunta_es"] == "¿Cuántas personas viven en Salto?" and r["idioma"] == "en"
