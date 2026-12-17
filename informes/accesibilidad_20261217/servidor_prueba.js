@@ -57,7 +57,7 @@ http.createServer((req, res) => {
       const { texto, idioma } = JSON.parse(cuerpo);
       // En otro idioma el servidor real manda los rótulos de los datos traducidos; acá se
       // simulan con una tabla fija para poder mirar la tabla, el gráfico y el Excel.
-      const EN = { geo_codigo:'Code', geo_nombre:'Name', barrio:'Neighbourhood', departamento:'Department', personas:'People',
+      const EN = { geo_codigo:'Code', geo_nombre:'Name', barrio:'Neighbourhood', departamento:'Department', personas:'Persons',
         porcentaje_afrodescendientes:'Percentage of Afro-descendants', nivel_educativo:'Educational level', tramo_edad:'Age group' };
       const VAL = { 'PRIMARIA':'Primary', 'SIN INSTRUCCION':'No schooling', 'BACHILLERATO':'Upper secondary', 'CICLO BASICO':'Lower secondary',
         'TERCIARIA NO UNIVERSITARIA':'Non-university tertiary', 'UNIVERSIDAD O SIMILAR':'University or similar', 'POSGRADO':'Postgraduate' };

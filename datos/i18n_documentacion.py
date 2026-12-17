@@ -38,13 +38,13 @@ def _perdidos(lista):
     f = lambda l: ", ".join(_P[l][x] for x in lista)
     return es, [
         "Codes marked as MISSING (%s) are left out of the percentages, averages and rates of their variable. The total of "
-        "people, households or dwellings does include them, and when a distribution leaves them out the answer says how many "
+        "persons, households or dwellings does include them, and when a distribution leaves them out the answer says how many "
         "cases had no data." % f("en"),
         "Les codes marqués comme MANQUANTS (%s) n’entrent pas dans les pourcentages, moyennes ni taux de leur variable. Le total "
         "de personnes, de ménages ou de logements les inclut, et lorsqu’une répartition les exclut, la réponse indique combien "
         "de cas sont restés sans donnée." % f("fr"),
         "Os códigos marcados como AUSENTES (%s) não entram nas porcentagens, médias nem taxas da sua variável. O total de "
-        "pessoas, lares ou moradias os inclui, e quando uma distribuição os deixa de fora a resposta avisa quantos casos "
+        "pessoas, agregados familiares ou moradias os inclui, e quando uma distribuição os deixa de fora a resposta avisa quantos casos "
         "ficaram sem dado." % f("pt"),
     ]
 
@@ -75,21 +75,21 @@ T.update({
         "Full census, unweighted: all figures are exact counts.",
         "Recensement complet, sans pondération : tous les chiffres sont des dénombrements exacts.",
         "Censo completo, sem ponderação: todos os números são contagens exatas."],
-    "Personas": ["People", "Personnes", "Pessoas"],
-    "Hogares": ["Households", "Ménages", "Lares"],
+    "Personas": ["Persons", "Personnes", "Pessoas"],
+    "Hogares": ["Households", "Ménages", "Agregados familiares"],
     "Viviendas": ["Dwellings", "Logements", "Moradias"],
     "Viviendas ocupadas": ["Occupied dwellings", "Logements occupés", "Moradias ocupadas"],
     "1.126.502 (182.708 desocupadas)": ["1,126,502 (182,708 vacant)", "1\u202f126\u202f502 (182\u202f708 vacants)", "1.126.502 (182.708 desocupadas)"],
     "Personas: COUNT(*) sobre personas_1996. Hogares: COUNT(DISTINCT hogar_key). Viviendas: tabla viviendas_1996.": [
-        "People: COUNT(*) on personas_1996. Households: COUNT(DISTINCT hogar_key). Dwellings: table viviendas_1996.",
+        "Persons: COUNT(*) on personas_1996. Households: COUNT(DISTINCT hogar_key). Dwellings: table viviendas_1996.",
         "Personnes : COUNT(*) sur personas_1996. Ménages : COUNT(DISTINCT hogar_key). Logements : table viviendas_1996.",
-        "Pessoas: COUNT(*) sobre personas_1996. Lares: COUNT(DISTINCT hogar_key). Moradias: tabela viviendas_1996."],
+        "Pessoas: COUNT(*) sobre personas_1996. Agregados familiares: COUNT(DISTINCT hogar_key). Moradias: tabela viviendas_1996."],
     "Departamento, sección censal y barrio de Montevideo.": [
         "Department, census section and neighbourhood of Montevideo.",
         "Département, section de recensement et quartier de Montevideo.",
         "Departamento, seção censitária e bairro de Montevideo."],
     "No se pueden unir personas_1996 y viviendas_1996: son universos distintos. Las variables de vivienda ya están copiadas en la tabla de personas.": [
-        "personas_1996 and viviendas_1996 cannot be joined: they are different universes. The dwelling variables are already copied into the people table.",
+        "personas_1996 and viviendas_1996 cannot be joined: they are different universes. The dwelling variables are already copied into the persons table.",
         "personas_1996 et viviendas_1996 ne peuvent pas être jointes : ce sont des univers différents. Les variables de logement sont déjà copiées dans la table des personnes.",
         "Não é possível unir personas_1996 e viviendas_1996: são universos distintos. As variáveis de moradia já estão copiadas na tabela de pessoas."],
     "El código de barrio se guarda sin cero a la izquierda ('1') y el nomenclátor con cero ('01'): el join va con CAST a entero en las dos patas.": [
@@ -107,13 +107,13 @@ T.update({
         "Recensement de dénombrement, sans pondération : tous les chiffres sont des dénombrements exacts.",
         "Censo de contagem, sem ponderação: todos os números são contagens exatas."],
     "Una sola tabla (censo2004) con banderas de registro: personas WHERE per=1, hogares WHERE hog=1, viviendas WHERE viv=1.": [
-        "A single table (censo2004) with record flags: people WHERE per=1, households WHERE hog=1, dwellings WHERE viv=1.",
+        "A single table (censo2004) with record flags: persons WHERE per=1, households WHERE hog=1, dwellings WHERE viv=1.",
         "Une seule table (censo2004) avec des indicateurs d’enregistrement : personnes WHERE per=1, ménages WHERE hog=1, logements WHERE viv=1.",
-        "Uma única tabela (censo2004) com marcadores de registro: pessoas WHERE per=1, lares WHERE hog=1, moradias WHERE viv=1."],
+        "Uma única tabela (censo2004) com marcadores de registro: pessoas WHERE per=1, agregados familiares WHERE hog=1, moradias WHERE viv=1."],
     "Es un CONTEO: releva solo geografía, vivienda, hogar, sexo y edad. No tiene educación, ocupación, migración ni ascendencia.": [
         "It is a COUNT: it covers only geography, dwelling, household, sex and age. It has no education, occupation, migration or ancestry.",
         "C’est un DÉNOMBREMENT : il ne couvre que la géographie, le logement, le ménage, le sexe et l’âge. Il ne contient ni éducation, ni profession, ni migration, ni ascendance.",
-        "É uma CONTAGEM: levanta apenas geografia, moradia, lar, sexo e idade. Não tem educação, ocupação, migração nem ascendência."],
+        "É uma CONTAGEM: levanta apenas geografia, moradia, agregado familiar, sexo e idade. Não tem educação, ocupação, migração nem ascendência."],
     "El 0 significa NO APLICA, no una categoría.": [
         "0 means NOT APPLICABLE, not a category.",
         "Le 0 signifie SANS OBJET, non une catégorie.",
@@ -135,25 +135,25 @@ T.update({
     "Variables": ["Variables", "Variables", "Variáveis"],
     "145 del INE + 10 derivadas": ["145 from INE + 10 derived", "145 de l’INE + 10 dérivées", "145 do INE + 10 derivadas"],
     "Personas: COUNT(*). Hogares: COUNT(DISTINCT hogar_key). Viviendas: COUNT(DISTINCT vivienda_key).": [
-        "People: COUNT(*). Households: COUNT(DISTINCT hogar_key). Dwellings: COUNT(DISTINCT vivienda_key).",
+        "Persons: COUNT(*). Households: COUNT(DISTINCT hogar_key). Dwellings: COUNT(DISTINCT vivienda_key).",
         "Personnes : COUNT(*). Ménages : COUNT(DISTINCT hogar_key). Logements : COUNT(DISTINCT vivienda_key).",
-        "Pessoas: COUNT(*). Lares: COUNT(DISTINCT hogar_key). Moradias: COUNT(DISTINCT vivienda_key)."],
+        "Pessoas: COUNT(*). Agregados familiares: COUNT(DISTINCT hogar_key). Moradias: COUNT(DISTINCT vivienda_key)."],
     "Departamento, sección censal, barrio de Montevideo y CCZ.": [
         "Department, census section, neighbourhood of Montevideo and CCZ.",
         "Département, section de recensement, quartier de Montevideo et CCZ.",
         "Departamento, seção censitária, bairro de Montevideo e CCZ."],
     "La cifra oficial del censo es la población CONTABILIZADA: 3.286.314 personas (los 3.252.091 censados más 34.223 imputados en viviendas con moradores ausentes). La base cargada tiene 3.285.877 registros, que son TODAS las filas del archivo público de microdatos, el 99,987% de esa cifra: el archivo publicado por el INE ya trae 437 registros menos que el total contabilizado (ver datos/NOTAS_CALIDAD.md). Las respuestas son conteos sobre los microdatos, no los tabulados oficiales.": [
-        "The official census figure is the COUNTED population: 3,286,314 people (the 3,252,091 enumerated plus 34,223 imputed in dwellings with absent residents). The loaded database has 3,285,877 records, which are ALL the rows of the public microdata file, 99.987% of that figure: the file published by INE already has 437 fewer records than the counted total (see datos/NOTAS_CALIDAD.md). The answers are counts on the microdata, not the official tabulations.",
+        "The official census figure is the COUNTED population: 3,286,314 persons (the 3,252,091 enumerated plus 34,223 imputed in dwellings with absent residents). The loaded database has 3,285,877 records, which are ALL the rows of the public microdata file, 99.987% of that figure: the file published by INE already has 437 fewer records than the counted total (see datos/NOTAS_CALIDAD.md). The answers are counts on the microdata, not the official tabulations.",
         "Le chiffre officiel du recensement est la population COMPTABILISÉE : 3\u202f286\u202f314 personnes (les 3\u202f252\u202f091 recensées plus 34\u202f223 imputées dans des logements dont les occupants étaient absents). La base chargée contient 3\u202f285\u202f877 enregistrements, soit TOUTES les lignes du fichier public de microdonnées, 99,987 % de ce chiffre : le fichier publié par l’INE compte déjà 437 enregistrements de moins que le total comptabilisé (voir datos/NOTAS_CALIDAD.md). Les réponses sont des dénombrements sur les microdonnées, non les tableaux officiels.",
         "O número oficial do censo é a população CONTABILIZADA: 3.286.314 pessoas (os 3.252.091 recenseados mais 34.223 imputados em moradias com moradores ausentes). A base carregada tem 3.285.877 registros, que são TODAS as linhas do arquivo público de microdados, 99,987% desse número: o arquivo publicado pelo INE já traz 437 registros a menos que o total contabilizado (ver datos/NOTAS_CALIDAD.md). As respostas são contagens sobre os microdados, não as tabulações oficiais."],
     "53 personas, en 19 hogares, tienen el cuestionario protegido por SECRETO ESTADÍSTICO: de ellas solo constan departamento, sexo y el hogar al que pertenecen. Suman a la población total pero quedan fuera de cualquier otro corte, igual que cualquier dato faltante.": [
-        "53 people, in 19 households, have their questionnaire protected by STATISTICAL CONFIDENTIALITY: only their department, sex and household are recorded. They count towards the total population but are left out of any other breakdown, like any missing data.",
+        "53 persons, in 19 households, have their questionnaire protected by STATISTICAL CONFIDENTIALITY: only their department, sex and household are recorded. They count towards the total population but are left out of any other breakdown, like any missing data.",
         "53 personnes, dans 19 ménages, ont leur questionnaire protégé par le SECRET STATISTIQUE : seuls leur département, leur sexe et leur ménage sont enregistrés. Elles comptent dans la population totale mais sont exclues de toute autre ventilation, comme toute donnée manquante.",
-        "53 pessoas, em 19 lares, têm o questionário protegido por SEGREDO ESTATÍSTICO: delas constam apenas departamento, sexo e o lar a que pertencem. Somam à população total, mas ficam fora de qualquer outro recorte, como qualquer dado faltante."],
+        "53 pessoas, em 19 agregados familiares, têm o questionário protegido por SEGREDO ESTATÍSTICO: delas constam apenas departamento, sexo e o agregado familiar a que pertencem. Somam à população total, mas ficam fora de qualquer outro recorte, como qualquer dado faltante."],
     "Las variables de hogar y de vivienda se repiten en cada integrante: para contar hogares o viviendas es obligatorio COUNT(DISTINCT ...).": [
         "Household and dwelling variables are repeated for every member: to count households or dwellings, COUNT(DISTINCT ...) is mandatory.",
         "Les variables de ménage et de logement sont répétées pour chaque membre : pour compter des ménages ou des logements, COUNT(DISTINCT ...) est obligatoire.",
-        "As variáveis de lar e de moradia se repetem em cada integrante: para contar lares ou moradias é obrigatório COUNT(DISTINCT ...)."],
+        "As variáveis de agregado familiar e de moradia se repetem em cada integrante: para contar agregados familiares ou moradias é obrigatório COUNT(DISTINCT ...)."],
     "Para contar afrodescendientes va asc_afro, que es la MENCIÓN de ascendencia afro. asc_principal es otra variable: la responden todas las personas que declararon al menos una ascendencia, y da menos afrodescendientes porque solo cuenta a quienes eligieron esa como la principal.": [
         "To count Afro-descendants, asc_afro is used, which is the MENTION of Afro ancestry. asc_principal is a different variable: it is answered by everyone who declared at least one ancestry, and it gives fewer Afro-descendants because it only counts those who chose that one as their main ancestry.",
         "Pour compter les afrodescendants, on utilise asc_afro, qui est la MENTION d’ascendance afro. asc_principal est une autre variable : y répondent toutes les personnes ayant déclaré au moins une ascendance, et elle donne moins d’afrodescendants car elle ne compte que celles qui l’ont choisie comme ascendance principale.",
@@ -161,19 +161,19 @@ T.update({
 
     # ── 2023
     "Censo PONDERADO: las cifras de personas y de hogares son estimaciones, calculadas con el ponderador W del INE. Las viviendas son recuentos sin ponderar: la tabla de viviendas no tiene ponderador.": [
-        "WEIGHTED census: the figures for people and households are estimates, calculated with INE’s weight W. Dwellings are unweighted counts: the dwellings table has no weight.",
+        "WEIGHTED census: the figures for persons and households are estimates, calculated with INE’s weight W. Dwellings are unweighted counts: the dwellings table has no weight.",
         "Recensement PONDÉRÉ : les chiffres de personnes et de ménages sont des estimations, calculées avec le poids W de l’INE. Les logements sont des dénombrements non pondérés : la table des logements n’a pas de poids.",
-        "Censo PONDERADO: os números de pessoas e de lares são estimativas, calculadas com o ponderador W do INE. As moradias são contagens não ponderadas: a tabela de moradias não tem ponderador."],
+        "Censo PONDERADO: os números de pessoas e de agregados familiares são estimativas, calculadas com o ponderador W do INE. As moradias são contagens não ponderadas: a tabela de moradias não tem ponderador."],
     "3.499.451 (estimación ponderada)": ["3,499,451 (weighted estimate)", "3\u202f499\u202f451 (estimation pondérée)", "3.499.451 (estimativa ponderada)"],
     "1.376.921 (estimación ponderada)": ["1,376,921 (weighted estimate)", "1\u202f376\u202f921 (estimation pondérée)", "1.376.921 (estimativa ponderada)"],
-    "Hogares registrados": ["Recorded households", "Ménages enregistrés", "Lares registrados"],
+    "Hogares registrados": ["Recorded households", "Ménages enregistrés", "Agregados familiares registrados"],
     "1.255.062 (recuento sin ponderar)": ["1,255,062 (unweighted count)", "1\u202f255\u202f062 (dénombrement non pondéré)", "1.255.062 (contagem não ponderada)"],
     "1.659.044 (recuento sin ponderar)": ["1,659,044 (unweighted count)", "1\u202f659\u202f044 (dénombrement non pondéré)", "1.659.044 (contagem não ponderada)"],
     "Registros censados": ["Enumerated records", "Enregistrements recensés", "Registros recenseados"],
     "Personas: SUM(W), nunca COUNT(*). Hogares: se suma el ponderador de cada hogar una sola vez (COUNT(DISTINCT hogar_key) da el recuento sin ponderar). Viviendas: COUNT(*) sobre viviendas_2023.": [
-        "People: SUM(W), never COUNT(*). Households: the weight of each household is added only once (COUNT(DISTINCT hogar_key) gives the unweighted count). Dwellings: COUNT(*) on viviendas_2023.",
+        "Persons: SUM(W), never COUNT(*). Households: the weight of each household is added only once (COUNT(DISTINCT hogar_key) gives the unweighted count). Dwellings: COUNT(*) on viviendas_2023.",
         "Personnes : SUM(W), jamais COUNT(*). Ménages : le poids de chaque ménage est additionné une seule fois (COUNT(DISTINCT hogar_key) donne le dénombrement non pondéré). Logements : COUNT(*) sur viviendas_2023.",
-        "Pessoas: SUM(W), nunca COUNT(*). Lares: soma-se o ponderador de cada lar uma única vez (COUNT(DISTINCT hogar_key) dá a contagem não ponderada). Moradias: COUNT(*) sobre viviendas_2023."],
+        "Pessoas: SUM(W), nunca COUNT(*). Agregados familiares: soma-se o ponderador de cada agregado familiar uma única vez (COUNT(DISTINCT hogar_key) dá a contagem não ponderada). Moradias: COUNT(*) sobre viviendas_2023."],
     "Departamento, sección, localidad, segmento y barrio de Montevideo.": [
         "Department, section, locality, segment and neighbourhood of Montevideo.",
         "Département, section, localité, segment et quartier de Montevideo.",

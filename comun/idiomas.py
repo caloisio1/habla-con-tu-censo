@@ -94,15 +94,15 @@ def pregunta_a_espanol(texto, idioma, censo):
 # (17-dic-2026). Cada idioma ve solo lo suyo.
 _EJEMPLOS = {
     "en": {
-        "viven": "13.709 people live in Paso de los Toros.",
-        "vivian": "3.241.003 people lived in Uruguay.",
-        "depto": "**1.318.755 people** live in the department of Montevideo.",
-        "orden": "El sujeto va antes del verbo: nunca «In X live N people» ni «In X, N people live».",
+        "viven": "13.709 persons live in Paso de los Toros.",
+        "vivian": "3.241.003 persons lived in Uruguay.",
+        "depto": "**1.318.755 persons** live in the department of Montevideo.",
+        "orden": "El sujeto va antes del verbo: nunca «In X live N persons» ni «In X, N persons live».",
         "censo": "2023 Census",
         "etiquetas": "«Menor de 4 años» -> «Under 4 years old»; «Nivel educativo» -> «Educational level»; "
                      "«Ocupados» -> «Employed»",
-        "vocab": "hogar = household; vivienda = dwelling; personas = people (siempre «people», no "
-                 "«persons», también en los encabezados de tabla); departamento = department; sección "
+        "vocab": "hogar = household; vivienda = dwelling; personas = persons (siempre «persons», no "
+                 "«people», también en los encabezados de tabla); departamento = department; sección "
                  "censal = census section; estimación ponderada = weighted estimate; censado = "
                  "enumerated; Ignorado = Unknown; No relevado = Not collected; No corresponde = Not "
                  "applicable; No recuerda = Does not remember",
@@ -129,7 +129,7 @@ _EJEMPLOS = {
         "censo": "Censo de 2023",
         "etiquetas": "«Menor de 4 años» -> «Menor de 4 anos»; «Nivel educativo» -> «Nível educacional»; "
                      "«Ocupados» -> «Ocupados»",
-        "vocab": "hogar = lar; vivienda = moradia; personas = pessoas; departamento = departamento; "
+        "vocab": "hogar = agregado familiar; vivienda = moradia; personas = pessoas; departamento = departamento; "
                  "sección censal = seção censitária; estimación ponderada = estimativa ponderada; "
                  "censado = recenseado; Ignorado = Ignorado; No relevado = Não coletado; No "
                  "corresponde = Não se aplica; No recuerda = Não lembra",
@@ -311,11 +311,11 @@ _PONDERACION = {
     "Cifras de hogares del Censo 2023: estimaciones basadas en el censo ponderado del INE.": {
         "en": "Figures for households from the 2023 Census: estimates based on INE's weighted census.",
         "fr": "Chiffres de ménages du Recensement de 2023 : estimations fondées sur le recensement pondéré de l'INE.",
-        "pt": "Números de lares do Censo de 2023: estimativas baseadas no censo ponderado do INE."},
+        "pt": "Números de agregados familiares do Censo de 2023: estimativas baseadas no censo ponderado do INE."},
     "Cifras de personas y de hogares del Censo 2023: estimaciones basadas en el censo ponderado del INE.": {
         "en": "Figures for persons and households from the 2023 Census: estimates based on INE's weighted census.",
         "fr": "Chiffres de personnes et de ménages du Recensement de 2023 : estimations fondées sur le recensement pondéré de l'INE.",
-        "pt": "Números de pessoas e de lares do Censo de 2023: estimativas baseadas no censo ponderado do INE."},
+        "pt": "Números de pessoas e de agregados familiares do Censo de 2023: estimativas baseadas no censo ponderado do INE."},
 }
 _RX_FUENTE = re.compile(r"^Fuente: (.+), INE Uruguay\.$")
 

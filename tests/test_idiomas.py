@@ -199,7 +199,7 @@ def test_una_repregunta_que_ya_esta_en_espanol_no_se_traduce(monkeypatch):
 @pytest.mark.parametrize("idioma, fuente, pond", [
     ("en", "_Source: 2023 Census, INE Uruguay._", "_Figures for households from the 2023 Census: estimates based on INE's weighted census._"),
     ("fr", "_Source : Recensement de 2023, INE Uruguay._", "_Chiffres de ménages du Recensement de 2023 : estimations fondées sur le recensement pondéré de l'INE._"),
-    ("pt", "_Fonte: Censo de 2023, INE Uruguay._", "_Números de lares do Censo de 2023: estimativas baseadas no censo ponderado do INE._"),
+    ("pt", "_Fonte: Censo de 2023, INE Uruguay._", "_Números de agregados familiares do Censo de 2023: estimativas baseadas no censo ponderado do INE._"),
 ])
 def test_la_fuente_y_la_ponderacion_se_traducen_por_tabla(monkeypatch, idioma, fuente, pond):
     """No van al modelo: en la prueba real la fuente volvió sin traducir y en otro idioma."""
@@ -244,8 +244,8 @@ def test_cada_idioma_ve_solo_sus_ejemplos():
     """Con los tres idiomas en una misma instrucción el modelo mezcló inglés en un texto en
     francés."""
     fr, pt, en = (idiomas._sistema_respuesta(i) for i in ("fr", "pt", "en"))
-    assert "people" not in fr and "pessoas" not in fr and "household" not in fr
-    assert "people" not in pt and "personnes" not in pt
+    assert "persons" not in fr and "pessoas" not in fr and "household" not in fr
+    assert "persons" not in pt and "personnes" not in pt
     assert "personnes" not in en and "pessoas" not in en
 
 
