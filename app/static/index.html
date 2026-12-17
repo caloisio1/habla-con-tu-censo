@@ -576,7 +576,7 @@ async function renderMapa(el, m, ui = {}){
   const gj = await cargarGeoJSON(cfg, m);
   await PRES_LISTA;        // los nombres del mapa usan la tabla de presentación
   const conDato = [], enCuadro = [];
-  const realce = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#0B0F14';
+  const realce = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#000000';
   const halo = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#FFFFFF';
   const marcos = {foco: null, cursor: null}; let enfocada = null;
   const capa = L.geoJSON(gj, {

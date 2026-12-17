@@ -11,7 +11,7 @@
    es acento de estructura. El azul es el color de los datos y de la acción. */
 :root{
   --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#F1F5F9; --inset:#F6F9FC;
-  --ink:#0B0F14; --ink-2:#0B0F14; --ink-3:#0B0F14;
+  --ink:#000000; --ink-2:#000000; --ink-3:#000000;
   --line:#E3E9F0; --line-strong:#CCD6E2; --line-ctl:#76859A;
   --on-azul:#FFFFFF; --azul-hover:#013A69; --link-hover:#013A69; --hero-bg:#013A69;
   --azul:#015092; --azul-700:#013A69; --azul-600:#0A66B0;
@@ -26,7 +26,7 @@
 @media (prefers-color-scheme:dark){
   :root{
     --ground:#0B0F14; --surface:#121821; --surface-2:#1A2331; --inset:#0F151D;
-    --ink:#ECF1F7; --ink-2:#ECF1F7; --ink-3:#ECF1F7;
+    --ink:#FFFFFF; --ink-2:#FFFFFF; --ink-3:#FFFFFF;
     --line:#233040; --line-strong:#32425A; --line-ctl:#677A93;
     --on-azul:#0B0F14; --azul-hover:#7BBBF0; --link-hover:#9CCBF5; --hero-bg:#013A69;
     --azul:#4DA3E8; --azul-700:#0A66B0; --azul-600:#5BAEF0;
@@ -40,7 +40,7 @@
 }
 :root[data-theme="light"]{
   --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#F1F5F9; --inset:#F6F9FC;
-  --ink:#0B0F14; --ink-2:#0B0F14; --ink-3:#0B0F14;
+  --ink:#000000; --ink-2:#000000; --ink-3:#000000;
   --line:#E3E9F0; --line-strong:#CCD6E2; --line-ctl:#76859A;
   --on-azul:#FFFFFF; --azul-hover:#013A69; --link-hover:#013A69; --hero-bg:#013A69;
   --azul:#015092; --azul-700:#013A69; --azul-600:#0A66B0; --azul-50:#E8F0F8;
@@ -52,7 +52,7 @@
 }
 :root[data-theme="dark"]{
   --ground:#0B0F14; --surface:#121821; --surface-2:#1A2331; --inset:#0F151D;
-  --ink:#ECF1F7; --ink-2:#ECF1F7; --ink-3:#ECF1F7;
+  --ink:#FFFFFF; --ink-2:#FFFFFF; --ink-3:#FFFFFF;
   --line:#233040; --line-strong:#32425A; --line-ctl:#677A93;
   --on-azul:#0B0F14; --azul-hover:#7BBBF0; --link-hover:#9CCBF5; --hero-bg:#013A69;
   --azul:#4DA3E8; --azul-700:#0A66B0; --azul-600:#5BAEF0; --azul-50:#12243A;
@@ -68,7 +68,7 @@ html{-webkit-text-size-adjust:100%;}
 body{
   margin:0; background:var(--ground); color:var(--ink);
   font-family:Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
-  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  font-size:16px; line-height:1.55;
   font-feature-settings:"cv05","ss01";
 }
 .wrap{max-width:780px; margin:0 auto; padding:0 20px;}
@@ -770,7 +770,7 @@ h2.lbl{font-family:inherit;}
 .mapa-mover{display:grid; grid-template-columns:repeat(3,30px); grid-template-rows:repeat(2,30px);
   background:#fff; border:2px solid rgba(0,0,0,.2); border-radius:4px; background-clip:padding-box;}
 .mapa-mover button{font:inherit; font-size:15px; line-height:1; width:30px; height:30px; padding:0; border:0;
-  background:#fff; color:#0B0F14; cursor:pointer;}
+  background:#fff; color:#000000; cursor:pointer;}
 .mapa-mover button:hover{background:#f4f4f4;}
 .mapa-mover button:focus-visible{outline:2.5px solid #0A66B0; outline-offset:-2px;}
 .mapa-mover .arr{grid-column:2; grid-row:1;} .mapa-mover .izq{grid-column:1; grid-row:2;}
