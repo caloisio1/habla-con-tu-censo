@@ -498,14 +498,28 @@ import cargar_codigos_1996  # noqa: E402
 NOMBRE_CORTO["1996"].update(cargar_codigos_1996.denominaciones_app())
 
 
-COMUN = [
-    "Solo se publican resultados agregados: nunca registros individuales.",
-    "Las celdas con menos de 5 casos se suprimen, en tablas y en mapas. (En el censo "
-    "ponderado, la supresión de celdas chicas se evalúa siempre sobre el conteo CRUDO de "
-    "registros, nunca sobre la cifra ponderada.)",
-    "Los códigos marcados como PERDIDOS (NC, NR, IG, no relevado…) se excluyen siempre de "
-    "conteos, totales y denominadores.",
-]
+# Lo común a los cuatro censos. La frase de la ponderación va SOLO en 2023 (los otros
+# tres no se ponderan) y los perdidos se nombran con las palabras que cada censo
+# muestra en sus desplegables, no con siglas (NC, NR, IG) que la página no usa.
+PERDIDOS_DE = {
+    "1996": "Ignorado, No sabe",
+    "2004": "No corresponde, códigos sin etiqueta",
+    "2011": "No relevado, No corresponde, Ignorado, Sin dato, Secreto estadístico",
+    "2023": "No corresponde, No relevado, Ignorado, No recuerda",
+}
+
+
+def comun(censo):
+    supresion = "Las celdas con menos de 5 casos se suprimen, en tablas y en mapas."
+    if censo == "2023":
+        supresion += (" (En el censo ponderado, la supresión de celdas chicas se evalúa siempre "
+                      "sobre el conteo CRUDO de registros, nunca sobre la cifra ponderada.)")
+    return [
+        "Solo se publican resultados agregados: nunca registros individuales.",
+        supresion,
+        "Los códigos marcados como PERDIDOS (%s) se excluyen siempre de conteos, totales y "
+        "denominadores." % PERDIDOS_DE[censo],
+    ]
 
 
 # Clasificadores de educación. Los códigos de estas variables no están en el esquema
@@ -676,9 +690,7 @@ def main():
         aplicar_ocupaciones(censo, tablas)
         aplicar_ramas(censo, tablas)
         doc = dict(DOC[censo])
-        doc["comun"] = COMUN if censo != "2023" else [
-            x.replace("(NC, NR, IG, no relevado…)",
-                      "(No corresponde, No relevado, Ignorado, No recuerda)") for x in COMUN]
+        doc["comun"] = comun(censo)
         doc["notas_esquema"] = notas
         tablas = [tb for tb in tablas if tb["variables"] or tb.get("tablas_ref")]
         n = sum(len(t["variables"]) for t in tablas)
