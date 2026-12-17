@@ -8,7 +8,7 @@
 con un selector; las respuestas se calculan sobre los microdatos oficiales —nunca
 desde la memoria de un modelo— y en cada respuesta se muestra el SQL ejecutado.**
 
-**Demo en vivo: https://srv1236510.hstgr.cloud/**
+**Demo en vivo: https://hablacontucenso.info/**
 
 Un prototipo funcional de una capa de consulta en lenguaje natural para oficinas
 nacionales de estadística, pensado como una alternativa moderna y auditable a las

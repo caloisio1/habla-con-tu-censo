@@ -8,7 +8,7 @@
 census with a selector; answers are computed from the official microdata —
 never from an LLM's memory — and the executed SQL is shown on every answer.**
 
-**Live demo: https://srv1236510.hstgr.cloud/**
+**Live demo: https://hablacontucenso.info/**
 
 A working prototype of a natural-language query layer for national statistical
 offices, built as a modern, auditable alternative to legacy dissemination tools.

@@ -1223,6 +1223,7 @@ VERSIONADOS = (
     *["app/static/dicc/i18n/dicc_%s_%s.json" % (c, l)
       for c in ("1996", "2004", "2011", "2023") for l in ("en", "fr", "pt")],
     "app/static/logo_ine.png",
+    "app/static/favicon.png",
     "app/static/logo_censo.png",
     "app/static/logo_censo_dark.png",
 )
