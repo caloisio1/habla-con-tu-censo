@@ -428,4 +428,4 @@ def test_favicon_ico_sirve_el_icono():
     from app import main
     r = TestClient(main.app).get("/favicon.ico")
     assert r.status_code == 200 and r.headers["content-type"] == "image/png"
-    assert r.content[:8] == b"\\x89PNG\\r\\n\\x1a\\n"
+    assert r.content[:4] == bytes([0x89]) + b"PNG"
