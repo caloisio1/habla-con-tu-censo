@@ -365,7 +365,7 @@ DOC = {
         "unidades": "Personas: SUM(W), nunca COUNT(*). Hogares: se suma el ponderador de cada hogar "
                     "una sola vez (COUNT(DISTINCT hogar_key) da el recuento sin ponderar). "
                     "Viviendas: COUNT(*) sobre viviendas_2023.",
-        "mapas": "Departamento, sección, localidad, segmento y barrio de Montevideo.",
+        "mapas": "Departamentos, secciones censales, segmentos censales, localidades, y barrios de Montevideo.",
         "avisos": [
             "No se pueden unir personas_2023 y viviendas_2023: universos distintos (el INE lo "
             "desaconseja).",

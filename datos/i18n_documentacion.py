@@ -174,10 +174,10 @@ T.update({
         "Persons: SUM(W), never COUNT(*). Households: the weight of each household is added only once (COUNT(DISTINCT hogar_key) gives the unweighted count). Dwellings: COUNT(*) on viviendas_2023.",
         "Personnes : SUM(W), jamais COUNT(*). Ménages : le poids de chaque ménage est additionné une seule fois (COUNT(DISTINCT hogar_key) donne le dénombrement non pondéré). Logements : COUNT(*) sur viviendas_2023.",
         "Pessoas: SUM(W), nunca COUNT(*). Agregados familiares: soma-se o ponderador de cada agregado familiar uma única vez (COUNT(DISTINCT hogar_key) dá a contagem não ponderada). Moradias: COUNT(*) sobre viviendas_2023."],
-    "Departamento, sección, localidad, segmento y barrio de Montevideo.": [
-        "Department, section, locality, segment and neighbourhood of Montevideo.",
-        "Département, section, localité, segment et quartier de Montevideo.",
-        "Departamento, seção, localidade, segmento e bairro de Montevideo."],
+    "Departamentos, secciones censales, segmentos censales, localidades, y barrios de Montevideo.": [
+        "Departments, census sections, census segments, localities, and neighbourhoods of Montevideo.",
+        "Départements, sections de recensement, segments de recensement, localités et quartiers de Montevideo.",
+        "Departamentos, seções censitárias, segmentos censitários, localidades e bairros de Montevideo."],
     "No se pueden unir personas_2023 y viviendas_2023: universos distintos (el INE lo desaconseja).": [
         "personas_2023 and viviendas_2023 cannot be joined: different universes (INE advises against it).",
         "personas_2023 et viviendas_2023 ne peuvent pas être jointes : univers différents (l’INE le déconseille).",
