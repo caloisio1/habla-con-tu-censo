@@ -221,3 +221,26 @@ def test_todas_las_notas_que_escribe_el_codigo_tienen_traduccion():
             assert idiomas.nota_fija(main.linea_fuente(censo), idioma), (censo, idioma)
         for nota in ponderacion.NOTA.values():
             assert idiomas.nota_fija(nota, idioma), (nota, idioma)
+
+
+def test_un_departamento_con_el_nombre_cambiado_no_se_entrega(monkeypatch):
+    _modelo(monkeypatch, json.dumps(["Em Treinta y Três vivem 49.318 pessoas."]))
+    with pytest.raises(idiomas.TraduccionNoVerificada, match="Treinta y Tres"):
+        idiomas.traducir_textos(["En Treinta y Tres viven 49.318 personas."], "pt", "2004")
+
+
+def test_la_traduccion_que_no_verifica_se_pide_una_vez_mas(monkeypatch):
+    salidas = [json.dumps(["Em Treinta y Três vivem 49.318 pessoas."]),
+               json.dumps(["Em Treinta y Tres vivem 49.318 pessoas."])]
+    llamadas = _modelo(monkeypatch, lambda kw: salidas[len(llamadas) - 1])
+    [pt] = idiomas.traducir_textos(["En Treinta y Tres viven 49.318 personas."], "pt", "2004")
+    assert pt == "Em Treinta y Tres vivem 49.318 pessoas." and len(llamadas) == 2
+
+
+def test_cada_idioma_ve_solo_sus_ejemplos():
+    """Con los tres idiomas en una misma instrucción el modelo mezcló inglés en un texto en
+    francés."""
+    fr, pt, en = (idiomas._sistema_respuesta(i) for i in ("fr", "pt", "en"))
+    assert "people" not in fr and "pessoas" not in fr and "household" not in fr
+    assert "people" not in pt and "personnes" not in pt
+    assert "personnes" not in en and "pessoas" not in en
