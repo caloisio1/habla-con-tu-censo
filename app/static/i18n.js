@@ -79,9 +79,9 @@ const T = {
   'Instagram del INE Uruguay (se abre en una pestaña nueva)': ['INE Uruguay on Instagram (opens in a new tab)', 'Instagram de l’INE Uruguay (s’ouvre dans un nouvel onglet)', 'Instagram do INE Uruguai (abre em uma nova aba)'],
   'X del INE Uruguay (se abre en una pestaña nueva)': ['INE Uruguay on X (opens in a new tab)', 'X de l’INE Uruguay (s’ouvre dans un nouvel onglet)', 'X do INE Uruguai (abre em uma nova aba)'],
   'En el Censo 2023, los totales estimados de personas y hogares usan los pesos del INE. Las cifras de la tabla de viviendas corresponden a recuentos sin ponderar.': [
-    'In the 2023 Census, the estimated totals of people and households use INE’s weights. The figures in the dwellings table are unweighted counts.',
-    'Dans le Recensement de 2023, les totaux estimés de personnes et de ménages utilisent les poids de l’INE. Les chiffres du tableau des logements sont des dénombrements non pondérés.',
-    'No Censo de 2023, os totais estimados de pessoas e de lares usam os pesos do INE. Os números da tabela de moradias correspondem a contagens não ponderadas.'],
+    'In the 2023 Census, the estimated totals for persons and households are calculated using the weights provided by INE. The figures in the dwellings table correspond to unweighted counts.',
+    'Pour le recensement de 2023, les totaux estimés de personnes et de ménages sont calculés à l’aide des coefficients de pondération de l’INE. Les chiffres du tableau des logements correspondent à des effectifs non pondérés.',
+    'No Censo de 2023, os totais estimados de pessoas e agregados familiares são calculados com os pesos fornecidos pelo INE. Os valores da tabela de moradias correspondem a contagens não ponderadas.'],
 
   // ── ayuda «Cómo funciona»
   'Una respuesta que podés verificar, en cuatro pasos.': ['An answer you can verify, in four steps.', 'Une réponse que vous pouvez vérifier, en quatre étapes.', 'Uma resposta que você pode verificar, em quatro passos.'],
