@@ -813,3 +813,11 @@ details.datos .nota{margin:0 20px 14px; font-size:.84rem; color:var(--ink-2);}
 .modal-in .mh3{font-size:.98rem; margin:20px 0 6px; padding-top:16px; border-top:1px solid var(--line);}
 .modal-in .mp{color:var(--ink-2); font-size:.9rem; margin:0 0 8px;}
 dialog{max-height:calc(100vh - 32px); overflow:auto;}
+
+/* Selector de idioma de las respuestas: mismo alto y trazo que los botones del menú. */
+.hd nav .idioma-sel{display:inline-flex; align-items:center; gap:6px; color:var(--ink); padding:0 4px 0 10px;
+  border:1px solid var(--line-ctl); border-radius:10px; background:var(--surface); min-height:40px;}
+.hd nav .idioma-sel svg{width:18px; height:18px; flex-shrink:0;}
+.hd nav .idioma-sel select{font:inherit; font-size:.92rem; font-weight:600; color:var(--ink); background:var(--surface);
+  border:0; padding:8px 4px; min-height:38px; cursor:pointer; border-radius:8px;}
+.hd nav .idioma-sel select:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}

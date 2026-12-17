@@ -34,7 +34,7 @@ import consultar_2004   # motor Censo 2004 Fase 1 (conteo, sin ponderar)
 MOTORES_HISTORICOS = {"1996": consultar_1996, "2004": consultar_2004}
 import usage_log         # registro de métricas de tokens (solo métricas, sin contenido)
 import registro          # rastro de las consultas rechazadas (pregunta + SQL + motivo)
-from comun import presentacion, sin_dato, codigos, ponderacion
+from comun import presentacion, sin_dato, codigos, ponderacion, idiomas
 from comun import (diccionario, ejecutor, llm, mapa_resumen, no_respondible, perdidos, pipeline,
                    formato, precalentar, presupuesto, rechazos, sinonimos)  # módulo compartido
 
@@ -132,6 +132,12 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 class Pregunta(BaseModel):
     texto: str
     censo: str = "2023"   # censo por defecto de la interfaz pública
+    # Idioma en que se entrega la respuesta: es (por defecto), en, fr o pt. Lo desconocido
+    # se trata como español. Ver comun/idiomas.py.
+    idioma: str = "es"
+    # "es" cuando el texto ya está en español aunque el idioma elegido sea otro: las
+    # opciones y sugerencias que arma el propio circuito se reenvían como salieron.
+    origen: str = ""
 
 
 CENSOS = ("1996", "2004", "2011", "2023")
@@ -1044,7 +1050,17 @@ def _responder(p: Pregunta, avisar=None):
     Corre en el hilo del pipeline, que es lo que necesita el contexto de usage_log.
     """
     usage_log.iniciar(p.censo)          # abre también la consulta del presupuesto
+    idioma = idiomas.normalizar(p.idioma)
+    original = p
+    if idioma != "es" and avisar is not None:
+        # El adelanto del redactor sale en español: en otro idioma no se muestra, se
+        # espera el texto traducido.
+        _avisar = avisar
+        avisar = lambda tipo, dato: None if tipo == "delta" else _avisar(tipo, dato)  # noqa: E731
     try:
+        if idioma != "es" and p.origen != "es":
+            # El español es el eje: la pregunta se traduce y corre el circuito de siempre.
+            p = p.model_copy(update={"texto": idiomas.pregunta_a_espanol(p.texto, idioma, p.censo)})
         r = _despachar(p, avisar=avisar)
     except presupuesto.SinCupo as e:
         # El período agotó su tope de gasto. NO es un error: es una respuesta
@@ -1058,11 +1074,22 @@ def _responder(p: Pregunta, avisar=None):
     except Exception:
         usage_log.cerrar("error")
         raise
-    usage_log.cerrar(_clasificar(r), r.get("veredicto"))
+    clase, veredicto = _clasificar(r), r.get("veredicto")
     # Acá, y no en cada motor: un solo lugar arma el texto público de los 4 censos.
     r["respuesta"] = respuesta_publica(p.censo, r)
     # El veredicto es un código de control interno: se registra, no se publica.
     r.pop("veredicto", None)
+    if idioma != "es":
+        r = dict(r)                 # el cuerpo puede venir de la caché: no se pisa
+        if isinstance(r.get("opciones"), list):
+            r["opciones"] = [dict(o) if isinstance(o, dict) else o for o in r["opciones"]]
+        if isinstance(r.get("sugerencias"), list):
+            r["sugerencias"] = list(r["sugerencias"])
+        # La pregunta en español, para que la página arme con ella las repreguntas.
+        r["pregunta_es"] = p.texto
+        idiomas.traducir_respuesta(r, idioma, original.censo, avisar=avisar)
+    # Se cierra DESPUÉS de traducir: las llamadas del traductor son de esta consulta.
+    usage_log.cerrar(clase, veredicto)
     return r
 
 

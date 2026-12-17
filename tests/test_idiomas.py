@@ -1,0 +1,192 @@
+"""Respuestas en otros idiomas: el español es el eje y las cifras no las toca el modelo.
+
+Sin red: el modelo se reemplaza por una función. Lo que se controla acá es el código que
+rodea a la traducción —la verificación de cifras, el formato de los números, la caída a
+español—, que es lo que garantiza que una cifra traducida sea la cifra del censo.
+
+Run: pytest tests/test_idiomas.py -q
+"""
+import json
+import os
+import sys
+
+import pytest
+
+AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, AQUI)
+
+from comun import cache, idiomas, llm          # noqa: E402
+
+ES = ("En Paso de los Toros viven **13.709 personas**, el 21,79 % del total.\n\n"
+      "| Sexo | Personas |\n|---|---|\n| Mujer | 7.100 |\n\n"
+      "_Fuente: Censo 2023, INE Uruguay._")
+EN = ("**13.709 people** live in Paso de los Toros, 21,79 % of the total.\n\n"
+      "| Sex | People |\n|---|---|\n| Female | 7.100 |\n\n"
+      "_Source: 2023 Census, INE Uruguay._")
+
+
+@pytest.fixture(autouse=True)
+def sin_cache(monkeypatch):
+    monkeypatch.setattr(cache, "HABILITADA", False)
+    cache.vaciar()
+
+
+def _modelo(monkeypatch, salida):
+    llamadas = []
+
+    def completar(**kw):
+        llamadas.append(kw)
+        return llm.Respuesta(texto=salida(kw) if callable(salida) else salida)
+    monkeypatch.setattr(llm, "completar", completar)
+    return llamadas
+
+
+def test_idioma_desconocido_es_espanol():
+    assert [idiomas.normalizar(x) for x in ("en", "EN-us", "fr", "pt-BR", "de", "", None)] == \
+        ["en", "en", "fr", "pt", "es", "es", "es"]
+
+
+def test_la_traduccion_fiel_pasa_y_los_numeros_los_formatea_el_codigo(monkeypatch):
+    _modelo(monkeypatch, json.dumps([EN]))
+    [en] = idiomas.traducir_textos([ES], "en", "2023")
+    assert "**13,709 people**" in en and "21.79 %" in en and "| Female | 7,100 |" in en
+    assert "2023 Census" in en                 # un año no es un número con separadores
+
+
+@pytest.mark.parametrize("mala, por_que", [
+    (EN.replace("13.709", "13.790"), "cifra cambiada"),
+    (EN.replace("13.709", "13,709"), "formato convertido por el modelo"),
+    (EN.replace("21,79 % of the total", "of the total"), "cifra quitada"),
+    (EN.replace("live in", "live in the 3 districts of"), "cifra agregada"),
+    (EN.replace("| Female | 7.100 |\n", ""), "fila de tabla quitada"),
+    (EN.replace("INE Uruguay._", "INE Uruguay."), "cursiva sin cerrar"),
+])
+def test_la_traduccion_que_toca_las_cifras_no_se_entrega(monkeypatch, mala, por_que):
+    _modelo(monkeypatch, json.dumps([mala]))
+    with pytest.raises(idiomas.TraduccionNoVerificada):
+        idiomas.traducir_textos([ES], "en", "2023")
+
+
+@pytest.mark.parametrize("salida", ["no es json", json.dumps([EN, "de más"]), json.dumps({"a": 1})])
+def test_la_salida_mal_formada_no_se_entrega(monkeypatch, salida):
+    _modelo(monkeypatch, salida)
+    with pytest.raises(idiomas.TraduccionNoVerificada):
+        idiomas.traducir_textos([ES], "en", "2023")
+
+
+@pytest.mark.parametrize("idioma, es, esperado", [
+    ("en", "3.499.451 personas y 1.376.921 hogares", "3,499,451 personas y 1,376,921 hogares"),
+    ("en", "el 9,35 % y el 60,85 %", "el 9.35 % y el 60.85 %"),
+    ("en", "1.234,5 por mil", "1,234.5 por mil"),
+    ("en", "los códigos 2,3,4 de 1996, 2004 y 2011", "los códigos 2,3,4 de 1996, 2004 y 2011"),
+    ("fr", "13.709 personnes, soit 21,79 %", "13\u202f709 personnes, soit 21,79 %"),
+    ("pt", "13.709 pessoas, 21,79 %", "13.709 pessoas, 21,79 %"),
+    ("en", "de 9:00 a 17:00, tel. 2902 7303", "de 9:00 a 17:00, tel. 2902 7303"),
+])
+def test_formato_de_los_numeros_por_idioma(idioma, es, esperado):
+    assert idiomas.localizar_numeros(es, idioma) == esperado
+
+
+def test_si_no_se_verifica_la_respuesta_va_en_espanol_con_aviso(monkeypatch):
+    _modelo(monkeypatch, json.dumps([EN.replace("13.709", "14.000")]))
+    r = {"ok": True, "respuesta": ES}
+    idiomas.traducir_respuesta(r, "en", "2023")
+    assert r["idioma"] == "es" and r["respuesta"].endswith(ES)
+    assert r["respuesta"].startswith(idiomas.SIN_TRADUCCION["en"])
+
+
+def test_si_el_proveedor_falla_la_respuesta_va_en_espanol(monkeypatch):
+    def completar(**kw):
+        raise RuntimeError("sin servicio")
+    monkeypatch.setattr(llm, "completar", completar)
+    r = {"ok": True, "respuesta": ES}
+    idiomas.traducir_respuesta(r, "fr", "2023")
+    assert r["idioma"] == "es" and ES in r["respuesta"]
+
+
+def test_se_traducen_respuesta_opciones_y_sugerencias_en_una_llamada(monkeypatch):
+    def salida(kw):
+        return json.dumps(["[en] " + t for t in json.loads(kw["usuario"])])
+    llamadas = _modelo(monkeypatch, salida)
+    r = {"ok": True, "respuesta": "Hay 5 casos.", "datos": [{"personas": 5}], "sql": "SELECT 1",
+         "opciones": [{"texto": "la ciudad de Salto", "detalle": "112.527 personas",
+                       "pregunta": "¿Cuánta gente vive en la ciudad de Salto?"}],
+         "sugerencias": ["por departamento"]}
+    idiomas.traducir_respuesta(r, "en", "2023")
+    assert len(llamadas) == 1 and r["idioma"] == "en"
+    assert r["respuesta"] == "[en] Hay 5 casos."
+    assert r["opciones"][0]["detalle"] == "[en] 112,527 personas"
+    # lo que se reenvía al servidor sigue en español; los datos y el SQL no se tocan
+    assert r["opciones"][0]["pregunta"] == "¿Cuánta gente vive en la ciudad de Salto?"
+    assert r["opciones"][0]["texto_es"] == "la ciudad de Salto"
+    assert r["sugerencias_es"] == ["por departamento"] and r["sugerencias"] == ["[en] por departamento"]
+    assert r["datos"] == [{"personas": 5}] and r["sql"] == "SELECT 1"
+
+
+def test_en_espanol_no_se_llama_a_nadie(monkeypatch):
+    llamadas = _modelo(monkeypatch, "[]")
+    r = {"ok": True, "respuesta": ES}
+    assert idiomas.traducir_respuesta(r, "es", "2023") is r and not llamadas and r["respuesta"] == ES
+
+
+# ── el punto único de entrada ──────────────────────────────────────────────
+def test_el_circuito_corre_en_espanol_y_la_respuesta_vuelve_traducida(monkeypatch):
+    from app import main
+    vistos = {}
+
+    def completar(**kw):
+        if "traducida" in kw["sistema"] or "ÚNICAMENTE esa misma" in kw["sistema"]:
+            return llm.Respuesta(texto="¿Cuánta gente vive en Salto?")
+        return llm.Respuesta(texto=json.dumps(["[en] " + t for t in json.loads(kw["usuario"])]))
+    monkeypatch.setattr(llm, "completar", completar)
+
+    def despachar(p, avisar=None):
+        vistos["texto"] = p.texto
+        if avisar:
+            avisar("delta", "En Salto")
+        return {"ok": True, "respuesta": "En Salto viven 136.195 personas.", "veredicto": "OK",
+                "sql": "SELECT ROUND(SUM(W)) AS personas FROM personas_2023", "datos": [{"personas": 136195}]}
+    monkeypatch.setattr(main, "_despachar", despachar)
+    eventos = []
+    r = main._responder(main.Pregunta(texto="How many people live in Salto?", censo="2023", idioma="en"),
+                        avisar=lambda t, d: eventos.append((t, d)))
+    assert vistos["texto"] == "¿Cuánta gente vive en Salto?"           # el circuito vio español
+    assert r["idioma"] == "en" and r["pregunta_es"] == "¿Cuánta gente vive en Salto?"
+    assert r["respuesta"].startswith("[en] En Salto viven 136,195 personas.")
+    assert "veredicto" not in r and r["datos"] == [{"personas": 136195}]
+    assert ("etapa", "traduciendo") in eventos and not [e for e in eventos if e[0] == "delta"]
+
+
+def test_en_espanol_el_punto_de_entrada_no_cambia(monkeypatch):
+    from app import main
+
+    def completar(**kw):
+        raise AssertionError("en español no se llama al traductor")
+    monkeypatch.setattr(llm, "completar", completar)
+    monkeypatch.setattr(main, "_despachar", lambda p, avisar=None: {
+        "ok": True, "respuesta": "En Salto viven 136.195 personas.", "veredicto": "OK",
+        "sql": "SELECT COUNT(*) AS personas FROM personas", "datos": []})
+    eventos = []
+    r = main._responder(main.Pregunta(texto="¿Cuánta gente vive en Salto?", censo="2011"),
+                        avisar=lambda t, d: eventos.append((t, d)))
+    assert r["respuesta"].startswith("En Salto viven 136.195 personas.")
+    assert "idioma" not in r and "pregunta_es" not in r
+
+
+def test_una_repregunta_que_ya_esta_en_espanol_no_se_traduce(monkeypatch):
+    from app import main
+    llamadas = []
+
+    def completar(**kw):
+        llamadas.append(kw["sistema"][:30])
+        return llm.Respuesta(texto=json.dumps(["[fr] " + t for t in json.loads(kw["usuario"])]))
+    monkeypatch.setattr(llm, "completar", completar)
+    vistos = {}
+
+    def despachar(p, avisar=None):
+        vistos["texto"] = p.texto
+        return {"ok": True, "respuesta": "Son 5.", "veredicto": "OK", "sql": "", "datos": []}
+    monkeypatch.setattr(main, "_despachar", despachar)
+    main._responder(main.Pregunta(texto="¿Cuánta gente vive en la ciudad de Salto?", censo="2023",
+                                  idioma="fr", origen="es"))
+    assert vistos["texto"] == "¿Cuánta gente vive en la ciudad de Salto?" and len(llamadas) == 1

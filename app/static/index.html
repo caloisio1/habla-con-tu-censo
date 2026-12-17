@@ -39,6 +39,20 @@
            alt="Habla con tu Censo — el Censo de Uruguay en lenguaje natural">
     </div>
     <nav>
+      <!-- Idioma de las RESPUESTAS. La pregunta se puede escribir en ese mismo idioma:
+           el servidor la pasa al español, corre el circuito de siempre y traduce la
+           respuesta con las cifras verificadas (comun/idiomas.py). Cada opción va
+           escrita en su propio idioma, con su atributo lang. -->
+      <label class="idioma-sel">
+        <span class="sr-only">Idioma de las respuestas</span>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg>
+        <select id="idioma">
+          <option value="es" lang="es">Español</option>
+          <option value="en" lang="en">English</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="pt" lang="pt">Português</option>
+        </select>
+      </label>
       <button type="button" id="btn-como" aria-label="Cómo funciona">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
         <span class="nlbl">Cómo funciona</span>
@@ -716,7 +730,8 @@ const ETAPAS = {
   sql:         'Generando la consulta…',
   validando:   'Validando la consulta…',
   consultando: 'Consultando los microdatos del censo…',
-  redactando:  'Redactando la respuesta…'
+  redactando:  'Redactando la respuesta…',
+  traduciendo: 'Traduciendo la respuesta…'
 };
 
 // Cabecera de la tarjeta: la pregunta es su encabezado (h2) y le da nombre al
@@ -1121,10 +1136,20 @@ function conectarOpciones(card, pregunta, j){
     const o = j.opciones[+b.dataset.i];
     // Si la opción trae su propia pregunta (desambiguación de indicador) se usa
     // tal cual; si no, se reescribe la original con la entidad precisa.
+    // En otro idioma la repregunta se arma con los textos EN ESPAÑOL que manda el
+    // servidor (pregunta_es, texto_es): así vuelve tal como el circuito la espera.
+    if (j.pregunta_es) {
+      const tx = o.texto_es || o.texto, det = o.detalle_es || o.detalle;
+      b.onclick = () => preguntar(o.pregunta || `${j.pregunta_es} (${tx}${det ? ', ' + det : ''})`, 'es');
+    } else
     b.onclick = () => preguntar(o.pregunta || `${pregunta} (${o.texto}${o.detalle ? ', ' + o.detalle : ''})`);
   });
   card.querySelectorAll('.chip.sug').forEach(b => {
     const t = j.sugerencias[+b.dataset.s];
+    if (j.pregunta_es && j.sugerencias_es) {
+      const te = j.sugerencias_es[+b.dataset.s];
+      b.onclick = () => preguntar(`${j.pregunta_es}`.replace(/\?$/, '') + ` — ${te}`, 'es');
+    } else
     b.onclick = () => preguntar(`${pregunta}`.replace(/\?$/, '') + ` — ${t}`);
   });
 }
@@ -1163,7 +1188,7 @@ const CHIPS = {
 };
 function renderChips(){
   const box = document.getElementById('chipbox'); box.innerHTML='';
-  (CHIPS[censoSel()] || []).forEach(t => { const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=t; b.onclick=()=>preguntar(t); box.appendChild(b); });
+  (CHIPS[censoSel()] || []).forEach(t => { const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=t; b.onclick=()=>preguntar(t, 'es'); box.appendChild(b); });
 }
 // Consume /preguntar_stream (SSE sobre POST) y va avisando etapa/delta.
 // Devuelve el cuerpo del evento 'fin' —el MISMO que devuelve /preguntar— o el
@@ -1173,13 +1198,26 @@ function renderChips(){
 // El tope NO es de duración total sino de INACTIVIDAD: el backend manda un
 // latido cada 10s, así que 45s sin un solo byte es una conexión muerta de
 // verdad. Con un tope total, una respuesta larga y sana se abortaría a mitad.
-async function preguntarStream(texto, censo, ui){
+// Idioma de las respuestas (es, en, fr, pt). Se recuerda entre visitas.
+const selIdioma = document.getElementById('idioma');
+const IDIOMAS = ['es', 'en', 'fr', 'pt'];
+try { const g = localStorage.getItem('censo_idioma'); if (IDIOMAS.includes(g)) selIdioma.value = g; } catch (_) {}
+selIdioma.onchange = () => { try { localStorage.setItem('censo_idioma', selIdioma.value); } catch (_) {} };
+function idiomaSel(){ return IDIOMAS.includes(selIdioma.value) ? selIdioma.value : 'es'; }
+// Cuerpo del pedido. En español es el de siempre; en otro idioma lleva el idioma y, si
+// el texto ya está en español (un ejemplo, una opción que ofreció el servidor), lo dice.
+function cuerpoPregunta(texto, censo, origen){
+  const idioma = idiomaSel();
+  return JSON.stringify(idioma === 'es' ? {texto, censo} : {texto, censo, idioma, origen: origen || ''});
+}
+
+async function preguntarStream(texto, censo, ui, origen){
   const ctrl = new AbortController();
   let quieto = setTimeout(()=>ctrl.abort(), 45000);
   const reiniciar = () => { clearTimeout(quieto); quieto = setTimeout(()=>ctrl.abort(), 45000); };
   const res = await fetch('/preguntar_stream', {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({texto, censo}), signal: ctrl.signal
+    body: cuerpoPregunta(texto, censo, origen), signal: ctrl.signal
   });
   if (res.status === 429){
     // Tope de frecuencia de nginx (30/min por IP). No tiene sentido reintentar por
@@ -1219,7 +1257,7 @@ async function preguntarStream(texto, censo, ui){
   return final;
 }
 
-async function preguntar(texto){
+async function preguntar(texto, origen){
   const ui = tarjetaLoading(texto);
   const { card, stop } = ui;
   // El foco va a la pregunta de la tarjeta nueva: es donde va a aparecer la
@@ -1231,7 +1269,7 @@ async function preguntar(texto){
   try{
     let j;
     try{
-      j = await preguntarStream(texto, censo, ui);
+      j = await preguntarStream(texto, censo, ui, origen);
     }catch(errStream){
       if (errStream.codigo === 429) throw errStream;   // el límite es por IP: no se reintenta
       // El stream no se pudo usar (proxy que bufferea, navegador sin
@@ -1240,7 +1278,7 @@ async function preguntar(texto){
       console.warn('streaming no disponible, se usa /preguntar', errStream);
       const res = await fetchT('/preguntar', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({texto, censo})
+        body: cuerpoPregunta(texto, censo, origen)
       // Tope 150s. El backend acota cada llamada al modelo a 60s y ya NO reintenta
       // los timeouts, pero el peor caso medido de punta a punta es ~93s (el
       // proveedor tarda en cerrar). Con el tope viejo de 90s el navegador abortaba
@@ -1254,6 +1292,9 @@ async function preguntar(texto){
     stop();
     if (j.ok === false) rellenarAviso(card, texto, j);
     else await rellenarOK(card, texto, j, censo);
+    // El texto traducido declara su idioma: un lector de pantalla lo pronuncia bien
+    // (WCAG 3.1.2). Si la traducción no se pudo verificar, el servidor manda 'es'.
+    if (j.idioma && j.idioma !== 'es') card.querySelectorAll('.answer, .chip.opt, .chip.sug').forEach(e => { e.lang = j.idioma; });
   }catch(err){
     stop();
     // TRES casos distintos, y los tres se ven en la tarjeta. Antes todo caía en
