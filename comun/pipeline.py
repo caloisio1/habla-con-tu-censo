@@ -22,6 +22,7 @@ from sqlglot import exp
 
 import usage_log   # telemetría: marcar los aciertos de caché (solo métricas)
 
+from comun import razones
 from comun import (cache, diagnostico, edad, edad_no_publicada, indicadores, nacidos_exterior, nbi_personas,
                    nivel_terminado,
                    nivel_universitario, rechazos, supresion)
@@ -338,6 +339,9 @@ def sobre_filas(filas, columnas_conteo, unidad="personas", sql=None, base=None, 
     except supresion.ConteoAusente:
         # Segunda barrera: sin conteo de control verificable no se publica nada.
         return [], 0, 0, rechazos.sin_conteo()
+    # Las columnas de control de las proporciones (comun/razones.py) ya cumplieron: no
+    # se muestran, porque al lado del porcentaje son justo lo que se resguarda.
+    filas = razones.sin_controles(filas)
     if filas:
         return filas, suprimidas, vacias, None
     if suprimidas:

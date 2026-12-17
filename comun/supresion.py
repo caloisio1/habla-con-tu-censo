@@ -25,6 +25,8 @@ esto no depende de ellos.
 """
 from decimal import Decimal
 
+from comun import razones
+
 UMBRAL = 5
 
 
@@ -54,6 +56,26 @@ def clasificar(conteos):
     return "suprimir" if minimo < UMBRAL else "publicable"
 
 
+def _proporcion_chica(fila):
+    """True si alguna proporción de la fila deja a la vista una celda de 1 a 4 casos: por
+    el numerador, por el denominador o por el complemento (denominador - numerador). Las
+    columnas de control las agrega el validador (comun/razones.py)."""
+    for num, den in razones.pares(fila):
+        n = _entero(num)
+        if n is None:
+            raise ConteoAusente("el numerador de control no es un conteo válido")
+        if 1 <= n < UMBRAL:
+            return True
+        if den is None:
+            continue
+        d = _entero(den)
+        if d is None or d < n:
+            raise ConteoAusente("el denominador de control no es un conteo válido")
+        if 1 <= d < UMBRAL or 1 <= d - n < UMBRAL:
+            return True
+    return False
+
+
 def suprimir_celdas_chicas(filas, columnas_conteo):
     """Descarta las filas con conteo crudo entre 1 y 4.
 
@@ -69,6 +91,8 @@ def suprimir_celdas_chicas(filas, columnas_conteo):
     for fila in filas:
         conteos = [v for k, v in fila.items() if k.lower() in claves]
         estado = clasificar(conteos)
+        if estado == "publicable" and _proporcion_chica(fila):
+            estado = "suprimir"
         if estado == "suprimir":
             suprimidas += 1
         elif estado == "vacio":

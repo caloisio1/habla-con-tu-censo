@@ -32,7 +32,7 @@ import sqlglot
 from sqlglot import exp
 from sqlglot.optimizer.simplify import simplify
 
-from comun import funciones, orden
+from comun import funciones, orden, razones
 
 from app import dicc
 
@@ -552,6 +552,9 @@ def validar(sql: str) -> tuple[str, list[str]]:
     _tasas_del_mercado_de_trabajo(arbol)
 
     # 9. LIMIT obligatorio y acotado.
+    # Numerador y complemento de cada proporción: el validador agrega sus conteos de
+    # control (comun/razones.py) para que la supresión también vea esas celdas.
+    razones.agregar_controles(arbol)
     arbol = _aplicar_limite(arbol)
     arbol = orden.desempatar(arbol)
 

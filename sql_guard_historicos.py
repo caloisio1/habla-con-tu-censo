@@ -26,7 +26,7 @@ import os
 import sqlglot
 from sqlglot import exp
 
-from comun import funciones, orden
+from comun import funciones, orden, razones
 
 UMBRAL_SUPRESION = 5
 
@@ -438,6 +438,9 @@ class Guard:
                 "casos del denominador) como última columna: sin él no puede aplicarse la "
                 "supresión de celdas con menos de 5 casos.")
 
+        # Numerador y complemento de cada proporción: el validador agrega sus conteos de
+        # control (comun/razones.py) para que la supresión también vea esas celdas.
+        razones.agregar_controles(arbol)
         arbol = self._aplicar_limite(arbol)
         arbol = orden.desempatar(arbol)
         return arbol.sql(dialect="sqlite", comments=False), columnas_conteo

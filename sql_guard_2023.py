@@ -24,7 +24,7 @@ import json, os
 import sqlglot
 from sqlglot import exp
 
-from comun import funciones, orden, universo
+from comun import funciones, orden, razones, universo
 
 UMBRAL_SUPRESION = 5
 # Tope de filas de la TABLA de resultados. Cubre el desglose completo más grande que
@@ -752,6 +752,9 @@ def validar(sql):
     # geográficas y el mismo reflejo del modelo.
     _limpiar_centinelas_geograficos(arbol)
 
+    # Numerador y complemento de cada proporción: el validador agrega sus conteos de
+    # control (comun/razones.py) para que la supresión también vea esas celdas.
+    razones.agregar_controles(arbol)
     arbol = _aplicar_limite(arbol)
     arbol = orden.desempatar(arbol)
     return arbol.sql(dialect="sqlite", comments=False), columnas_conteo
