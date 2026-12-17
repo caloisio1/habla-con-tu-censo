@@ -132,7 +132,7 @@
       </div>
       <div>
         <h2>Resguardo estadístico</h2>
-        <p>Solo se publican resultados agregados. Las celdas con menos de 5 casos
+        <p>Solo se publican resultados agregados. Las celdas de 1 a 4 casos
         se suprimen automáticamente, en tablas y en mapas.</p>
       </div>
       <div>
@@ -191,7 +191,7 @@
       <ol class="steps">
         <li><div><b>Tu pregunta</b> <span class="d">— la escribís en español, como hablarías con una persona, y elegís el censo (1996, 2004, 2011 o 2023).</span></div></li>
         <li><div><b>Verificamos la consulta</b> <span class="d">— convertimos tu pregunta en una consulta a los datos y comprobamos que sea segura antes de ejecutarla.</span></div></li>
-        <li><div><b>Datos reales</b> <span class="d">— se corre sobre los microdatos del censo elegido; las celdas con menos de 5 casos se suprimen.</span></div></li>
+        <li><div><b>Datos reales</b> <span class="d">— se corre sobre los microdatos del censo elegido; las celdas de 1 a 4 casos se suprimen.</span></div></li>
         <li><div><b>Podés verificar la respuesta</b> <span class="d">— te mostramos la fuente y la consulta exacta que usamos para obtener las cifras.</span></div></li>
       </ol>
       <!-- Texto propuesto por la revisión QA2 (17-dic-2026). Cifras: INE, documento de
@@ -258,7 +258,7 @@ const MAPA_CFG = {
                     fueraDeEncuadre: p => String(p.codigo) === '1000000' },
 };
 
-const SUPR_MSG = 'Suprimido por confidencialidad: menos de 5 casos.';
+const SUPR_MSG = 'Suprimido por confidencialidad: de 1 a 4 casos.';
 
 // ---------- Accesibilidad ----------
 // Mensaje para lectores de pantalla (región role="status"). Se vacía y se vuelve a

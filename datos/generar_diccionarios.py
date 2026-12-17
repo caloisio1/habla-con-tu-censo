@@ -555,15 +555,19 @@ PERDIDOS_DE = {
 
 
 def comun(censo):
-    supresion = "Las celdas con menos de 5 casos se suprimen, en tablas y en mapas."
+    supresion = ("Las celdas de 1 a 4 casos se suprimen, en tablas y en mapas. En un porcentaje "
+                 "se suprime también cuando el numerador o su complemento es de 1 a 4 casos. "
+                 "Una celda sin casos no se suprime: se informa que no hay casos.")
     if censo == "2023":
-        supresion += (" (En el censo ponderado, la supresión de celdas chicas se evalúa siempre "
-                      "sobre el conteo CRUDO de registros, nunca sobre la cifra ponderada.)")
+        supresion += (" (En el censo ponderado, la supresión se evalúa sobre la cantidad de "
+                      "registros relevados, no sobre la cifra ponderada.)")
     return [
         "Solo se publican resultados agregados: nunca registros individuales.",
         supresion,
-        "Los códigos marcados como PERDIDOS (%s) se excluyen siempre de conteos, totales y "
-        "denominadores." % PERDIDOS_DE[censo],
+        "Los códigos marcados como PERDIDOS (%s) no entran en los porcentajes, promedios ni "
+        "tasas de su variable. El total de personas, hogares o viviendas sí los incluye, y "
+        "cuando una distribución los deja afuera la respuesta avisa cuántos casos quedaron "
+        "sin dato." % PERDIDOS_DE[censo],
     ]
 
 

@@ -259,7 +259,7 @@
     const supr = (j && j.celdas_suprimidas) || 0;
     if (supr) {
       notas.unshift(supr + (supr === 1 ? ' celda' : ' celdas') +
-        ' con menos de 5 casos no se ' + (supr === 1 ? 'incluye' : 'incluyen') +
+        ' de 1 a 4 casos no se ' + (supr === 1 ? 'incluye' : 'incluyen') +
         ' (confidencialidad estadística).');
     }
     let r = filas.length + 3;

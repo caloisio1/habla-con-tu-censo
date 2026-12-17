@@ -122,7 +122,7 @@ def test_tipos_codigos_nulos_y_caracteres_raros():
     assert c["E3"][0] == "Sí" and c["F3"][0] == "z" and c["F1"][0] == "Solo aca"
     assert c["B3"][0] == "Río Negro\ncon salto"
     # el aviso de supresión va primero entre las notas
-    assert c["A5"][0] == "2 celdas con menos de 5 casos no se incluyen (confidencialidad estadística)."
+    assert c["A5"][0] == "2 celdas de 1 a 4 casos no se incluyen (confidencialidad estadística)."
     assert c["A6"][0] == "Fuente: Censo 2023, INE Uruguay."
 
 
