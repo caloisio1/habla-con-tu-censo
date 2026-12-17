@@ -944,11 +944,14 @@ def _error_publico(p: Pregunta, e: Exception, ruta: str) -> dict:
     else:
         texto = ("No se pudo completar la consulta. Probá reformular la "
                  "pregunta o intentar de nuevo en unos segundos.")
+    # En el registro, la cuenta sin crédito lleva nombre propio: llega como
+    # RateLimitError y se leía como un límite de tasa, que es otra cosa.
+    en_log = "SinCredito" if llm.sin_credito(e) else nombre
     try:
-        registro.rechazo(p.censo, p.texto, "excepcion:%s" % nombre, "")
+        registro.rechazo(p.censo, p.texto, "excepcion:%s" % en_log, "")
     except Exception:
         pass
-    print("ERROR %s [%s] %s: %s" % (ruta, p.censo, nombre, e), flush=True)
+    print("ERROR %s [%s] %s: %s" % (ruta, p.censo, en_log, e), flush=True)
     return {"ok": False, "respuesta": texto, "motivo": nombre}
 
 

@@ -261,8 +261,15 @@ def segundo_intento(texto, censo, contexto, sql_fallido, motivo, generar, valida
 
     Devuelve (sql_seguro, columnas_conteo, filas, interpretaciones, alternativas).
     """
-    from comun import ejecutor, no_respondible
+    from comun import ejecutor, llm, no_respondible
     import registro
+    if not llm.queda_tiempo():
+        # La consulta ya gastó su tiempo en el primer SQL (un timeout o una salida
+        # agotada, con su reintento): otro intento más dejaría al usuario esperando
+        # más de lo que el navegador aguanta. Se responde el rechazo original.
+        registro.log.warning("REINTENTO censo=%s OMITIDO por tiempo | motivo original=%s",
+                             censo, " ".join(str(motivo).split())[:200])
+        return None
     corregir = dict(contexto or {})
     corregir["instruccion_correccion"] = (
         "CORRECCIÓN: para esta misma pregunta ya escribiste la consulta de abajo y fue "

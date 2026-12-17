@@ -24,7 +24,7 @@ import os
 import time
 from dataclasses import dataclass
 
-from comun import presupuesto
+from comun import aviso, presupuesto
 
 # Timeout ACOTADO: sin él una respuesta colgada (CLOSE-WAIT) deja el hilo worker
 # clavado y wedge toda la app (incidente 2026-07-06).
@@ -34,6 +34,30 @@ REINTENTOS = int(os.environ.get("CENSO_LLM_REINTENTOS", "2"))
 MODELO_POR_DEFECTO = os.environ.get("CENSO_MODELO_BASE", "gpt-5.5")
 
 _cliente = None
+
+
+def es_timeout(e: Exception) -> bool:
+    return "Timeout" in type(e).__name__
+
+
+def sin_credito(e: Exception) -> bool:
+    """True si el proveedor rechazó la llamada porque la cuenta no tiene crédito.
+
+    Llega como RateLimitError (429) pero NO es un límite de tasa: el cuerpo trae
+    `insufficient_quota`. No es transitorio —no se arregla hasta que alguien
+    recarga la cuenta—, así que no se reintenta, y es el único fallo del que hay
+    que enterarse enseguida: el 14-dic-2026 duró al menos 51 minutos sin que
+    nadie lo supiera.
+    """
+    return (getattr(e, "code", None) == "insufficient_quota"
+            or "insufficient_quota" in str(e))
+
+
+def _no_reintentar(e: Exception) -> bool:
+    if sin_credito(e):
+        aviso.sin_credito()
+        return True
+    return es_timeout(e)
 
 
 @dataclass
@@ -69,6 +93,7 @@ def completar(modelo: str, esfuerzo: str, tope: int, sistema: str, usuario: str,
     la respuesta llega en ~60 s y el frontend puede mostrar qué pasó.
 
     Lo que SÍ se reintenta es el error transitorio: conexión cortada, 429, 5xx.
+    La cuenta sin crédito llega como 429 pero no es transitoria: ver sin_credito().
 
     `cache_key` (prompt_cache_key) es un valor FIJO por etapa y censo. No cambia
     lo que se cobra ni lo que se cachea: mejora el enrutamiento al servidor que ya
@@ -93,7 +118,7 @@ def completar(modelo: str, esfuerzo: str, tope: int, sistema: str, usuario: str,
                 motivo_corte=getattr(r.choices[0], "finish_reason", None),
             )
         except Exception as e:
-            if "Timeout" in type(e).__name__ or intento == REINTENTOS:
+            if _no_reintentar(e) or intento == REINTENTOS:
                 raise
             ultimo = e
             time.sleep(0.5 * (2 ** intento))
@@ -110,13 +135,38 @@ class SalidaAgotada(Exception):
 ESFUERZO_SQL_REINTENTO = os.environ.get("CENSO_ESFUERZO_SQL_REINTENTO", "medium")
 
 
+# A partir de cuántos segundos de consulta ya no se abre OTRO intento. Hay dos
+# reintentos encadenables —el de acá (salida agotada o timeout) y el segundo
+# intento ante un SQL rechazado (pipeline.segundo_intento)— y sumados llegaron a
+# 148 s en una pregunta real (17-dic-2026), pegado al tope de 150 s del navegador.
+# Con este límite el peor caso queda en dos llamadas largas (~120 s): el usuario
+# recibe el motivo en vez de un corte.
+SEG_MAX_OTRO_INTENTO = float(os.environ.get("CENSO_SEG_MAX_OTRO_INTENTO", "75"))
+
+
+def queda_tiempo() -> bool:
+    """True si la consulta en curso todavía puede permitirse otro intento."""
+    try:
+        import usage_log
+        return usage_log.segundos() < SEG_MAX_OTRO_INTENTO
+    except Exception:                      # noqa: BLE001 - sin reloj, no se limita
+        return True
+
+
+# Interruptor del reintento por timeout: con CENSO_REINTENTO_TIMEOUT=0 en el .env
+# (y un reinicio) el SQL vuelve a fallar en el primer timeout, como antes del
+# 17-dic-2026, sin tocar el código.
+REINTENTO_TIMEOUT = os.environ.get("CENSO_REINTENTO_TIMEOUT", "1") != "0"
+
+
 def agotada(r: Respuesta) -> bool:
     """True si la respuesta vino VACÍA porque el razonamiento se comió el tope."""
     return r.motivo_corte == "length" and not r.texto
 
 
 def completar_sql(registrar, **kw) -> Respuesta:
-    """completar() para la etapa SQL, con un reintento si la salida se agotó.
+    """completar() para la etapa SQL, con un reintento si la salida se agotó
+    o si la llamada se pasó de tiempo.
 
     Una pregunta con muchas variables a la vez puede hacer que el modelo gaste
     los 4000 tokens pensando y devuelva el SQL vacío. Antes eso llegaba al guard
@@ -128,10 +178,26 @@ def completar_sql(registrar, **kw) -> Respuesta:
     `registrar(etapa, uso, esfuerzo)` asienta cada llamada en el log de uso: el
     reintento queda como etapa "sql_reintento" para poder contarlo.
     """
-    r = completar(**kw)
-    registrar("sql", r.uso, kw.get("esfuerzo"))
-    if not agotada(r):
-        return r
+    try:
+        r = completar(**kw)
+    except Exception as e:
+        if not (REINTENTO_TIMEOUT and es_timeout(e) and queda_tiempo()):
+            raise
+        # El SQL con esfuerzo alto no volvió en TIMEOUT segundos. Es el mismo
+        # problema que la salida agotada visto desde el otro tope: las llamadas
+        # que gastan los 4000 tokens tardan entre 47 y 58 s (medido 17-dic-2026),
+        # así que cuál de los dos salta primero es casi azar. Repetir IGUAL no
+        # sirve (tarda lo mismo); con menos razonamiento, sí. Si el reintento
+        # también se pasa, el timeout sube y el usuario lee el mensaje de siempre.
+        print("REINTENTO_TIMEOUT sql esfuerzo=%s -> %s" % (
+            kw.get("esfuerzo"), ESFUERZO_SQL_REINTENTO), flush=True)
+        r = None
+    else:
+        registrar("sql", r.uso, kw.get("esfuerzo"))
+        if not agotada(r):
+            return r
+        if not queda_tiempo():
+            raise SalidaAgotada("el SQL volvió vacío y ya no queda tiempo para reintentar")
     r = completar(**{**kw, "esfuerzo": ESFUERZO_SQL_REINTENTO})
     registrar("sql_reintento", r.uso, ESFUERZO_SQL_REINTENTO)
     if agotada(r):
@@ -185,7 +251,7 @@ def completar_stream(modelo: str, esfuerzo: str, tope: int, sistema: str,
             presupuesto.sumar(modelo, uso)
             return Respuesta(texto="".join(partes).strip(), uso=uso, motivo_corte=corte)
         except Exception as e:
-            if emitido or "Timeout" in type(e).__name__ or intento == REINTENTOS:
+            if emitido or _no_reintentar(e) or intento == REINTENTOS:
                 raise
             ultimo = e
             time.sleep(0.5 * (2 ** intento))

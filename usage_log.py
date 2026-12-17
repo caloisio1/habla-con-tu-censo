@@ -43,6 +43,12 @@ def iniciar(censo):
     return _CONSULTA.get()["id"]
 
 
+def segundos():
+    """Segundos que lleva la consulta en curso (0 si no hay ninguna abierta)."""
+    c = _CONSULTA.get()
+    return (time.time() - c["t0"]) if c else 0.0
+
+
 def marcar_cache(nivel):
     """Anota un acierto de caché ('A' o 'B') en la consulta en curso."""
     c = _CONSULTA.get()
