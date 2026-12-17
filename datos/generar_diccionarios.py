@@ -451,7 +451,7 @@ NOMBRE_CORTO = {"1996": {
     "nacdepc": "Departamento o país de nacimiento", "naclocc": "Localidad de nacimiento",
     "llegada": "Año de llegada al Uruguay", "leeryesc": "Sabe leer y escribir",
     "nivel": "Nivel educativo más alto al que asistió",
-    "finalizo": "Situación en ese nivel educativo", "ultimo": "Años aprobados en ese nivel",
+    "ultimo": "Años aprobados en ese nivel",
     "carrerc": "Orientación o carrera cursada", "tecnicos": "Cursa o cursó estudios técnicos",
     "niveltec": "Situación en el curso técnico", "fintec": "Años aprobados en estudios técnicos",
     "tecnsc": "Estudio técnico o comercial cursado", "estado": "Estado conyugal",
@@ -482,7 +482,6 @@ NOMBRE_CORTO = {"1996": {
     "habnoresi": "Habitaciones no residenciales", "nhogar": "Hogares en la vivienda",
     "tipoviv": "Categoría de la vivienda",
 }}
-
 
 # Las once variables de 1996 cargadas desde el catálogo del INE: su título es la
 # denominación de esa misma fuente (datos/cargar_codigos_1996.py).
@@ -551,10 +550,61 @@ OCUPACIONES = {
     "1996": ("cnuo95", "Clasificación Nacional Uniforme de Ocupaciones CNUO-95, adaptación "
                        "uruguaya de la CIUO-88 (5 dígitos: gran grupo, subgrupo principal, "
                        "subgrupo, grupo primario y ocupación). Catálogo completo en la "
-                       "tabla cnuo96"),
+                       "tabla cnuo96. Para comparar con el Censo 2023, cada ocupación tiene "
+                       "además su gran grupo, subgrupo principal, subgrupo y grupo primario de la CIUO-08 "
+                       "(equivalencia elaborada para esta aplicación con el listado de "
+                       "denominaciones de ocupaciones del INE y la Encuesta Continua de "
+                       "Hogares 2011; no es una clasificación oficial del INE)"),
 }
 
 _SIN_OCUPACION = ("No declara ocupación", "Código ")
+
+# Clasificador de ramas de actividad de 1996 (CIIU Rev. 3 adaptada a Uruguay). Igual que la
+# ocupación: el diccionario público muestra los códigos que la base usa de verdad
+# (datos/rama_presentes.json, que escribe datos/cargar_ramas.py).
+RAMAS = {
+    "1996": ("ciiu3", "Clasificación Industrial Internacional Uniforme, Revisión 3 adaptada a "
+                      "Uruguay (4 caracteres: la clase; el grupo seguido de 0 o la división "
+                      "seguida de 00 cuando no se llegó a la clase). Dice a qué se dedica el "
+                      "establecimiento donde la persona trabaja, no qué hace la persona. "
+                      "Catálogo completo, con división y sección, en la tabla ciiu3, que trae además "
+                      "la sección de la CIIU Rev. 4 (clasificación vigente) según la tabla de "
+                      "correspondencia del INE"),
+}
+
+
+def aplicar_ramas(censo, tablas):
+    if censo not in RAMAS:
+        return
+    import csv
+    catalogo, nota = RAMAS[censo]
+    with open(os.path.join(RAIZ, "datos", catalogo + ".csv"), encoding="utf-8") as fh:
+        filas = {r["codigo"]: r for r in csv.DictReader(fh)}
+    with open(os.path.join(RAIZ, "datos", "rama_presentes.json"), encoding="utf-8") as fh:
+        presentes = json.load(fh).get(censo, {})
+    hechas = set()
+    for tb in tablas:
+        for v in tb["variables"]:
+            if v["nombre"] not in presentes or tb["tabla"] == "nomenclátor":
+                continue
+            v["codigos"] = [{"codigo": c, "etiqueta": filas[c]["denominacion"],
+                             "perdido": c == "0000"} for c in presentes[v["nombre"]]]
+            v["descripcion"] = nota
+            hechas.add(v["nombre"])
+    faltan = set(presentes) - hechas
+    if faltan:
+        raise SystemExit("%s: variables de rama que no están en el diccionario: %s"
+                         % (censo, sorted(faltan)))
+
+
+# Avisos que el diccionario público agrega a variables de ocupación. El de cota70 está
+# medido (informes/cota70_fuentes_20261215/): el campo DESC_OC de COTA70.DBF mide 40
+# caracteres y no se encontró ninguna fuente con las denominaciones completas.
+AVISOS_OCUPACION = {
+    "1996": {"cota70": "Las denominaciones de la COTA-70 vienen cortadas a 40 caracteres "
+                       "en el archivo del INE (192 de 408). La misma ocupación está, con "
+                       "la denominación completa, en ciuo88"},
+}
 
 
 def aplicar_ocupaciones(censo, tablas):
@@ -582,6 +632,15 @@ def aplicar_ocupaciones(censo, tablas):
     if faltan:
         raise SystemExit("%s: variables con clasificador que no están en el diccionario: %s"
                          % (censo, sorted(faltan)))
+    avisos = dict(AVISOS_OCUPACION.get(censo, {}))
+    for tb in tablas:
+        for v in tb["variables"]:
+            if v["nombre"] in avisos and tb["tabla"] != "nomenclátor":
+                v["descripcion"] = ". ".join(
+                    x for x in ((v.get("descripcion") or "").rstrip("."),
+                                avisos.pop(v["nombre"])) if x)
+    if avisos:
+        raise SystemExit("%s: avisos de ocupación sin variable: %s" % (censo, sorted(avisos)))
 
 
 def main():
@@ -607,6 +666,7 @@ def main():
                     v["descripcion"] = completo
         aplicar_cned(censo, tablas)
         aplicar_ocupaciones(censo, tablas)
+        aplicar_ramas(censo, tablas)
         doc = dict(DOC[censo])
         doc["comun"] = COMUN if censo != "2023" else [
             x.replace("(NC, NR, IG, no relevado…)",

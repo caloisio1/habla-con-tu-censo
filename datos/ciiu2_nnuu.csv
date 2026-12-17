@@ -1,0 +1,118 @@
+nivel,codigo,titulo
+gran_division,1,"Agricultura, caza, silvicultura y pesca"
+division,11,Agricultura y caza
+agrupacion,111,Producción agropecuaria
+agrupacion,112,Servicios agrícolas
+agrupacion,113,"Caza ordinaria y mediante trampas, y repoblación de animales"
+division,12,Silvicultura y extracción de madera
+agrupacion,121,Silvicultura
+agrupacion,122,Extracción de madera
+division,13,Pesca
+agrupacion,130,Pesca
+gran_division,2,Explotación de minas y canteras
+division,21,Explotación de minas de carbón
+agrupacion,210,Explotación de minas de carbón
+division,22,Producción de petróleo crudo y gas natural
+agrupacion,220,Producción de petróleo crudo y gas natural
+division,23,Extracción de minerales metálicos
+agrupacion,230,Extracción de minerales metálicos
+division,29,Extracción de otros minerales
+agrupacion,290,Extracción de otros minerales
+gran_division,3,Industrias manufactureras
+division,31,"Productos alimenticios, bebidas y tabaco"
+agrupacion,311,Fabricación de productos alimenticios
+agrupacion,312,Fabricación de productos alimenticios
+agrupacion,313,Industrias de bebidas
+agrupacion,314,Industria del tabaco
+division,32,"Textiles, prendas de vestir e industrias del cuero"
+agrupacion,321,Fabricación de textiles
+agrupacion,322,"Fabricación de prendas de vestir, excepto calzado"
+agrupacion,323,"Industria del cuero y productos de cuero y sucedáneos de cuero y pieles, excepto el calzado y otras prendas de vestir"
+agrupacion,324,"Fabricación de calzado, excepto el de caucho vulcanizado o moldeado o de plástico"
+division,33,"Industria de la madera y productos de la madera, incluidos muebles"
+agrupacion,331,"Industria de la madera y productos de madera y de corcho, excepto muebles"
+agrupacion,332,"Fabricación de muebles y accesorios, excepto los que son principalmente metálicos"
+division,34,Fabricación de papel y productos de papel; imprentas y editoriales
+agrupacion,341,Fabricación de papel y productos de papel
+agrupacion,342,"Imprentas, editoriales e industrias conexas"
+division,35,"Fabricación de sustancias químicas y de productos químicos, derivados del petróleo y del carbón, de caucho y plásticos"
+agrupacion,351,Fabricación de sustancias químicas industriales
+agrupacion,352,Fabricación de otros productos químicos
+agrupacion,353,Refinerías de petróleo
+agrupacion,354,Fabricación de productos diversos derivados del petróleo y del carbón
+agrupacion,355,Fabricación de productos de caucho
+agrupacion,356,"Fabricación de productos plásticos, n.e.p."
+division,36,"Fabricación de productos minerales no metálicos, exceptuando los derivados del petróleo y del carbón"
+agrupacion,361,"Fabricación de objetos de barro, loza y porcelana"
+agrupacion,362,Fabricación de vidrio y productos de vidrio
+agrupacion,369,Fabricación de otros productos minerales no metálicos
+division,37,Industrias metálicas básicas
+agrupacion,371,Industrias básicas de hierro y acero
+agrupacion,372,Industrias básicas de metales no ferrosos
+division,38,"Fabricación de productos metálicos, maquinaria y equipo"
+agrupacion,381,"Fabricación de productos metálicos, exceptuando maquinaria y equipo"
+agrupacion,382,"Construcción de maquinaria, exceptuando la eléctrica"
+agrupacion,383,"Construcción de maquinaria, aparatos, accesorios y suministros eléctricos"
+agrupacion,384,Construcción de material de transporte
+agrupacion,385,"Fabricación de equipo profesional y científico, instrumentos de medida y de control n.e.p., y de aparatos fotográficos e instrumentos de óptica"
+division,39,Otras industrias manufactureras
+agrupacion,390,Otras industrias manufactureras
+gran_division,4,"Electricidad, gas y agua"
+division,41,"Electricidad, gas y vapor"
+agrupacion,410,"Electricidad, gas y vapor"
+division,42,Obras hidráulicas y suministro de agua
+agrupacion,420,Obras hidráulicas y suministro de agua
+gran_division,5,Construcción
+division,50,Construcción
+agrupacion,500,Construcción
+gran_division,6,Comercio al por mayor y al por menor y restaurantes y hoteles
+division,61,Comercio al por mayor
+agrupacion,610,Comercio al por mayor
+division,62,Comercio al por menor
+agrupacion,620,Comercio al por menor
+division,63,Restaurantes y hoteles
+agrupacion,631,"Restaurantes, cafés y otros establecimientos que expenden comidas y bebidas"
+agrupacion,632,"Hoteles, casas de huéspedes, campamentos y otros lugares de alojamiento"
+gran_division,7,"Transportes, almacenamiento y comunicaciones"
+division,71,Transporte y almacenamiento
+agrupacion,711,Transporte terrestre
+agrupacion,712,Transporte por agua
+agrupacion,713,Transporte aéreo
+agrupacion,719,Servicios conexos del transporte
+division,72,Comunicaciones
+agrupacion,720,Comunicaciones
+gran_division,8,"Establecimientos financieros, seguros, bienes inmuebles y servicios prestados a las empresas"
+division,81,Establecimientos financieros
+agrupacion,810,Establecimientos financieros
+division,82,Seguros
+agrupacion,820,Seguros
+division,83,Bienes inmuebles y servicios prestados a las empresas
+agrupacion,831,Bienes inmuebles
+agrupacion,832,"Servicios prestados a las empresas, exceptuando el alquiler y arrendamiento de maquinaria y equipo"
+agrupacion,833,Alquiler y arrendamiento de maquinaria y equipo
+gran_division,9,"Servicios comunales, sociales y personales"
+division,91,Administración pública y defensa
+agrupacion,910,Administración pública y defensa
+division,92,Servicios de saneamiento y similares
+agrupacion,920,Servicios de saneamiento y similares
+division,93,Servicios sociales y otros servicios comunales conexos
+agrupacion,931,Instrucción pública
+agrupacion,932,Institutos de investigaciones y científicos
+agrupacion,933,Servicios médicos y odontológicos; otros servicios de sanidad y veterinaria
+agrupacion,934,Institutos de asistencia social
+agrupacion,935,"Asociaciones comerciales, profesionales y laborales"
+agrupacion,939,Otros servicios sociales y servicios comunales conexos
+division,94,Servicios de diversión y esparcimiento y servicios culturales
+agrupacion,941,Películas cinematográficas y otros servicios de esparcimiento
+agrupacion,942,"Bibliotecas, museos, jardines botánicos y zoológicos y otros servicios culturales, n.e.p."
+agrupacion,949,"Servicios de diversión y esparcimiento, n.e.p."
+division,95,Servicios personales y de los hogares
+agrupacion,951,"Servicios de reparación, n.e.p."
+agrupacion,952,Lavanderías y servicios de lavandería; establecimientos de limpieza y teñido
+agrupacion,953,Servicios domésticos
+agrupacion,959,Servicios personales diversos
+division,96,Organizaciones internacionales y otros organismos extraterritoriales
+agrupacion,960,Organizaciones internacionales y otros organismos extraterritoriales
+gran_division,0,Actividades no bien especificadas
+division,00,Actividades no bien especificadas
+agrupacion,000,Actividades no bien especificadas

@@ -439,7 +439,7 @@ GUARD_1996 = Guard(
     "1996",
     tablas_hechos=["personas_1996", "viviendas_1996"],
     nomenclator=["cod_departamentos", "cod_localidades_1963_2023", "cod_localidad_1996",
-                 "cod_barrios_mvd", "cnuo96", "cota70", "cned95", "paises_1996"],
+                 "cod_barrios_mvd", "cnuo96", "cota70", "cned95", "paises_1996", "ciiu3", "ciiu2"],
     keys_restringidas=["vivienda_key", "hogar_key", "vivienda"],
     pares_prohibidos=[("personas_1996", "viviendas_1996")],
 )

@@ -294,6 +294,78 @@ ANCLAS = {
              ("ocupación: gran grupo 2, profesionales",
               "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
               "WHERE k.gran_grupo = '2' AND k.en_clasificador = 'Sí'", 100811),
+             # 15-dic-2026: equivalencia CNUO-95 -> gran grupo CIUO-08 (la del Censo 2023).
+             ("ocupación: todo código del manual tiene gran grupo CIUO-08",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.ciuo08_gran_grupo IS NOT NULL", 1287797),
+             ("ocupación: gran grupo CIUO-08 2, profesionales",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.ciuo08_gran_grupo = '2'", 107787),
+             ("ocupación: gran grupo CIUO-08 5, servicios y vendedores",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.ciuo08_gran_grupo_nombre = 'Trabajadores de los servicios y "
+              "vendedores de comercios y mercados'", 285429),
+             ("ocupación: subgrupo CIUO-08 asignado (2 y 3 dígitos)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.ciuo08_subgrupo IS NOT NULL AND k.ciuo08_subgrupo_principal IS NOT NULL",
+              1287797),
+             ("ocupación: subgrupo CIUO-08 911, limpiadores y asistentes domésticos",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.ciuo08_subgrupo = '911'", 125087),
+             ("ocupación: grupo primario CIUO-08 asignado (4 dígitos)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.ciuo08_grupo_primario IS NOT NULL", 1287797),
+             ("ocupación: grupo primario CIUO-08 9111, limpiadores y asistentes domésticos",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
+              "WHERE k.ciuo08_grupo_primario_nombre = 'Limpiadores y asistentes domésticos'",
+              93921),
+             ("ocupación: el grupo primario CIUO-08 cuelga de su subgrupo",
+              "SELECT COUNT(*) FROM cnuo96 WHERE ciuo08_grupo_primario IS NOT NULL AND NOT "
+              "starts_with(ciuo08_grupo_primario, ciuo08_subgrupo)", 0),
+             ("ocupación: los tres niveles CIUO-08 son coherentes entre sí",
+              "SELECT COUNT(*) FROM cnuo96 WHERE ciuo08_subgrupo IS NOT NULL AND NOT "
+              "(starts_with(ciuo08_subgrupo, ciuo08_subgrupo_principal) AND "
+              "starts_with(ciuo08_subgrupo_principal, ciuo08_gran_grupo))", 0),
+             # 15-dic-2026: clasificador de ramas de actividad (tabla ciiu3, CIIU Rev. 3
+             # adaptada a Uruguay). Todo código de ciur3 tiene fila y el JOIN no multiplica.
+             ("ciur3: todos los códigos están en ciiu3 y el JOIN no multiplica",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo", 1414005),
+             ("rama: construcción (sección F)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.seccion = 'F'", 85795),
+             ("rama: industrias manufactureras (sección D)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.seccion = 'D'", 214590),
+             ("rama: actividades no bien especificadas no tienen sección",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.seccion IS NULL", 156889),
+             ("rama: obras de arquitectura (denominación del manual)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.denominacion = 'Obras de arquitectura'", 53219),
+             # 17-dic-2026: sección de la CIIU Rev. 4 para cada rama (tabla de correspondencia
+             # del INE, sin repartir) y nombres de la CIIU Rev. 2 hasta división.
+             ("rama Rev. 4: personas con sección única",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.ciiu4_seccion IS NOT NULL", 1139787),
+             ("rama Rev. 4: construcción (sección F)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.ciiu4_seccion = 'F'", 85795),
+             ("rama Rev. 4: construcción entre los ocupados",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.ciiu4_seccion = 'F' AND p.tipoacti = '1'", 74117),
+             ("rama Rev. 4: sin sección única (no se reparte)",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.ciiu4_seccion_nombre = 'Sin sección única en la CIIU Rev. 4'", 110678),
+             ("rama Rev. 4: sin correspondencia en la tabla del INE",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu3 k ON p.ciur3 = k.codigo "
+              "WHERE k.ciiu4_seccion_nombre = 'Sin correspondencia en la CIIU Rev. 4'", 6651),
+             ("rama Rev. 4: 21 secciones",
+              "SELECT COUNT(DISTINCT ciiu4_seccion) FROM ciiu3", 21),
+             ("ciur2: todos los códigos están en ciiu2 y el JOIN no multiplica",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu2 k ON p.ciur2 = k.codigo", 1414005),
+             ("ciur2: personas con división de la CIIU Rev. 2 de Naciones Unidas",
+              "SELECT COUNT(*) FROM personas_1996 p JOIN ciiu2 k ON p.ciur2 = k.codigo "
+              "WHERE k.division_en_documento", 1327659),
              ("ocupación: albañil de construcción (denominación completa)",
               "SELECT COUNT(*) FROM personas_1996 p JOIN cnuo96 k ON p.ciuo88 = k.codigo "
               "WHERE k.descripcion = 'Albañil de construcción'", 37981)],
@@ -788,8 +860,41 @@ PREGUNTAS_B = [
     # 14-dic-2026: clasificador de ocupaciones CNUO-95 (tabla cnuo96 con jerarquía).
     ("ocup-profesionales-1996", "1996",
      "¿Cuántas personas tienen una ocupación del gran grupo de profesionales, "
-     "científicos e intelectuales?", "cifra:100811"),
+     "científicos e intelectuales?", "cifra:107787"),
+    # 15-dic-2026 · los grupos de ocupación de 1996 se dan en los grandes grupos de la
+    # CIUO-08 (los del Censo 2023), y la respuesta dice que es una equivalencia.
+    ("ocup-grandes-grupos-1996", "1996",
+     "¿Cómo se distribuyen las personas ocupadas por tipo de ocupación?", "equivalencia_ciuo08"),
     ("ocup-albanil-1996", "1996", "¿Cuántos albañiles de construcción hay?", "cifra:37981"),
+    # 17-dic-2026 · los sectores de 1996 se dan en las secciones de la CIIU Rev. 4 y la
+    # respuesta dice que salen de la correspondencia del INE.
+    ("rama-sectores-1996", "1996",
+     "¿Cómo se distribuyen las personas ocupadas por sector de actividad?", "equivalencia_ciiu4"),
+    ("rama-ensenanza-1996", "1996",
+     "¿Cuántas personas trabajaban en el sector de la enseñanza?", "cifra:69893"),
+    # 15-dic-2026 · una ocupación concreta muestra las dos clasificaciones: grupo primario
+    # CIUO-08 y ocupación original de 1996 (CNUO-95) en la misma tabla.
+    ("ocup-domesticas-1996", "1996", "¿Cuántas empleadas domésticas había?", "domesticas_1996"),
+    ("ocup-subgrupos-1996", "1996",
+     "¿Cómo se distribuyen las personas con ocupaciones elementales por subgrupo de ocupación?",
+     "subgrupos_ciuo08"),
+    # 15-dic-2026 · la ocupación de 1996 se nombra con la CNUO-95 (cnuo96), no con la
+    # COTA-70, cuyas denominaciones vienen cortadas a 40 caracteres en el archivo del INE.
+    ("ocup-nombre-cnuo-1996", "1996", "¿Cuáles son las cinco ocupaciones con más personas?",
+     "usa_cnuo"),
+    # 15-dic-2026 · preguntas sobre el DICCIONARIO: se responden desde dicc_{censo}.json,
+    # sin SQL ni redactor. El caso de origen es el de PERAL06: ocho preguntas seguidas de
+    # un visitante sobre ocupaciones a cuatro dígitos cuando la variable tiene uno.
+    ("dicc-ocupacion-2023", "2023", "¿Qué categorías tiene la variable de ocupación?",
+     "diccionario:PERAL06"),
+    ("dicc-digitos-2023", "2023", "¿A cuántos dígitos está codificada la ocupación?",
+     "diccionario:PERAL06"),
+    ("dicc-conyugal-2011", "2011", "¿Qué categorías tiene el estado conyugal?", "diccionario:"),
+    ("dicc-educacion-1996", "1996", "¿Qué variables hay sobre educación?", "diccionario:"),
+    ("dicc-sexo-2004", "2004", "¿Qué significan los códigos de la variable sexo?",
+     "diccionario:"),
+    # El control inverso: pedir la CIFRA por categoría sigue siendo una consulta normal.
+    ("dicc-no-es-cifra", None, "¿Cuántas personas hay de cada sexo?", "sql_no_diccionario"),
     ("edu-posgrado-derecho-2011", "2011",
      "¿Cuántas personas tienen un posgrado del área de derecho?", "cifra:813"),
     ("edu-posgrado-derecho-2023", "2023",
@@ -962,6 +1067,56 @@ def capa_b():
                 esperado = comprobacion.split(":", 1)[1].lower()
                 ok = (r.get("veredicto") == "NO_RESPONDIBLE"
                       and esperado in texto and bool(r.get("opciones")))
+            elif comprobacion.startswith("diccionario:"):
+                # Respondida desde el diccionario: sin SQL, y nombrando la variable.
+                variable = comprobacion.split(":", 1)[1]
+                ok = (r.get("veredicto") == "DICCIONARIO" and not r.get("sql")
+                      and bool(r.get("variables"))
+                      and (not variable or variable in r.get("variables", [])))
+            elif comprobacion == "sql_no_diccionario":
+                ok = bool(r.get("ok")) and bool(r.get("sql")) and bool(r.get("datos"))
+            elif comprobacion == "equivalencia_ciuo08":
+                nombres = {str(v) for f in (r.get("datos") or []) for v in f.values()}
+                ok = (bool(r.get("ok")) and "ciuo08_gran_grupo" in sql
+                      and "Directores y gerentes" in nombres
+                      and m2011_mod.EQUIVALENCIA_CIUO08_1996.lower() in texto)
+            elif comprobacion == "equivalencia_ciiu4":
+                # Sectores en las secciones de la CIIU Rev. 4: la construcción con su cifra,
+                # la fila de las ramas que no se reparten a la vista, y la nota que dice de
+                # dónde sale la correspondencia.
+                filas = r.get("datos") or []
+                vals = {v for f in filas for v in f.values() if isinstance(v, (int, float))}
+                nombres = {str(v) for f in filas for v in f.values()}
+                ok = (bool(r.get("ok")) and "ciiu4_seccion" in sql
+                      # 74.117 = construcción entre los OCUPADOS (tipoacti='1'), que es lo
+                      # que pide la pregunta; 85.795 son todos los que tienen rama.
+                      and "Construcción" in nombres and 74117 in vals
+                      and "Sin sección única en la CIIU Rev. 4" in nombres
+                      and m2011_mod.EQUIVALENCIA_CIIU4_1996.lower() in texto)
+            elif comprobacion == "domesticas_1996":
+                # Una ocupación concreta muestra las DOS clasificaciones: se filtra por la
+                # CIUO-08 y el desglose trae la ocupación original de 1996. Tiene que
+                # aparecer 'Empleada o criada doméstica' con su cifra (64.467; 63.544
+                # mujeres) y la respuesta decir que la CIUO-08 es una equivalencia.
+                filas = r.get("datos") or []
+                vals = {v for f in filas for v in f.values() if isinstance(v, (int, float))}
+                nombres = {str(v) for f in filas for v in f.values()}
+                ok = (bool(r.get("ok")) and "ciuo08_" in sql and "descripcion" in sql
+                      and "Empleada o criada doméstica" in nombres
+                      and bool(vals & {64467, 63544})
+                      # el total no puede ser el del subgrupo 911 entero, que suma a
+                      # los limpiadores de oficinas y hoteles (125.087)
+                      and "125.087" not in texto and "125087" not in texto
+                      # el grupo CIUO-08 no puede salir rotulado como CNUO-95
+                      and "grupo cnuo" not in texto
+                      and m2011_mod.EQUIVALENCIA_CIUO08_1996.lower() in texto)
+            elif comprobacion == "subgrupos_ciuo08":
+                nombres = {str(v) for f in (r.get("datos") or []) for v in f.values()}
+                ok = (bool(r.get("ok")) and "ciuo08_subgrupo" in sql
+                      and any(n.startswith("Limpiadores y asistentes") for n in nombres)
+                      and m2011_mod.EQUIVALENCIA_CIUO08_1996.lower() in texto)
+            elif comprobacion == "usa_cnuo":
+                ok = bool(r.get("ok")) and "cnuo96" in sql and "cota70" not in sql
             elif comprobacion == "sin_filtro_sexo":
                 ok = not any(p in sql for p in ("perph02", "sexo ="))
             elif comprobacion.startswith("cifra:"):

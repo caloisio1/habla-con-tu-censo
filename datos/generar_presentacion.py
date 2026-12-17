@@ -80,6 +80,8 @@ ETIQUETAS_EN = [
     ("1996", "censo1996", "cnuo96", "subgrupo_nombre"),
     ("1996", "censo1996", "ciiu3", "denominacion"), ("1996", "censo1996", "ciiu3", "descripcion"),
     ("1996", "censo1996", "ciiu3", "division_nombre"), ("1996", "censo1996", "ciiu3", "seccion_nombre"),
+    ("1996", "censo1996", "ciiu3", "ciiu4_seccion_nombre"),
+    ("1996", "censo1996", "ciiu2", "gran_division_nombre"), ("1996", "censo1996", "ciiu2", "division_nombre"),
 ]
 # Cartografía: propiedades con nombres que la página muestra al pasar por el mapa.
 GEOJSON = [

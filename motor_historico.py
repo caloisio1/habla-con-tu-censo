@@ -40,7 +40,7 @@ import usage_log
 import registro
 from sql_guard_historicos import SQLNoSeguro, UMBRAL_SUPRESION, LIMITE_MAXIMO
 from comun import presentacion, sin_dato
-from comun import (codigos, ejecutor, formato, llm, mapa_resumen, no_respondible, pipeline,
+from comun import (codigos, diccionario, ejecutor, formato, llm, mapa_resumen, no_respondible, pipeline,
                    rechazos, sinonimos)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -229,6 +229,8 @@ tiene la cartografía de esos marcos para este censo.
   variable parecida como si fuera esa.
 - Si la pregunta trae «Omitir la condición que este censo no relevó: X», generá el SQL
   IGNORANDO esa condición y respondiendo todo lo demás con normalidad."""
+# La regla del diccionario sale del módulo compartido: los cuatro motores dicen lo mismo.
+REGLAS_COMUNES += "\n" + diccionario.INSTRUCCION_PROMPT
 
 SYS_REDACTA_BASE = (
     "Respondé la pregunta usando EXCLUSIVAMENTE los datos provistos. Sé breve y preciso. "
@@ -382,6 +384,13 @@ class Motor:
             + (("\nCodificaciones de esta consulta (respetalas al narrar):\n" + leyenda)
                if leyenda else "")
             + pipeline.instruccion_redactor(interpretaciones, contexto)
+            # 15-dic-2026: con las dos clasificaciones en la misma tabla, el redactor
+            # rotuló 'Grupo CNUO-95' la columna del grupo CIUO-08 (empleadas domésticas).
+            + ("\nCLASIFICACIONES DE OCUPACIÓN: las columnas cuyo nombre lleva 'ciuo08' "
+               "son grupos de la CIUO-08: en el encabezado de la tabla nombralas como "
+               "CIUO-08 (por ejemplo 'Grupo CIUO-08'), NUNCA como CNUO-95. La CNUO-95 es "
+               "solo la clasificación de la ocupación original de 1996."
+               if "ciuo08_" in (sql or "").lower() else "")
         )
         # Al redactor se le muestra una MUESTRA, no el resultado entero: los totales van
         # aparte y se calculan en Python. No recorta el resultado — 'datos' y la tabla
@@ -617,6 +626,10 @@ class Motor:
             _av("etapa", "sql")
             sql_crudo = self.generar_sql(texto, contexto)
             pipeline.recordar_sql(texto, self.censo, contexto, sql_crudo)
+        if diccionario.es(sql_crudo):
+            # Pregunta sobre el diccionario: se responde desde el archivo, sin SQL
+            # ni redactor.
+            return diccionario.responder(sql_crudo, self.censo)
         if no_respondible.es(sql_crudo):
             dato = no_respondible.dato_faltante(sql_crudo)
             registro.no_respondible(self.censo, texto, dato)

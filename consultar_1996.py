@@ -84,7 +84,8 @@ REGLAS = """Reglas propias del Censo 1996:
     JOIN cod_localidades_1963_2023 c ON c.dpto = personas_1996.dpto AND c.cod_1996 = personas_1996.loc  (c.nom_1996)
   Los nombres del nomenclátor están en MAYÚSCULAS y SIN tildes.
 - Para narrar ocupaciones (ciuo88), unir cnuo96(codigo, descripcion, gran_grupo, ...): ver (h).
-  Para cota70, unir cota70(codigo, descripcion).
+- Para la rama de actividad (ciur3), unir ciiu3(codigo, denominacion, ciiu4_seccion, ciiu4_seccion_nombre, ...): ver (k).
+  cota70 solo si la pregunta nombra la COTA-70: unir cota70(codigo, descripcion).
 - Para narrar estudios cursados (carrerc, tecnsc), unir cned95(codigo, descripcion): ver (i)."""
 
 _motor = Motor(

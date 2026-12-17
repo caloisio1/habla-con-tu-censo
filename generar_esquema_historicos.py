@@ -139,34 +139,74 @@ Censo COMPLETO, SIN ponderación: todas las cifras son conteos EXACTOS.
 (h) OCUPACIÓN (clasificador CNUO-95, adaptación uruguaya de la CIUO-88): ciuo88 es un
     código de 5 dígitos; cota70 es la misma ocupación en el clasificador anterior (3 dígitos,
     tabla cota70(codigo, descripcion)). Tienen ocupación 1.414.005 personas; el resto es NULL.
+    · La ocupación se responde SIEMPRE con ciuo88 y cnuo96. Usá cota70 SOLO si
+      la pregunta nombra expresamente la COTA-70: sus denominaciones vienen cortadas a 40
+      caracteres en el archivo del INE (192 de 408) y cnuo96 las tiene completas.
     JOIN cnuo96 ON personas_1996.ciuo88 = cnuo96.codigo   (una fila por código).
     · cnuo96.descripcion es la ocupación ('Albañil de construcción'), con tildes y casi
       siempre en singular masculino.
-    · Para agrupar hay cuatro niveles, cada uno con su código y su nombre:
-      gran_grupo (1 dígito) y gran_grupo_nombre; subgrupo_principal (2) y
-      subgrupo_principal_nombre; subgrupo (3) y subgrupo_nombre; grupo_primario (4) y
-      grupo_primario_nombre. Los nombres de los tres primeros niveles están EN MAYÚSCULAS.
-    · GRANDES GRUPOS (cnuo96.gran_grupo):
-      0 = FUERZAS ARMADAS
-      1 = MIEMBROS DEL PODER EJECUTIVO Y DE LOS CUERPOS LEGISLATIVOS Y PERSONAL DIRECTIVO DE LA ADMINISTRACIÓN PUBLICA Y DE EMPRESAS
-      2 = PROFESIONALES, CIENTÍFICOS E INTELECTUALES
-      3 = TÉCNICOS Y PROFESIONALES DE NIVEL MEDIO
-      4 = EMPLEADOS DE OFICINA
-      5 = TRABAJADORES DE LOS SERVICIOS Y VENDEDORES DE COMERCIOS Y MERCADOS
-      6 = AGRICULTORES Y TRABAJADORES CALIFICADOS AGROPECUARIOS Y PESQUEROS
-      7 = OFICIALES, OPERARIOS Y ARTESANOS DE ARTES MECÁNICAS Y DE OTROS OFICIOS
-      8 = OPERADORES DE INSTALACIONES Y MAQUINAS Y MONTADORES
-      9 = TRABAJADORES NO CALIFICADOS
-      X = TRABAJADORES QUE NO PUEDEN SER CLASIFICADOS SEGUN LA OCUPACIÓN (sin personas en la base)
-    · Si preguntan por una ocupación concreta, NO adivines el código de 5 dígitos y NO
-      busques por texto (LIKE no está permitido): filtrá por cnuo96.subgrupo, que sigue la
-      estructura de la CIUO-88 a 3 dígitos ('222' médicos y afines, '232' profesores de
-      secundaria, '712' oficiales de la construcción, '832' conductores de vehículos de
-      motor, '913' personal doméstico y limpiadores), o por gran_grupo si dudás, y desglosá
-      por cnuo96.descripcion, para que la respuesta elija la fila.
+    · GRANDES GRUPOS: para agrupar, repartir, comparar o nombrar grupos de ocupación usá
+      SIEMPRE el gran grupo de la CIUO-08, que es la clasificación del Censo 2023 y hace
+      comparables los dos censos: cnuo96.ciuo08_gran_grupo (código) y
+      cnuo96.ciuo08_gran_grupo_nombre (nombre). Mostrá siempre el NOMBRE.
+      0 = Ocupaciones militares
+      1 = Directores y gerentes
+      2 = Profesionales científicos e intelectuales
+      3 = Técnicos y profesionales de nivel medio
+      4 = Personal de apoyo administrativo
+      5 = Trabajadores de los servicios y vendedores de comercios y mercados
+      6 = Agricultores y trabajadores calificados agropecuarios, forestales y pesqueros
+      7 = Oficiales, operarios y artesanos de artes mecánicas y de otros oficios
+      8 = Operadores de instalaciones y máquinas y ensambladores
+      9 = Ocupaciones elementales
+      Es una EQUIVALENCIA: el censo codificó con la CNUO-95 y cada ocupación se pasó a la
+      CIUO-08 con el listado de denominaciones del INE y la Encuesta Continua de Hogares
+      2011. No es una clasificación oficial del INE. La aplicación lo aclara sola al pie
+      de la respuesta: no hace falta que lo agregues al SQL.
+    · NIVELES MÁS FINOS de la CIUO-08, de la misma equivalencia: subgrupo principal
+      (2 dígitos: cnuo96.ciuo08_subgrupo_principal y ciuo08_subgrupo_principal_nombre),
+      subgrupo (3 dígitos: cnuo96.ciuo08_subgrupo y ciuo08_subgrupo_nombre) y grupo
+      primario (4 dígitos: cnuo96.ciuo08_grupo_primario y ciuo08_grupo_primario_nombre;
+      ej. '7112' Albañiles, '9111' Limpiadores y asistentes domésticos). Usalos cuando
+      pidan los grupos de ocupación con MÁS DETALLE que el gran grupo ("por subgrupo",
+      "más desagregado", "dentro de las ocupaciones elementales"), agrupando por código y
+      nombre y mostrando el NOMBRE. Ej.: '91' Limpiadores y asistentes; '911' Limpiadores
+      y asistentes domésticos de hoteles y oficinas; '52' Vendedores; '23' Profesionales
+      de la enseñanza. Toda ocupación con gran grupo CIUO-08 tiene también los otros tres
+      niveles. Quedan sin equivalencia (los cuatro niveles NULL) 108 personas con ocupación
+      declarada, en 12 códigos: no las excluyas en silencio, mostralas como 'Sin
+      equivalencia' con COALESCE(k.ciuo08_subgrupo_nombre, 'Sin equivalencia').
+    · OCUPACIÓN CONCRETA (albañiles, empleadas domésticas, maestros, choferes): la respuesta
+      muestra SIEMPRE LAS DOS clasificaciones juntas. Filtrá por la CIUO-08 y desglosá
+      por el grupo primario CIUO-08 y por la ocupación original de 1996:
+        SELECT k.ciuo08_grupo_primario_nombre AS grupo_ciuo08, k.descripcion AS ocupacion_1996,
+               COUNT(*) AS personas ... GROUP BY 1, 2
+      La CIUO-08 es una clasificación internacional: si la ocupación pedida ES un grupo
+      primario (4 dígitos), filtrá por cnuo96.ciuo08_grupo_primario, para que el total sea
+      el de esa ocupación y no el de un grupo más amplio: '9111' limpiadores y asistentes
+      domésticos (empleadas domésticas), '7112' albañiles, '2341' maestros de primaria,
+      '5414' guardias de protección, '8322' conductores de automóviles, taxis y camionetas.
+      Si NO estás seguro del código de 4 dígitos, NO lo adivines ni busques por texto
+      (LIKE no está permitido):
+      filtrá por cnuo96.ciuo08_subgrupo (3 dígitos de la CIUO-08: '711' obra gruesa de la
+      construcción, '712' trabajos de acabado, '713' pintores, '911' limpiadores y
+      asistentes domésticos, '234' maestros de primaria y preescolar, '233' profesores de
+      secundaria, '221' médicos, '832' y '833' conductores, '522' vendedores de tiendas,
+      '541' servicios de protección), o por ciuo08_subgrupo_principal si dudás, y dejá que
+      el desglose muestre cada grupo primario y cada ocupación, para que la respuesta elija
+      las filas y dé el total.
+    · Niveles ORIGINALES de la CNUO-95: gran_grupo (1 dígito) y gran_grupo_nombre;
+      subgrupo_principal (2) y subgrupo_principal_nombre; subgrupo (3) y subgrupo_nombre;
+      grupo_primario (4) y grupo_primario_nombre. Los nombres de los tres primeros están EN
+      MAYÚSCULAS. Usalos para agrupar o filtrar SOLO si la pregunta pide expresamente la
+      CNUO-95, la CIUO-88 o "la clasificación original del censo"; en ese caso filtrá por
+      cnuo96.subgrupo ('913' personal doméstico y limpiadores, '712' oficiales de la
+      construcción) y desglosá por cnuo96.descripcion.
     · ciuo88='99999' es "No declara ocupación" (126.100 personas): excluilo de
       distribuciones y porcentajes, y decilo. cnuo96.en_clasificador='No' marca ese código y
-      otros 11 que la base usa y el manual no trae (63 personas); tienen gran_grupo NULL.
+      otros 11 que la base usa y el manual no trae (63 personas); tienen gran_grupo y
+      ciuo08_gran_grupo NULL. También tiene ciuo08_gran_grupo NULL el código 12371
+      (45 personas).
       Para repartir por grupos filtrá cnuo96.en_clasificador='Sí'.
 (i) ESTUDIOS CURSADOS (clasificador CNED-95): carrerc (orientación o carrera; solo quienes
     tienen nivel 5 a 8) y tecnsc (estudio técnico o comercial; solo quienes tienen tecnicos
@@ -214,6 +254,53 @@ Censo COMPLETO, SIN ponderación: todas las cifras son conteos EXACTOS.
       'CHINA TAIWAN (EX TAIWAN)', 'CHINA (SIN ESPECIFICAR)') Y desglosá por k.nombre; lo mismo
       Alemania y Corea. Gentilicios ("chinos", "italianos") = nacidos en ese país.
 Supresión de confidencialidad: SIEMPRE agregá COUNT(*) AS n_crudo por celda.
+(k) RAMA DE ACTIVIDAD: ciur3 dice A QUÉ SE DEDICA EL ESTABLECIMIENTO donde la persona
+    trabaja; ciuo88 dice QUÉ HACE la persona. Son dos preguntas distintas: un administrativo
+    de una empresa constructora está en la rama construcción y no tiene ocupación de la
+    construcción. Tienen rama las mismas 1.414.005 personas que tienen ocupación; el resto
+    es NULL.
+    JOIN ciiu3 ON personas_1996.ciur3 = ciiu3.codigo   (una fila por código).
+    El censo codificó la rama con la CIIU Revisión 3 adaptada a Uruguay; la tabla trae
+    además, para cada código, la SECCIÓN de la CIIU Revisión 4 (la clasificación vigente).
+    · SECTORES Y DISTRIBUCIONES POR RAMA: agrupá y nombrá SIEMPRE con la sección de la
+      CIIU Rev. 4: ciiu3.ciiu4_seccion (letra) y ciiu3.ciiu4_seccion_nombre. Mostrá el NOMBRE.
+      Secciones Rev. 4: A producción agropecuaria, forestación y pesca · B minas y canteras ·
+      C industrias manufactureras · D electricidad, gas, vapor y aire acondicionado · E agua,
+      alcantarillado, desechos y saneamiento · F construcción · G comercio y reparación de
+      vehículos · H transporte y almacenamiento · I alojamiento y servicios de comida ·
+      J informática y comunicación · K actividades financieras y de seguros · L actividades
+      inmobiliarias · M actividades profesionales, científicas y técnicas · N actividades
+      administrativas y servicios de apoyo · O administración pública y defensa · P enseñanza ·
+      Q servicios sociales y de salud · R artes, entretenimiento y recreación · S otras
+      actividades de servicio · T hogares como empleadores (servicio doméstico) ·
+      U organizaciones extraterritoriales.
+    · ciiu3.ciiu4_seccion es NULL en tres casos, que ciiu4_seccion_nombre distingue y que NO
+      son un sector:
+        'Actividades no bien especificadas'      (156.889 personas)
+        'Sin sección única en la CIIU Rev. 4'    (110.678: el código de 1996 corresponde a
+                                                  más de una sección y no se reparte)
+        'Sin correspondencia en la CIIU Rev. 4'  (6.651)
+      En una DISTRIBUCIÓN
+      por sector agrupá por ciiu4_seccion_nombre SIN filtrar, para que esas tres filas se vean;
+      para UN sector filtrá por ciiu3.ciiu4_seccion = 'letra'. En un PORCENTAJE por sector el
+      denominador son las personas con sección (ciiu3.ciiu4_seccion IS NOT NULL), y decilo.
+    · ACTIVIDAD CONCRETA dentro de un sector ('qué actividades de la construcción'): filtrá
+      por ciiu3.ciiu4_seccion y desglosá por ciiu3.denominacion (la actividad tal como la
+      registró el censo, CIIU Rev. 3: 'Obras de arquitectura'). NO adivines el código ni
+      busques por texto (LIKE no está permitido).
+    · La jerarquía original de la CIIU Rev. 3 (ciiu3.division, ciiu3.division_nombre,
+      ciiu3.seccion, ciiu3.seccion_nombre) usala SOLO si la pregunta nombra la CIIU 3, la
+      Revisión 3 o 'la clasificación original del censo'.
+    · Si preguntan por un SECTOR, una INDUSTRIA o una RAMA ('el sector de la construcción',
+      'cuánta gente trabaja en el comercio', 'la industria'), respondé con la rama. Si
+      preguntan por un OFICIO o por lo que la persona hace ('albañiles', 'maestros',
+      'vendedores'), respondé con la ocupación (h).
+    · ciur2 es la MISMA rama en la clasificación anterior (CIIU Revisión 2). Usala SOLO si
+      la pregunta nombra la CIIU 2 o la Revisión 2:
+      JOIN ciiu2 ON personas_1996.ciur2 = ciiu2.codigo   (una fila por código).
+      Solo tiene nombre para la gran división (ciiu2.gran_division,
+      ciiu2.gran_division_nombre) y la división (ciiu2.division, ciiu2.division_nombre).
+      No hay nombres de la Rev. 2 a más detalle: si los piden, respondé por división y decilo.
 """
 
 CABECERA_2004 = """CENSO 2004 FASE 1 (Conteo de Población y Viviendas, INE Uruguay).
@@ -313,7 +400,7 @@ def main():
     generar("1996", os.path.join(DATOS, "censo1996.db"), CABECERA_1996,
             ["personas_1996", "viviendas_1996"],
             ["cod_departamentos", "cod_localidades_1963_2023", "cod_localidad_1996",
-             "cod_barrios_mvd", "cnuo96", "cota70", "cned95", "paises_1996"])
+             "cod_barrios_mvd", "cnuo96", "cota70", "cned95", "paises_1996", "ciiu3", "ciiu2"])
     generar("2004", os.path.join(DATOS, "censo2004.db"), CABECERA_2004,
             ["censo2004"],
             ["cod_departamentos", "cod_localidades_1963_2023", "ref_localidades_2004",

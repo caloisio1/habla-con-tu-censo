@@ -35,7 +35,7 @@ MOTORES_HISTORICOS = {"1996": consultar_1996, "2004": consultar_2004}
 import usage_log         # registro de métricas de tokens (solo métricas, sin contenido)
 import registro          # rastro de las consultas rechazadas (pregunta + SQL + motivo)
 from comun import presentacion, sin_dato, codigos
-from comun import (ejecutor, llm, mapa_resumen, no_respondible, perdidos, pipeline,
+from comun import (diccionario, ejecutor, llm, mapa_resumen, no_respondible, perdidos, pipeline,
                    formato, precalentar, presupuesto, rechazos, sinonimos)  # módulo compartido
 
 DB_PATH = os.environ.get("CENSO_DB", "datos/censo.db")
@@ -424,6 +424,8 @@ Otras aclaraciones:
   variable parecida como si fuera esa.
 - Si la pregunta trae «Omitir la condición que este censo no relevó: X», generá el SQL
   IGNORANDO esa condición y respondiendo todo lo demás con normalidad."""
+# La regla del diccionario sale del módulo compartido: los cuatro motores dicen lo mismo.
+REGLAS += "\n" + diccionario.INSTRUCCION_PROMPT
 
 PROMPT_SQL = f"""Sos un traductor de preguntas en español a SQL (dialecto SQLite) sobre \
 el Censo 2011 de Uruguay.
@@ -770,6 +772,11 @@ def responder_2011(texto: str, avisar=None) -> dict:
         registro.no_respondible("2011", texto, "viviendas desocupadas")
         return {"ok": False, "respuesta": MENSAJE_VIVIENDAS_DESOCUPADAS}
 
+    if diccionario.es(sql_crudo):
+        # Pregunta sobre el diccionario: se responde desde el archivo, sin SQL ni
+        # redactor.
+        return diccionario.responder(sql_crudo, "2011")
+
     if no_respondible.es(sql_crudo):
         dato = no_respondible.dato_faltante(sql_crudo)
         registro.no_respondible("2011", texto, dato)
@@ -955,6 +962,32 @@ def _error_publico(p: Pregunta, e: Exception, ruta: str) -> dict:
     return {"ok": False, "respuesta": texto, "motivo": nombre}
 
 
+# El Censo 1996 codificó la ocupación con la CNUO-95. Los grupos de la CIUO-08 (1, 2 y 3 dígitos)
+# con que se responde son una equivalencia (datos/equivalencia_ciuo08.py), y eso se dice
+# SIEMPRE que la respuesta los usa: lo pone el código, no el redactor.
+EQUIVALENCIA_CIUO08_1996 = (
+    "Grupos de ocupación según la CIUO-08, la clasificación del Censo 2023. El Censo "
+    "1996 se codificó con la CNUO-95; cada ocupación se pasó a su grupo de la CIUO-08 "
+    "con una tabla de equivalencias elaborada para esta aplicación a partir del listado "
+    "de denominaciones de ocupaciones del INE y de la Encuesta Continua de Hogares 2011, "
+    "para que los dos censos sean comparables. No es una clasificación oficial del INE.")
+
+
+# La rama de 1996 se codificó con la CIIU Rev. 3. Las secciones de la Rev. 4 con que se
+# responde salen de la tabla de correspondencia del INE (datos/equivalencia_ciiu4.py), y eso
+# se dice SIEMPRE que la respuesta las usa: lo pone el código, no el redactor.
+EQUIVALENCIA_CIIU4_1996 = (
+    "Sectores según las secciones de la CIIU Rev. 4, la clasificación vigente. El Censo "
+    "1996 se codificó con la CIIU Rev. 3 adaptada a Uruguay; cada rama se pasó a su sección "
+    "de la Rev. 4 con la tabla de correspondencia del INE. Las ramas que corresponden a más "
+    "de una sección no se reparten: figuran como «Sin sección única en la CIIU Rev. 4».")
+# ciur2: el censo usó la adaptación uruguaya de la Rev. 2, que no está disponible.
+NOMBRES_CIIU2_1996 = (
+    "Denominaciones de la CIIU Rev. 2 de Naciones Unidas, solo a nivel de gran división y de "
+    "división. El Censo 1996 usó la adaptación uruguaya de esa clasificación, cuyo documento "
+    "no está disponible: los códigos más detallados no tienen denominación.")
+
+
 def respuesta_publica(censo, r):
     """La narración TAL COMO la recibe el usuario, no como la devuelve el motor.
 
@@ -970,6 +1003,12 @@ def respuesta_publica(censo, r):
     texto = _sin_fuente_del_modelo(texto)
     if censo == "2023" and _RX_SUMW.search(r.get("sql") or ""):
         texto += "\n\n_" + PONDERACION_2023 + "_"
+    if censo == "1996" and "ciuo08_" in (r.get("sql") or "").lower():
+        texto += "\n\n_" + EQUIVALENCIA_CIUO08_1996 + "_"
+    if censo == "1996" and "ciiu4_" in (r.get("sql") or "").lower():
+        texto += "\n\n_" + EQUIVALENCIA_CIIU4_1996 + "_"
+    if censo == "1996" and "ciiu2" in (r.get("sql") or "").lower():
+        texto += "\n\n_" + NOMBRES_CIIU2_1996 + "_"
     return texto + "\n\n_" + linea_fuente(censo) + "_"
 
 
@@ -980,6 +1019,8 @@ def _clasificar(r):
     (cuando el motor lo da) y los aciertos de caché que anotó el pipeline.
     """
     cache = (usage_log.cache_de_la_consulta() or "")
+    if r.get("veredicto") == diccionario.VEREDICTO:
+        return "diccionario"        # respondida desde el archivo: sin SQL ni redactor
     if r.get("ok"):
         # Qué se ahorró, que no es lo mismo que qué nivel pegó: "AB" son CERO
         # llamadas al modelo; "A" ahorró el sql pero el redactor corrió igual.

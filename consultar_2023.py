@@ -13,7 +13,7 @@ from sql_guard_2023 import validar, suprimir_celdas_chicas, SQLNoSeguro, UMBRAL_
 import registro
 import usage_log
 from comun import presentacion, sin_dato
-from comun import (ejecutor, formato, llm, mapa_resumen, no_respondible, pipeline, rechazos,
+from comun import (diccionario, ejecutor, formato, llm, mapa_resumen, no_respondible, pipeline, rechazos,
                    sinonimos, universo)
 
 # Cuántas unidades geográficas se pueden DIBUJAR de una vez. Es otra cosa que el tope de
@@ -227,6 +227,8 @@ LUGAR DE NACIMIENTO Y MIGRACIÓN INTERNA (el censo relevó lugar de nacimiento; 
   variable parecida como si fuera esa.
 - Si la pregunta trae «Omitir la condición que este censo no relevó: X», generá el SQL
   IGNORANDO esa condición y respondiendo todo lo demás con normalidad."""
+# La regla del diccionario sale del módulo compartido: los cuatro motores dicen lo mismo.
+REGLAS += "\n" + diccionario.INSTRUCCION_PROMPT
 
 # El glosario sale del módulo compartido: los cuatro censos leen la MISMA tabla de
 # sinónimos que usa el resolver, así "NBI" o "jefatura" no se interpretan distinto
@@ -518,6 +520,10 @@ def preguntar(texto, verbose=False, avisar=None):
         _av("etapa", "sql")
         sql_crudo = generar_sql(texto, contexto)
         pipeline.recordar_sql(texto, "2023", contexto, sql_crudo)
+    if diccionario.es(sql_crudo):
+        # Pregunta sobre el diccionario: se responde desde el archivo, sin SQL ni
+        # redactor.
+        return diccionario.responder(sql_crudo, "2023")
     if no_respondible.es(sql_crudo):
         # Se dice QUÉ falta y se ofrece la pregunta sin esa condición. El mensaje
         # fijo de antes era correcto y casi inútil: con cuatro condiciones en la

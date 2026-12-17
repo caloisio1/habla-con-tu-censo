@@ -157,7 +157,17 @@
   "subgrupo_nombre",
   "grupo_primario",
   "grupo_primario_nombre",
-  "en_clasificador"
+  "en_clasificador",
+  "ciuo08_gran_grupo",
+  "ciuo08_gran_grupo_nombre",
+  "ciuo08_metodo",
+  "ciuo08_subgrupo_principal",
+  "ciuo08_subgrupo_principal_nombre",
+  "ciuo08_subgrupo",
+  "ciuo08_subgrupo_nombre",
+  "ciuo08_grupo_primario",
+  "ciuo08_grupo_primario_nombre",
+  "ciuo08_metodo_grupo_primario"
  ],
  "cota70": [
   "codigo",
@@ -181,5 +191,26 @@
   "otros_nombres",
   "continente",
   "continente_nombre"
+ ],
+ "ciiu3": [
+  "codigo",
+  "nivel",
+  "denominacion",
+  "descripcion",
+  "division",
+  "division_nombre",
+  "seccion",
+  "seccion_nombre",
+  "ciiu4_seccion",
+  "ciiu4_seccion_nombre",
+  "ciiu4_metodo"
+ ],
+ "ciiu2": [
+  "codigo",
+  "gran_division",
+  "gran_division_nombre",
+  "division",
+  "division_nombre",
+  "division_en_documento"
  ]
 }
