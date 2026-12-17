@@ -68,10 +68,13 @@
     <form id="f" role="search" aria-label="Pregunta al censo">
       <div class="qi">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="q" name="q" autocomplete="off" aria-label="Escribí tu pregunta al Censo" placeholder="¿Cuánta gente vive en Salto?" autofocus>
+        <input id="q" name="q" autocomplete="off" aria-label="Escribí tu pregunta al Censo" aria-describedby="q-pista" placeholder="Escribí tu pregunta" autofocus>
       </div>
       <button class="ask" type="submit">Preguntar</button>
     </form>
+    <!-- El ejemplo va debajo del campo, en una línea que se ajusta al ancho: dentro
+         del campo se cortaba en pantallas angostas (QA2-03). -->
+    <p class="pista" id="q-pista">Por ejemplo: ¿Cuánta gente vive en Salto?</p>
     <!-- Botón + desplegable del diccionario: al lado de la pregunta, que es
          donde hace falta saber qué variables hay y qué valores toman. -->
     <div class="dicc-wrap">
@@ -184,12 +187,12 @@
     <button class="modal-x" type="button" aria-label="Cerrar" onclick="document.getElementById('modal').close()">✕</button>
     <div class="modal-in">
       <h2 id="modal-t">Cómo funciona</h2>
-      <p class="msub">Una respuesta auditable en cuatro pasos.</p>
+      <p class="msub">Una respuesta que podés verificar, en cuatro pasos.</p>
       <ol class="steps">
         <li><div><b>Tu pregunta</b> <span class="d">— la escribís en español, como hablarías con una persona, y elegís el censo (1996, 2004, 2011 o 2023).</span></div></li>
-        <li><div><b>SQL validado</b> <span class="d">— se traduce a una consulta SQL que pasa por un guardrail de seguridad antes de ejecutarse.</span></div></li>
+        <li><div><b>Verificamos la consulta</b> <span class="d">— convertimos tu pregunta en una consulta a los datos y comprobamos que sea segura antes de ejecutarla.</span></div></li>
         <li><div><b>Datos reales</b> <span class="d">— se corre sobre los microdatos del censo elegido; las celdas con menos de 5 casos se suprimen.</span></div></li>
-        <li><div><b>Respuesta auditable</b> <span class="d">— se redacta citando los números y siempre podés ver el SQL exacto que se ejecutó.</span></div></li>
+        <li><div><b>Podés verificar la respuesta</b> <span class="d">— te mostramos la fuente y la consulta exacta que usamos para obtener las cifras.</span></div></li>
       </ol>
     </div>
   </div>
@@ -502,6 +505,10 @@ function metricaMapa(j){
                                      String(fila[k]) !== String(m.clave)) || null;
 }
 
+// Última posición REAL del cursor en la pantalla (ver el 'mouseover' de las zonas).
+let PUNTERO = null;
+document.addEventListener('mousemove', e => { PUNTERO = `${e.screenX},${e.screenY}`; }, true);
+
 async function renderMapa(el, m, ui = {}){
   const cfg = MAPA_CFG[m.nivel];
   if (!cfg) return;
@@ -550,6 +557,8 @@ async function renderMapa(el, m, ui = {}){
   await PRES_LISTA;        // los nombres del mapa usan la tabla de presentación
   const conDato = [], enCuadro = [];
   const realce = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#0B0F14';
+  const halo = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#FFFFFF';
+  const marcos = {foco: null, cursor: null}; let enfocada = null;
   const capa = L.geoJSON(gj, {
     style: feat => {
       const v = lookup[String(feat.properties[cfg.prop])];
@@ -575,14 +584,31 @@ async function renderMapa(el, m, ui = {}){
                                       : `<b>${esc(nombre)}</b> · sin dato publicable`;
       lyr._censo = { lectura, plano: v !== undefined ? `${nombre}: ${fmtV(v)}` : `${nombre}: sin dato publicable` };
       const mostrar = () => { if (ui.lectura) ui.lectura.innerHTML = lectura; };
-      const realzar = si => { try {
-        if (si) { lyr.setStyle({weight: 3, color: realce}); if (!denso) lyr.bringToFront(); }
-        else capa.resetStyle(lyr);
-      } catch (_) {} };
-      lyr.on('mouseover', () => { mostrar(); realzar(true); });
-      lyr.on('mouseout', () => realzar(false));
+      // REALCE. La zona señalada se marca con un contorno dibujado APARTE, encima de
+      // todo, y la figura no se mueve de su lugar en el documento. Traerla al frente
+      // (bringToFront) la reinserta en el SVG: el navegador le quita el foco, Tab
+      // vuelve a empezar por la primera zona y nunca se llega a los controles que
+      // siguen (QA2-01, WCAG 2.4.3).
+      // Dos contornos independientes, uno para el foco del teclado y otro para el
+      // cursor: pasar el cursor por otra zona no borra el indicador de foco.
+      const contorno = () => L.featureGroup([
+        L.geoJSON(lyr.feature, {interactive:false, style:{fill:false, weight:6, color:halo, opacity:.9}}),
+        L.geoJSON(lyr.feature, {interactive:false, style:{fill:false, weight:3, color:realce}}),
+      ]).addTo(mapa);
+      const quitar = cual => { if (marcos[cual]) { mapa.removeLayer(marcos[cual]); marcos[cual] = null; } };
+      lyr.on('mouseover', e => {
+        // Al desplazarse la página (por ejemplo, al avanzar con Tab) el navegador
+        // avisa «cursor sobre otra zona» aunque el cursor no se haya movido. Mientras
+        // hay una zona con foco, ese aviso no cambia la lectura.
+        const o = e.originalEvent, donde = o ? `${o.screenX},${o.screenY}` : null;
+        if (enfocada && donde && donde === PUNTERO) return;
+        mostrar(); quitar('cursor'); if (enfocada !== lyr) marcos.cursor = contorno();
+      });
+      lyr.on('mouseout', () => quitar('cursor'));
       lyr.on('click', mostrar);
-      lyr._censoFoco = { mostrar, realzar };
+      lyr._censoFoco = {
+        entra: () => { enfocada = lyr; mostrar(); quitar('cursor'); quitar('foco'); marcos.foco = contorno(); },
+        sale:  () => { if (enfocada === lyr) { enfocada = null; quitar('foco'); } } };
     },
   }).addTo(mapa);
   // Con el renderer SVG cada zona es un elemento: recibe foco y nombre. Con canvas
@@ -594,8 +620,8 @@ async function renderMapa(el, m, ui = {}){
     if (!p || p.tagName.toLowerCase() !== 'path' || !lyr._censo) return;
     p.setAttribute('tabindex', '0'); p.setAttribute('role', 'img');
     p.setAttribute('aria-label', lyr._censo.plano);
-    p.addEventListener('focus', () => { lyr._censoFoco.mostrar(); lyr._censoFoco.realzar(true); });
-    p.addEventListener('blur', () => lyr._censoFoco.realzar(false));
+    p.addEventListener('focus', lyr._censoFoco.entra);
+    p.addEventListener('blur', lyr._censoFoco.sale);
   }));
 
   // ENCUADRE. El mapa se centra SIEMPRE en el contorno de lo que dibuja, medido
@@ -893,13 +919,18 @@ function armarTablaDatos(det, pregunta, j, censo){
   const filas = j.datos.slice(0, TOPE_TABLA);
   const cols = [];
   j.datos.forEach(f => Object.keys(f || {}).forEach(k => { if (!cols.includes(k)) cols.push(k); }));
+  // El código de la zona va al final: en una pantalla angosta lo que tiene que
+  // verse sin desplazar la tabla es el nombre y su valor. Solo si hay una columna
+  // de nombres; si el código es lo único que identifica la fila, queda primero.
+  const esCod = k => CAT_CODIGO.test(k);
+  if (cols.some(k => !esCod(k) && j.datos.some(f => typeof f[k] === 'string')))
+    cols.sort((a, b) => esCod(a) - esCod(b));
   const esNum = cols.map(k => j.datos.some(f => typeof f[k] === 'number') && !(X.esColumnaCodigo && X.esColumnaCodigo(k)));
   const esPct = cols.map(k => RX_PCT.test(k));
   const titulo = k => { const t = X.rotulo ? X.rotulo(k) : k.replace(/_/g, ' '); return t; };
   const cabezal = cols.map((k, i) => `<th scope="col"${esNum[i] ? ' class="num"' : ''}>${esc(titulo(k))}${esPct[i] && !/%/.test(titulo(k)) ? ' (%)' : ''}</th>`).join('');
   // Encabezado de fila: la primera columna de NOMBRES (texto), no la de códigos.
-  const filaCab = cols.findIndex(k => j.datos.some(f => typeof f[k] === 'string') &&
-                                      !(X.esColumnaCodigo && /^(geo_codigo|codigo|cod|codloc|codbarrio|id)$/i.test(k)));
+  const filaCab = cols.findIndex(k => j.datos.some(f => typeof f[k] === 'string') && !esCod(k));
   const cuerpo = filas.map(f => '<tr>' + cols.map((k, i) => {
     const v = f[k];
     let t;
@@ -1316,6 +1347,14 @@ async function sincronizarRef(){
   catch (_) { document.getElementById('doc-body').innerHTML = '<p class="ref-p sin">No se pudo cargar la documentación.</p>'; }
 }
 document.getElementById('det-doc').addEventListener('toggle', sincronizarRef);
+
+// En pantallas angostas el texto dentro del campo se acorta para que entre entero,
+// también con el espaciado de texto ampliado. El ejemplo completo está debajo.
+(function(){
+  const mq = matchMedia('(max-width:400px)');
+  const poner = () => { q.placeholder = mq.matches ? 'Tu pregunta' : 'Escribí tu pregunta'; };
+  poner(); mq.addEventListener ? mq.addEventListener('change', poner) : mq.addListener(poner);
+})();
 
 renderChips();
 sincronizarFuente();

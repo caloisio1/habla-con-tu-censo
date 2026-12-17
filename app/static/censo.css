@@ -337,8 +337,11 @@ button.ask:disabled{opacity:.6; cursor:default;}
   display:flex; align-items:center; flex-wrap:wrap; gap:12px 18px; padding:11px 20px;
   font-size:.79rem; color:var(--ink-2); background:var(--inset); border-bottom:1px solid var(--line);
 }
-.legend .scale{display:flex; align-items:center; gap:7px;}
-.legend .bar{height:11px; width:130px; border-radius:3px; background:linear-gradient(to right,var(--map-ramp)); border:1px solid rgba(0,0,0,.08);}
+/* La barra de color cede ancho antes que las cifras: con un máximo de siete dígitos
+   (1.325.968) la escala no entraba en 305 px y se cortaba el número (QA2-02). */
+.legend .scale{display:flex; align-items:center; gap:7px; min-width:0; max-width:100%; flex:0 1 auto;}
+.legend .scale b{white-space:nowrap; flex:none;}
+.legend .bar{height:11px; width:130px; flex:0 1 130px; min-width:28px; border-radius:3px; background:linear-gradient(to right,var(--map-ramp)); border:1px solid rgba(0,0,0,.08);}
 .legend .swatch{display:inline-block; width:12px; height:12px; border-radius:3px; background:var(--map-null); border:1px solid var(--line-ctl); vertical-align:-2px;}
 .legend .supr{display:inline-flex; align-items:center; gap:6px; cursor:help; border-bottom:1px dotted var(--ink-3);}
 .legend b{font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums;}
@@ -790,6 +793,14 @@ details.datos td.num,details.datos th.num{text-align:right;}
 details.datos .nota{margin:0 20px 14px; font-size:.84rem; color:var(--ink-2);}
 .tablewrap:focus-visible,.sql-body pre:focus-visible{outline:2.5px solid var(--focus); outline-offset:2px;}
 @media (max-width:560px){
+  /* Tabla de datos en pantalla angosta: celdas más ajustadas y encabezados que pueden
+     partirse, para que el nombre y su valor se vean juntos sin desplazar la tabla. */
+  details.datos th,details.datos td{padding:8px 8px;}
+  details.datos thead th{text-transform:none; letter-spacing:0; font-size:.8rem; overflow-wrap:anywhere; hyphens:auto;}
+  details.datos tbody th{overflow-wrap:anywhere; hyphens:auto;}
   .mapa-acc,.map-lectura,details.datos > summary{padding-left:16px; padding-right:16px;}
   details.datos .tablewrap,details.datos .nota{margin-left:16px; margin-right:16px;}
 }
+
+/* Ejemplo de pregunta, debajo del campo: se ajusta al ancho en vez de cortarse. */
+.pista{margin:8px 4px 0; font-size:.88rem; color:var(--ink-2); overflow-wrap:anywhere;}
