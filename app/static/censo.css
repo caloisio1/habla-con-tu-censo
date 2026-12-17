@@ -824,9 +824,11 @@ header{border-bottom:0;}
 .hd-fin{margin-left:auto; display:flex; align-items:center; gap:12px; align-self:stretch; flex-shrink:0;}
 .hd-fin nav{margin-left:0;}
 #btn-idioma{
-  align-self:flex-end; margin:0 0 calc(-1 * var(--hd-pb)); border:0; cursor:pointer;
+  /* La pestaña ocupa el alto de la fila y baja hasta el borde del encabezado: así el nombre
+     del idioma queda a la misma altura que «Cómo funciona» y GitHub (pedido de Carlos). */
+  align-self:stretch; margin:0 0 calc(-1 * var(--hd-pb)); padding-bottom:var(--hd-pb); border:0; cursor:pointer;
   display:inline-flex; align-items:center; justify-content:center; gap:9px;
-  min-height:48px; min-width:176px; padding:0 18px 0 16px; border-radius:16px 16px 0 0;
+  min-height:44px; min-width:176px; padding-left:16px; padding-right:18px; padding-top:0; border-radius:16px 16px 0 0;
   background:#023964; color:#fff; font:inherit; font-size:1.06rem; font-weight:700;   /* el azul de las imágenes del diseño */
   letter-spacing:-.02em; line-height:1.2; white-space:nowrap; transition:color .16s;
   -webkit-tap-highlight-color:transparent; touch-action:manipulation;
@@ -857,7 +859,7 @@ header{border-bottom:0;}
 @media (hover:hover){ #btn-idioma:hover, #lenguas .opciones button:hover:not([aria-pressed=true]){color:var(--dorado);} }
 @media (max-width:640px){
   .hd-fin{gap:6px;}
-  #btn-idioma{min-width:0; min-height:44px; padding:0 12px; gap:7px; font-size:.95rem; border-radius:13px 13px 0 0;}
+  #btn-idioma{min-width:0; min-height:44px; padding-left:12px; padding-right:12px; gap:7px; font-size:.95rem; border-radius:13px 13px 0 0;}
   #btn-idioma .burbujas{width:30px;} #btn-idioma .flecha{width:13px; margin-left:2px;}
 }
 @media (max-width:520px){
