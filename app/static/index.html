@@ -1270,6 +1270,9 @@ const selIdioma = (() => {
     marcar(l); abrir(false, devolverFoco);
     try { localStorage.setItem('censo_idioma', idiomaActual); } catch (_) {}
     CensoI18n.fijar(idiomaActual);
+    // el diccionario abierto se vuelve a pintar en el idioma nuevo
+    const pop = document.getElementById('dicc-pop');
+    if (pop && !pop.hidden) repintarDicc(censoSel(), document.getElementById('dicc-q').value).catch(() => {});
   }
   boton.addEventListener('click', () => abrir(!abierto()));
   boton.addEventListener('keydown', e => {
@@ -1464,31 +1467,64 @@ function indexar(d){
   return d;
 }
 
-function pintarDicc(d, filtro){
+// Diccionario en otro idioma: una tabla {texto en español: traducción} por censo e idioma
+// (app/static/dicc/i18n/, la genera datos/i18n_diccionarios.py). El diccionario en español
+// sigue siendo la fuente; lo que no esté en la tabla se muestra en español. Si la tabla no
+// existe o no carga, el diccionario se muestra en español, como antes.
+const DICC_TR = {};
+async function tradDicc(censo){
+  const l = idiomaSel();
+  if (l === 'es') return null;
+  const k = censo + '_' + l;
+  if (!(k in DICC_TR)) {
+    try {
+      const r = await fetchT(`/static/dicc/i18n/dicc_${k}.json?v=__V__`, {}, 20000);
+      DICC_TR[k] = r.ok ? Object.assign(await r.json(), {_l: l}) : null;
+    } catch (_) { DICC_TR[k] = null; }
+  }
+  return DICC_TR[k];
+}
+async function repintarDicc(censo, filtro){
+  const [d, tabla] = await Promise.all([datosCenso(censo), tradDicc(censo)]);
+  pintarDicc(d, filtro, tabla);
+}
+function pintarDicc(d, filtro, tabla){
   indexar(d);
+  // Los textos del diccionario llevan data-no-i18n: no pasan por el traductor de la interfaz,
+  // que los dejaba a medias («Code del departamento»). O vienen de la tabla, o van en español.
+  const tx = s => (tabla && s && tabla[String(s).trim()]) || s;
+  // En otro idioma se busca en los dos textos: el traducido y el original.
+  if (tabla && d._trad !== tabla._l) {
+    d.tablas.forEach(t => t.variables.forEach(v => {
+      v._bt = norm(`${tx(v.etiqueta) || ''} ${tx(v.descripcion) || ''} ` + (v.codigos || []).map(c => tx(c.etiqueta)).join(' '));
+    }));
+    d._trad = tabla._l;
+  }
+  const cuerpo = document.getElementById('dicc-body');
+  if (tabla) cuerpo.dataset.datosTraducidos = tabla._l; else delete cuerpo.dataset.datosTraducidos;
   // varias palabras = todas tienen que aparecer ("afro mujer"), en cualquier orden
   const términos = norm(filtro).split(/\s+/).filter(Boolean);
   let n = 0;
   const bloques = d.tablas.map(t => {
-    const vars = t.variables.filter(v => términos.every(x => v._b.includes(x)));
+    const vars = t.variables.filter(v => términos.every(x => v._b.includes(x) || (tabla && v._bt.includes(x))));
     n += vars.length;
     if (!vars.length) return '';
     // El título es el nombre LEGIBLE de la tabla ('Personas'), no el técnico
     // ('personas_2023'): el desplegable es un diccionario para leer. El nombre
     // técnico queda en el tooltip, porque es el que aparece en el SQL de las
     // respuestas y hay que poder cruzarlos.
-    return `<h3 class="ref-tabla" title="${esc(t.tabla)}">${esc(t.titulo || t.tabla)} <span class="ref-n"><span class="sr-only">, </span>${vars.length}<span class="sr-only"> variables</span></span></h3>` +
+    return `<h3 class="ref-tabla" title="${esc(t.tabla)}"><span data-no-i18n>${esc(tx(t.titulo) || t.tabla)}</span> <span class="ref-n"><span class="sr-only">, </span>${vars.length}<span class="sr-only"> variables</span></span></h3>` +
       vars.map(v => {
         const cods = (v.codigos || []).map(c =>
-          `<tr class="${c.perdido ? 'perdido' : ''}"><td class="cod">${esc(c.codigo)}</td><td>${esc(c.etiqueta)}${c.perdido ? ' <span class="tag-p">perdido</span>' : ''}</td></tr>`).join('');
+          `<tr class="${c.perdido ? 'perdido' : ''}"><td class="cod" data-no-i18n>${esc(c.codigo)}</td><td><span data-no-i18n>${esc(tx(c.etiqueta))}</span>${c.perdido ? ' <span class="tag-p">perdido</span>' : ''}</td></tr>`).join('');
         // Se muestra el nombre FORMAL de la variable (su etiqueta), no el nombre
         // técnico de la columna: 'asc_afro' no le dice nada a quien consulta.
         // El nombre técnico igual se indexa, así que buscarlo sigue funcionando.
-        const titulo = (v.etiqueta || '').trim() || v.nombre;
+        const titulo = (tx(v.etiqueta) || '').trim() || v.nombre;
         // La pregunta textual del formulario va ADENTRO, no en el título: el
         // título es el nombre corto, como en el diccionario de 2011.
-        const desc = v.descripcion ? `<p class="ref-p desc">${esc(v.descripcion)}</p>` : '';
-        return `<details class="var"><summary><span class="et">${esc(titulo)}</span></summary>` + desc +
+        const desc = v.descripcion ? `<p class="ref-p desc" data-no-i18n>${esc(tx(v.descripcion))}</p>` : '';
+        return `<details class="var"><summary><span class="et" data-no-i18n>${esc(titulo)}</span></summary>` + desc +
           (cods ? `<div class="tablewrap"><table class="ref-tab cods"><tbody>${cods}</tbody></table></div>`
                 : (desc ? '' : `<p class="ref-p sin">Sin lista de códigos: es un valor numérico o de texto libre.</p>`)) +
           `</details>`;
@@ -1517,7 +1553,7 @@ async function abrirDicc(abrir){
   if (!abrir) return;
   document.getElementById('dicc-body').innerHTML = '<p class="ref-p sin">Cargando…</p>';
   try {
-    pintarDicc(await datosCenso(censoSel()), inpDicc.value);
+    await repintarDicc(censoSel(), inpDicc.value);
     inpDicc.focus();
   } catch (_) {
     document.getElementById('dicc-body').innerHTML = '<p class="ref-p sin">No se pudo cargar el diccionario.</p>';
@@ -1530,7 +1566,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !popDicc.hidden) { abrirDicc(false); btnDicc.focus(); } });
 inpDicc.addEventListener('input', async e => {
-  try { pintarDicc(await datosCenso(censoSel()), e.target.value); } catch (_) {}
+  try { await repintarDicc(censoSel(), e.target.value); } catch (_) {}
 });
 
 async function sincronizarRef(){
@@ -1538,7 +1574,7 @@ async function sincronizarRef(){
   document.getElementById('doc-censo').textContent = etiq;
   document.getElementById('dicc-censo').textContent = etiq;
   if (!popDicc.hidden) {
-    try { pintarDicc(await datosCenso(censo), inpDicc.value); } catch (_) {}
+    try { await repintarDicc(censo, inpDicc.value); } catch (_) {}
   }
   if (!document.getElementById('det-doc').open) return;
   try { pintarDoc(await datosCenso(censo)); }

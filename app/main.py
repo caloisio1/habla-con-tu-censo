@@ -643,6 +643,8 @@ def redactar_respuesta(pregunta: str, sql: str, filas: list, suprimidas: int,
             "automáticamente al final; no la escribas vos ni la repitas.\n"
             "Formato de las cifras (español rioplatense): separador de miles con PUNTO —escribí 323.114, nunca 323114— y decimales con coma. NO le pongas separador a los años ('Censo 2023', no 'Censo 2.023') ni a los códigos de sección, localidad o barrio.\n"
             "PRESENTACIÓN: si los resultados traen MÁS DE UNA FILA, presentalos SIEMPRE en una TABLA markdown (encabezado + una fila por categoría), NUNCA como lista con viñetas ni enumerados en prosa. Con una sola fila, narrala en una oración.\n"
+            "ENCABEZADOS DE LA TABLA: en palabras, nunca el nombre técnico de la columna. codsec → 'Sección censal', SEGM → 'Segmento censal', codloc → 'Localidad (código)', BARRIO85 → 'Barrio', CCZ → 'CCZ'; una columna de conteo → 'Personas', 'Hogares' o 'Viviendas'.\n"
+            "La fuente va en una oración aparte; no la pegues al final de una oración que presenta cifras ni antes de una tabla.\n"
             "NOMBRES PROPIOS: en la base los departamentos, localidades y barrios están en MAYÚSCULAS y sin tildes; escribilos con mayúscula inicial y acentuación correcta —Montevideo, Paysandú, Río Negro, San José, Tacuarembó, Treinta y Tres, Cerro Largo, Paso de los Toros, Bella Unión—, nunca en mayúsculas sostenidas. Las preposiciones y artículos internos van en minúscula (Paso de los Toros, Treinta y Tres).\n"
             "Las cifras del Censo 2011 son CONTEOS EXACTOS de los microdatos: NO uses "
             "'aproximadamente', 'alrededor de', 'unos/unas' ni 'estimación' para "
@@ -1217,6 +1219,9 @@ VERSIONADOS = (
     "app/static/idioma_burbujas.png", "app/static/idioma_flecha.png", "app/static/idioma_tilde.png",
     "app/static/presentacion.json",   # nombres y etiquetas: forma de presentación
     "app/static/dicc/dicc_2023.json",   # si cambia el diccionario, cambia el ?v=
+    # las traducciones de los diccionarios (datos/i18n_diccionarios.py)
+    *["app/static/dicc/i18n/dicc_%s_%s.json" % (c, l)
+      for c in ("1996", "2004", "2011", "2023") for l in ("en", "fr", "pt")],
     "app/static/logo_ine.png",
     "app/static/logo_censo.png",
     "app/static/logo_censo_dark.png",

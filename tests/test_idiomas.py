@@ -370,3 +370,54 @@ def test_cada_capa_de_mapa_que_manda_el_servidor_existe_en_la_pagina():
     seg = json.load(open("app/static/segmentos_2011.geojson", encoding="utf-8"))["features"]
     assert len(seg) == 4302 and all(f["properties"]["codseg"] for f in seg)
     assert os.path.exists("app/static/geo_2023/geo_2023_ccz_mvd.json")
+
+
+# ── el diccionario de variables en otro idioma ──────────────────────────────
+from pathlib import Path          # noqa: E402
+RAIZ = Path(AQUI)
+
+
+def _dicc_i18n():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("i18n_diccionarios", RAIZ / "datos" / "i18n_diccionarios.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_el_diccionario_junta_sus_textos_sin_nombres_tecnicos():
+    m = _dicc_i18n()
+    for censo in m.CENSOS:
+        textos = m.textos_de(censo)
+        assert len(textos) == len(set(textos)) > 50
+    t23 = m.textos_de("2023")
+    assert "Personas" in t23 and "Ignorado" in t23
+    assert "PERNA01" not in t23          # el nombre de la variable no se traduce
+
+
+def test_la_traduccion_del_diccionario_se_verifica_por_codigo():
+    m = _dicc_i18n()
+    assert m.defecto("De 15 a 19 años", "15 to 19 years") is None
+    assert m.defecto("De 15 a 19 años", "15 to 20 years") == "cambian los números"
+    assert m.defecto("Ignorado", "  ") == "vacía"
+    assert m.defecto("Sí", "Yes\nNote: affirmative") == "agrega saltos de línea"
+
+
+def test_las_tablas_de_traduccion_del_diccionario_que_existan_son_validas():
+    """Cada tabla publicada solo tiene textos vigentes del diccionario y traducciones que
+    pasan la verificación. Si todavía no se generó ninguna, no hay nada que controlar."""
+    m = _dicc_i18n()
+    for censo in m.CENSOS:
+        vigentes = set(m.textos_de(censo))
+        for idioma in m.IDIOMAS:
+            tabla = m.cargar(censo, idioma)
+            for es, tr in tabla.items():
+                assert es in vigentes, (censo, idioma, es)
+                assert m.defecto(es, tr) is None, (censo, idioma, es, tr)
+
+
+def test_la_pagina_muestra_el_diccionario_traducido_y_cae_al_espanol():
+    html = (RAIZ / "app" / "static" / "index.html").read_text(encoding="utf-8")
+    assert "/static/dicc/i18n/dicc_${k}.json" in html
+    assert "(tabla && s && tabla[String(s).trim()]) || s" in html      # sin traducción: español
+    assert "v._b.includes(x) || (tabla && v._bt.includes(x))" in html   # se busca en los dos idiomas
