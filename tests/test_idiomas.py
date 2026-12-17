@@ -278,3 +278,15 @@ def test_los_mensajes_de_error_del_servidor_tienen_traduccion():
     tabla = open("app/static/i18n.js", encoding="utf-8").read()
     for m in mensajes:
         assert "'%s'" % m in tabla, m
+
+
+def test_cada_texto_de_la_documentacion_tiene_traduccion():
+    """La documentación de cada censo se genera en español y se traduce por coincidencia
+    exacta: si se regenera con otro texto y no se traduce, vuelve a salir en español."""
+    import importlib.util, json
+    spec = importlib.util.spec_from_file_location("i18n_doc", "datos/i18n_documentacion.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.faltantes() == []
+    tabla = open("app/static/i18n.js", encoding="utf-8").read()
+    for t in m.textos_mostrados():
+        assert "  %s: " % json.dumps(t, ensure_ascii=False) in tabla, t
