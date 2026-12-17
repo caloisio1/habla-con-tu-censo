@@ -113,7 +113,10 @@ def test_se_traducen_respuesta_opciones_y_sugerencias_en_una_llamada(monkeypatch
                        "pregunta": "¿Cuánta gente vive en la ciudad de Salto?"}],
          "sugerencias": ["por departamento"]}
     idiomas.traducir_respuesta(r, "en", "2023")
-    assert len(llamadas) == 1 and r["idioma"] == "en"
+    # una llamada para la prosa y otra, aparte, para los rótulos de los datos
+    assert len(llamadas) == 2 and r["idioma"] == "en"
+    assert json.loads(llamadas[0]["usuario"]) == ["Hay 5 casos.", "la ciudad de Salto", "112.527 personas", "por departamento"]
+    assert json.loads(llamadas[1]["usuario"]) == ["personas"] and r["columnas"] == {"personas": "[en] personas"}
     assert r["respuesta"] == "[en] Hay 5 casos."
     assert r["opciones"][0]["detalle"] == "[en] 112,527 personas"
     # lo que se reenvía al servidor sigue en español; los datos y el SQL no se tocan
@@ -290,3 +293,43 @@ def test_cada_texto_de_la_documentacion_tiene_traduccion():
     tabla = open("app/static/i18n.js", encoding="utf-8").read()
     for t in m.textos_mostrados():
         assert "  %s: " % json.dumps(t, ensure_ascii=False) in tabla, t
+
+
+# ---- rótulos de los datos: encabezados de columna y categorías
+def _r_datos():
+    return {"respuesta": "Hola.", "datos": [
+        {"geo_codigo": "1", "geo_nombre": "Ciudad Vieja", "nivel_educativo": "Primaria", "porcentaje_afrodescendientes": 10.5},
+        {"geo_codigo": "2", "geo_nombre": "Centro", "nivel_educativo": "Sin instrucción", "porcentaje_afrodescendientes": 9.1}]}
+
+
+def test_columnas_y_categorias_se_traducen_y_los_datos_no_se_tocan(monkeypatch):
+    def salida(kw):
+        entrada = json.loads(kw["usuario"])
+        tabla = {"Hola.": "Hello.", "nivel educativo": "educational level",
+                 "porcentaje afrodescendientes": "percentage of Afro-descendants",
+                 "Primaria": "Primary", "Sin instrucción": "No schooling"}
+        return json.dumps([tabla[t] for t in entrada])
+    llamadas = _modelo(monkeypatch, salida)
+    r = _r_datos()
+    antes = json.dumps(r["datos"])
+    idiomas.traducir_respuesta(r, "en", "2023")
+    assert json.dumps(r["datos"]) == antes                       # los datos, intactos
+    assert r["columnas"] == {"geo_codigo": "Code", "geo_nombre": "Name", "nivel_educativo": "Educational level",
+                             "porcentaje_afrodescendientes": "Percentage of Afro-descendants"}
+    assert r["valores"] == {"Primaria": "Primary", "Sin instrucción": "No schooling"}
+    # los nombres de lugares no se mandaron al modelo
+    assert all("Ciudad Vieja" not in k["usuario"] for k in llamadas)
+
+
+def test_si_los_rotulos_fallan_la_respuesta_traducida_se_entrega_igual(monkeypatch):
+    def salida(kw):
+        entrada = json.loads(kw["usuario"])
+        return json.dumps(["Hello."]) if entrada == ["Hola."] else "esto no es un arreglo"
+    _modelo(monkeypatch, salida)
+    r = idiomas.traducir_respuesta(_r_datos(), "en", "2023")
+    assert r["respuesta"] == "Hello." and r["idioma"] == "en" and "columnas" not in r
+
+
+def test_una_lista_larga_de_valores_no_se_traduce():
+    r = {"datos": [{"ocupacion": "Oficio %d bis" % i, "personas": i} for i in range(idiomas.MAX_VALORES + 1)]}
+    assert idiomas._rotulos(r) == (["ocupacion", "personas"], [])

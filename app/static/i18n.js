@@ -290,6 +290,7 @@ const R = [
   [/^([\s\S]+)\. ([\d.]+) categorías, máximo ([\d.,]+)\.$/, (m, l) => ({en: `${m[1]}. ${n(m[2], l)} categories, maximum ${m[3]}.`, fr: `${m[1]}. ${n(m[2], l)} catégories, maximum ${m[3]}.`, pt: `${m[1]}. ${m[2]} categorias, máximo ${m[3]}.`}[l])],
   [/^([\s\S]+): sin dato publicable$/, (m, l) => `${m[1]}: ${T['sin dato publicable'][I[l]]}`],
   [/^máx\. (.*) · (.*)$/, (m, l) => `${l === 'pt' ? 'máx.' : 'max.'} ${m[1]} · ${m[2]}`],
+  [/^Código (.+)$/, (m, l) => `${{en: 'Code', fr: 'Code', pt: 'Código'}[l]} ${m[1]}`],
   [/^· sin dato publicable$/, (m, l) => `· ${T['sin dato publicable'][I[l]]}`],
   [/^([\s\S]+), sin dato publicable$/, (m, l) => `${m[1]}, ${T['sin dato publicable'][I[l]]}`],
   [/^(.+), ([\d.,]+ ?%?) (personas|hogares|viviendas)$/, (m, l) => `${m[1]}, ${m[2]} ${T[m[3]][I[l]]}`],
@@ -391,8 +392,12 @@ const EN_ESPANOL = '#dicc-body, #doc-body .ref-lead, .tablewrap, figure.graf fig
 function marcarEspanol(){
   document.querySelectorAll(EN_ESPANOL).forEach(e => {
     if (e.closest('.answer, #doc-body')) { if (!e.matches('.ref-lead')) return; }   // la respuesta declara su idioma; la documentación se traduce
-    if (idioma === 'es') { if (e.dataset.langI18n) { e.removeAttribute('lang'); delete e.dataset.langI18n; } }
-    else if (e.getAttribute('lang') !== 'es') { e.setAttribute('lang', 'es'); e.dataset.langI18n = '1'; }
+    // Si el servidor mandó los rótulos de los datos traducidos, la tabla y el gráfico de esa
+    // tarjeta están en el idioma de la respuesta, no en español.
+    const tarjeta = e.closest('[data-datos-traducidos]');
+    const l = tarjeta ? tarjeta.dataset.datosTraducidos : 'es';
+    if (idioma === 'es' && !tarjeta) { if (e.dataset.langI18n) { e.removeAttribute('lang'); delete e.dataset.langI18n; } }
+    else if (e.getAttribute('lang') !== l) { e.setAttribute('lang', l); e.dataset.langI18n = '1'; }
   });
 }
 function aplicar(){

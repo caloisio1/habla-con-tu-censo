@@ -390,7 +390,8 @@ function botonExcel(card, ans, pregunta, j, censo){
     btn.disabled = true;
     try {
       await CensoExcel.descargarExcel(j, { pregunta, censo,
-        texto: t => capitalizarNombre(t) || t });   // mismos nombres que la tabla de la página
+        rotulo: j.columnas ? (k => rotCol(j, k)) : null,
+        texto: t => valTxt(j, t) });   // mismos nombres que la tabla de la página
       btn.innerHTML = ICO_OK + ' Descargado'; btn.classList.add('ok');
       anunciar('Excel descargado.');
     } catch (_) {
@@ -868,6 +869,19 @@ function cifraDestacada(j, censo){
 const CAT_CODIGO = /^(geo_codigo|codigo|cod|codloc|codbarrio|id)$/i;
 const RX_PCT = /porcentaje|pct|porc|proporcion/i;
 
+// Cómo se MUESTRA una columna o una categoría. En otro idioma el servidor manda la
+// traducción en j.columnas y j.valores (comun/idiomas.traducir_rotulos); los datos no cambian.
+function rotCol(j, k){
+  if (j && j.columnas && j.columnas[k]) return j.columnas[k];
+  const X = window.CensoExcel || {};
+  return X.rotulo ? X.rotulo(k) : String(k).replace(/_/g, ' ');
+}
+function valTxt(j, v){
+  const s = String(v);
+  if (j && j.valores && j.valores[s]) return j.valores[s];
+  return capitalizarNombre(s) || s;
+}
+
 // Elige la serie a dibujar, o null si el resultado no tiene forma de gráfico.
 function serieGrafico(j){
   if (j.mapa) return null;                       // el mapa YA es la salida visual
@@ -895,7 +909,7 @@ function serieGrafico(j){
            || nums[0];
 
   let datos = filas.map(f => ({
-    etiqueta: capitalizarNombre(String(f[cat] ?? '')) || String(f[cat] ?? '—'),
+    etiqueta: valTxt(j, f[cat] ?? '') || String(f[cat] ?? '—'),
     // null = celda suprimida por confidencialidad. No es cero: se dibuja vacía.
     valor: typeof f[met] === 'number' ? f[met] : null,
   }));
@@ -916,8 +930,9 @@ function serieGrafico(j){
     datos, ordinal,
     vertical: corta && ordinal && datos.length <= 24,
     pct: RX_PCT.test(met),
-    titulo: met.replace(/_/g,' ').replace(/^\w/, c => c.toUpperCase()) +
-            ' por ' + cat.replace(/_/g,' '),
+    titulo: (j.columnas && j.columnas[met] && j.columnas[cat])
+      ? j.columnas[met] + ({en: ' by ', fr: ' par ', pt: ' por '}[j.idioma] || ' por ') + j.columnas[cat].replace(/^./, c => c.toLowerCase())
+      : met.replace(/_/g,' ').replace(/^\w/, c => c.toUpperCase()) + ' por ' + cat.replace(/_/g,' '),
   };
 }
 
@@ -1000,7 +1015,7 @@ function armarTablaDatos(det, pregunta, j, censo){
   if (tieneNombre) cols.sort((a, b) => esCod(a) - esCod(b));
   const esNum = cols.map(k => j.datos.some(f => typeof f[k] === 'number') && !(X.esColumnaCodigo && X.esColumnaCodigo(k)));
   const esPct = cols.map(k => RX_PCT.test(k));
-  const titulo = k => { const t = X.rotulo ? X.rotulo(k) : k.replace(/_/g, ' '); return t; };
+  const titulo = k => rotCol(j, k);
   const cabezal = cols.map((k, i) => `<th scope="col" class="${esNum[i] ? 'num' : ''}${esCod(k) && tieneNombre ? ' col-cod' : ''}">${esc(titulo(k))}${esPct[i] && !/%/.test(titulo(k)) ? ' (%)' : ''}</th>`).join('');
   // Encabezado de fila: la primera columna de NOMBRES (texto), no la de códigos.
   const filaCab = cols.findIndex(k => j.datos.some(f => typeof f[k] === 'string') && !esCod(k));
@@ -1009,7 +1024,7 @@ function armarTablaDatos(det, pregunta, j, censo){
     let t;
     if (v === null || v === undefined || v === '') t = 'sin dato publicable';
     else if (typeof v === 'number') t = esNum[i] ? fmtIndicador(v, k) : String(v);
-    else t = capitalizarNombre(String(v)) || String(v);
+    else t = valTxt(j, v);
     if (i === filaCab) {
       // En pantalla angosta la columna del código se oculta y el código aparece
       // debajo del nombre, para que el nombre no se parta en siete líneas.
@@ -1303,6 +1318,8 @@ async function preguntar(texto, origen, visible){
       j = await res.json();
     }
     stop();
+    // Tabla y gráfico con los rótulos traducidos declaran ese idioma (y no español).
+    if (j.columnas && j.idioma && j.idioma !== 'es') card.dataset.datosTraducidos = j.idioma;
     if (j.ok === false) rellenarAviso(card, ver, j);
     else await rellenarOK(card, ver, j, censo);
     // El texto traducido declara su idioma: un lector de pantalla lo pronuncia bien

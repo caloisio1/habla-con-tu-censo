@@ -413,4 +413,60 @@ def traducir_respuesta(r, idioma, censo, avisar=None):
     for (donde, _), nuevo in zip(campos, traducidos):
         _poner(r, donde, nuevo)
     r["idioma"] = idioma
+    traducir_rotulos(r, idioma, censo)
+    return r
+
+
+# ── los rótulos de los datos: encabezados de columna y categorías ──────────
+# La tabla de datos, el gráfico y el Excel muestran los nombres de columna que eligió la
+# consulta («porcentaje_afrodescendientes») y las categorías del censo («Primaria»). En otro
+# idioma van traducidos, en `r["columnas"]` y `r["valores"]`: los DATOS no se tocan, la
+# página busca ahí cómo mostrar cada nombre. Es una llamada aparte y es accesoria: si falla,
+# la respuesta ya traducida se entrega igual y esos rótulos quedan en español.
+_ROTULO_FIJO = {"geo_codigo": {"en": "Code", "fr": "Code", "pt": "Código"},
+                "geo_nombre": {"en": "Name", "fr": "Nom", "pt": "Nome"}}
+# Columnas cuyos valores son nombres de lugares (o de países): no se traducen.
+_COL_GEOGRAFICA = re.compile(r"geo_|nom|depart|dpto|barrio|localidad|(^|_)loc($|_)|municip|secci|segment|"
+                             r"ccz|pais|lugar|ciudad|region|zona|paraje", re.I)
+MAX_VALORES = 40          # categorías distintas que se mandan a traducir
+MAX_LARGO_VALOR = 90
+
+
+def _rotulos(r):
+    """(columnas a traducir, valores a traducir) de r["datos"]."""
+    datos = r.get("datos")
+    if not isinstance(datos, list) or not datos:
+        return [], []
+    columnas, valores = [], []
+    for fila in datos:
+        if not isinstance(fila, dict):
+            continue
+        for k, v in fila.items():
+            if k not in columnas:
+                columnas.append(k)
+            if (isinstance(v, str) and v not in valores and not _COL_GEOGRAFICA.search(k)
+                    and re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}", v) and len(v) <= MAX_LARGO_VALOR):
+                valores.append(v)
+    if len(valores) > MAX_VALORES:      # una lista larga son nombres propios o códigos: no se traduce
+        valores = []
+    lugares = {d.lower() for d in DEPARTAMENTOS}
+    valores = [v for v in valores if v.strip().lower() not in lugares]
+    return [c for c in columnas if c.lower() not in _ROTULO_FIJO], valores
+
+
+def traducir_rotulos(r, idioma, censo):
+    if idioma == "es":
+        return r
+    try:
+        columnas, valores = _rotulos(r)
+        fijos = {k: _ROTULO_FIJO[k.lower()][idioma] for f in (r.get("datos") or []) if isinstance(f, dict)
+                 for k in f if k.lower() in _ROTULO_FIJO}
+        textos = [re.sub(r"[_\s]+", " ", c).strip() for c in columnas] + valores
+        salida = traducir_textos(textos, idioma, censo) if textos else []
+        mayus = lambda t: t[:1].upper() + t[1:]
+        r["columnas"] = dict(fijos, **{c: mayus(t.strip()) for c, t in zip(columnas, salida)})
+        r["valores"] = {v: t.strip() for v, t in zip(valores, salida[len(columnas):])}
+    except Exception as e:                      # noqa: BLE001 - accesorio: quedan en español
+        print("TRADUCCION de rótulos no entregada [%s→%s] %s: %s" % (censo, idioma, type(e).__name__, e),
+              flush=True)
     return r

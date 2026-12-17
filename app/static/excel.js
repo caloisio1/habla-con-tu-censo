@@ -230,11 +230,12 @@
     const cols = columnasDe(filas);
     const codigo = cols.map(esColumnaCodigo);
     const decimal = cols.map(esColumnaDecimal);
-    const anchos = cols.map(c => rotulo(c).length);
+    const rot = typeof o.rotulo === 'function' ? o.rotulo : rotulo;   // en otro idioma, el rótulo traducido
+    const anchos = cols.map(c => rot(c).length);
 
     const xmlFilas = [];
     xmlFilas.push('<row r="1">' + cols.map((c, i) =>
-      celdaTexto(letraCol(i) + '1', rotulo(c), 1)).join('') + '</row>');
+      celdaTexto(letraCol(i) + '1', rot(c), 1)).join('') + '</row>');
     filas.forEach((f, n) => {
       const r = n + 2;
       let celdas = '';
