@@ -175,14 +175,17 @@ header .wrap.hd{max-width:1000px;}
    encabezado y tienen que leerse, no insinuarse. */
 .hd nav{display:flex; gap:8px; flex-shrink:0;}
 .hd nav a,.hd nav button{
-  text-decoration:none; font:inherit; font-size:.98rem; font-weight:500; color:var(--ink);
+  text-decoration:none; font:inherit; font-size:.98rem; font-weight:700; color:var(--ink);   /* negro pleno y en negrita (pedido de Carlos) */
   background:none; border:0;
   padding:9px 12px; border-radius:8px; cursor:pointer; display:inline-flex;
   align-items:center; gap:7px;
 }
 /* Al pasar el mouse: resaltado en amarillo (pedido de Carlos, 17-dic-2026); el texto no cambia de color. */
-.hd nav a:hover,.hd nav button:hover{background:var(--dorado-tint); color:var(--ink); box-shadow:inset 0 -3px 0 var(--dorado);}
-.hd nav svg{width:19px; height:19px;}
+.hd nav button:hover{background:var(--dorado-tint); color:var(--ink); box-shadow:inset 0 -3px 0 var(--dorado);}
+/* GitHub se resalta en azul, como antes: el amarillo es solo de «Cómo funciona». */
+.hd nav a:hover{background:var(--surface-2); color:var(--azul-600);}
+.hd nav svg{width:20px; height:20px;}
+.hd nav svg[stroke]{stroke-width:2.6;}   /* el ícono de «Cómo funciona», con el mismo peso que el texto */
 
 /* ---------- Portada: banda azul institucional + panel de consulta ----------
    La banda da el registro institucional; el panel blanco monta sobre su borde
