@@ -32,6 +32,17 @@ function respuesta(texto){
     return { ok:true, respuesta:'En total, vivían 3.241.003 personas.\n\n_Fuente: Censo 2004 Fase 1, INE Uruguay._', datos:d,
       sql:'SELECT departamento, COUNT(*) AS personas FROM personas_2004 GROUP BY departamento',
       mapa:{nivel:'departamento', datos:d.map(f=>({clave:f.departamento, valor:f.personas}))} }; }
+  // Mapas agregados el 17-dic: CCZ en 2023 y segmento en 2011 (misma forma que manda el servidor real).
+  if (t.includes('ccz')) { const d = Array.from({length: 18}, (_, i) => ({ geo_codigo: String(i + 1).padStart(2, '0'), geo_nombre: 'CCZ ' + (i + 1), personas: 30000 + i * 7000 }));
+    return { ok:true, respuesta:'Población por CCZ de Montevideo (datos de prueba).'+NOTA, datos:d,
+      sql:"SELECT CCZ AS geo_codigo, 'CCZ ' || CCZ AS geo_nombre, ROUND(SUM(W)) AS personas FROM personas_2023 WHERE CCZ IS NOT NULL GROUP BY CCZ",
+      mapa:{nivel:'ccz_2023', datos:d.map(f=>({clave:f.geo_codigo, valor:f.personas}))} }; }
+  if (t.includes('segmento') && t.includes('2011')) {
+    const s11 = JSON.parse(fs.readFileSync(path.join(RAIZ,'segmentos_2011.geojson'))).features.map(f => f.properties).filter(p => p.depto === 'SALTO');
+    const d = s11.map((p, i) => ({ codsec: Math.floor(p.codseg / 1000), SEGM: String(p.segm).padStart(3, '0'), personas: 200 + (i * 37) % 900 }));
+    return { ok:true, respuesta:'Población por segmento censal de Salto en 2011 (datos de prueba).\n\n_Fuente: Censo 2011, INE Uruguay._', datos:d,
+      sql:"SELECT codsec, SEGM, COUNT(*) AS personas FROM personas WHERE departamento='SALTO' GROUP BY codsec, SEGM",
+      mapa:{nivel:'segmento_2011', datos:d.map(f=>({clave:f.codsec * 1000 + Number(f.SEGM), valor:f.personas}))} }; }
   if (t.includes('segmento')) { const d = segs.slice(0, 900).map((p,i)=>({geo_codigo:p.codigo, personas: 50 + (i*13)%900}));
     return { ok:true, respuesta:'Población por segmento censal de Montevideo (datos de prueba).'+NOTA, datos:d,
       sql:'SELECT geo_codigo, ROUND(SUM(w)) AS personas FROM personas_2023 GROUP BY geo_codigo',

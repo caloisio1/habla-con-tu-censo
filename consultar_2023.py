@@ -161,7 +161,7 @@ REGLAS = """Reglas estrictas (dialecto SQLite):
         GROUP BY 1 ORDER BY MIN(PERNA01)
   Para tramos de 10 en 10 es lo mismo cambiando 5.0 por 10.0 y el +4 por +9.
 PATRONES DE MAPA (desglose geográfico): si la pregunta pide "por" o "en cada"
-departamento / sección / segmento / localidad, o pide un mapa, agrupá por esa unidad
+departamento / sección / segmento / localidad / barrio / CCZ, o pide un mapa, agrupá por esa unidad
 y devolvé como PRIMERA columna el CÓDIGO COMPUESTO con alias EXACTO 'geo_codigo',
 además de la métrica y del COUNT(*) AS n_crudo (para la supresión):
 - por departamento -> JOIN departamentos_2023 d ON DEPARTAMENTO=d.codigo ;
@@ -175,6 +175,11 @@ además de la métrica y del COUNT(*) AS n_crudo (para la supresión):
      SELECT b.codbarrio AS geo_codigo, b.nombre AS geo_nombre, <metrica>, COUNT(*) AS n_crudo
      ... WHERE personas_2023.BARRIO85 IS NOT NULL ... GROUP BY b.codbarrio, b.nombre
      (los barrios existen solo en Montevideo; BARRIO85 ya viene NULL fuera de Montevideo).
+- por CCZ (Centro Comunal Zonal, Montevideo) -> la columna CCZ es el código de dos dígitos ('01' a '18');
+     SELECT CCZ AS geo_codigo, 'CCZ ' || CAST(CAST(CCZ AS INTEGER) AS VARCHAR) AS geo_nombre, <metrica>, COUNT(*) AS n_crudo
+     ... WHERE CCZ IS NOT NULL ... GROUP BY CCZ
+     (los CCZ existen solo en Montevideo; CCZ ya viene NULL fuera de Montevideo. El alias de la
+     primera columna es SIEMPRE 'CCZ AS geo_codigo', sin concatenarle el departamento).
 Para departamento, localidad y barrio DEBÉS traer el NOMBRE con alias 'geo_nombre' (JOIN al nomenclátor:
 departamentos_2023(codigo,nombre) / localidades_2023(codloc,nombre)), para que la respuesta narre con
 nombres y no con códigos pelados. <metrica> es SUM(W) redondeada (personas), la suma PONDERADA de hogares
@@ -445,7 +450,7 @@ _CONTESTADA = {"0200", "0200000", "02000"}
 _NIVEL_POR_LEN = {2: "depto_2023", 4: "seccion_2023", 5: "localidad_2023", 7: "segmento_2023"}
 _NIVEL_TXT = {"depto_2023": "departamento", "seccion_2023": "sección censal",
               "localidad_2023": "localidad", "segmento_2023": "segmento censal",
-              "barrio_2023": "barrio"}
+              "barrio_2023": "barrio", "ccz_2023": "CCZ"}
 
 
 def _contar_unidades_geo(sql_seguro):
@@ -453,6 +458,11 @@ def _contar_unidades_geo(sql_seguro):
     para el aviso anti-truncamiento. Envuelve el SQL ya validado en un COUNT(*)."""
     base = re.sub(r"\s+limit\s+\d+\s*$", "", sql_seguro, flags=re.I)
     return ejecutor.escalar(DB, f"SELECT COUNT(*) FROM ({base})")
+
+
+# El mapa por CCZ se reconoce por la columna que el SQL publica como geo_codigo: los CCZ van
+# de '01' a '18' y los departamentos de '01' a '19', así que el largo del código no alcanza.
+_RX_CCZ_GEO = re.compile(r"\bCCZ\s+AS\s+geo_codigo\b", re.I)
 
 
 def construir_mapa_2023(filas, columnas_conteo, suprimidas, sql=""):
@@ -470,6 +480,8 @@ def construir_mapa_2023(filas, columnas_conteo, suprimidas, sql=""):
         return None
     if "barrios_mvd_2023" in (sql or "").lower():
         nivel = "barrio_2023"   # codbarrio (7 díg) colisiona con segmento -> desambiguar por el JOIN
+    elif _RX_CCZ_GEO.search(sql or ""):
+        nivel = "ccz_2023"      # el CCZ (2 díg) colisiona con el departamento -> se mira el SQL
     else:
         nivel = _NIVEL_POR_LEN.get(len(str(ejemplo[geo_key])))
     if nivel is None:

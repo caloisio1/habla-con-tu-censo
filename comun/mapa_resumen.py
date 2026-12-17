@@ -65,10 +65,11 @@ CORTES_HIST = {
 NIVEL_TXT = {
     "depto_2023": "departamento", "seccion_2023": "sección censal",
     "localidad_2023": "localidad", "segmento_2023": "segmento censal",
-    "barrio_2023": "barrio",
+    "barrio_2023": "barrio", "ccz_2023": "CCZ",
     "departamento": "departamento", "seccion": "sección censal",
     "barrio": "barrio", "barrio_hist": "barrio", "ccz": "CCZ",
     "segmento_1996": "segmento censal", "segmento_2004": "segmento censal",
+    "segmento_2011": "segmento censal", "localidad_2011": "localidad",
 }
 
 

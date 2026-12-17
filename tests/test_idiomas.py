@@ -333,3 +333,37 @@ def test_si_los_rotulos_fallan_la_respuesta_traducida_se_entrega_igual(monkeypat
 def test_una_lista_larga_de_valores_no_se_traduce():
     r = {"datos": [{"ocupacion": "Oficio %d bis" % i, "personas": i} for i in range(idiomas.MAX_VALORES + 1)]}
     assert idiomas._rotulos(r) == (["ocupacion", "personas"], [])
+
+
+# ---- 2011 y 2023 dibujan los mismos mapas (17-dic-2026): segmento en 2011, CCZ en 2023
+def test_mapa_por_segmento_2011_arma_la_clave_con_seccion_y_segmento():
+    from app import main
+    sql = "SELECT codsec, SEGM, COUNT(*) AS personas FROM personas GROUP BY codsec, SEGM"
+    filas = [{"codsec": 1501, "SEGM": "003", "personas": 749}, {"codsec": 1503, "SEGM": "001", "personas": 712}]
+    assert main.construir_mapa(sql, filas) == {"nivel": "segmento_2011", "datos": [
+        {"clave": 1501003, "valor": 749}, {"clave": 1503001, "valor": 712}]}
+    # sin la sección el número de segmento no identifica un polígono: no hay mapa
+    assert main.construir_mapa("SELECT SEGM, COUNT(*) AS personas FROM personas GROUP BY SEGM",
+                               [{"SEGM": "003", "personas": 9}]) is None
+    # un cruce repite la clave: tampoco
+    cruce = [dict(f, sexo=s) for f in filas for s in (1, 2)]
+    assert main.construir_mapa("SELECT codsec, SEGM, sexo, COUNT(*) personas FROM personas GROUP BY codsec, SEGM, sexo", cruce) is None
+
+
+def test_mapa_por_ccz_2023_no_se_confunde_con_el_departamental():
+    import consultar_2023
+    filas = [{"geo_codigo": "07", "geo_nombre": "CCZ 7", "personas": 50602.0}, {"geo_codigo": "18", "geo_nombre": "CCZ 18", "personas": 44717.0}]
+    ccz = consultar_2023.construir_mapa_2023(filas, ["n_crudo"], 0, "SELECT CCZ AS geo_codigo, 1 FROM personas_2023 GROUP BY CCZ")
+    assert ccz["nivel"] == "ccz_2023" and ccz["datos"][0] == {"clave": "07", "valor": 50602.0}
+    depto = consultar_2023.construir_mapa_2023(filas, ["n_crudo"], 0, "SELECT d.codigo AS geo_codigo FROM personas_2023 JOIN departamentos_2023 d ON 1=1")
+    assert depto["nivel"] == "depto_2023"
+
+
+def test_cada_capa_de_mapa_que_manda_el_servidor_existe_en_la_pagina():
+    html = open("app/static/index.html", encoding="utf-8").read()
+    for nivel in ("segmento_2011", "ccz_2023", "localidad_2011", "barrio_2023"):
+        assert "  %s:" % nivel in html, nivel
+    import json, os
+    seg = json.load(open("app/static/segmentos_2011.geojson", encoding="utf-8"))["features"]
+    assert len(seg) == 4302 and all(f["properties"]["codseg"] for f in seg)
+    assert os.path.exists("app/static/geo_2023/geo_2023_ccz_mvd.json")

@@ -241,6 +241,11 @@ const MAPA_CFG = {
   // país entero deja el resultado invisible.
   localidad_2011: { archivo: '/static/localidades_2011.geojson', prop: 'codloc',
                     nombre: p => `${np(p.nombre)} (${np(p.depto)})`, centro: null, encuadrarDatos: true },
+  // Segmentos del Censo 2011: polígonos del INE (mapas vectoriales 2011, ine_seg_11), 4.302
+  // segmentos; los 4.268 que tienen personas en la base tienen polígono. El join es por
+  // 'codseg' = codsec*1000 + segmento (datos/construir_segmentos_2011.py).
+  segmento_2011: { archivo: '/static/segmentos_2011.geojson', prop: 'codseg',
+                   nombre: p => `Sección ${p.secc}, segmento ${p.segm} (${np(p.depto)})`, centro: null, encuadrarDatos: true },
   // Censos 1996 y 2004: mismos polígonos de barrios (la clasificación es de 1985 y
   // no cambió), pero el join va por el CÓDIGO 'nro', no por el nombre: cada base
   // abrevia los nombres compuestos distinto ('Pque. Batlle' / 'PARQUE BATLLE').
@@ -268,6 +273,9 @@ const MAPA_CFG = {
   // es un barrio: es la isla de Flores, 10 km mar adentro frente a la Ciudad de la Costa.
   // Se dibuja, pero no cuenta para encuadrar: con ella adentro, la ciudad quedaba corrida
   // hacia la izquierda y con una franja de agua de más a la derecha y abajo.
+  // CCZ del Censo 2023: 18 centros comunales zonales de Montevideo, código de dos dígitos.
+  ccz_2023:       { archivo: '/static/geo_2023/geo_2023_ccz_mvd.json', prop: 'codigo',
+                    nombre: p => np(p.nombre), centro: null, capaEntera: true },
   barrio_2023:    { archivo: '/static/geo_2023/geo_2023_barrios_mvd.json', prop: 'codigo',
                     nombre: p => np(p.nombre), centro: null, capaEntera: true,
                     fueraDeEncuadre: p => String(p.codigo) === '1000000' },

@@ -138,10 +138,6 @@ T.update({
         "Persons: COUNT(*). Households: COUNT(DISTINCT hogar_key). Dwellings: COUNT(DISTINCT vivienda_key).",
         "Personnes : COUNT(*). Ménages : COUNT(DISTINCT hogar_key). Logements : COUNT(DISTINCT vivienda_key).",
         "Pessoas: COUNT(*). Agregados familiares: COUNT(DISTINCT hogar_key). Moradias: COUNT(DISTINCT vivienda_key)."],
-    "Departamento, sección censal, barrio de Montevideo y CCZ.": [
-        "Department, census section, neighbourhood of Montevideo and CCZ.",
-        "Département, section de recensement, quartier de Montevideo et CCZ.",
-        "Departamento, seção censitária, bairro de Montevideo e CCZ."],
     "La cifra oficial del censo es la población CONTABILIZADA: 3.286.314 personas (los 3.252.091 censados más 34.223 imputados en viviendas con moradores ausentes). La base cargada tiene 3.285.877 registros, que son TODAS las filas del archivo público de microdatos, el 99,987% de esa cifra: el archivo publicado por el INE ya trae 437 registros menos que el total contabilizado (ver datos/NOTAS_CALIDAD.md). Las respuestas son conteos sobre los microdatos, no los tabulados oficiales.": [
         "The official census figure is the COUNTED population: 3,286,314 persons (the 3,252,091 enumerated plus 34,223 imputed in dwellings with absent residents). The loaded database has 3,285,877 records, which are ALL the rows of the public microdata file, 99.987% of that figure: the file published by INE already has 437 fewer records than the counted total (see datos/NOTAS_CALIDAD.md). The answers are counts on the microdata, not the official tabulations.",
         "Le chiffre officiel du recensement est la population COMPTABILISÉE : 3\u202f286\u202f314 personnes (les 3\u202f252\u202f091 recensées plus 34\u202f223 imputées dans des logements dont les occupants étaient absents). La base chargée contient 3\u202f285\u202f877 enregistrements, soit TOUTES les lignes du fichier public de microdonnées, 99,987 % de ce chiffre : le fichier publié par l’INE compte déjà 437 enregistrements de moins que le total comptabilisé (voir datos/NOTAS_CALIDAD.md). Les réponses sont des dénombrements sur les microdonnées, non les tableaux officiels.",
@@ -174,10 +170,10 @@ T.update({
         "Persons: SUM(W), never COUNT(*). Households: the weight of each household is added only once (COUNT(DISTINCT hogar_key) gives the unweighted count). Dwellings: COUNT(*) on viviendas_2023.",
         "Personnes : SUM(W), jamais COUNT(*). Ménages : le poids de chaque ménage est additionné une seule fois (COUNT(DISTINCT hogar_key) donne le dénombrement non pondéré). Logements : COUNT(*) sur viviendas_2023.",
         "Pessoas: SUM(W), nunca COUNT(*). Agregados familiares: soma-se o ponderador de cada agregado familiar uma única vez (COUNT(DISTINCT hogar_key) dá a contagem não ponderada). Moradias: COUNT(*) sobre viviendas_2023."],
-    "Departamentos, secciones censales, segmentos censales, localidades, y barrios de Montevideo.": [
-        "Departments, census sections, census segments, localities, and neighbourhoods of Montevideo.",
-        "Départements, sections de recensement, segments de recensement, localités et quartiers de Montevideo.",
-        "Departamentos, seções censitárias, segmentos censitários, localidades e bairros de Montevideo."],
+    "Departamentos, secciones censales, segmentos censales, localidades, Centros Comunales Zonales y barrios de Montevideo.": [
+        "Departments, census sections, census segments, localities, Centros Comunales Zonales (CCZ, Montevideo’s zonal community centres) and neighbourhoods of Montevideo.",
+        "Départements, sections de recensement, segments de recensement, localités, Centros Comunales Zonales (CCZ, centres communaux de zone de Montevideo) et quartiers de Montevideo.",
+        "Departamentos, seções censitárias, segmentos censitários, localidades, Centros Comunales Zonales (CCZ, centros comunais zonais de Montevideo) e bairros de Montevideo."],
     "No se pueden unir personas_2023 y viviendas_2023: universos distintos (el INE lo desaconseja).": [
         "personas_2023 and viviendas_2023 cannot be joined: different universes (INE advises against it).",
         "personas_2023 et viviendas_2023 ne peuvent pas être jointes : univers différents (l’INE le déconseille).",

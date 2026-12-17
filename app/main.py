@@ -367,6 +367,10 @@ PATRONES DE MAPA (desglose geográfico): la clave geográfica va como PRIMERA co
 métrica como segunda.
 - "... por departamento"   -> GROUP BY departamento
 - "... por sección censal" -> GROUP BY codsec
+- "... por segmento censal" -> el segmento se identifica con DOS columnas, la sección y el
+    segmento, y van las dos como primeras columnas:
+    SELECT codsec, SEGM, <métrica> FROM personas ... GROUP BY codsec, SEGM
+  (nunca agrupes solo por SEGM: el número de segmento se repite en cada sección).
 - "... por barrio"         -> GROUP BY BARRIO85 con WHERE departamento='MONTEVIDEO'
 - "... por CCZ"            -> GROUP BY CCZ con WHERE departamento='MONTEVIDEO'
 - "... por localidad"      -> la clave es el CÓDIGO codloc y además va el nombre:
@@ -376,7 +380,7 @@ métrica como segunda.
   departamentos. La población rural no pertenece a ninguna localidad y queda fuera del JOIN.)
 BARRIO85 y CCZ existen SOLO en Montevideo: barrio/CCZ de otro departamento -> NO_RESPONDIBLE.
 Si la pregunta PIDE UN MAPA ("mostralo en un mapa", "en un mapa") pero NO nombra la unidad,
-elegí igual una de estas cinco y agrupá por ella: departamento si la pregunta es nacional o
+elegí igual una de estas seis y agrupá por ella: departamento si la pregunta es nacional o
 de varios departamentos; barrio85 si se acota a Montevideo. Sin GROUP BY por una de estas
 unidades no se dibuja mapa: sale solo la tabla.
 
@@ -629,7 +633,7 @@ def redactar_respuesta(pregunta: str, sql: str, filas: list, suprimidas: int,
             "Tu función es NARRAR los resultados. NO auditás, corregís ni "
             "critiques la consulta SQL: asumila correcta y contá lo que devolvió.\n"
             "MAPAS: si la consulta agrupa por una unidad geográfica (departamento, "
-            "sección censal, localidad, barrio, CCZ), el frontend DIBUJA el mapa coroplético "
+            "sección censal, segmento censal, localidad, barrio, CCZ), el frontend DIBUJA el mapa coroplético "
             "automáticamente. NUNCA digas que no podés mostrar un mapa ni que faltan "
             "geometrías: el mapa se muestra solo.\n"
             f"UNIDAD DE ANÁLISIS de esta consulta: {unidad}. Nombrá esa unidad "
@@ -711,6 +715,31 @@ def _es_numero(v) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
+def _mapa_segmento_2011(clausula: str, filas: list) -> dict | None:
+    """Mapa por segmento censal de 2011. Sin la sección no hay mapa: el número de segmento
+    se repite en cada sección y no identifica un polígono."""
+    if not re.search(r"\bcodsec\b", clausula):
+        return None
+    ejemplo = filas[0]
+    k_sec = next((k for k in ejemplo if k.lower() == "codsec"), None)
+    k_seg = next((k for k in ejemplo if k.lower() == "segm"), None)
+    if k_sec is None or k_seg is None:
+        return None
+    valor_key = next((p for p in ("personas", "hogares") if p in ejemplo and _es_numero(ejemplo[p])), None) \
+        or next((k for k, v in ejemplo.items() if k not in (k_sec, k_seg) and _es_numero(v)), None)
+    if valor_key is None:
+        return None
+    datos = []
+    for f in filas:
+        try:
+            datos.append({"clave": int(f[k_sec]) * 1000 + int(f[k_seg]), "valor": f[valor_key]})
+        except (TypeError, ValueError):
+            continue                      # sin sección o sin segmento: no tiene polígono
+    if not datos or len({d["clave"] for d in datos}) != len(datos):
+        return None                       # clave repetida = cruce (segmento × sexo): no se dibuja
+    return {"nivel": "segmento_2011", "datos": datos}
+
+
 def construir_mapa(sql: str, filas: list) -> dict | None:
     """Si el SQL agrupa por una unidad geográfica mapeable, devuelve
     {"nivel", "datos": [{"clave", "valor"}]} a partir de las filas YA
@@ -722,6 +751,10 @@ def construir_mapa(sql: str, filas: list) -> dict | None:
     if not m:
         return None
     clausula = m.group(1).lower()
+    # Segmento censal: la clave son DOS columnas (sección + segmento). El polígono se busca
+    # por codseg = codsec*1000 + segmento, que es el código de la capa del INE (ine_seg_11).
+    if re.search(r"\bsegm\b", clausula):
+        return _mapa_segmento_2011(clausula, filas)
     col = nivel = None
     for c, n in NIVELES_MAPA:
         if re.search(rf"\b{c}\b", clausula):
