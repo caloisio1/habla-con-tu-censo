@@ -177,8 +177,10 @@ además de la métrica y del COUNT(*) AS n_crudo (para la supresión):
      (los barrios existen solo en Montevideo; BARRIO85 ya viene NULL fuera de Montevideo).
 Para departamento, localidad y barrio DEBÉS traer el NOMBRE con alias 'geo_nombre' (JOIN al nomenclátor:
 departamentos_2023(codigo,nombre) / localidades_2023(codloc,nombre)), para que la respuesta narre con
-nombres y no con códigos pelados. <metrica> es SUM(W) redondeada (personas), COUNT(DISTINCT hogar_key)
-(hogares), COUNT(*) (viviendas, consultando viviendas_2023) o el % según la pregunta. Las mismas columnas
+nombres y no con códigos pelados. <metrica> es SUM(W) redondeada (personas), la suma PONDERADA de hogares
+con la forma canónica de HOGARES de más arriba (subconsulta con MAX(W) por hogar_key y la columna geográfica
+en su GROUP BY; NUNCA COUNT(DISTINCT hogar_key)), COUNT(*) (viviendas, consultando viviendas_2023) o el %
+según la pregunta. Las mismas columnas
 geográficas existen en viviendas_2023 (que también puede unirse al nomenclátor). geo_codigo (el código
 compuesto) es OBLIGATORIO para el mapa.
 ÁREA, CURSO O CARRERA (CODIGO_CARRERA; Clasificador Nacional de Educación CNED_08 del INE):

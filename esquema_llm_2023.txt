@@ -1,6 +1,6 @@
 CENSO 2023 (INE Uruguay), versión ponderada. Reglas de conteo (DISTINTAS de 2011):
 (a) PERSONAS se cuentan con SUM(W) (ponderador), NUNCA COUNT(*). Redondear el resultado.
-(b) HOGARES con COUNT(DISTINCT hogar_key).
+(b) HOGARES: cifra PONDERADA, sumando UNA VEZ el ponderador de cada hogar (subconsulta con MAX(W) ... GROUP BY hogar_key y SUM de ese peso). COUNT(DISTINCT hogar_key) es el recuento SIN ponderar (1.255.062 contra 1.376.921) y NO se publica como cifra de hogares.
 (c) VIVIENDAS van contra la tabla viviendas_2023 y ahí sí COUNT(*) (esa tabla NO tiene ponderador).
 (d) PROHIBIDO unir personas_2023 con viviendas_2023 (universos distintos; el INE lo desaconseja). Los JOIN solo se permiten con tablas de nomenclátor (departamentos_2023, localidades_2023, barrios_mvd_2023).
 (e) Los códigos PERDIDOS (ver cada variable y los genéricos) van SIEMPRE excluidos de conteos y denominadores (IS NOT NULL / filtrarlos).
