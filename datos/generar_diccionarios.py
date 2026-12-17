@@ -103,6 +103,49 @@ def _diccionario_2004_tal_cual(tablas):
                 v["codigos"] = valores.get(v["nombre"], [])
 
 
+# Categorías de la hoja «Valores especiales» del libro de 2023 que NO son una respuesta:
+# el código se muestra, marcado como perdido. Lo demás que la hoja lista (valores válidos
+# que se prestan a confusión, fuera de universo por edad, datos parciales) es un código
+# legítimo con su aclaración y no se marca.
+PERDIDO_2023 = {"Ignorado", "No relevado", "No corresponde", "Sin dato", "No recuerda",
+                "Cantidad sin precisar"}
+# Variables cuya lista de códigos viene de un clasificador ya cargado (el libro remite a él).
+CATALOGO_2023 = {"CODIGO_CARRERA"}
+
+
+def _diccionario_2023_del_libro(tablas):
+    """El desplegable de 2023 muestra el diccionario del libro «Diccionario de variables del
+    Censo 2023 - Viviendas y Personas» (17-dic-2026, datos/fuentes/Censo_2023_diccionario.json),
+    cotejado al 100 % contra los CSV del INE (informes/diccionario_2023_20261217): descripción
+    de la variable y, en el orden del libro, sus códigos, intervalos observados y valores
+    especiales SOLO donde aparecen. La denominación oficial del INE queda debajo."""
+    ruta = os.path.join(AQUI, "fuentes", "Censo_2023_diccionario.json")
+    libro = json.load(open(ruta, encoding="utf-8"))
+    perdido = {(e["Base"].lower(), e["Variable"], e["Código"])
+               for e in libro["valores_especiales"] if e["Categoría"] in PERDIDO_2023}
+    for t in tablas:
+        hoja = {"personas_2023": "personas", "viviendas_2023": "viviendas"}.get(t["tabla"])
+        if not hoja:
+            continue
+        del_libro = {v["variable"]: v for v in libro[hoja]}
+        for v in t["variables"]:
+            e = del_libro.get(v["nombre"])
+            if not e:
+                continue
+            ine = (v.get("etiqueta") or "").strip()
+            v["etiqueta"] = e["descripcion"]
+            if ine and ine.lower() != e["descripcion"].lower():
+                nota = "Denominación del INE: %s." % ine.rstrip(".")
+                v["descripcion"] = (nota + " " + v["descripcion"]) if v.get("descripcion") else nota
+            if v["nombre"] in CATALOGO_2023:
+                continue
+            # «Ver la hoja Departamentos» remite a una hoja del libro que la página no tiene.
+            v["codigos"] = [{"codigo": c["codigo"],
+                             "etiqueta": re.sub(r"\.?\s*Ver la hoja [^.]+\.?$", "", c["etiqueta"] or ""),
+                             "perdido": (hoja, v["nombre"], c["codigo"]) in perdido}
+                            for c in e["codigos"] if c["codigo"] is not None]
+
+
 def desde_esquema(censo):
     """Lee esquema_llm_<censo>.txt y devuelve (notas, tablas)."""
     ruta = os.path.join(RAIZ, "esquema_llm_%s.txt" % censo)
@@ -729,6 +772,8 @@ def main():
                     v["codigos"] = (v.get("codigos") or []) + nuevos
         if censo == "2004":
             _diccionario_2004_tal_cual(tablas)
+        if censo == "2023":
+            _diccionario_2023_del_libro(tablas)
         ruta = os.path.join(SALIDA, "dicc_%s.json" % censo)
         with open(ruta, "w", encoding="utf-8") as fh:
             json.dump(data, fh, ensure_ascii=False)

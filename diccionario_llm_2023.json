@@ -57,7 +57,10 @@
      "nombre": "LOCALIDAD",
      "descripcion": "Localidad",
      "tipo": "TEXT",
-     "value_labels": {},
+     "value_labels": {
+      "900": "Área rural y localidades agrupadas por el INE",
+      "999": "Código de localidad válido en Canelones y Colonia"
+     },
      "perdidos": {
       "7777": "NC",
       "8888": "NR",
@@ -353,7 +356,10 @@
      "nombre": "AGREGADO_A_HOGAR_CENSADO",
      "descripcion": "Agregado a hogar censado",
      "tipo": "TEXT",
-     "value_labels": {},
+     "value_labels": {
+      "1": "Sí",
+      "0": "No"
+     },
      "perdidos": {
       "7777": "NC",
       "8888": "NR",
@@ -576,7 +582,15 @@
      "nombre": "I_VIVDV05",
      "descripcion": "Origen del agua imputada",
      "tipo": "TEXT",
-     "value_labels": {},
+     "value_labels": {
+      "1": "OSE o red general",
+      "2": "Pozo surgente protegido",
+      "3": "Pozo surgente no protegido",
+      "4": "Aljibe",
+      "5": "Cachimba",
+      "6": "Arroyo, río",
+      "7": "Otro"
+     },
      "perdidos": {
       "7777": "NC",
       "8888": "NR",
@@ -651,16 +665,16 @@
      "descripcion": "NBI materialidad",
      "tipo": "TEXT",
      "value_labels": {
-      "1": "Materiales pesados en paredes y techos y piso resistente",
-      "2": "Materiales pesados en paredes, techo liviano y piso resistente",
-      "3": "Materiales pesados en paredes y techos y piso no resistente",
-      "4": "Materiales pesados en paredes, techo liviano y piso no resistente",
-      "5": "Materiales livianos en paredes y techos y piso resistente",
-      "6": "Materiales livianos en paredes y techos y piso no resistente",
-      "7": "Paredes de barro o adobe, techo liviano y piso resistente",
-      "8": "Paredes de barro o adobe, techo liviano y piso no resistente",
-      "9": "Materiales de desecho en paredes o techos",
-      "10": "Otras combinaciones de materiales"
+      "Materiales pesados en paredes y techos y piso resistente": "Materiales pesados en paredes y techos y piso resistente",
+      "Materiales pesados en paredes, techo liviano y piso resistente": "Materiales pesados en paredes, techo liviano y piso resistente",
+      "Materiales pesados en paredes y techos y piso no resistente": "Materiales pesados en paredes y techos y piso no resistente",
+      "Materiales pesados en paredes, techo liviano y piso no resistente": "Materiales pesados en paredes, techo liviano y piso no resistente",
+      "Materiales livianos en paredes y techos y piso resistente": "Materiales livianos en paredes y techos y piso resistente",
+      "Materiales livianos en paredes y techos y piso no resistente": "Materiales livianos en paredes y techos y piso no resistente",
+      "Paredes de barro o adobe, techo liviano y piso resistente": "Paredes de barro o adobe, techo liviano y piso resistente",
+      "Paredes de barro o adobe, techo liviano y piso no resistente": "Paredes de barro o adobe, techo liviano y piso no resistente",
+      "Materiales de desecho en paredes o techos": "Materiales de desecho en paredes o techos",
+      "Otras combinaciones de materiales": "Otras combinaciones de materiales"
      },
      "perdidos": {
       "7777": "NC",
@@ -736,7 +750,12 @@
      "nombre": "I_HOGTE02",
      "descripcion": "Características propietario imputada",
      "tipo": "TEXT",
-     "value_labels": {},
+     "value_labels": {
+      "1": "De la vivienda y el terreno y la está pagando",
+      "2": "De la vivienda y el terreno y ya la pagó",
+      "3": "Solamente de la vivienda y la está pagando",
+      "4": "Solamente de la vivienda y ya la pagó"
+     },
      "perdidos": {
       "7777": "NC",
       "8888": "NR",
@@ -808,7 +827,12 @@
      "nombre": "I_HOGSH03",
      "descripcion": "Evacuación del servicio sanitario imputada",
      "tipo": "TEXT",
-     "value_labels": {},
+     "value_labels": {
+      "1": "Red general o saneamiento",
+      "2": "Fosa séptica, pozo negro",
+      "3": "Entubado hacia el arroyo",
+      "4": "Superficie, hueco en el suelo u otro"
+     },
      "perdidos": {
       "7777": "NC",
       "8888": "NR",
@@ -1734,7 +1758,9 @@
      "descripcion": "Cantidad de años que hace que reside aquí",
      "tipo": "INTEGER",
      "value_labels": {
-      "Nº": "Cantidad de años que hace que reside aquí"
+      "Nº": "Cantidad de años que hace que reside aquí",
+      "0": "Menos de un año",
+      "30": "Treinta años o más"
      },
      "perdidos": {
       "7777": "NC",
@@ -1815,7 +1841,10 @@
      "nombre": "PERMI07_4",
      "descripcion": "Código de país asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=4)",
      "tipo": "TEXT",
-     "value_labels": {},
+     "value_labels": {
+      "0": "Residía en el exterior. País no identificable en el listado",
+      "895": "Residía en el exterior. País no identificable en el listado"
+     },
      "perdidos": {
       "7777": "NC",
       "8888": "NR",
@@ -1939,7 +1968,7 @@
       "2": "Sí, asiste a un establecimiento privado",
       "3": "No asiste pero asistió",
       "4": "Nunca asistió",
-      "5": "Sí, asiste pero se ignora el tipo de establecimiento"
+      "5": "Asiste, pero se desconoce el tipo de establecimiento"
      },
      "perdidos": {
       "7777": "NC",
@@ -1953,10 +1982,11 @@
      "descripcion": "UBICACIÓN DEL CENTRO DE ENSEÑANZA",
      "tipo": "TEXT",
      "value_labels": {
-      "1": "En este departamento",
+      "1": "En la misma localidad",
+      "2": "En otra ciudad o localidad del mismo departamento",
       "3": "En otro departamento",
       "4": "En otro país",
-      "5": "No corresponde (eduacion de distancia)"
+      "5": "No corresponde por enseñanza a distancia"
      },
      "perdidos": {
       "7777": "NC",

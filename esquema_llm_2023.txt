@@ -14,7 +14,7 @@ TABLA personas_2023 (SUM(W)):
 - ID_CENSO | Identificación de la persona | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - DIRECCION_ID | Identificación de la dirección | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - DEPARTAMENTO | Departamento | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- LOCALIDAD | Localidad | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- LOCALIDAD | Localidad | 900=Área rural y localidades agrupadas por el INE; 999=Código de localidad válido en Canelones y Colonia; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - LOCALIDAD_AGRUP | Localidad agrupada | 0=No; 1=Si; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - SECCION | Sección censal | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - SECCION_AGRUP | Sección censal agrupada | 0=No; 1=Si; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
@@ -35,7 +35,7 @@ TABLA personas_2023 (SUM(W)):
 - CUESTIONARIO_COMPLETO | Personas que responden el cuestionario censal completo | 0=No; 1=Si; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - CUESTIONARIO_BASICO | Personas que responden el cuestionario censal reducido o básico | 0=No; 1=Si; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - UNIVERSO | Universo | 1=Viviendas particulares; 2=Viviendas colectivas; 3=Situación de calle; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- AGREGADO_A_HOGAR_CENSADO | Agregado a hogar censado | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- AGREGADO_A_HOGAR_CENSADO | Agregado a hogar censado | 1=Sí; 0=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - MADRE_PERID | Número de persona de la madre | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - VIVVO00 | Tipo de vivienda resumido | 1=Particular; 2=Colectiva; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - VIVVO01 | Tipo de vivienda | 1=Casa; 2=Apartamento en edificio en altura con ascensor; 3=Apartamento en edificio en altura sin ascensor; 4=Apartamento en edificio de una planta; 5=Apartamento o cuarto en local o vivienda colectiva; 6=Local no construido para vivienda; 7=Vivienda móvil (carpa, casa rodante, etc.); 8=Otro tipo de vivienda particular; 9=Hotel, pensión u otra casa de hospedaje; 10=Hospital, sanatorio (con internación permanente); 11=Residencial de ancianos; 12=Residencial de estudiantes; 13=Casa de peones; 14=Internado religioso; 15=Establecimiento de reclusión, penitenciarios; 16=Hogares y/o Centros de atención / protección; 17=Cuartel militar o policial; 22=Refugios; 21=Centro de rehabilitación no carcelaria con internación permanente; 18=Otra colectiva; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
@@ -47,22 +47,22 @@ TABLA personas_2023 (SUM(W)):
 - VIVDV03 | Material predominante de los pisos | 1=Cerámica, baldosas, piedra laja, madera, moqueta, linóleo, vinílico; 2=Arena y portland; 3=Sólo contrapiso sin piso; 4=Tierra sin piso ni contrapiso; 5=Otro material; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - VIVDV11 | Eventos adversos en los últimos 5 años | 1=Sí, por inundaciones; 2=Sí, por temporales o rachas de viento muy fuertes; 3=Sí, por ambos eventos; 4=No; 5=No sabe; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - VIVDV05 | Origen del agua | 1=OSE o red general; 2=Pozo surgente protegido; 3=Pozo surgente no protegido; 4=Aljibe; 5=Cachimba; 6=Arroyo, río; 7=Otro; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- I_VIVDV05 | Origen del agua imputada | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- I_VIVDV05 | Origen del agua imputada | 1=OSE o red general; 2=Pozo surgente protegido; 3=Pozo surgente no protegido; 4=Aljibe; 5=Cachimba; 6=Arroyo, río; 7=Otro; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - I_VIVDV05_TIPO | ORIGEN DEL AGUA IMPUTADA | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - VIVDV06 | Llegada de agua | 1=Por cañería dentro de la vivienda; 2=Por cañería fuera de la vivienda - A menos de 100 m. de distancia; 3=Por cañería fuera de la vivienda - A más de 100 m. de distancia; 4=Por otros medios; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - VIVDV07 | Principal medio de alumbrado eléctrico | 1=UTE o red general; 2=Cargador eólico de batería; 3=Cargador solar de batería; 4=Grupo electrógeno propio; 5=Otro eléctrico; 6=No tiene; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - VIVHV01 | Cantidad de hogares en la vivienda | Nº=Cantidad de hogares particulares que comparten la vivienda; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- MATERIALIDAD | NBI materialidad | 1=Materiales pesados en paredes y techos y piso resistente; 2=Materiales pesados en paredes, techo liviano y piso resistente; 3=Materiales pesados en paredes y techos y piso no resistente; 4=Materiales pesados en paredes, techo liviano y piso no resistente; 5=Materiales livianos en paredes y techos y piso resistente; 6=Materiales livianos en paredes y techos y piso no resistente; 7=Paredes de barro o adobe, techo liviano y piso resistente; 8=Paredes de barro o adobe, techo liviano y piso no resistente; 9=Materiales de desecho en paredes o techos; 10=Otras combinaciones de materiales; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- MATERIALIDAD | NBI materialidad | TEXTO: la columna guarda la descripción completa, no un número; filtrar por igualdad con uno de estos textos; 'Materiales pesados en paredes y techos y piso resistente'; 'Materiales pesados en paredes, techo liviano y piso resistente'; 'Materiales pesados en paredes y techos y piso no resistente'; 'Materiales pesados en paredes, techo liviano y piso no resistente'; 'Materiales livianos en paredes y techos y piso resistente'; 'Materiales livianos en paredes y techos y piso no resistente'; 'Paredes de barro o adobe, techo liviano y piso resistente'; 'Paredes de barro o adobe, techo liviano y piso no resistente'; 'Materiales de desecho en paredes o techos'; 'Otras combinaciones de materiales'; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - ID_HOGAR | Identificador unico de hogar | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - HOGTE01 | Tenencia de la vivienda | 1=Propietario; 2=Integrante de una cooperativa de vivienda; 3=Inquilino o arrendatario; 4=Usufructuario u ocupante; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - HOGTE02 | Características propietario | 1=De la vivienda y el terreno y la está pagando; 2=De la vivienda y el terreno y ya la pagó; 3=Solamente de la vivienda y la está pagando; 4=Solamente de la vivienda y ya la pagó; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - HOGTE03 | Características usufructuario u ocupante | 1=Por relación de dependencia (trabajo); 2=Gratuito, otorgada por el BPS; 3=Gratuito, vivienda prestada; 4=Sin permiso del propietario; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- I_HOGTE02 | Características propietario imputada | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- I_HOGTE02 | Características propietario imputada | 1=De la vivienda y el terreno y la está pagando; 2=De la vivienda y el terreno y ya la pagó; 3=Solamente de la vivienda y la está pagando; 4=Solamente de la vivienda y ya la pagó; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - I_HOGTE02_TIPO | Características propietario imputada tipo | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - HOGSH01 | Disponibilidad de baño | 1=Sí, con cisterna; 2=Sí, sin cisterna; 3=No dispone de baño; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - HOGSH02 | Uso del baño | 1=De uso exclusivo del hogar; 2=Compartido con otros hogares; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - HOGSH03 | Evacuación del servicio sanitario | 1=Red general o saneamiento; 2=Fosa séptica, pozo negro; 3=Entubado hacia el arroyo; 4=Superficie, hueco en el suelo u otro; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- I_HOGSH03 | Evacuación del servicio sanitario imputada | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- I_HOGSH03 | Evacuación del servicio sanitario imputada | 1=Red general o saneamiento; 2=Fosa séptica, pozo negro; 3=Entubado hacia el arroyo; 4=Superficie, hueco en el suelo u otro; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - I_HOGSH03_TIPO | Evacuación del servicio sanitario imputada tipo | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - HOGSC01 | Lugar para cocinar | 1=Sí, privado de este hogar; 2=Sí, compartido con otros hogares; 3=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - HOGHD00 | Habitaciones totales | Nº=Cantidad de habitaciones que no son baños ni cocinas; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
@@ -122,13 +122,13 @@ TABLA personas_2023 (SUM(W)):
 - PERMI01_4 | Código de país asociado a lugar de nacimiento (PERMI01=4) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI02 | Año de llegada a uruguay | Año=; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI05 | Tiempo de residencia sin interrupciones en esta localidad | 1=Siempre residió aquí; 2=No siempre residió aquí; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- PERMI05_1 | Cantidad de años que hace que reside aquí | Nº=Cantidad de años que hace que reside aquí; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERMI05_1 | Cantidad de años que hace que reside aquí | Nº=Cantidad de años que hace que reside aquí; 0=Menos de un año; 30=Treinta años o más; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI06 | Lugar de residencia anterior | 1=En otra ciudad o localidad de este departamento; 2=En otro departamento; 3=En otro país; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI06_2 | Código de departamento asociado a lugar de residencia anterior (PERMI06=2) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI06_4 | Código de país asociado a residencia en el extranjero al menos un año (PERMI06=3) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI07 | Lugar de residencia en 2018 (cinco años antes) | 1=En este departamento; 3=En otro departamento; 4=En otro país; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI07_2 | Código de departamento asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=3) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- PERMI07_4 | Código de país asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=4) | 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERMI07_4 | Código de país asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=4) | 0=Residía en el exterior. País no identificable en el listado; 895=Residía en el exterior. País no identificable en el listado; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI03 | Residencia en el extranjero al menos un año | 1=Sí; 2=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERMI04 | Año de regreso a uruguay | Año=; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - DEPTO_RES_2018 | Departamento de residencia 2018 | 1 a 19=Código del departamento de residencia en 2018 y 20 para los residentes en el extranjero; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
@@ -136,8 +136,8 @@ TABLA personas_2023 (SUM(W)):
 - ASISTENCIA | Asistencia a centro educativo | 1=Asiste; 2=No asiste; 7777:NC; 8888:NR; 9898:IG; 9999:NRec; 7:NC; 8:NR; 9:IG
 - ASISTENCIA_TIPO | ASISTENCIA A CENTRO EDUCATIVO TIPO | 0=Censo; 1=Imputada de RRAA; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERED00 | ASISTENCIA A CENTRO DE EDUACION EN LA PRIMERA INFANCIA | 1=Sí, asiste a un establecimiento público; 2=Sí, asiste a CAIF/CAPI/Nuestros Niños; 3=Sí, asiste a un centro privado; 4=No asiste; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- PERED01 | ASISTENCIA A ESTABLECIMIENTO DE ENSEÑANZA | 1=Sí, asiste a un establecimiento público; 2=Sí, asiste a un establecimiento privado; 3=No asiste pero asistió; 4=Nunca asistió; 5=Sí, asiste pero se ignora el tipo de establecimiento; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
-- PERED02 | UBICACIÓN DEL CENTRO DE ENSEÑANZA | 1=En este departamento; 3=En otro departamento; 4=En otro país; 5=No corresponde (eduacion de distancia); 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED01 | ASISTENCIA A ESTABLECIMIENTO DE ENSEÑANZA | 1=Sí, asiste a un establecimiento público; 2=Sí, asiste a un establecimiento privado; 3=No asiste pero asistió; 4=Nunca asistió; 5=Asiste, pero se desconoce el tipo de establecimiento; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
+- PERED02 | UBICACIÓN DEL CENTRO DE ENSEÑANZA | 1=En la misma localidad; 2=En otra ciudad o localidad del mismo departamento; 3=En otro departamento; 4=En otro país; 5=No corresponde por enseñanza a distancia; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERED03 | NIVEL QUE CURSA ACTUALMENTE | 1=Educación Inicial o Educación Preescolar; 2=Primaria común; 3=Primaria especial; 13=Educación Media básica o Ciclo Básico (liceo o UTU); 14=Educación Media superior o Bachillerato (liceo o UTU); 15=Capacitaciones o cursos de UTU que NO acreditan Ciclo Básico NI Bachillerato; 9=Magisterio o profesorado; 10=Terciario no universitario; 11=Universidad o similar (Carrera de grado o Licenciatura); 12=Posgrado (diploma, maestría, doctorado); 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERED05_1 | TIENE AÑOS APROBADOS EN EL NIVEL QUE CURSA ACTUALMENTE - PARA ASISTENTES ACTUALES | 1=Sí; 2=No; 7777:NC; 8888:NR; 9898:IG; 9999:NRec
 - PERED05_1_1 | CANTIDAD DE AÑOS APROBADOS EN EL NIVEL ALCANZADO - PARA ASISTENTES ACTUALES | 1 a 9=Cantidad de años aprobado en el máximo nivel educativo alcanzado; 7777:NC; 8888:NR; 9898:IG; 9999:NRec

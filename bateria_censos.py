@@ -480,6 +480,23 @@ ANCLAS = {
              ("hogares ponderados (cifra publicada)",
               "SELECT ROUND(SUM(w)) FROM (SELECT hogar_key, MAX(W) AS w FROM personas_2023 "
               "WHERE hogar_key IS NOT NULL GROUP BY hogar_key)", 1376921),
+             # 17-dic-2026 (libro «Diccionario de variables del Censo 2023»): los perdidos de
+             # dos dígitos van en blanco, como los de cuatro. Con el 99 «No recuerda» adentro
+             # el promedio de hijos nacidos vivos daba 2,22 y el de años de residencia 18,4.
+             ("sin perdidos de dos dígitos (99 en hijos, años de residencia, autos y mascotas)",
+              "SELECT COUNT(*) FROM personas_2023 WHERE PERFM01 = 99 OR PERFM02 = 99 OR "
+              "PERMI05_1 = 99 OR HOGCE13 = 99 OR HOGMA01_1_1 = 99 OR HOGMA01_2_1 = 99", 0),
+             ("sin 77/88/98 en el departamento de residencia en 2018",
+              "SELECT COUNT(*) FROM personas_2023 WHERE DEPTO_RES_2018 IN ('77','88','98')", 0),
+             ("hijos nacidos vivos: respuestas válidas (sin las 7.543 «No recuerda»)",
+              "SELECT COUNT(*) FROM personas_2023 WHERE PERFM01 IS NOT NULL", 1358612),
+             ("años de residencia: respuestas válidas (sin las 42.332 «No recuerda»)",
+              "SELECT COUNT(*) FROM personas_2023 WHERE PERMI05_1 IS NOT NULL", 1179975),
+             ("PERED02 = 2, otra localidad del mismo departamento",
+              "SELECT COUNT(*) FROM personas_2023 WHERE PERED02 = '2'", 58751),
+             ("MATERIALIDAD guarda el texto, no un número",
+              "SELECT COUNT(*) FROM personas_2023 WHERE MATERIALIDAD = "
+              "'Materiales de desecho en paredes o techos'", 3753),
              ("viviendas", "SELECT COUNT(*) FROM viviendas_2023", 1659044),
              # 14-dic-2026: CNED_08. Los 145 códigos de CODIGO_CARRERA tienen fila en
              # cned08: el JOIN devuelve a todos los que tienen código (control crudo).
