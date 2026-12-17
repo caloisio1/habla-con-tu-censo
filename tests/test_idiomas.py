@@ -244,3 +244,37 @@ def test_cada_idioma_ve_solo_sus_ejemplos():
     assert "people" not in fr and "pessoas" not in fr and "household" not in fr
     assert "people" not in pt and "personnes" not in pt
     assert "personnes" not in en and "pessoas" not in en
+
+
+# ---- interfaz (app/static/i18n.js): se prueba en navegador con
+# informes/idiomas_20261217/verificar_interfaz.js; acá solo que esté enganchada.
+def test_la_pagina_carga_el_traductor_de_interfaz_y_lo_activa():
+    html = open("app/static/index.html", encoding="utf-8").read()
+    assert '<script src="/static/i18n.js?v=__V__"></script>' in html
+    assert "CensoI18n.fijar(idiomaSel());" in html and "CensoI18n.fijar(selIdioma.value)" in html
+
+
+def test_el_traductor_de_interfaz_cambia_la_version_de_los_estaticos():
+    """Si i18n.js no entra en el ?v=, el navegador se queda con la tabla vieja."""
+    assert '"app/static/i18n.js"' in open("app/main.py", encoding="utf-8").read()
+
+
+def test_los_mensajes_de_error_del_servidor_tienen_traduccion():
+    """Los arma app/main.py en español y los traduce la interfaz por coincidencia exacta:
+    si se cambia la redacción allá y no acá, vuelven a salir en español."""
+    import re
+    fuente = open("app/main.py", encoding="utf-8").read()
+    cuerpo = fuente[fuente.index("def _error_publico"):]
+    cuerpo = cuerpo[:cuerpo.index("# En el registro")]
+    mensajes = []
+    for trozo in cuerpo.split("texto = (")[1:]:
+        lineas = []
+        for linea in trozo.splitlines():
+            if not linea.strip().startswith('"'):
+                break
+            lineas.append(re.match(r'\s*"(.*)"\)?$', linea).group(1))
+        mensajes.append("".join(lineas))
+    assert len(mensajes) == 4
+    tabla = open("app/static/i18n.js", encoding="utf-8").read()
+    for m in mensajes:
+        assert "'%s'" % m in tabla, m

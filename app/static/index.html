@@ -10,6 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/static/excel.js?v=__V__"></script>
+<script src="/static/i18n.js?v=__V__"></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -39,7 +40,7 @@
            alt="Habla con tu Censo — el Censo de Uruguay en lenguaje natural">
     </div>
     <nav>
-      <!-- Idioma de las RESPUESTAS. La pregunta se puede escribir en ese mismo idioma:
+      <!-- Idioma de la INTERFAZ (app/static/i18n.js) y de las RESPUESTAS. La pregunta se puede escribir en ese mismo idioma:
            el servidor la pasa al español, corre el circuito de siempre y traduce la
            respuesta con las cifras verificadas (comun/idiomas.py). Cada opción va
            escrita en su propio idioma, con su atributo lang. -->
@@ -281,7 +282,8 @@ const estadoEl = document.getElementById('estado');
 function anunciar(texto){
   if (!estadoEl) return;
   estadoEl.textContent = '';
-  setTimeout(() => { estadoEl.textContent = texto; }, 60);
+  // Lo que se anuncia va en el idioma elegido (la zona #estado no la recorre i18n.js).
+  setTimeout(() => { estadoEl.textContent = window.CensoI18n ? CensoI18n.t(texto) : texto; }, 60);
 }
 // Una caja que se desplaza con barras (tabla ancha, SQL largo) tiene que poder
 // recorrerse con el teclado: recibe foco, rol y nombre solo mientras desborda.
@@ -345,15 +347,23 @@ function color(t){
   const c = pasos[i].map((v, k) => Math.round(v + (pasos[i+1][k] - v) * f));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
-function fmt(v){ return Number.isInteger(v) ? v.toLocaleString('es-UY') : v.toFixed(2).replace('.',','); }
+// Las cifras de la tarjeta (cifra grande, gráfico, mapa, tabla) se escriben como en el
+// idioma elegido, igual que las del texto de la respuesta (comun/idiomas.localizar_numeros):
+// inglés 13,709 y 21.79; francés 13 709 y 21,79; español y portugués 13.709 y 21,79.
+function numIdioma(s){
+  const l = window.CensoI18n ? CensoI18n.idioma() : 'es';
+  return l === 'en' ? s.replace(/[.,]/g, c => c === '.' ? ',' : '.') : l === 'fr' ? s.replace(/\./g, '\u202f') : s;
+}
+function fmt(v){ return numIdioma(Number.isInteger(v) ? v.toLocaleString('es-UY') : v.toFixed(2).replace('.',',')); }
 // Un porcentaje, una tasa o un promedio llevan dos decimales también cuando el valor es
 // entero (3,00 %, no 3 %): el formato lo decide el tipo de indicador, igual que en el Excel.
 function fmtIndicador(v, clave){
   const decimal = /porcentaje|pct|porc|proporcion/i.test(clave) ||
     (window.CensoExcel && CensoExcel.esColumnaDecimal && CensoExcel.esColumnaDecimal(clave));
-  return decimal && Number.isInteger(v) ? v.toFixed(2).replace('.',',') : fmt(v);
+  return decimal && Number.isInteger(v) ? numIdioma(v.toFixed(2).replace('.',',')) : fmt(v);
 }
-function ahora(){ const d = new Date(); return d.toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit'}); }
+function ahora(){ const d = new Date(), l = window.CensoI18n ? CensoI18n.idioma() : 'es';
+  return d.toLocaleTimeString({en:'en-US', fr:'fr-FR', pt:'pt-BR'}[l] || 'es-UY',{hour:'2-digit',minute:'2-digit'}); }
 function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
 
 // icono svg copiar/check
@@ -738,7 +748,7 @@ const ETAPAS = {
 // artículo, así se puede saltar de una respuesta a otra por encabezados.
 function cabeza(id, pregunta, signo){
   return `<span class="qmark" aria-hidden="true">${signo}</span>
-        <h2 class="qtext" id="q-${id}" tabindex="-1">${signo === '!' ? '<span class="sr-only">Aviso: </span>' : ''}${esc(pregunta)}</h2>`;
+        <h2 class="qtext" id="q-${id}" tabindex="-1">${signo === '!' ? `<span class="sr-only">${window.CensoI18n ? CensoI18n.t('Aviso:') : 'Aviso:'} </span>` : ''}${esc(pregunta)}</h2>`;
 }
 
 function tarjetaLoading(pregunta){
@@ -1188,7 +1198,7 @@ const CHIPS = {
 };
 function renderChips(){
   const box = document.getElementById('chipbox'); box.innerHTML='';
-  (CHIPS[censoSel()] || []).forEach(t => { const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=t; b.onclick=()=>preguntar(t, 'es'); box.appendChild(b); });
+  (CHIPS[censoSel()] || []).forEach(t => { const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=t; b.onclick=()=>preguntar(t, 'es', CensoI18n.t(t)); box.appendChild(b); });
 }
 // Consume /preguntar_stream (SSE sobre POST) y va avisando etapa/delta.
 // Devuelve el cuerpo del evento 'fin' —el MISMO que devuelve /preguntar— o el
@@ -1202,7 +1212,7 @@ function renderChips(){
 const selIdioma = document.getElementById('idioma');
 const IDIOMAS = ['es', 'en', 'fr', 'pt'];
 try { const g = localStorage.getItem('censo_idioma'); if (IDIOMAS.includes(g)) selIdioma.value = g; } catch (_) {}
-selIdioma.onchange = () => { try { localStorage.setItem('censo_idioma', selIdioma.value); } catch (_) {} };
+selIdioma.onchange = () => { try { localStorage.setItem('censo_idioma', selIdioma.value); } catch (_) {} CensoI18n.fijar(selIdioma.value); };
 function idiomaSel(){ return IDIOMAS.includes(selIdioma.value) ? selIdioma.value : 'es'; }
 // Cuerpo del pedido. En español es el de siempre; en otro idioma lleva el idioma y, si
 // el texto ya está en español (un ejemplo, una opción que ofreció el servidor), lo dice.
@@ -1257,8 +1267,11 @@ async function preguntarStream(texto, censo, ui, origen){
   return final;
 }
 
-async function preguntar(texto, origen){
-  const ui = tarjetaLoading(texto);
+// `visible` es cómo se muestra la pregunta en la tarjeta cuando no coincide con lo que se
+// envía: un ejemplo se muestra en el idioma elegido y se envía en español.
+async function preguntar(texto, origen, visible){
+  const ver = visible || texto;
+  const ui = tarjetaLoading(ver);
   const { card, stop } = ui;
   // El foco va a la pregunta de la tarjeta nueva: es donde va a aparecer la
   // respuesta. (Antes el campo soltaba el foco y quedaba al principio de la página.)
@@ -1290,8 +1303,8 @@ async function preguntar(texto, origen){
       j = await res.json();
     }
     stop();
-    if (j.ok === false) rellenarAviso(card, texto, j);
-    else await rellenarOK(card, texto, j, censo);
+    if (j.ok === false) rellenarAviso(card, ver, j);
+    else await rellenarOK(card, ver, j, censo);
     // El texto traducido declara su idioma: un lector de pantalla lo pronuncia bien
     // (WCAG 3.1.2). Si la traducción no se pudo verificar, el servidor manda 'es'.
     if (j.idioma && j.idioma !== 'es') card.querySelectorAll('.answer, .chip.opt, .chip.sug').forEach(e => { e.lang = j.idioma; });
@@ -1307,7 +1320,7 @@ async function preguntar(texto, origen){
     const aviso = err.codigo === 429
       ? 'Hay demasiadas consultas desde esta conexión. Esperá un minuto y volvé a preguntar. Si estás en una red compartida (un liceo, una oficina), el límite se cuenta para toda la red.'
       : 'Hubo un problema de conexión. Probá de nuevo en unos segundos.';
-    rellenarAviso(card, texto, {respuesta: aviso});
+    rellenarAviso(card, ver, {respuesta: aviso});
     console.error(err);
   }finally{ askBtn.disabled = false; }
 }
@@ -1465,6 +1478,8 @@ document.getElementById('btn-como').onclick = () => document.getElementById('mod
 document.getElementById('modal').addEventListener('click', e => {
   if (e.target.id === 'modal') e.target.close();  // click en backdrop
 });
+// La interfaz arranca en el idioma recordado (en español no hace nada).
+CensoI18n.fijar(idiomaSel());
 </script>
 </body>
 </html>

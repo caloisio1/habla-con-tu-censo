@@ -1180,6 +1180,7 @@ CARTO_BASEMAP_KEY = os.environ.get("CARTO_BASEMAP_KEY", "").strip()
 VERSIONADOS = (
     "app/static/censo.css",
     "app/static/excel.js",
+    "app/static/i18n.js",
     "app/static/presentacion.json",   # nombres y etiquetas: forma de presentación
     "app/static/dicc/dicc_2023.json",   # si cambia el diccionario, cambia el ?v=
     "app/static/logo_ine.png",
