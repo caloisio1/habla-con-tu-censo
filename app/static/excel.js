@@ -344,7 +344,7 @@
   }
 
   const api = { libroExcel, partesLibro, descargarExcel, nombreArchivo, rotulo, notasDe,
-                esColumnaDecimal, hayDatos, zip, crc32 };
+                esColumnaDecimal, esColumnaCodigo, hayDatos, zip, crc32 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.CensoExcel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

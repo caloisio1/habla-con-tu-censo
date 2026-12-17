@@ -3,34 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habla con tu Censo — El Censo de Uruguay (2011 y 2023) en lenguaje natural</title>
-<meta name="description" content="Preguntale al Censo 2011 y al Censo 2023 (ponderado) del INE Uruguay en español. Solo resultados agregados; el SQL ejecutado se muestra siempre.">
+<title>Habla con tu Censo — Censos de Uruguay de 1996, 2004, 2011 y 2023</title>
+<meta name="description" content="Preguntale en español a los censos de Uruguay de 1996, 2004, 2011 y 2023 (INE). Solo resultados agregados; el SQL ejecutado se muestra siempre.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="/static/censo.css?v=__V__">
-<style>
-/* Selector de censo: pestañas dentro del panel de consulta. */
-/* El selector va centrado en el panel: width:max-content + margin auto (es flex,
-   no inline, así que sin ancho propio se estiraría a todo el ancho). */
-.censo-sel{display:flex;width:max-content;max-width:100%;margin:0 auto 14px;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:var(--surface);}
-.censo-sel input{position:absolute;opacity:0;width:0;height:0;}
-.censo-sel label{padding:9px 18px;font-size:.92rem;font-weight:700;cursor:pointer;color:var(--ink);transition:background .13s,color .13s;}
-.censo-sel label:not(:last-of-type){border-right:1px solid var(--line);}
-.censo-sel label:hover{background:var(--azul-50);color:var(--azul-600);}
-.censo-sel input:checked + label{background:var(--azul);color:#fff;}
-.censo-sel input:focus-visible + label{outline:2.5px solid var(--focus);outline-offset:-2px;}
-.censo-sel label{white-space:nowrap;}
-/* En pantallas angostas la palabra "Censo" ya la dice el rótulo de arriba:
-   quedan los cuatro años y el grupo sigue entrando en una sola fila. */
-@media (max-width:560px){
-  .censo-sel .pfx{display:none;}
-  .censo-sel label{padding:9px 14px;}
-}
-</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/static/excel.js?v=__V__"></script>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header>
   <div class="wrap hd">
@@ -58,18 +40,19 @@
     </div>
     <nav>
       <button type="button" id="btn-como" aria-label="Cómo funciona">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
         <span class="nlbl">Cómo funciona</span>
       </button>
-      <a href="https://github.com/caloisio1/habla-con-tu-censo" target="_blank" rel="noopener" aria-label="Código abierto en GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.3.3.6.9.6 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+      <a href="https://github.com/caloisio1/habla-con-tu-censo" target="_blank" rel="noopener" aria-label="Código abierto en GitHub (se abre en una pestaña nueva)">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.3.3.6.9.6 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
         <span class="nlbl">GitHub</span>
       </a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
+<main id="contenido" tabindex="-1">
+<section class="hero" aria-label="Presentación">
   <div class="wrap">
     <p class="kicker">Censos de Uruguay · Microdatos oficiales del INE</p>
     <h1>Preguntá. El Censo responde con datos reales.</h1>
@@ -77,13 +60,14 @@
   </div>
 </section>
 
-<main class="wrap">
+<div class="wrap">
   <div class="panel">
-    <span class="sublbl">Censo a consultar</span>
-    <div class="censo-sel" role="radiogroup" aria-label="Seleccionar censo"><input type="radio" name="censo" id="c1996" value="1996"><label for="c1996"><span class="pfx">Censo </span>1996</label><input type="radio" name="censo" id="c2004" value="2004"><label for="c2004"><span class="pfx">Censo </span>2004</label><input type="radio" name="censo" id="c2011" value="2011"><label for="c2011"><span class="pfx">Censo </span>2011</label><input type="radio" name="censo" id="c2023" value="2023" checked><label for="c2023"><span class="pfx">Censo </span>2023</label></div>
-    <form id="f">
+    <h2 class="sr-only">Hacé tu pregunta</h2>
+    <span class="sublbl" id="lbl-censo">Censo a consultar</span>
+    <div class="censo-sel" role="radiogroup" aria-labelledby="lbl-censo"><input type="radio" name="censo" id="c1996" value="1996"><label for="c1996"><span class="pfx">Censo </span>1996</label><input type="radio" name="censo" id="c2004" value="2004"><label for="c2004"><span class="pfx">Censo </span>2004</label><input type="radio" name="censo" id="c2011" value="2011"><label for="c2011"><span class="pfx">Censo </span>2011</label><input type="radio" name="censo" id="c2023" value="2023" checked><label for="c2023"><span class="pfx">Censo </span>2023</label></div>
+    <form id="f" role="search" aria-label="Pregunta al censo">
       <div class="qi">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input id="q" name="q" autocomplete="off" aria-label="Escribí tu pregunta al Censo" placeholder="¿Cuánta gente vive en Salto?" autofocus>
       </div>
       <button class="ask" type="submit">Preguntar</button>
@@ -92,57 +76,66 @@
          donde hace falta saber qué variables hay y qué valores toman. -->
     <div class="dicc-wrap">
       <button type="button" id="btn-dicc" class="btn-dicc" aria-expanded="false" aria-controls="dicc-pop">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><line x1="8" y1="7.5" x2="16" y2="7.5"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><line x1="8" y1="7.5" x2="16" y2="7.5"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
         <span>Diccionario de variables</span>
         <span class="btn-censo" id="dicc-censo">Censo 2023</span>
         <span class="chev" aria-hidden="true">⌄</span>
       </button>
       <div class="dicc-pop" id="dicc-pop" hidden>
+        <label class="dicc-lbl" for="dicc-q">Buscar en el diccionario</label>
         <div class="buscador">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="dicc-q" type="search" placeholder="Buscar variable, etiqueta o valor…" aria-label="Buscar en el diccionario" autocomplete="off">
-          <span class="cuenta" id="dicc-n"></span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="dicc-q" type="search" placeholder="Variable, etiqueta o valor…" autocomplete="off">
+          <!-- El recuento visible cambia con cada letra; el que se anuncia (role="status")
+               se actualiza cuando se deja de escribir, para que se lea una sola vez. -->
+          <span class="cuenta" id="dicc-n" aria-hidden="true"></span>
+          <span class="sr-only" id="dicc-estado" role="status"></span>
         </div>
         <div class="dicc-lista" id="dicc-body"></div>
       </div>
     </div>
   </div>
 
-  <div class="ejemplos" aria-label="Ejemplos de preguntas">
-    <span class="lbl">Probá con un ejemplo</span>
+  <div class="ejemplos">
+    <h2 class="lbl">Probá con un ejemplo</h2>
     <span id="chipbox" style="display:contents"></span>
   </div>
 
-  <section id="historial" aria-live="polite" aria-label="Respuestas"></section>
+  <!-- Lo que se anuncia a un lector de pantalla: la etapa en curso y, al terminar, el
+       texto de la respuesta. Antes toda la sección de respuestas era una región viva
+       y se leía la tarjeta entera cada vez que cambiaba. -->
+  <div id="estado" class="sr-only" role="status"></div>
+  <section id="historial" aria-label="Respuestas"></section>
 
   <!-- Diccionario y documentación del censo seleccionado. Se cargan a demanda:
        el contenido sale de los MISMOS esquemas que usa el motor para generar el
        SQL, así que lo que se consulta acá no puede divergir de lo que se consulta. -->
   <section class="ref" aria-label="Referencia del censo">
     <details id="det-doc">
-      <summary><span class="ref-t">Documentación</span><span class="ref-c" id="doc-censo">Censo 2023</span></summary>
+      <summary><h2 class="ref-t">Documentación</h2><span class="ref-c" id="doc-censo">Censo 2023</span></summary>
       <div class="ref-body" id="doc-body"></div>
     </details>
   </section>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="fcols">
       <div>
-        <h3>Fuente de los datos</h3>
+        <h2>Fuente de los datos</h2>
         <p><b id="fuente-datos">Censo 2023, INE Uruguay</b><br>
         Microdatos publicados por el Instituto Nacional de Estadística.</p>
       </div>
       <div>
-        <h3>Resguardo estadístico</h3>
+        <h2>Resguardo estadístico</h2>
         <p>Solo se publican resultados agregados. Las celdas con menos de 5 casos
         se suprimen automáticamente, en tablas y en mapas.</p>
       </div>
       <div>
-        <h3>Transparencia</h3>
+        <h2>Transparencia</h2>
         <p>Cada respuesta muestra la consulta SQL ejecutada.<br>
-        <a href="https://github.com/caloisio1/habla-con-tu-censo" target="_blank" rel="noopener">Código abierto en GitHub</a></p>
+        <a href="https://github.com/caloisio1/habla-con-tu-censo" target="_blank" rel="noopener">Código abierto en GitHub <span class="sr-only">(se abre en una pestaña nueva)</span></a></p>
       </div>
     </div>
     <!-- Datos institucionales de UNFPA Uruguay: SOLO lo publicado en sus páginas
@@ -151,20 +144,20 @@
          correo para sugerencias lo va a definir UNFPA; va acá cuando exista. -->
     <div class="inst">
     <div class="ine-box">
-      <h3>Responsable de la herramienta</h3>
+      <h2>Responsable de la herramienta</h2>
       <p><b>UNFPA Uruguay</b><br>
       Fondo de Población de las Naciones Unidas<br>
       Dirección: Luis Piera 1992, oficinas 212 a 214, Edificio Mercosur<br>
       Montevideo, Uruguay<br>
       Teléfono: +598 2418 6380 al 82<br>
       Horario de atención: lunes a jueves de 9:00 a 17:00 y viernes de 9:00 a 13:00<br>
-      <a href="https://uruguay.unfpa.org/es" target="_blank" rel="noopener">uruguay.unfpa.org/es</a><br>
-      <a href="https://www.instagram.com/unfpa_uruguay/" target="_blank" rel="noopener">Instagram</a>
-      <span class="sep">·</span>
-      <a href="https://twitter.com/UNFPAuruguay" target="_blank" rel="noopener">X</a></p>
+      <a href="https://uruguay.unfpa.org/es" target="_blank" rel="noopener">uruguay.unfpa.org/es <span class="sr-only">(se abre en una pestaña nueva)</span></a><br>
+      <a href="https://www.instagram.com/unfpa_uruguay/" target="_blank" rel="noopener" aria-label="Instagram de UNFPA Uruguay (se abre en una pestaña nueva)">Instagram</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://twitter.com/UNFPAuruguay" target="_blank" rel="noopener" aria-label="X de UNFPA Uruguay (se abre en una pestaña nueva)">X</a></p>
     </div>
     <div class="ine-box">
-      <h3>Organismo productor de los datos</h3>
+      <h2>Organismo productor de los datos</h2>
       <!-- Mismo orden que el bloque de UNFPA: sigla, nombre, dirección, ciudad, teléfono,
            horario, sitio, redes. El horario de UNFPA lo dio Carlos el 15-dic-2026. Dirección, teléfono y redes tomados de gub.uy/instituto-nacional-estadistica
            el 15-dic-2026. -->
@@ -174,10 +167,10 @@
       Montevideo, Uruguay<br>
       Teléfono: +598 2902 7303<br>
       Horario de atención: lunes a viernes de 9:00 a 17:00<br>
-      <a href="https://www.gub.uy/instituto-nacional-estadistica/" target="_blank" rel="noopener">gub.uy/instituto-nacional-estadistica</a><br>
-      <a href="https://www.instagram.com/ineuruguay/" target="_blank" rel="noopener">Instagram</a>
-      <span class="sep">·</span>
-      <a href="https://x.com/ine_uruguay" target="_blank" rel="noopener">X</a></p>
+      <a href="https://www.gub.uy/instituto-nacional-estadistica/" target="_blank" rel="noopener">gub.uy/instituto-nacional-estadistica <span class="sr-only">(se abre en una pestaña nueva)</span></a><br>
+      <a href="https://www.instagram.com/ineuruguay/" target="_blank" rel="noopener" aria-label="Instagram del INE Uruguay (se abre en una pestaña nueva)">Instagram</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="https://x.com/ine_uruguay" target="_blank" rel="noopener" aria-label="X del INE Uruguay (se abre en una pestaña nueva)">X</a></p>
     </div>
     </div>
     <div class="legal">
@@ -186,11 +179,11 @@
   </div>
 </footer>
 
-<dialog id="modal">
+<dialog id="modal" aria-labelledby="modal-t">
   <div class="modal-wrap">
     <button class="modal-x" type="button" aria-label="Cerrar" onclick="document.getElementById('modal').close()">✕</button>
     <div class="modal-in">
-      <h2>Cómo funciona</h2>
+      <h2 id="modal-t">Cómo funciona</h2>
       <p class="msub">Una respuesta auditable en cuatro pasos.</p>
       <ol class="steps">
         <li><div><b>Tu pregunta</b> <span class="d">— la escribís en español, como hablarías con una persona, y elegís el censo (1996, 2004, 2011 o 2023).</span></div></li>
@@ -258,6 +251,55 @@ const MAPA_CFG = {
 
 const SUPR_MSG = 'Suprimido por confidencialidad: menos de 5 casos.';
 
+// ---------- Accesibilidad ----------
+// Mensaje para lectores de pantalla (región role="status"). Se vacía y se vuelve a
+// escribir para que dos mensajes iguales seguidos se anuncien los dos.
+const estadoEl = document.getElementById('estado');
+function anunciar(texto){
+  if (!estadoEl) return;
+  estadoEl.textContent = '';
+  setTimeout(() => { estadoEl.textContent = texto; }, 60);
+}
+// Una caja que se desplaza con barras (tabla ancha, SQL largo) tiene que poder
+// recorrerse con el teclado: recibe foco, rol y nombre solo mientras desborda.
+function hacerDesplazable(el, nombre){
+  const ajustar = () => {
+    const desborda = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+    if (desborda) {
+      if (el.getAttribute('role') === 'region') return;
+      // Dos regiones no pueden llamarse igual: si el nombre ya está en uso, se numera.
+      const usados = new Set([...document.querySelectorAll('[role="region"][aria-label]')].map(r => r.getAttribute('aria-label')));
+      let n = nombre; for (let k = 2; usados.has(n); k++) n = `${nombre} (${k})`;
+      el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', n);
+    }
+    else { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }
+  };
+  ajustar();
+  if (window.ResizeObserver) new ResizeObserver(ajustar).observe(el);
+}
+// La pregunta es el encabezado (h2) de su tarjeta. Los títulos que el redactor
+// ponga dentro de la respuesta bajan a h3 para no romper esa jerarquía.
+function bajarEncabezados(cont){
+  cont.querySelectorAll('h1,h2').forEach(h => {
+    const n = document.createElement('h3');
+    while (h.firstChild) n.appendChild(h.firstChild);
+    h.replaceWith(n);
+  });
+}
+// Si el foco estaba dentro de la tarjeta cuando se reescribe su contenido, se
+// perdería (volvería al principio de la página): se devuelve a la pregunta.
+function conservarFoco(card, pintar){
+  const tenia = card.contains(document.activeElement);
+  pintar();
+  if (tenia) { const h = card.querySelector('.qtext'); if (h) h.focus({preventScroll:true}); }
+}
+// Texto de la respuesta sin las tablas, para anunciarlo.
+function textoPlano(cont){
+  const c = cont.cloneNode(true);
+  c.querySelectorAll('table,.tablewrap').forEach(t => t.remove());
+  return c.textContent.replace(/\s+/g, ' ').trim();
+}
+
 // Escala secuencial dorado -> azul (los dos colores de la identidad gráfica), t en [0,1].
 //
 // Es de DOS tonos, que normalmente se reserva para escalas divergentes. Vale acá
@@ -292,10 +334,10 @@ function ahora(){ const d = new Date(); return d.toLocaleTimeString('es-UY',{hou
 function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
 
 // icono svg copiar/check
-const ICO_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
-const ICO_OK   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const ICO_COPY = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const ICO_OK   = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
-const ICO_DESCARGA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M5 19h14"/></svg>';
+const ICO_DESCARGA = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7 10 12 15 17 10"/><path d="M5 19h14"/></svg>';
 
 // Botón "Excel": baja el resultado de la consulta como libro .xlsx (excel.js lo
 // arma en el navegador con j.datos). Va en el rincón superior derecho de la
@@ -307,6 +349,8 @@ function botonExcel(card, ans, pregunta, j, censo){
   btn.type = 'button'; btn.className = 'act excel';
   btn.title = 'Descargar la tabla en Excel';
   btn.setAttribute('aria-label', 'Descargar la tabla en Excel');
+  // Con varias respuestas en la página, dice de cuál es la descarga.
+  const qh = card.querySelector('.qtext'); if (qh && qh.id) btn.setAttribute('aria-describedby', qh.id);
   btn.innerHTML = ICO_DESCARGA + ' Excel';
   btn.onclick = async () => {
     const orig = btn.innerHTML;
@@ -315,8 +359,10 @@ function botonExcel(card, ans, pregunta, j, censo){
       await CensoExcel.descargarExcel(j, { pregunta, censo,
         texto: t => capitalizarNombre(t) || t });   // mismos nombres que la tabla de la página
       btn.innerHTML = ICO_OK + ' Descargado'; btn.classList.add('ok');
+      anunciar('Excel descargado.');
     } catch (_) {
       btn.textContent = 'No se pudo generar';
+      anunciar('No se pudo generar el Excel.');
     }
     setTimeout(()=>{ btn.innerHTML = orig; btn.classList.remove('ok'); btn.disabled = false; }, 1800);
   };
@@ -328,8 +374,9 @@ function copiar(btn, texto, etiqueta){
     const orig = btn.innerHTML;
     btn.innerHTML = ICO_OK + ' Copiado';
     btn.classList.add('ok');
+    anunciar('Copiado.');
     setTimeout(()=>{ btn.innerHTML = orig; btn.classList.remove('ok'); }, 1600);
-  }).catch(()=>{ btn.textContent = 'No se pudo copiar'; });
+  }).catch(()=>{ btn.textContent = 'No se pudo copiar'; anunciar('No se pudo copiar.'); });
 }
 
 // Nombres propios en las tablas: en las bases los departamentos, localidades y
@@ -382,11 +429,12 @@ function normalizarNombres(cont){
 }
 
 // envuelve tablas en un contenedor scrollable
-function envolverTablas(cont){
+function envolverTablas(cont, pregunta){
   cont.querySelectorAll('table').forEach(t=>{
     if (t.parentElement.classList.contains('tablewrap')) return;
     const w = document.createElement('div'); w.className='tablewrap';
     t.replaceWith(w); w.appendChild(t);
+    hacerDesplazable(w, pregunta ? `Tabla de la respuesta a «${pregunta}»` : 'Tabla de la respuesta');
   });
 }
 
@@ -439,9 +487,25 @@ const URL_TESELAS = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.
   });
 })();
 
-async function renderMapa(el, m){
+// Columna de j.datos que el mapa está dibujando. El backend manda solo el valor,
+// sin decir de qué columna salió; se la reconoce por coincidencia con la primera
+// fila. Sirve para escribir el valor con su unidad (19,03 %, no 19,03). En un mapa
+// RESUMEN las cifras se recalculan y no coinciden con ninguna columna: sin unidad.
+function metricaMapa(j){
+  if (!j.mapa || j.mapa.resumen || !Array.isArray(j.datos)) return null;
+  const m = (j.mapa.datos || []).find(d => typeof d.valor === 'number');
+  if (!m) return null;
+  const fila = j.datos.find(f => f && Object.values(f).some(v => String(v) === String(m.clave)));
+  if (!fila) return null;
+  for (const pref of ['personas', 'hogares']) if (typeof fila[pref] === 'number' && fila[pref] === m.valor) return pref;
+  return Object.keys(fila).find(k => typeof fila[k] === 'number' && fila[k] === m.valor &&
+                                     String(fila[k]) !== String(m.clave)) || null;
+}
+
+async function renderMapa(el, m, ui = {}){
   const cfg = MAPA_CFG[m.nivel];
   if (!cfg) return;
+  const fmtV = ui.fmtV || fmt;
   // Canvas en vez de SVG cuando hay muchos polígonos. Un mapa nacional por segmento
   // censal son 4.537 formas: con el renderer SVG por defecto eso es un elemento del
   // DOM por polígono y el navegador se arrastra al mover el mapa. En canvas es un
@@ -451,7 +515,29 @@ async function renderMapa(el, m){
   // contorno en vez de quedarse en el paso anterior con borde de sobra (Uruguay
   // entero entraba en el zoom 7 con un tercio del recuadro vacío, y el 8 no entraba).
   // Los botones + y − siguen moviendo un paso entero.
-  const mapa = L.map(el, {scrollWheelZoom:false, preferCanvas: denso, zoomSnap: 0.05, zoomDelta: 1});
+  const mapa = L.map(el, {scrollWheelZoom:false, preferCanvas: denso, zoomSnap: 0.05, zoomDelta: 1,
+                          zoomControl:false});
+  L.control.zoom({zoomInTitle:'Acercar el mapa', zoomOutTitle:'Alejar el mapa'}).addTo(mapa);
+  // Botones para mover el mapa. Arrastrar no puede ser la única manera de moverlo
+  // con un puntero (WCAG 2.5.7): cada botón lo corre un tercio del recuadro.
+  let tocado = false;
+  const Mover = L.Control.extend({
+    options: {position:'topleft'},
+    onAdd: function(){
+      const caja = L.DomUtil.create('div', 'mapa-mover leaflet-control');
+      caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', 'Mover el mapa');
+      [['arr','↑','hacia arriba',0,-1],['izq','←','hacia la izquierda',-1,0],
+       ['aba','↓','hacia abajo',0,1],['der','→','hacia la derecha',1,0]].forEach(([cls,signo,hacia,dx,dy]) => {
+        const b = L.DomUtil.create('button', cls, caja);
+        b.type = 'button'; b.textContent = signo; b.title = 'Mover el mapa ' + hacia;
+        b.setAttribute('aria-label', 'Mover el mapa ' + hacia);
+        b.onclick = () => { tocado = true; mapa.panBy([dx * el.clientWidth / 3, dy * el.clientHeight / 3]); };
+      });
+      L.DomEvent.disableClickPropagation(caja);
+      return caja;
+    },
+  });
+  mapa.addControl(new Mover());
   L.tileLayer(URL_TESELAS,
     { attribution: '© OpenStreetMap, © CARTO', subdomains: 'abcd', maxZoom: 19 }).addTo(mapa);
 
@@ -461,8 +547,9 @@ async function renderMapa(el, m){
   m.datos.forEach(d => { lookup[String(d.clave)] = d.valor; });
 
   const gj = await cargarGeoJSON(cfg, m);
-  await PRES_LISTA;        // los carteles del mapa usan la tabla de presentación
+  await PRES_LISTA;        // los nombres del mapa usan la tabla de presentación
   const conDato = [], enCuadro = [];
+  const realce = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#0B0F14';
   const capa = L.geoJSON(gj, {
     style: feat => {
       const v = lookup[String(feat.properties[cfg.prop])];
@@ -480,12 +567,36 @@ async function renderMapa(el, m){
       const nombre = cfg.nombre(feat.properties);
       if (v !== undefined) conDato.push(lyr);
       if (!(cfg.fueraDeEncuadre && cfg.fueraDeEncuadre(feat.properties))) enCuadro.push(lyr);
-      lyr.bindTooltip(
-        v !== undefined ? `<b>${esc(nombre)}</b><br>${fmt(v)}`
-                        : `<b>${esc(nombre)}</b><br><span style="opacity:.75">${SUPR_MSG}</span>`,
-        { sticky: true });
+      // Nombre y valor de la zona: van a la línea de lectura de arriba del mapa (al
+      // pasar el cursor, al tocar o al llegar con el teclado) y al nombre accesible de
+      // la figura. No hay cartel flotante: seguía al cursor, no se lo podía alcanzar
+      // con el puntero ni cerrar con Escape (WCAG 1.4.13).
+      const lectura = v !== undefined ? `<b>${esc(nombre)}</b> · ${esc(fmtV(v))}`
+                                      : `<b>${esc(nombre)}</b> · sin dato publicable`;
+      lyr._censo = { lectura, plano: v !== undefined ? `${nombre}: ${fmtV(v)}` : `${nombre}: sin dato publicable` };
+      const mostrar = () => { if (ui.lectura) ui.lectura.innerHTML = lectura; };
+      const realzar = si => { try {
+        if (si) { lyr.setStyle({weight: 3, color: realce}); if (!denso) lyr.bringToFront(); }
+        else capa.resetStyle(lyr);
+      } catch (_) {} };
+      lyr.on('mouseover', () => { mostrar(); realzar(true); });
+      lyr.on('mouseout', () => realzar(false));
+      lyr.on('click', mostrar);
+      lyr._censoFoco = { mostrar, realzar };
     },
   }).addTo(mapa);
+  // Con el renderer SVG cada zona es un elemento: recibe foco y nombre. Con canvas
+  // (mapas de más de 400 zonas) no hay elementos que enfocar; el recorrido con
+  // teclado se hace por la tabla de datos que sigue al mapa.
+  // Leaflet crea los elementos recién cuando el mapa tiene encuadre: por eso whenReady.
+  mapa.whenReady(() => capa.eachLayer(lyr => {
+    const p = lyr.getElement && lyr.getElement();
+    if (!p || p.tagName.toLowerCase() !== 'path' || !lyr._censo) return;
+    p.setAttribute('tabindex', '0'); p.setAttribute('role', 'img');
+    p.setAttribute('aria-label', lyr._censo.plano);
+    p.addEventListener('focus', () => { lyr._censoFoco.mostrar(); lyr._censoFoco.realzar(true); });
+    p.addEventListener('blur', () => lyr._censoFoco.realzar(false));
+  }));
 
   // ENCUADRE. El mapa se centra SIEMPRE en el contorno de lo que dibuja, medido
   // contra el tamaño real del contenedor. Antes fallaba por dos lados:
@@ -506,7 +617,6 @@ async function renderMapa(el, m){
   const limites = (!cfg.capaEntera && conDato.length)
     ? L.featureGroup(conDato).getBounds()
     : (enCuadro.length ? L.featureGroup(enCuadro).getBounds() : capa.getBounds());
-  let tocado = false;
   const encuadrar = () => {
     if (tocado || !el.isConnected || !el.clientWidth || !el.clientHeight) return;
     mapa.invalidateSize({animate:false});
@@ -538,13 +648,22 @@ const ETAPAS = {
   redactando:  'Redactando la respuesta…'
 };
 
+// Cabecera de la tarjeta: la pregunta es su encabezado (h2) y le da nombre al
+// artículo, así se puede saltar de una respuesta a otra por encabezados.
+function cabeza(id, pregunta, signo){
+  return `<span class="qmark" aria-hidden="true">${signo}</span>
+        <h2 class="qtext" id="q-${id}" tabindex="-1">${signo === '!' ? '<span class="sr-only">Aviso: </span>' : ''}${esc(pregunta)}</h2>`;
+}
+
 function tarjetaLoading(pregunta){
   const card = document.createElement('article');
   card.className = 'card';
+  const id = ++uid;
+  card.dataset.id = id;
+  card.setAttribute('aria-labelledby', `q-${id}`);
   card.innerHTML = `<div class="body">
       <div class="q-head">
-        <span class="qmark">?</span>
-        <span class="qtext">${esc(pregunta)}</span>
+        ${cabeza(id, pregunta, '?')}
         <span class="qtime">${ahora()}</span>
       </div>
       <div class="loader"><span class="spin" aria-hidden="true"></span><span class="msg">Generando la consulta…</span></div>
@@ -571,7 +690,7 @@ function tarjetaLoading(pregunta){
     card,
     // Etapa real; si llega un nombre que este frontend no conoce (backend más
     // nuevo), se deja el rótulo anterior en vez de mostrar algo vacío.
-    etapa: n => { if (msgEl && ETAPAS[n]) msgEl.textContent = ETAPAS[n]; },
+    etapa: n => { if (msgEl && ETAPAS[n]) { msgEl.textContent = ETAPAS[n]; anunciar(ETAPAS[n]); } },
     // Adelanto del redactor. Es texto PARCIAL: el definitivo llega en 'fin' y
     // reemplaza a este, porque lleva además la nota de supresión y la fuente.
     // Se pinta como markdown —si no, una respuesta en tabla se ve como una
@@ -734,7 +853,10 @@ function graficoHTML(s, id){
                      : (rotularTodas || destaca ? esc(fmtV(d.valor)) : '');
     const pista = `<span class="gb-pista"><span class="gb-fill" style="--pc:${pc.toFixed(2)}%"></span></span>`;
     // En vertical la etiqueta va DEBAJO de la columna, que es donde se la busca.
-    return `<div class="gb${supr?' supr':''}${destaca?' max':''}" tabindex="0" role="listitem"
+    // Sin tabindex: el foco en una barra no mostraba nada y sumaba una parada de
+    // tabulación por categoría. Los valores se leen en la lista (aria-label) y en
+    // la tabla de datos que sigue al gráfico.
+    return `<div class="gb${supr?' supr':''}${destaca?' max':''}" role="listitem"
                  aria-label="${esc(titulo)}" title="${esc(titulo)}">
         ${s.vertical ? pista + `<span class="gb-et">${esc(d.etiqueta)}</span>`
                      : `<span class="gb-et">${esc(d.etiqueta)}</span>` + pista +
@@ -755,8 +877,51 @@ function graficoHTML(s, id){
     </figure>`;
 }
 
+// Tabla de datos: los mismos valores que dibujan el mapa o el gráfico, en texto.
+// Sale de j.datos, que ya viene con la supresión aplicada: una celda suprimida
+// llega sin valor y se escribe «sin dato publicable». Se arma recién al abrirla.
+const TOPE_TABLA = 5000;
+function tablaDatosHTML(id, j){
+  const n = Array.isArray(j.datos) ? j.datos.length : 0;
+  if (!n) return '';
+  return `<details class="datos" id="datos-${id}"><summary>Ver tabla de datos (${n.toLocaleString('es-UY')} ${n===1?'fila':'filas'})</summary></details>`;
+}
+function armarTablaDatos(det, pregunta, j, censo){
+  if (det.dataset.lista) return;
+  det.dataset.lista = '1';
+  const X = window.CensoExcel || {};
+  const filas = j.datos.slice(0, TOPE_TABLA);
+  const cols = [];
+  j.datos.forEach(f => Object.keys(f || {}).forEach(k => { if (!cols.includes(k)) cols.push(k); }));
+  const esNum = cols.map(k => j.datos.some(f => typeof f[k] === 'number') && !(X.esColumnaCodigo && X.esColumnaCodigo(k)));
+  const esPct = cols.map(k => RX_PCT.test(k));
+  const titulo = k => { const t = X.rotulo ? X.rotulo(k) : k.replace(/_/g, ' '); return t; };
+  const cabezal = cols.map((k, i) => `<th scope="col"${esNum[i] ? ' class="num"' : ''}>${esc(titulo(k))}${esPct[i] && !/%/.test(titulo(k)) ? ' (%)' : ''}</th>`).join('');
+  // Encabezado de fila: la primera columna de NOMBRES (texto), no la de códigos.
+  const filaCab = cols.findIndex(k => j.datos.some(f => typeof f[k] === 'string') &&
+                                      !(X.esColumnaCodigo && /^(geo_codigo|codigo|cod|codloc|codbarrio|id)$/i.test(k)));
+  const cuerpo = filas.map(f => '<tr>' + cols.map((k, i) => {
+    const v = f[k];
+    let t;
+    if (v === null || v === undefined || v === '') t = 'sin dato publicable';
+    else if (typeof v === 'number') t = esNum[i] ? fmtIndicador(v, k) : String(v);
+    else t = capitalizarNombre(String(v)) || String(v);
+    return i === filaCab ? `<th scope="row">${esc(t)}</th>` : `<td${esNum[i] ? ' class="num"' : ''}>${esc(t)}</td>`;
+  }).join('') + '</tr>').join('');
+  const fuente = `Censo ${censo}${censo === '2004' ? ' Fase 1' : ''}, INE Uruguay`;
+  const w = document.createElement('div'); w.className = 'tablewrap';
+  w.innerHTML = `<table><caption>${esc(pregunta)} — ${esc(fuente)}</caption><thead><tr>${cabezal}</tr></thead><tbody>${cuerpo}</tbody></table>`;
+  det.appendChild(w);
+  if (j.datos.length > TOPE_TABLA) {
+    const p = document.createElement('p'); p.className = 'nota';
+    p.textContent = `Se muestran las primeras ${TOPE_TABLA.toLocaleString('es-UY')} filas de ${j.datos.length.toLocaleString('es-UY')}. El Excel las trae todas.`;
+    det.appendChild(p);
+  }
+  hacerDesplazable(w, `Tabla de datos de «${pregunta}»`);
+}
+
 async function rellenarOK(card, pregunta, j, censo){
-  const id = ++uid;
+  const id = card.dataset.id || ++uid;
   const tieneMapa = !!j.mapa;
   const serie = serieGrafico(j);   // null si el resultado no tiene forma de gráfico
   const nFilas = Array.isArray(j.datos) ? j.datos.length : 0;
@@ -764,34 +929,56 @@ async function rellenarOK(card, pregunta, j, censo){
 
   let metaPills = '';
   metaPills += pill(`${nFilas.toLocaleString('es-UY')} ${nFilas===1?'fila':'filas'}`);
-  if (supr) metaPills += `<span class="pill supr" title="${SUPR_MSG}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>${supr} ${supr===1?'celda suprimida':'celdas suprimidas'}</span>`;
+  if (supr) metaPills += `<span class="pill supr" title="${SUPR_MSG}"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>${supr} ${supr===1?'celda suprimida':'celdas suprimidas'}</span>`;
   metaPills += pill(`Censo ${censo}${censo === '2004' ? ' Fase 1' : ''} · INE`);
 
-  card.innerHTML = `<div class="body">
+  // Con mapa o gráfico va además la tabla con los mismos datos.
+  const conTabla = tieneMapa || !!serie;
+  conservarFoco(card, () => { card.innerHTML = `<div class="body">
       <div class="q-head">
-        <span class="qmark">?</span>
-        <span class="qtext">${esc(pregunta)}</span>
+        ${cabeza(id, pregunta, '?')}
       </div>
       ${cifraDestacada(j)}
       <div class="answer" id="ans-${id}"></div>
     </div>
-    ${tieneMapa ? `<div class="legend" id="leg-${id}"></div><div class="map" id="map-${id}" role="img" aria-label="Mapa coroplético del resultado"></div>` : ''}
+    ${tieneMapa ? `<div class="mapa-bloque" id="mb-${id}">
+      <p class="mapa-acc"><a href="#datos-${id}" class="saltar-mapa">Saltar el mapa</a>
+        <a href="#datos-${id}" class="ver-tabla">Ver tabla de datos</a></p>
+      <div class="legend" id="leg-${id}"></div>
+      <p class="map-lectura" id="lec-${id}">Pasá el cursor por una zona del mapa, tocala o llegá con Tab para ver su valor.</p>
+      <div class="map" id="map-${id}" role="group" aria-label="Mapa de ${esc(pregunta)}. Los mismos datos están en la tabla que sigue al mapa."></div></div>` : ''}
     ${graficoHTML(serie, id)}
+    ${conTabla ? tablaDatosHTML(id, j) : ''}
     ${opcionesHTML(j)}
     <div class="meta">
       ${metaPills}
       <span class="qtime">${ahora()}</span>
       <span class="spacer"></span>
-      <button class="act copy-ans" type="button">${ICO_COPY} Copiar respuesta</button>
+      <button class="act copy-ans" type="button" aria-describedby="q-${id}">${ICO_COPY} Copiar respuesta</button>
     </div>
-    ${j.sql ? `<details class="sql"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="9 6 15 12 9 18"/></svg> Ver SQL ejecutado</summary>
-      <div class="sql-body"><div class="sql-bar"><button class="act copysql" type="button">${ICO_COPY} Copiar</button></div><pre>${esc(j.sql)}</pre></div></details>` : ''}`;
+    ${j.sql ? `<details class="sql"><summary><svg aria-hidden="true" focusable="false" class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="9 6 15 12 9 18"/></svg> Ver SQL ejecutado</summary>
+      <div class="sql-body"><div class="sql-bar"><button class="act copysql" type="button" aria-label="Copiar el SQL">${ICO_COPY} Copiar</button></div><pre>${esc(j.sql)}</pre></div></details>` : ''}`; });
 
   const ans = card.querySelector(`#ans-${id}`);
   ans.innerHTML = marked.parse(j.respuesta || '');
-  envolverTablas(ans);
+  bajarEncabezados(ans);
+  envolverTablas(ans, pregunta);
   normalizarNombres(ans);
   botonExcel(card, ans, pregunta, j, censo);
+  card.querySelectorAll('.sql-body pre').forEach(p => hacerDesplazable(p, `SQL ejecutado para «${pregunta}»`));
+
+  // Tabla de datos: se arma al abrirla. «Saltar el mapa» lleva el foco a su título
+  // sin abrirla; «Ver tabla de datos» además la abre.
+  const det = card.querySelector(`#datos-${id}`);
+  if (det) {
+    det.addEventListener('toggle', () => { if (det.open) armarTablaDatos(det, pregunta, j, censo); });
+    const sum = det.querySelector('summary');
+    const ir = abrir => e => { e.preventDefault(); if (abrir) det.open = true; sum.focus(); sum.scrollIntoView({block:'nearest'}); };
+    card.querySelector('.saltar-mapa')?.addEventListener('click', ir(false));
+    card.querySelector('.ver-tabla')?.addEventListener('click', ir(true));
+  }
+  anunciar(`Respuesta a «${pregunta}»: ${textoPlano(ans)}` +
+           (tieneMapa ? ' Sigue un mapa y la tabla con los mismos datos.' : serie ? ' Sigue un gráfico y la tabla con los mismos datos.' : ''));
 
   conectarOpciones(card, pregunta, j);
   card.querySelector('.copy-ans').onclick = e => copiar(e.currentTarget, j.respuesta || '');
@@ -799,9 +986,13 @@ async function rellenarOK(card, pregunta, j, censo){
 
   if (tieneMapa){
     try{
-      const r = await renderMapa(card.querySelector(`#map-${id}`), j.mapa);
+      // Valores con su unidad: un porcentaje se escribe 19,03 %, no 19,03.
+      const met = metricaMapa(j);
+      const fmtV = v => met ? fmtIndicador(v, met) + (RX_PCT.test(met) ? ' %' : '') : fmt(v);
+      const r = await renderMapa(card.querySelector(`#map-${id}`), j.mapa,
+                                 { fmtV, lectura: card.querySelector(`#lec-${id}`) });
       const leg = card.querySelector(`#leg-${id}`);
-      const rango = r ? `<b>${fmt(r.min)}</b><span class="bar"></span><b>${fmt(r.max)}</b>` : '';
+      const rango = r ? `<b>${esc(fmtV(r.min))}</b><span class="bar"></span><b>${esc(fmtV(r.max))}</b>` : '';
       // Mapa RESUMEN: el desglose pedido es más fino que lo que se distingue a esta
       // escala, así que el mapa muestra el nivel agregado. Decirlo en la leyenda y no
       // solo en el texto es lo que evita que se lea como si fuera el desglose.
@@ -811,7 +1002,7 @@ async function rellenarOK(card, pregunta, j, censo){
         : '';
       leg.innerHTML = `<span class="scale">${rango}</span>${chipRes}
         <span class="supr" title="${SUPR_MSG}"><span class="swatch"></span> sin dato publicable</span>`;
-    }catch(err){ console.error(err); card.querySelector(`#map-${id}`)?.remove(); card.querySelector(`#leg-${id}`)?.remove(); }
+    }catch(err){ console.error(err); card.querySelector(`#mb-${id}`)?.remove(); }
   }
 }
 
@@ -849,22 +1040,26 @@ function conectarOpciones(card, pregunta, j){
 
 function rellenarAviso(card, pregunta, j){
   card.classList.add('warn');
-  card.innerHTML = `<div class="body">
+  const id = card.dataset.id || ++uid;
+  conservarFoco(card, () => { card.innerHTML = `<div class="body">
       <div class="q-head">
-        <span class="qmark">!</span>
-        <span class="qtext">${esc(pregunta)}</span>
+        ${cabeza(id, pregunta, '!')}
         <span class="qtime">${ahora()}</span>
       </div>
       <div class="warn-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         <div class="answer">${marked.parse(j.respuesta || 'No se pudo responder la consulta.')}</div>
       </div>
       ${opcionesHTML(j)}
       ${sugerenciasHTML(j)}
     </div>
-    ${j.sql ? `<details class="sql"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="9 6 15 12 9 18"/></svg> Ver SQL ejecutado</summary>
-      <div class="sql-body"><div class="sql-bar"><button class="act copysql" type="button">${ICO_COPY} Copiar</button></div><pre>${esc(j.sql)}</pre></div></details>` : ''}`;
+    ${j.sql ? `<details class="sql"><summary><svg aria-hidden="true" focusable="false" class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="9 6 15 12 9 18"/></svg> Ver SQL ejecutado</summary>
+      <div class="sql-body"><div class="sql-bar"><button class="act copysql" type="button" aria-label="Copiar el SQL">${ICO_COPY} Copiar</button></div><pre>${esc(j.sql)}</pre></div></details>` : ''}`; });
   const cs = card.querySelector('.copysql'); if (cs) cs.onclick = e => copiar(e.currentTarget, j.sql);
+  const av = card.querySelector('.warn-note .answer');
+  if (av) { bajarEncabezados(av); envolverTablas(av, pregunta); }
+  card.querySelectorAll('.sql-body pre').forEach(p => hacerDesplazable(p, `SQL ejecutado para «${pregunta}»`));
+  anunciar(`Aviso sobre «${pregunta}»: ${av ? textoPlano(av) : ''}`);
   conectarOpciones(card, pregunta, j);
 }
 
@@ -936,6 +1131,10 @@ async function preguntarStream(texto, censo, ui){
 async function preguntar(texto){
   const ui = tarjetaLoading(texto);
   const { card, stop } = ui;
+  // El foco va a la pregunta de la tarjeta nueva: es donde va a aparecer la
+  // respuesta. (Antes el campo soltaba el foco y quedaba al principio de la página.)
+  card.querySelector('.qtext')?.focus({preventScroll:true});
+  anunciar(ETAPAS.sql);
   const askBtn = f.querySelector('button.ask'); askBtn.disabled = true;
   const censo = censoSel();   // fijar el censo del momento (el usuario puede togglear luego)
   try{
@@ -986,7 +1185,7 @@ f.onsubmit = e => {
   const t = q.value.trim();
   if (!t) return;
   preguntar(t);
-  q.value = ''; q.blur();
+  q.value = '';
 };
 
 // El rótulo de fuente del footer sigue al censo seleccionado.
@@ -1013,10 +1212,10 @@ function pintarDoc(d){
     <p class="ref-lead">${esc(o.nombre_oficial)} — INE Uruguay.</p>
     <p class="ref-p"><b>${esc(o.ponderacion)}</b></p>
     ${cif ? `<div class="tablewrap"><table class="ref-tab"><tbody>${cif}</tbody></table></div>` : ''}
-    <h4>Cómo se cuenta</h4><p class="ref-p">${esc(o.unidades)}</p>
-    <h4>Mapas disponibles</h4><p class="ref-p">${esc(o.mapas)}</p>
-    ${(o.avisos||[]).length ? `<h4>Advertencias de este censo</h4><ul class="ref-ul">${o.avisos.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}
-    <h4>Consideraciones importantes</h4><ul class="ref-ul">${(o.comun||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`;
+    <h3>Cómo se cuenta</h3><p class="ref-p">${esc(o.unidades)}</p>
+    <h3>Mapas disponibles</h3><p class="ref-p">${esc(o.mapas)}</p>
+    ${(o.avisos||[]).length ? `<h3>Advertencias de este censo</h3><ul class="ref-ul">${o.avisos.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    <h3>Consideraciones importantes</h3><ul class="ref-ul">${(o.comun||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`;
 }
 
 // Búsqueda tolerante: sin distinguir mayúsculas NI TILDES, que es lo que rompe
@@ -1049,7 +1248,7 @@ function pintarDicc(d, filtro){
     // ('personas_2023'): el desplegable es un diccionario para leer. El nombre
     // técnico queda en el tooltip, porque es el que aparece en el SQL de las
     // respuestas y hay que poder cruzarlos.
-    return `<h4 class="ref-tabla" title="${esc(t.tabla)}">${esc(t.titulo || t.tabla)} <span class="ref-n">${vars.length}</span></h4>` +
+    return `<h3 class="ref-tabla" title="${esc(t.tabla)}">${esc(t.titulo || t.tabla)} <span class="ref-n"><span class="sr-only">, </span>${vars.length}<span class="sr-only"> variables</span></span></h3>` +
       vars.map(v => {
         const cods = (v.codigos || []).map(c =>
           `<tr class="${c.perdido ? 'perdido' : ''}"><td class="cod">${esc(c.codigo)}</td><td>${esc(c.etiqueta)}${c.perdido ? ' <span class="tag-p">perdido</span>' : ''}</td></tr>`).join('');
@@ -1068,6 +1267,12 @@ function pintarDicc(d, filtro){
   }).join('');
   document.getElementById('dicc-body').innerHTML = bloques || '<p class="ref-p sin">Ninguna variable coincide con la búsqueda.</p>';
   document.getElementById('dicc-n').textContent = `${n} de ${d.n_variables}`;
+  // El recuento se anuncia una sola vez, cuando se deja de escribir (WCAG 4.1.3).
+  clearTimeout(pintarDicc._t);
+  pintarDicc._t = setTimeout(() => {
+    document.getElementById('dicc-estado').textContent = `${n} de ${d.n_variables} variables`;
+  }, 700);
+  document.querySelectorAll('#dicc-body .tablewrap').forEach(w => hacerDesplazable(w, 'Códigos de la variable'));
 }
 
 const btnDicc = document.getElementById('btn-dicc'), popDicc = document.getElementById('dicc-pop'),
