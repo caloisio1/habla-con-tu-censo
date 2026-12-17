@@ -133,7 +133,8 @@ def faltantes(censo, idioma):
 
 def _tanda(textos, idioma, censo):
     """Traduce una tanda. Devuelve {original: traducción} solo con las que pasan."""
-    from comun import idiomas, llm, usage_log
+    import usage_log
+    from comun import idiomas, llm
     r = llm.completar(modelo=idiomas.MODELO, esfuerzo=idiomas.ESFUERZO, tope=6000,
                       sistema=sistema(idioma), usuario=json.dumps(textos, ensure_ascii=False),
                       cache_key="censo-diccionario-" + idioma)
