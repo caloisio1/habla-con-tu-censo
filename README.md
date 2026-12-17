@@ -85,7 +85,7 @@ convierte en prosa que cita las cifras reales.
   integrante tiene más de 75 años").
 - **Niveles geográficos** — departamento, localidad (por nombre, vía la tabla
   `localidades`), barrio de Montevideo (`BARRIO85`) / CCZ, sección censal (`codsec`)
-  y segmentos censales (2023), la geografía más fina publicada — con **mapas
+  y segmento censal (2011 y 2023), la geografía más fina publicada — con **mapas
   coropléticos (Leaflet)** para los niveles mapeables.
 - **Lugar de nacimiento y migración interna** — personas nacidas en el exterior, por
   país (resuelto con el clasificador oficial de países del INE, `datos/paises.csv`,
