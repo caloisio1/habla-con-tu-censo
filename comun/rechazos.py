@@ -34,10 +34,20 @@ def supresion(celdas, unidad="personas"):
     """Supresión REAL: hubo casos, pero menos de 5 en cada celda publicable."""
     return _r(SUPRESION,
               "No se puede publicar el resultado: %s con menos de %d %s se "
-              "suprimen por confidencialidad estadística (secreto estadístico)."
+              "suprimen por confidencialidad estadística (secreto estadístico). "
+              "Podés ampliar el grupo de edad o elegir un ámbito geográfico mayor."
               % ("la celda quedó" if celdas == 1 else "las %d celdas quedaron" % celdas,
                  UMBRAL, unidad),
               detalle={"celdas": celdas, "umbral": UMBRAL})
+
+
+def sin_conteo():
+    """El resultado no trae un conteo de control verificable. No se sabe si hay celdas
+    chicas, así que no se publica; pero tampoco se afirma que las haya: NO es un mensaje
+    de confidencialidad."""
+    return _r(PROCESAMIENTO,
+              "No se pudo verificar la cantidad de casos detrás del resultado, y sin esa "
+              "verificación no se publica. Probá reformular la pregunta.")
 
 
 # Tipos de entidad de género masculino, por su primera palabra. La frase se

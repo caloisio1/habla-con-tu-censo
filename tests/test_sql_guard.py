@@ -134,14 +134,17 @@ def test_group_by_ccz_pasa():
         "WHERE departamento='MONTEVIDEO' GROUP BY CCZ")
 
 
-def test_porcentaje_sin_columna_de_conteo_pasa_sin_supresion():
-    # Regresión "% afro por barrio": el COUNT(*) va dentro de la expresión de %,
-    # no como columna suelta -> no hay columnas de conteo -> sin supresión.
-    sql, conteos = _ok(
-        "SELECT BARRIO85, 100.0*SUM(CASE WHEN asc_afro='Si' THEN 1 ELSE 0 END)/COUNT(*) "
-        "AS porcentaje_afro FROM personas WHERE departamento='MONTEVIDEO' "
-        "AND asc_afro IS NOT NULL AND BARRIO85 IS NOT NULL GROUP BY BARRIO85")
-    assert conteos == []
+def test_porcentaje_sin_columna_de_conteo_se_rechaza():
+    # "% afro por barrio" con el COUNT(*) solo DENTRO de la expresión del porcentaje: no
+    # queda ninguna columna con los casos y la supresión no tiene qué mirar. Hasta el
+    # 17-dic-2026 pasaba «sin supresión» y se publicaba el % de un grupo de 2 personas.
+    base = ("SELECT BARRIO85, 100.0*SUM(CASE WHEN asc_afro='Si' THEN 1 ELSE 0 END)/COUNT(*) "
+            "AS porcentaje_afro%s FROM personas WHERE departamento='MONTEVIDEO' "
+            "AND asc_afro IS NOT NULL AND BARRIO85 IS NOT NULL GROUP BY BARRIO85")
+    with pytest.raises(SQLNoSeguro, match="conteo de control"):
+        validar(base % "")
+    sql, conteos = _ok(base % ", COUNT(*) AS n_validos")
+    assert conteos == ["n_validos"]
 
 
 def test_orden_por_alias_de_conteo_pasa():

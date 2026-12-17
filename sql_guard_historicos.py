@@ -41,6 +41,18 @@ LIMITE_MAXIMO = 50000
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
+def _subconsulta_que_cuenta(nodo):
+    """True si la columna es una subconsulta escalar cuyo único resultado es un COUNT:
+    «(SELECT COUNT(*) FROM ...) AS viviendas» es un conteo y se resguarda como tal."""
+    if not isinstance(nodo, exp.Subquery) or not isinstance(nodo.this, exp.Select):
+        return False
+    cols = nodo.this.expressions
+    if len(cols) != 1:
+        return False
+    unico = cols[0].this if isinstance(cols[0], exp.Alias) else cols[0]
+    return isinstance(unico, exp.Count)
+
+
 class SQLNoSeguro(Exception):
     """Se lanza cuando una consulta no pasa validación. NO debe ejecutarse."""
 
@@ -294,7 +306,7 @@ class Guard:
             nombre = p.alias if isinstance(p, exp.Alias) else getattr(p, "name", "")
             if not nombre:
                 continue
-            if isinstance(interno, exp.Count):
+            if isinstance(interno, exp.Count) or _subconsulta_que_cuenta(interno):
                 salida.add(nombre.lower())
             elif isinstance(interno, exp.Column) and interno.name.lower() in heredados:
                 salida.add(nombre.lower())
@@ -308,7 +320,7 @@ class Guard:
         nombres = []
         for i, proj in enumerate(list(arbol.expressions)):
             interno = proj.this if isinstance(proj, exp.Alias) else proj
-            if isinstance(interno, exp.Count):
+            if isinstance(interno, exp.Count) or _subconsulta_que_cuenta(interno):
                 if isinstance(proj, exp.Alias):
                     nombres.append(proj.alias)
                 else:
@@ -414,6 +426,17 @@ class Guard:
             raise SQLNoSeguro(
                 "La consulta arrastra celdas ya agregadas pero no expone el conteo "
                 "crudo: sin él no puede aplicarse la supresión.")
+
+        # Que haya un COUNT en algún lugar no alcanza: un porcentaje lo lleva ADENTRO de la
+        # cuenta y no deja ninguna columna con los casos. Sin esa columna la supresión no
+        # tiene qué mirar (17-dic-2026: se publicaba el porcentaje de un grupo de 2 o 3
+        # personas; informes/consideraciones_20261217).
+        if not columnas_conteo:
+            raise SQLNoSeguro(
+                "Falta el conteo de control: la consulta calcula una cifra pero no expone en "
+                "una columna propia cuántos casos hay detrás. Agregá COUNT(*) AS n_crudo (los "
+                "casos del denominador) como última columna: sin él no puede aplicarse la "
+                "supresión de celdas con menos de 5 casos.")
 
         arbol = self._aplicar_limite(arbol)
         arbol = orden.desempatar(arbol)

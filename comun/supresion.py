@@ -14,16 +14,40 @@ nadie, que es justamente lo que hay que poder decir.
 
 La supresión se aplica SIEMPRE sobre el conteo CRUDO (sin ponderar), también en
 2023, donde la cifra publicada es SUM(W) pero el resguardo se decide con COUNT(*).
+
+Segunda barrera (17-dic-2026). Antes, una fila SIN conteo se daba por publicable:
+«sin columna de conteo no hay nada que resguardar». Era al revés: sin conteo no se
+puede saber si la celda es chica, y un porcentaje calculado sobre 3 personas salía
+publicado (medido en 2004 y 2011, informes/consideraciones_20261217). Ahora el conteo
+de control es OBLIGATORIO: si la consulta no lo trae, o lo trae ilegible, no se publica
+nada y se levanta `ConteoAusente`. Los validadores exigen lo mismo antes de ejecutar;
+esto no depende de ellos.
 """
+from decimal import Decimal
+
 UMBRAL = 5
+
+
+class ConteoAusente(Exception):
+    """El resultado no trae un conteo de control verificable: no se puede publicar."""
+
+
+def _entero(v):
+    """El conteo como int, o None si no es un entero no negativo."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return v if v >= 0 else None
+    if isinstance(v, (float, Decimal)) and v == int(v) and v >= 0:
+        return int(v)       # un COUNT arrastrado por un CTE puede llegar como 12.0
+    return None
 
 
 def clasificar(conteos):
     """'publicable' | 'suprimir' | 'vacio' para una celda, según sus conteos crudos."""
-    validos = [c for c in conteos
-               if isinstance(c, int) and not isinstance(c, bool)]
-    if not validos:
-        return "publicable"      # sin columna de conteo no hay nada que resguardar
+    validos = [_entero(c) for c in conteos]
+    if not validos or any(c is None for c in validos):
+        raise ConteoAusente("la celda no trae un conteo de control válido")
     minimo = min(validos)
     if minimo == 0:
         return "vacio"           # no hay casos: NO es un secreto estadístico
@@ -39,6 +63,8 @@ def suprimir_celdas_chicas(filas, columnas_conteo):
     consulta no encontró casos, y eso se le dice al usuario tal cual.
     """
     claves = {c.lower() for c in columnas_conteo}
+    if not claves:
+        raise ConteoAusente("la consulta no trae ninguna columna de conteo de control")
     seguras, suprimidas, vacias = [], 0, 0
     for fila in filas:
         conteos = [v for k, v in fila.items() if k.lower() in claves]
@@ -50,3 +76,4 @@ def suprimir_celdas_chicas(filas, columnas_conteo):
         else:
             seguras.append(fila)
     return seguras, suprimidas, vacias
+

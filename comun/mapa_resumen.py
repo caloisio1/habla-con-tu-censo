@@ -209,8 +209,11 @@ def resumir(sql_seguro, nivel, geo_key, valor_key, columnas_conteo, ejecutar,
             filas = ejecutar(sql)
         except Exception:
             return None, 0        # el resumen es un extra: nunca rompe la respuesta
-        filas, suprimidas, _vacias = supresion.suprimir_celdas_chicas(
-            filas, columnas_conteo)
+        try:
+            filas, suprimidas, _vacias = supresion.suprimir_celdas_chicas(
+                filas, columnas_conteo)
+        except supresion.ConteoAusente:
+            return None, 0        # sin conteo verificable no hay resumen
         # Códigos que el mapa fino DESCARTA sin dejar de dibujarse (la zona
         # contestada de Rincón de Artigas). Se descartan también acá y en el mismo
         # sentido: el prefijo de un código excluido sigue siendo un código excluido.

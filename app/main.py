@@ -195,9 +195,9 @@ DERIVADAS, legibles, que DEBÉS PREFERIR sobre sus equivalentes crudas:
   Acá el 9 NO se excluye: el INE cuenta a los no relevados en el total de su cuadro, y
   sacarlos da 16,3 % en vez de 15,9 %. Forma canónica:
     SELECT ROUND(100.0 * SUM(CASE WHEN DISC_TIENE = 1 THEN 1 ELSE 0 END) / COUNT(*), 1)
-    AS porcentaje FROM personas WHERE DISC_TIENE IS NOT NULL
-  Si mostrás el denominador, llamalo poblacion_cuadro_ine (NO n_validos: incluye no
-  relevados).
+    AS porcentaje, COUNT(*) AS poblacion_cuadro_ine FROM personas WHERE DISC_TIENE IS NOT NULL
+  El denominador va SIEMPRE como columna y acá se llama poblacion_cuadro_ine (NO
+  n_validos: incluye no relevados).
   Vale igual con cualquier corte (departamento, sexo, edad). En un desglose por
   DISC_TIENE mostrá las tres categorías (1, 0 y 9) y filtrá DISC_TIENE IS NOT NULL.
   El criterio de 2011 es más amplio que el del Censo 2023 (que exige mucha dificultad o
@@ -310,9 +310,13 @@ con el cuestionario protegido, de las que solo valen departamento, sexo y el hog
 que pertenecen; suman a la población total pero se excluyen de cualquier otro corte. En un porcentaje, el denominador debe excluir los perdidos de esa variable. NUNCA
 uses la población total como denominador de una variable con perdidos.
 
-PORCENTAJES: la métrica es el porcentaje (primera métrica del SELECT). Si querés que la
-celda sea suprimible, agregá el conteo válido como columna aparte con alias AS n_validos
-(no 'personas'/'hogares', para no confundir el mapa).
+PORCENTAJES, PROMEDIOS, TASAS Y RAZONES: la métrica es la cifra calculada (primera métrica
+del SELECT) y es OBLIGATORIO agregar, como columna aparte, el conteo de casos sobre el que
+se calculó (el denominador): COUNT(*) AS n_validos (no 'personas'/'hogares', para no
+confundir el mapa). Sin esa columna la consulta se RECHAZA: es lo que permite suprimir las
+celdas con menos de 5 casos. Con desglose, va en cada fila:
+  SELECT BARRIO85, ROUND(100.0 * SUM(CASE WHEN asc_afro='Si' THEN 1 ELSE 0 END) / COUNT(*), 1)
+         AS porcentaje, COUNT(*) AS n_validos FROM personas WHERE asc_afro IS NOT NULL ... GROUP BY 1
 
 TRAMOS Y CATEGORÍAS DERIVADAS (edad quinquenal o decenal, rangos, cualquier columna
 construida con CASE o con aritmética). Tres reglas que van juntas:

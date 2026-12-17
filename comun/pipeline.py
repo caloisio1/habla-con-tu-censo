@@ -333,7 +333,11 @@ def sobre_filas(filas, columnas_conteo, unidad="personas", sql=None, base=None, 
     `sql`, `base` y `censo` son opcionales y sirven solo para diagnosticar el vacío
     (ver `_por_que_vacio`); sin ellos el comportamiento es el de antes.
     """
-    filas, suprimidas, vacias = supresion.suprimir_celdas_chicas(filas, columnas_conteo)
+    try:
+        filas, suprimidas, vacias = supresion.suprimir_celdas_chicas(filas, columnas_conteo)
+    except supresion.ConteoAusente:
+        # Segunda barrera: sin conteo de control verificable no se publica nada.
+        return [], 0, 0, rechazos.sin_conteo()
     if filas:
         return filas, suprimidas, vacias, None
     if suprimidas:
