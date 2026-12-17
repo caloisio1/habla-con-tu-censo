@@ -421,3 +421,11 @@ def test_la_pagina_muestra_el_diccionario_traducido_y_cae_al_espanol():
     assert "/static/dicc/i18n/dicc_${k}.json" in html
     assert "(tabla && s && tabla[String(s).trim()]) || s" in html      # sin traducción: español
     assert "v._b.includes(x) || (tabla && v._bt.includes(x))" in html   # se busca en los dos idiomas
+
+
+def test_favicon_ico_sirve_el_icono():
+    from fastapi.testclient import TestClient
+    from app import main
+    r = TestClient(main.app).get("/favicon.ico")
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png"
+    assert r.content[:8] == b"\\x89PNG\\r\\n\\x1a\\n"

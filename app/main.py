@@ -1246,6 +1246,13 @@ def _version_estaticos() -> str:
     return str(max(marcas)) if marcas else "0"
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    """El ícono de pestaña para quien pide /favicon.ico a ciegas (la página enlaza el PNG)."""
+    return FileResponse("app/static/favicon.png", media_type="image/png",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/")
 def home():
     with open(INDEX, encoding="utf-8") as fh:
