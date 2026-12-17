@@ -827,11 +827,11 @@ header{border-bottom:0;}
 .hd-fin{margin-left:auto; display:flex; align-items:center; gap:12px; align-self:stretch; flex-shrink:0;}
 .hd-fin nav{margin-left:0;}
 #btn-idioma{
-  /* La pestaña ocupa el alto de la fila y baja hasta el borde del encabezado: así el nombre
-     del idioma queda a la misma altura que «Cómo funciona» y GitHub (pedido de Carlos). */
-  align-self:stretch; margin:0 0 calc(-1 * var(--hd-pb)); padding-bottom:var(--hd-pb); border:0; cursor:pointer;
+  /* Un botón redondeado por los cuatro lados, a la altura de «Cómo funciona» y GitHub y con
+     aire blanco hasta el borde del encabezado (pedido de Carlos, 17-dic-2026). */
+  align-self:center; margin:0; padding-bottom:0; border:0; cursor:pointer;
   display:inline-flex; align-items:center; justify-content:center; gap:9px;
-  min-height:44px; min-width:176px; padding-left:16px; padding-right:18px; padding-top:0; border-radius:16px 16px 0 0;
+  min-height:46px; min-width:176px; padding-left:16px; padding-right:18px; padding-top:0; border-radius:16px;
   background:#023964; color:#fff; font:inherit; font-size:1.06rem; font-weight:700;   /* el azul de las imágenes del diseño */
   letter-spacing:-.02em; line-height:1.2; white-space:nowrap; transition:color .16s;
   -webkit-tap-highlight-color:transparent; touch-action:manipulation;
@@ -840,7 +840,7 @@ header{border-bottom:0;}
 #btn-idioma .flecha{width:16px; height:auto; display:block; margin-left:5px; transition:transform .2s ease;}
 #btn-idioma[aria-expanded=false] .flecha{transform:rotate(180deg);}
 #btn-idioma:focus-visible, #lenguas .opciones button:focus-visible{outline:3px solid var(--dorado); outline-offset:-5px; border-radius:0;}
-#btn-idioma:focus-visible{border-radius:16px 16px 0 0;}
+#btn-idioma:focus-visible{border-radius:16px;}
 .desplegable{display:grid; grid-template-rows:1fr; transition:grid-template-rows .22s ease-out; background:#023964;}
 .desplegable[aria-hidden=true]{grid-template-rows:0fr; pointer-events:none;}
 .desplegable .recorte{min-height:0; overflow:hidden;}
@@ -862,7 +862,7 @@ header{border-bottom:0;}
 @media (hover:hover){ #btn-idioma:hover, #lenguas .opciones button:hover:not([aria-pressed=true]){color:var(--dorado);} }
 @media (max-width:640px){
   .hd-fin{gap:6px;}
-  #btn-idioma{min-width:0; min-height:44px; padding-left:12px; padding-right:12px; gap:7px; font-size:.95rem; border-radius:13px 13px 0 0;}
+  #btn-idioma{min-width:0; min-height:44px; padding-left:12px; padding-right:12px; gap:7px; font-size:.95rem; border-radius:13px;}
   #btn-idioma .burbujas{width:30px;} #btn-idioma .flecha{width:13px; margin-left:2px;}
 }
 @media (max-width:520px){
