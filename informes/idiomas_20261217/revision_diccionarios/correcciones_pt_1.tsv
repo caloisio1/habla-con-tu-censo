@@ -1,0 +1,186 @@
+1	TABELA personas_2023 (SUM(W)):	el nombre técnico de la tabla no se traduce (decía pessoas_2023)
+7	Dois do departamento e seis do número sequencial. Manter zeros à esquerda	"correlativo" no tiene ese sentido en portugués
+89	PERID da mãe vinculada à pessoa incorporada	"agregada" se confunde con "agregado familiar"; coherencia con "incorporada"
+98	Apartamento em edifício de vários andares com elevador	unifica
+99	Apartamento em edifício de vários andares sem elevador	unifica
+100	Apartamento em edifício térreo	unifica
+103	Moradia móvel (barraca, trailer, etc.)	"casa rodante" quedó en español; carpa = barraca en Brasil
+106	Hospital, casa de saúde (com internação permanente)	DUDA: falso amigo, "sanatório" en Brasil es psiquiátrico o de tuberculosos; el sanatorio uruguayo es una clínica u hospital privado
+112	Casa de acolhimento ou centro de atendimento ou proteção	DUDA: "Abrigo" choca con Refugios = Abrigos del mismo listado; "hogar" institucional sin usar "lar"
+120	Situação de ocupação ou motivo de desocupação	error de sentido: "desemprego" es desempleo; aquí es vivienda desocupada
+127	Tijolos, tijolos furados, pedras ou blocos com acabamento	ticholo es ladrillo hueco, no "maciço" (macizo); unifica con el censo 2011
+128	Tijolos, tijolos furados, pedras ou blocos sem acabamento	ticholo es ladrillo hueco, no "maciço" (macizo); unifica con el censo 2011
+133	Barro (torrão, adobe ou fajina)	unifica
+138	Laje de concreto ou abobadilha com proteção (telhas ou outros)	bovedilla = abobadilha, no "abóbada" (bóveda)
+139	Laje de concreto ou abobadilha sem proteção	bovedilla = abobadilha, no "abóbada" (bóveda)
+144	Quincha	unifica (término sin equivalente; "Taipa" es pared de barro, no techo de paja)
+147	Cerâmica, lajotas, pedra laje, madeira, carpete, linóleo, vinílico	unifica
+162	Cisterna	unifica
+163	Cacimba	unifica
+173	Por encanamento dentro da moradia	unifica
+187	Combinação de materiais de paredes, telhado e piso	coherencia: techo = telhado, como en VIVDV02
+189	Materiais pesados em paredes e telhados e piso resistente	unifica
+190	Materiais pesados em paredes, telhado leve e piso resistente	unifica
+191	Materiais pesados em paredes e telhados e piso não resistente	unifica
+192	Materiais pesados em paredes, telhado leve e piso não resistente	unifica
+193	Materiais leves em paredes e telhados e piso resistente	unifica
+194	Materiais leves em paredes e telhados e piso não resistente	unifica
+195	Paredes de barro ou adobe, telhado leve e piso resistente	coherencia: techo = telhado
+196	Paredes de barro ou adobe, telhado leve e piso não resistente	coherencia: techo = telhado
+197	Materiais de descarte em paredes ou telhados	unifica
+211	Da moradia e do terreno e está pagando	unifica
+212	Da moradia e do terreno e já pagou	unifica
+213	Somente da moradia e está pagando	unifica
+214	Somente da moradia e já pagou	unifica
+227	Sim, com caixa de descarga	unifica
+228	Sim, sem caixa de descarga	unifica
+237	Fossa séptica, fossa negra	unifica
+246	Sim, exclusivo deste agregado familiar	unifica
+251	Quantidade de cômodos para dormir	coherencia: habitaciones = cômodos
+252	Denominação do INE: Cômodos para dormir.	coherencia: habitaciones = cômodos
+261	Nenhuma	unifica
+265	Óleo diesel	unifica
+266	Óleo combustível	"Fuel-oil" quedó sin traducir; coherencia con Óleo diesel
+269	Jogam em um contêiner ou depósito	"contentor" es portugués europeo
+276	Tem aquecedor de água, boiler, caldeira ou aquecedor instantâneo?	DUDA: "termofão" no existe en portugués; el termofón es un calentador de acumulación (boiler)
+277	Denominação do INE: Aquecedor de água, boiler, caldeira ou aquecedor instantâneo.	DUDA: "termofão" no existe en portugués; el termofón es un calentador de acumulación (boiler)
+329	Filho/a do referente e do cônjuge	unifica
+330	Filho/a somente do referente	unifica
+331	Filho/a do cônjuge	unifica
+334	Neto/a	unifica
+336	Sogro/a	unifica
+338	Cunhado/a	unifica
+339	Outro parentesco diferente dos anteriores	unifica
+374	Não consegue fazê-lo ou lhe é impossível	"lhe resulta impossível" es calco del español
+394	Tem cônjuge ou companheiro(a) no agregado familiar?	coherencia: pareja = companheiro(a) (término del IBGE, ya usado en 2011 y 1996)
+395	Denominação do INE: Cônjuge ou companheiro(a) no agregado familiar.	coherencia: pareja = companheiro(a)
+396	Sim, tem cônjuge ou companheiro(a) no agregado familiar	unifica
+397	Número de pessoa do cônjuge ou companheiro(a)	coherencia: pareja = companheiro(a); "Número de pessoa" como en el resto
+398	Denominação do INE: Número de pessoa se cônjuge ou companheiro(a) no agregado familiar (PEREC01=1).	coherencia: pareja = companheiro(a)
+399	PERID do(a) companheiro(a) quando PEREC01 = 1	coherencia: pareja = companheiro(a)
+400	Tipo de união com o cônjuge ou companheiro(a)	coherencia: pareja = companheiro(a)
+402	Casamento civil com companheiro(a) de outro sexo	coherencia: pareja = companheiro(a)
+403	Casamento civil com companheiro(a) do mesmo sexo	coherencia: pareja = companheiro(a)
+404	União livre com companheiro(a) de outro sexo	unifica
+405	União livre com companheiro(a) do mesmo sexo	unifica
+408	Divorciado/a de casamento	unifica
+410	Separado/a de união livre	unifica
+411	Viúvo/a de casamento	unifica
+412	Viúvo/a de união livre	unifica
+413	Nunca viveu em união (solteiro/a)	"coabitou em casal" es calco; fórmula censal brasileña
+461	Frequência a um centro educacional após confrontar os registros	falso amigo: asistencia educativa = frequência, no "assistência"
+462	Denominação do INE: Frequência a centro educacional.	falso amigo: asistencia = frequência
+463	Frequenta	unifica
+464	Não frequenta	unifica
+465	Origem do dado de frequência escolar	falso amigo: asistencia = frequência
+466	Denominação do INE: Frequência a centro educacional tipo.	falso amigo: asistencia = frequência
+469	Frequência a um centro de educação na primeira infância	falso amigo: asistencia = frequência
+470	Denominação do INE: Frequência a centro de educação na primeira infância.	falso amigo: asistencia = frequência
+472	Sim, frequenta CAIF/CAPI/Nuestros Niños	el nombre del programa uruguayo no se traduce (decía "Nossos Meninos")
+474	Frequência a um estabelecimento de ensino	falso amigo: asistencia = frequência
+475	Denominação do INE: Frequência a estabelecimento de ensino.	falso amigo: asistencia = frequência
+487	Primária comum	unifica
+488	Primária especial	unifica
+490	Educação Média superior ou Bachillerato (liceu ou UTU)	falso amigo: "Bacharelado" en Brasil es un título universitario; el Bachillerato uruguayo es educación media
+491	Curso de UTU que não certifica ciclo básico nem bachillerato	falso amigo "bacharelado"; "credita" no significa acreditar un nivel
+492	Magistério ou formação de professores	unifica
+493	Terciário não universitário	unifica
+496	Foi aprovado em algum ano do nível que cursa?	en portugués el estudiante "é aprovado", no "aprova" un año
+497	Denominação do INE: Tem anos aprovados no nível que cursa atualmente - para quem frequenta atualmente.	falso amigo: "assistentes" son ayudantes, no quienes asisten
+499	Denominação do INE: Quantidade de anos aprovados no nível alcançado - para quem frequenta atualmente.	falso amigo: "assistentes" son ayudantes, no quienes asisten
+506	Foi aprovado em anos do nível mais alto que cursou? Pessoas que já não frequentam	en portugués el estudiante "é aprovado", no "aprova" años
+512	Engenharia e profissões afins — ensino médio básico (destino 21)	unifica
+513	Indústria e produção — ensino médio básico (destino 21)	coherencia: media básica = ensino médio básico
+514	Agricultura, silvicultura e pesca — ensino médio básico (destino 21)	unifica
+515	Serviços pessoais — ensino médio básico (destino 21)	unifica
+516	Indústria e produção — ensino médio básico (destino 22)	unifica
+517	Artes — ensino médio básico (destino 23)	unifica
+518	Ensino comercial e administração — ensino médio básico (destino 23)	coherencia: media básica = ensino médio básico
+519	Informática — ensino médio básico (destino 23)	unifica
+527	Bachillerato diversificado	falso amigo: "Bacharelado" en Brasil es un título universitario
+530	Formação de pessoal docente e ciências da educação — ensino médio superior (destino 32)	coherencia: personal docente = pessoal docente
+556	Formação de pessoal docente e ciências da educação — terciária (destino 51)	unifica
+557	Artes — terciária (destino 51)	coherencia: terciaria = terciária en todo el clasificador
+558	Humanidades — terciária (destino 51)	coherencia: terciaria = terciária en todo el clasificador
+559	Ciências sociais e do comportamento — terciária (destino 51)	coherencia: terciaria = terciária en todo el clasificador
+560	Jornalismo e informação — terciária (destino 51)	unifica
+561	Ensino comercial e administração — terciária (destino 51)	unifica
+562	Direito — terciária (destino 51)	unifica
+563	Ciências da vida — terciária (destino 51)	unifica
+564	Ciências físicas — terciária (destino 51)	unifica
+565	Matemática e estatística — terciária (destino 51)	unifica
+567	Engenharia e profissões afins — terciária (destino 51)	unifica
+568	Indústria e produção — terciária (destino 51)	unifica
+569	Arquitetura e construção — terciária (destino 51)	unifica
+570	Agricultura, silvicultura e pesca — terciária (destino 51)	unifica
+605	Cursos de programas terciários que não são ministrados atualmente	unifica
+606	Ciências sociais e do comportamento — terciária superior (pós-graduação) (destino 61)	coherencia con "Ciências sociais e do comportamento" del resto
+608	Formação de pessoal docente e ciências da educação — terciária superior (pós-graduação) (destino 62)	unifica
+611	Ciências sociais e do comportamento — terciária superior (pós-graduação) (destino 62)	unifica
+628	Cursos de programas superiores que não são ministrados atualmente	unifica
+629	Formação de pessoal docente e ciências da educação — não formal (destino 82)	coherencia: personal docente = pessoal docente
+661	Primária	unifica
+663	Educação média superior ou Bachillerato (liceu / UTU)	falso amigo: "Bacharelado" en Brasil es un título universitario
+664	Capacitações ou cursos de UTU que não certificam Ciclo Básico nem Bachillerato	falso amigo "Bacharelado"; "credenciam" no es acreditar un nivel
+680	Tem um trabalho ou negócio ao qual voltará?	sobra "Você": ninguna otra pregunta lo usa
+689	Diretores e gerentes	denominación de la CIUO-08 en portugués (IBGE: Diretores e gerentes)
+758	Utiliza-se com ESTRATO, TR e W para calcular erros-padrão	ortografía: erro-padrão lleva guion
+768	Taxa para estimar erros-padrão. O limite inferior está arredondado	ortografía: erro-padrão lleva guion
+771	Denominação do INE: Sabe ler ou escrever.	errata "escrevr" (copiada de la errata del original)
+773	TABELA viviendas_2023 (COUNT(*)):	"TABLA" quedó en español
+774	Área não identificada. Conservar o departamento e o registro de moradia	"sem identificar" es calco del español
+781	Desocupada, em construção ou reparo	coherencia: reparación = reparo (como en 2004)
+782	Desocupada, em ruínas, destruída, inabitável ou emparedada	DUDA: tapiada es con los accesos tapiados (emparedada), "tapada" es cubierta; ruinosa = em ruínas
+818	Hospital, casa de saúde (com internação)	DUDA: falso amigo "sanatório" (ver id 106)
+820	Casa de acolhimento ou similar	DUDA: se omitía "de guarda" y "Abrigo" choca con Refugios = Abrigos
+826	Desocupada: em construção ou reparo	coherencia: reparación = reparo
+827	Desocupada: em ruínas, destruída ou inabitável, emparedada	DUDA: tapiada = emparedada, no "tapada" (ver id 782)
+832	Tijolos, tijolos furados, pedras ou blocos COM acabamento	coherencia: ticholos = tijolos furados
+833	Tijolos, tijolos furados, pedras ou blocos SEM acabamento	coherencia: ticholos = tijolos furados
+837	Laje de concreto ou abobadilha, com ou sem telhas	bovedilla = abobadilha, no "abóbada"
+839	Somente contrapiso sem piso	coherencia con la misma categoría de 2023
+842	Por encanamento fora da moradia - A menos de 100 m de distância	coherencia: cañería = encanamento
+843	Por encanamento fora da moradia - A mais de 100 m de distância	coherencia: cañería = encanamento
+851	Posse da moradia	unifica
+857	Cômodos para dormir	unifica
+860	Escoamento sanitário	"Esvaziamento" es error de sentido; coherencia con evacuación = escoamento
+865	Aquecedor de água, boiler ou caldeira	DUDA: "aquecedor de passagem" es el calentador instantáneo (variable aparte, HOGCE02); el termofón es de acumulación
+867	Refrigerador ou freezer	coherencia con la misma variable de 2023
+877	Quantidade de automóveis ou camionetes	"camionetas" quedó en español; coherencia con 2023
+887	Mãe do neto/a ou outro parente/não parente do menor que integra o agregado familiar	coherencia de la marca de género (/a)
+888	Pai do neto/a ou outro parente/não parente do menor que integra o agregado familiar	coherencia de la marca de género (/a)
+903	Casado/a (inclui separado e ainda não se divorciou)	coherencia de la marca de género (/a)
+904	Solteiro/a (nunca se casou nem viveu em união livre)	coherencia de la marca de género (/a)
+905	Nesta localidade ou povoado	"paraje" quedó en español
+906	Em outra localidade ou povoado deste departamento	"paraje" quedó en español
+907	Código da localidade associada ao local de nascimento em outra localidade ou povoado deste departamento	"paraje" quedó en español
+916	Código da localidade associada ao local de residência anterior em outra localidade ou povoado deste departamento	"paraje" quedó en español
+921	Código da localidade associada ao local de residência cinco anos antes em outra localidade ou povoado deste departamento	"paraje" quedó en español
+935	Código de departamento associado à localização do centro educacional em outro departamento	coherencia: centro educativo = centro educacional
+936	Código de localidade associada à localização do centro educacional em outro departamento	error de sentido: decía "em outra localidade" por "en otro departamento"
+937	Código de país associado à localização do centro educacional em outro país	coherencia: centro educativo = centro educacional
+941	Bachillerato Secundário (4º ao 6º)	coherencia: Bachillerato no se traduce (es media superior, no todo el "ensino médio")
+942	Bachillerato UTU (4º ao 6º)	coherencia: Bachillerato no se traduce
+946	Nível mais alto que cursou	coherencia con la misma variable de 2023
+947	Nível mais alto alcançado (Planilhas)	coherencia con "Nível mais alto"
+949	Bachillerato	coherencia: Bachillerato no se traduce
+954	Para fazer esse curso exige-se/exigia-se	paralelismo de las dos formas verbales
+957	Quarto ano do Secundário	"Quarto Secundária" no concuerda ni se entiende
+967	Terciária: área, curso ou carreira sem especificar	coherencia: terciaria = terciária
+979	Código de localidade associado ao local onde realiza o trabalho em outra localidade ou povoado deste departamento	falso amigo: "paragem" es parada; paraje = povoado
+985	Afazeres domésticos	"quehaceres del hogar" son las tareas de la casa, no del hogar censal
+996	Sim, não consegue fazê-lo	coherencia con "não consegue fazê-lo" (poder = conseguir)
+998	Dificuldade permanente para caminhar ou subir degraus	coherencia: escalones = degraus
+1032	1 = tem | 0 = não tem | 9 = não coletado ou ignorado | NULL = fora do quadro do INE (moradias com moradores ausentes e sigilo estatístico). Derivada de PERDI01, PERDI02, PERDI04 e PERDI05 com o critério do quadro que publica o INE para 2011: tem deficiência quem declara pelo menos alguma dificuldade permanente para ver, ouvir, caminhar ou subir degraus (2 anos e mais) ou entender e/ou aprender (6 anos e mais). O percentual é calculado sobre todas as pessoas com dado na variável, inclusive o código 9: 15,9 %. Não é comparável com DISC_TIENE do Censo 2023, que exige muita dificuldade ou não conseguir fazê-lo.	coherencia: secreto estadístico = sigilo estatístico; "ignorado" en minúscula dentro de la frase
+1034	0 = menor de 5 anos | 1 = não tem | 2 = leve | 3 = moderada | 4 = severa | 5 = não coletado | 6 = ignorado | NULL = moradias com moradores ausentes e sigilo estatístico. Derivada de PERDI01, PERDI02, PERDI04 e PERDI05 com a regra da variável DIFICULTAD do Censo 2023: o maior grau de dificuldade declarado entre os domínios coletados, na população de 5 anos e mais (leve = alguma dificuldade, moderada = muita dificuldade, severa = não consegue fazê-lo). O Censo 2011 coletou quatro domínios (ver, ouvir, caminhar ou subir degraus, entender e/ou aprender) e o de 2023 seis. Os percentuais por grau são calculados sobre as pessoas com resposta válida (códigos 1 a 4).	coherencia: secreto estadístico = sigilo estatístico; "ignorado" en minúscula como el resto de la lista
+1053	Área dividida em quarteirões (urbana)	DUDA: "quadriculada" no traduce amanzanada (dividida en manzanas)
+1054	Área não dividida em quarteirões (rural)	DUDA: "quadriculada" no traduce amanzanada (dividida en manzanas)
+1064	Nome associado ao código barrio	"barrio" es el nombre técnico de la columna y no se traduce
+1082	Possível dado perdido. Código sem etiqueta no dicionário	coherencia: etiqueta (como en el resto del archivo)
+1093	Hospital ou casa de saúde com internação	DUDA: falso amigo "sanatório" (ver id 106)
+1135	Nomenclátor	unifica (DUDA: no es palabra portuguesa; se mantiene como nombre de la tabla, con la tilde del original)
+1144	Moradia móvel (barraca, trailer ou outra similar)	"casa rodante" quedó en español; carpa = barraca
+1147	Hospital ou casa de saúde	DUDA: falso amigo "sanatório" (ver id 106)
+1150	15=Moradia particular de tipo ignorado, 16=Moradia coletiva de tipo ignorado	"ignorado" en minúscula dentro de la frase
+1158	Chefe do agregado familiar	"Chefe ou chefe" es redundante: chefe es invariable en género
+1170	Quantos anos completos tem? Menores de 1 ano: 00. Maiores de 99 anos: 99 (limite superior)	"teto superior" es calco de tope; limite superior

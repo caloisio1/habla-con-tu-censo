@@ -1,0 +1,251 @@
+2430	Foreman of glassware workers	coherencia: Capataz = Foreman en todo el archivo
+2432	Glass modeller or moulder	"molder or moulder" repetía la misma palabra (grafía americana y británica); modelador = modeller
+2437	Optical glass cutter or modeller	modelador = modeller (moulder es moldeador), coherente con 2432
+2450	Foreman of textile, leather and related materials artisans	coherencia: Capataz = Foreman
+2455	Foreman of typesetters, typographers and related workers	coherencia: Capataz = Foreman
+2487	Meat-packing plant foreman	error de sentido: frigorífico en Uruguay es la planta de faena, no una planta de refrigeración
+2488	Slaughterer, sticker or flayer of cattle	matarife = slaughterer y degollador = sticker; Butcher es Carnicero (2496)
+2489	Meat-packing plant poultry plucker	error de sentido: frigorífico = planta de faena, no refrigeración
+2490	Meat dresser, cutter or quarterer	carneador no es butcher (Butcher = Carnicero, 2496); se respeta el orden
+2494	Sausage maker or cold meat maker	fiambrero elabora fiambres; no es empleado de delicatessen
+2495	Meat smoker, jerky maker or salter	charqueador = jerky maker ("jerker" no es el término)
+2498	Hand fish filleter	filetero del grupo de pescado; "fillet cutter" no dice de qué
+2503	Bakery oven master	DUDA: maestro de pala es el encargado del horno (la pala de hornear), no "master baker" en general
+2507	Biscuit manufacturing worker	ortografía/uso británico: galletas = biscuits (cookie es americano)
+2522	Food grader	terminología ISCO (tasters and graders); sorter es otra tarea
+2525	Food processing trades workers, n.e.c.	error de sentido: "oficiales" son trabajadores de oficio (craft/trades workers), no "officials"
+2530	Wooden furniture veneerer, polisher or varnisher	omisión: "de madera"
+2538	Setter-sawyer or saw operator	regulador = setter (término ISCO: setter-operator)
+2539	Setter-assembler or wood assembling machine operator	regulador = setter (ISCO)
+2540	Wood sanding or planing machine setter-operator	regulador = setter (ISCO)
+2541	Wood lathe setter-operator	regulador = setter (ISCO)
+2542	Woodworking machine operator or setter n.e.c.	unifica n.e.c.; regulador = setter
+2547	Brush and paintbrush maker, brush maker or artists' brush maker	error: brochas son paintbrushes, no brooms (escobas)
+2557	Spinning or weaving mill foreman	"Foreman of spinning or weaving" quedaba trunco
+2559	Knitter	tejedor de punto del grupo artesanal; "machine operator" es otro grupo (8262)
+2562	Fabric darner or mender	número: singular como el resto
+2563	Tapestry and carpet weaver	tapicería tejida = tapestry; upholstery es tapizado
+2567	Costume maker for film, theatre or television	modisto confecciona; "costume designer" es otra ocupación
+2585	Upholstery fabric, sail, tent, marquee, bedspread or mattress sewer	carpas = marquees y colchas = bedspreads (no canopy ni blanket)
+2589	Sewer n.e.c.	costurero = sewer; Dressmaker es Modisto (2564)
+2593	Bedspread and eiderdown maker	colchas = bedspreads, coherente con 2585
+2594	Textile, garment and related trades workers, n.e.c.	"oficiales y operarios" = trades workers (ISCO gran grupo 7), coherente con 2525
+2595	Foreman of pelt dressers, fellmongers and tanners	terminología ISCO 7441 (pelt dressers, tanners and fellmongers)
+2609	Leather die cutter	troquelador = die cutter; stamper es estampador
+2616	Shoe laster or last maker	orden invertido: armador = laster, hormero = last maker
+2623	Shoe repairer	"Shoemaker repairer" no es inglés; zapatero reparador = shoe repairer
+2624	Pelt, leather and footwear trades workers, n.e.c.	"oficiales y operarios" = trades workers, coherente con 2525 y 2594
+2625	Foreman of craft and related trades workers n.e.c.	"oficiales, operarios" = craft and related trades workers (ISCO gran grupo 7)
+2626	Craft and related trades workers n.e.c.	"oficiales y operarios" = craft and related trades workers (ISCO gran grupo 7)
+2632	Stone dressing machine operator	labrar piedra = dressing; evita repetir "stone cutter" de 2634
+2637	Foreman of primary metal smelting furnace operators	primera fusión = primary smelting
+2638	Ore furnace and primary metal smelting furnace operator	primera fusión = primary smelting; se había omitido "de metales"
+2641	Remelting furnace operator	segunda fusión = remelting ("second smelting" no es el término)
+2644	Foreman of wire-drawing and metal drawing machine operators	estirado de metales = drawing (ISCO 8124 metal drawers), no stretching
+2646	Metal drawing machine operator	estirado de metales = drawing (ISCO 8124)
+2649	Glass making, melting or annealing furnace operator	fundición de vidrio en horno = melting, no casting
+2654	Foreman of ceramic kiln and related machine operators	horno de cerámica = kiln (ISCO 8131)
+2655	Floor tile and briquette kiln operator	horno de cerámica = kiln; baldosas = floor tiles (para no confundir con tejas)
+2656	Brick and roof tile kiln operator or brickmaker	horno = kiln; tejas = roof tiles
+2657	Ceramic, earthenware and porcelain kiln operator	horno de cerámica = kiln (ISCO 8131)
+2665	Sawyer or sawmill plant operator	"Sawmill operator or operator of sawmill installations" repetía lo mismo; aserrador = sawyer
+2669	Wood processing machine operator n.e.c.	número: singular como en español
+2670	Foreman of paper pulp preparation operators	orden natural, como el resto de los capataces
+2683	Foreman of chemical crushing, grinding and mixing plant operators	frase rota ("of crushers... operators"); coherente con 2684
+2685	Foreman of chemical heat-treating plant operators	terminología ISCO 8152 (chemical-heat-treating-plant operators)
+2686	Chemical heat-treating machine operator	terminología ISCO 8152
+2689	Chemical processing centrifugal separator operator	"para tratamientos químicos" = chemical processing, no "chemical substances"
+2692	Distiller of chemical products, except petroleum	orden y puntuación
+2693	Reaction and conversion apparatus operator in chemical processes (except petroleum and natural gas)	"Chemical reaction conversion apparatus... in chemical processes" era redundante y confuso
+2709	Boiler stoker	foguista = stoker; "fireman" se lee como bombero
+2710	Ship's stoker	foguista = stoker (ISCO: stoker, ship); "fireman" se lee como bombero
+2711	Foreman of water treatment and related plant operators	coherencia: Capataz = Foreman; "y afines" califica a las instalaciones
+2724	Foreman of machine tool operators	coherencia: Capataz = Foreman
+2735	Metal emery-grinding machine operator	esmeriladora no es pulidora (2762 ya es "Metal polishing machine operator")
+2739	Machine tool operator n.e.c.	número: singular como en español
+2740	Foreman of metal articles manufacturing machine operators	no son "machine tools" (máquinas herramientas es 2724); Capataz = Foreman
+2742	Switch-making machine operator	error: conmutadores = switches, no switchboards
+2746	Foreman of cement and other mineral products machine operators	coherencia: Capataz = Foreman
+2750	Artificial stone agglomerate manufacturing machine operator	aglomerados = agglomerate; aggregate es árido
+2761	Galvanizer or electroplating machine operator	ortografía coherente (-ize, como galvanizing en 2760 y en el resto del archivo)
+2763	Nickel plater	"Nickeler" no se usa; coherente con Chrome plater y Silver plater
+2764	Anodizer	ortografía coherente (-ize)
+2778	Rubber vulcanizer or rubber goods vulcanizing machine operator	ortografía coherente (-ize)
+2799	Printing machine operator (collotype or offset)	fototipia = collotype ("phototype" es otra cosa)
+2801	Printing machine operator n.e.c.	unifica n.e.c.
+2806	Yarn winding machine operator	hilo en hilandería = yarn; coherente con 2808 y 2813
+2807	Reeling machine operator	devanadora = reeling; evita repetir "Winding machine operator" (2806 y 2923)
+2808	Yarn spinning machine operator	se hila yarn, no thread
+2812	Textile fibre combing machine operator	error: peinadora = combing; carding es cardado
+2813	Yarn twisting machine operator	hilo = yarn, coherente con 2806 y 2808
+2814	Textile fibre roving machine operator	mechera = roving frame; drawing es estirado
+2819	Hosiery knitting machine operator	la calcetería se teje de punto (knitting), no weaving
+2820	Lace-making machine operator	el encaje no se "weaves"; lace-making
+2830	Sewing machine operator n.e.c.	número: singular como en español
+2832	Textile washing-machine operator or dry-cleaner	"dry-cleaning cleaner" es redundante
+2852	Textile, fur and leather products machine operators n.e.c.	piel = fur (ISCO 8269), no skin
+2859	Meat or fish sterilizing machine operator	faltaba "or" ("Meat fish")
+2867	Foreman of cereal or spice milling machine operators	coherencia: Capataz = Foreman
+2874	Foreman of machine operators for making cereals, bakery and pastry products and chocolate articles	coherencia: Capataz = Foreman
+2881	Foreman of machine operators for processing fruit, nuts and vegetables	error: frutos secos = nuts (ISCO 8275), no "wet and dry fruits"; Capataz = Foreman
+2883	Fruit, legume or vegetable washing machine operator	coherencia con 2517-2519 (legumbres = legume, verduras = vegetable); "greens" no corresponde
+2884	Fruit, legume or vegetable sterilizing machine operator	coherencia con 2517-2519 y ortografía -ize
+2885	Fruit, legume or vegetable preserving machine operator	coherencia con 2517-2519
+2886	Fruit, legume or vegetable processing machine operator	coherencia con 2517-2519
+2887	Fruit, legume or vegetable freezing machine operator	coherencia con 2517-2519
+2888	Fruit, legume or vegetable canning machine operator	coherencia con 2517-2519
+2891	Foreman of machine operators for sugar manufacturing	coherencia: Capataz = Foreman
+2893	Sugar pulverizing machine operator	ortografía coherente (-ize, como en 2633)
+2896	Foreman of machine operators for making tea, coffee and cocoa	coherencia: Capataz = Foreman
+2902	Foreman of machine operators for making beer, wine and other beverages	coherencia: Capataz = Foreman
+2923	Coil winding machine operator	bobinadora del grupo de equipos eléctricos; se repetía "Winding machine operator" (2807)
+2948	Operator of carousels and other merry-go-rounds	frase rota ("Carousel operator and other merry-go-rounds")
+2951	Freight train guard	jefe de tren = guard (ISCO 8312), no supervisor
+2952	Railway shunter	agente de maniobras = shunter
+2968	Trailer-truck driver	"Truck driver with trailer" quedaba ambiguo
+2972	Heavy truck driver n.e.c.	resto de español: n.c.b.o.e. sin traducir; singular
+2973	Motor vehicle drivers, n.e.c.	resto de español: n.c.b.o.e. sin traducir
+2974	Foreman of motorized agricultural and forestry machinery operators	coherencia: Capataz = Foreman
+2979	Motorized agricultural machinery operator n.e.c.	resto de español: n.c.b.o.e. sin traducir
+2980	Foreman of earthmoving and related machinery operators	coherencia: Capataz = Foreman
+2994	Swing bridge operator	puente giratorio = swing bridge ("turntable bridge" no existe)
+2996	Hoist operator	montacargas = hoist; se repetía con 2997 (horquilla elevadora)
+2997	Fork-lift truck operator	se distingue de 2996
+3000	Ship's boatswain	"Boat boatswain" es redundante
+3008	Street grill or sausage vendor	orden natural
+3011	Sweets vendor or candied peanut vendor	error: es vendedor ambulante, no "candy maker"; uso británico (sweets)
+3018	Bill poster or sticker poster	"paste-up worker" es un oficio gráfico; pegador de carteles = bill poster
+3024	Hotel room attendant	error de sentido: está en el grupo de limpiadores de hoteles; no es mozo de restaurante
+3037	Foreman of vehicle, window and related cleaners	coherencia: Capataz = Foreman
+3051	Car park guard	se repetía "Parking attendant" con 3019 (acomodador); guardián = guard
+3056	Meter reader	error: tomaconsumos toma la lectura del consumo, no recoge monedas (eso es 3057)
+3058	Foreman of garbage collectors	coherencia: Capataz = Foreman
+3062	Foreman of sweepers	coherencia: Capataz = Foreman
+3067	Bar hostess	copera no es la que atiende la barra (barmaid) sino la que acompaña a los clientes
+3072	Fruit picker	recolector de frutos = fruit picker
+3075	Racing stable labourer	falso amigo: stud en el Río de la Plata es la caballeriza de caballos de carrera, no un haras (stud farm)
+3092	Hand container filler	se repetía "Hand packer" con 3090; envasador = llena envases
+3093	Hand labeller	ortografía británica
+3104	Shelf filler in department stores or shops	reponedor = shelf filler; stock clerk es un empleado administrativo
+3105	Weigher	DUDA: balancero es quien opera la balanza; "counterweight operator" no corresponde
+3111	Activities not adequately defined	fórmula oficial de ISIC
+3119	Raising of chickens	pollos = chickens (poultry es más amplio); coherente con "Raising of"
+3120	Raising of pigs	coherencia con "Raising of" en 3117-3121
+3126	Fishing, operation of fish hatcheries; services incidental to fishing	faltaba "explotación de" (operation of), título ISIC
+3138	Extraction of minerals for the manufacture of fertilizers and chemical products	"of mineral" quedaba mal
+3143	Production, processing and preservation of meat, fish, fruit, vegetables, oils and fats	agregado: "roots and tubers" no está en el español (título ISIC 151)
+3157	Manufacture of cocoa, chocolate and chocolate products, sweets, pastilles, sugar confectionery, chewing gum	uso británico: caramelos = sweets; confites = sugar confectionery
+3158	Manufacture of dry pasta and fresh pasta	fiderías = fábricas de fideos secos; coherente con "Manufacture of"
+3159	Manufacture of other food products n.e.c.	resto de español: n.c.p sin traducir
+3162	Manufacture of wines	coherencia con "Manufacture of" (ISIC 1552)
+3163	Breweries and manufacture of malt	coherencia con "Manufacture of"
+3167	Spinning, weaving, finishing of textile products, wool scouring and manufacture of tops	error de sentido: lavaderos (de lana) = wool scouring, no laundries
+3170	Wool scouring and manufacture of tops	error de sentido: lavaderos (de lana) = wool scouring, no laundries
+3172	Manufacture of knitted articles such as jumpers, waistcoats, T-shirts, socks and similar items	buzos = jumpers y chalecos = waistcoats (en inglés británico vest es camiseta)
+3175	Manufacture of furs and fur articles	"fur skins" no es el término
+3189	Bookbinding, printing, publishing and reproduction of recordings	"recording reproduction activities" era confuso
+3190	Bookbinding, printing, publishing, engraving and reproduction on paper	DUDA: "grabación... sobre papel" es grabado (engraving), no recording
+3191	Bookbinding, printing, publishing, engraving and reproduction on paper, except newspapers and magazines	DUDA: "grabación... sobre papel" es grabado (engraving), no recording
+3193	Publishing and reproduction of recordings on gramophone records, magnetic tapes, videotapes and computer tapes from original recordings	videocintas = videotapes
+3201	Manufacture of plastics in primary forms, synthetic rubber, synthetic resins and artificial fibres	ortografía británica (fibres)
+3204	Manufacture of paint, varnishes, lacquers, putties, solvents, paint removers, printing inks, oils, pastels, crayons, artists' paints	apóstrofo (artists')
+3208	Spinning and weaving of purchased artificial fibres	ortografía británica (fibres)
+3216	Manufacture of non-metallic mineral products n.e.c.	resto de español: n.c.p sin traducir
+3222	Basic iron, steel and non-ferrous metal industries	orden natural en inglés
+3235	Manufacture of medical appliances and instruments, appliances for measuring, checking, testing, navigating and other purposes	frase rota ("and other purposes equipment"); título ISIC 331
+3236	Manufacture of motor vehicles, bodies, canopies, parts and their engines and containers	DUDA: cúpulas son las cubiertas de caja de camioneta (canopies), no cabinas (cabs)
+3242	Manufacture of furniture; manufacturing industries n.e.c.	unifica n.e.c.
+3244	Manufacturing industries n.e.c.	unifica n.e.c. (faltaba el punto)
+3245	Manufacture of jewellery with precious or semi-precious stones and precious metals and related goldsmith articles such as tableware, cutlery, coins and others. (The manufacture of base metal articles plated with precious metals is included in Division 28. Imitation jewellery and watch cases are included in classes 3699 and 3300 respectively)	concordancia ("is included"), metal común = base metal y puntuación
+3249	Generation, collection and distribution of electricity	captación = collection (título ISIC 401)
+3256	Engineering works	el español no dice "civil"; se repetía con 3255
+3259	Building installation	error: acondicionamiento = ISIC 453 Building installation; "finishing" se confunde con terminación (3262)
+3260	Installation and repair of antennas, alarm systems, fire extinguishing systems, heating and air conditioning systems, lifts	error: sistemas de extinción de incendios, no alarmas; lifts (británico)
+3261	Plumbing installation and repair	sanitaria = plumbing
+3264	Sale, maintenance and repair of motor vehicles and motorcycles	título ISIC 50: comercio = sale
+3265	Sale of passenger and special-purpose motor vehicles such as ambulances, buses, caravans, etc	"Trade of" no se usa; ISIC: sale of motor vehicles
+3267	Sale of motor vehicle parts, components and accessories	agregado: el español no dice "al por mayor" (ISIC 503 Sale of...)
+3268	Sale, maintenance and repair of motorcycles and of their parts, components and accessories	agregado: el español no dice "al por menor" (ISIC 504 Sale, maintenance and repair...)
+3278	Wholesale of non-agricultural intermediate products, waste and scrap	orden (título ISIC 514)
+3281	Wholesale of construction materials, hardware and plumbing and heating materials	sanitaria = plumbing (ISIC 5143)
+3285	Retail trade, except of motor vehicles and motorcycles; repair of personal and household goods	título ISIC 52 (faltaba "of")
+3286	Retail sale in establishments where the sale of food is combined with that of other products such as: clothing, household appliances, housewares, furniture, toys, sports goods, etc	se combina la venta, no la comida; bazar = housewares; unifica Retail sale
+3290	Retail sale of textiles, clothing, footwear and leather and fur goods	omisión: "y piel"
+3294	Retail sale of second-hand goods	título ISIC 524
+3295	Retail sale by mail order, television, credit cards, etc	unifica Retail sale
+3296	Retail sale in street stalls and markets	unifica Retail sale
+3297	Other retail sale, not carried out in stores, stalls or markets	unifica Retail sale
+3299	Hotels, motels, campsites, inns, youth hostels, guest houses and other forms of temporary accommodation	hosterías = inns; "hostels, youth hostels" repetía
+3320	Post and telecommunications	título ISIC 64; "Postal and telecommunications" quedaba sin sustantivo
+3323	Financial establishments, except insurance and pension funding	fórmula ISIC 65 (insurance and pension funding)
+3337	Real estate activities carried out with own or third-party property	error: bienes (inmuebles) = property, no goods
+3339	Rental of transport equipment in general, without driver	"general transport equipment" cambiaba el sentido
+3349	Research and development in the natural sciences, social sciences and humanities	frase rota ("natural, social sciences")
+3355	Consultancy, guidance and operational assistance to businesses. Includes consultancy n.e.c. such as public relations activities, organization and administrative operation, conciliation activities between management and staff, etc	conciliación = conciliation (no liaison); puntuación y orden
+3360	Business activities n.e.c.	unifica n.e.c. (faltaba el punto)
+3366	Other business activities n.e.c. Includes activities such as: bill collection, typing, translation, design of fabrics, jewellery and furniture, interior decoration, exhibition activities, auctioneering, direct mail advertising, agencies for hiring actors for various shows, etc	es diseño de telas, joyas y muebles (no "jewelry, furniture" sueltos); ortografía británica (jewellery)
+3368	Foreign affairs, defence and maintenance of public order activities	omisión: "mantenimiento"
+3369	Activities of compulsory social security organizations, such as B.P.S., C.J.P.U., Caja Bancaria, Caja Notarial, Caja Policial, Caja Militar, Health Insurance, Unemployment Insurance, etc	error grave: "Caja Bancaria" figuraba como "Banco de Previsión Social"; los nombres de instituciones uruguayas no se traducen
+3371	Pre-primary education, primary education and special education for children with disabilities	uso de Naciones Unidas: children with disabilities
+3374	Other types of education n.e.c.	unifica n.e.c. (faltaba el punto)
+3377	Hospitals, private hospitals and medical clinics	DUDA: falso amigo; sanatorio en Uruguay es un hospital privado, no un "sanatorium" (ver también ids 106 y 818 de las otras partes)
+3382	Social assistance institutions, orphanages, rehabilitation centres without medical treatment for persons addicted to drugs or alcohol, nursing homes, homes for older persons, infants' homes, charity activities, day-care centres	casas cuna = hogares de lactantes (infants' homes), no crèches, que repetía guarderías
+3389	Political and literary organizations and organizations supporting community and educational services, whose activities consist of dissemination of information, fundraising, public relations; associations for cultural, recreational, craft, artistic purposes, etc	frase rota ("Political, literary, and organizations..."; "etc. purposes")
+3404	Other service activities n.e.c.	unifica n.e.c. (faltaba el punto)
+3407	Status in employment	DUDA: término estándar (ICSE) para categoría en la ocupación; ojo: en 2023 (id 698) figura "Occupation category", conviene una sola forma
+3408	Of the following, which is (was) your status in employment in the occupation you indicated?	DUDA: coherente con 3407
+3410	Public sector worker or employee	"Public worker" no se entiende; es obrero o empleado del sector público
+3411	Private sector worker or employee	"Private worker" no se entiende; es obrero o empleado del sector privado
+3412	Member of a producers' cooperative	forma estándar (ICSE)
+3419	Children born in the last 12 months	agregado: el español no dice "nacidos vivos"
+3431	Sewage disposal of the sanitary facility	evacuación = sewage disposal; "disposal of the sanitary facility" dice que se desecha el baño
+3432	Is the sewage from the sanitary facility discharged to	coherente con 3431
+3445	Heater, radiant panel or similar	estufa en Uruguay es un calefactor; stove se lee como cocina
+3454	Owner of the dwelling only	error grave: "solo de la vivienda" (y no del terreno), no "único propietario"
+3461	Household-owned vehicle	vehículo propio = owned
+3462	Does this household own a vehicle (car or pickup truck) for private use only?	"have any own vehicle" no es inglés
+3465	Storage water heater (calefón or termofón)	DUDA: termofón no es "gas water heater" (es eléctrico de acumulación); se distingue del calentador instantáneo (3467)
+3466	Does this household have any of the following appliances? Storage water heater (calefón or termofón)?	DUDA: coherente con 3465
+3467	Does this household have any of the following appliances? Instantaneous water heater?	instantáneo = instantaneous (como en 2023, id 276)
+3468	Refrigerator without freezer	refrigerador simple = sin freezer; "single refrigerator" se lee como "un solo"
+3469	Does this household have any of the following appliances? Refrigerator without freezer?	coherente con 3468
+3475	Does this household have any of the following appliances? Colour TV?	mayúscula inicial
+3477	Does this household have any of the following appliances? Black and white TV?	mayúscula inicial
+3490	Persons who stayed here last night	"Persons stayed overnight" no es gramatical; anoche = last night
+3491	How many persons in total stayed here last night?	anoche = last night
+3492	Men who stayed here last night	coherente con 3490
+3494	Women who stayed here last night	coherente con 3490
+3502	Extended with nucleus without children	núcleo (familiar) = nucleus, término de Naciones Unidas; no "core"
+3503	Extended with nucleus with children	núcleo = nucleus
+3504	Extended with single-parent nucleus	núcleo = nucleus
+3505	Extended without nucleus	núcleo = nucleus
+3512	Unemployed proper	omisión: "propiamente dicho" lo distingue de quien busca trabajo por primera vez (3513)
+3515	Student who is also retired or a pensioner	faltaba el artículo
+3516	Inactive, no data	faltaba la coma
+3530	10 years of study	coherencia con 3520-3529 y con la variable (Years of study)
+3531	11 years of study	coherencia: years of study
+3532	12 years of study	coherencia: years of study
+3533	13 years of study	coherencia: years of study
+3534	14 years of study	coherencia: years of study
+3535	15 years of study	coherencia: years of study
+3536	16 years of study	coherencia: years of study
+3537	17 years of study	coherencia: years of study
+3538	18 years of study	coherencia: years of study
+3539	19 years of study	coherencia: years of study
+3540	20 years of study	coherencia: years of study
+3541	21 years of study	coherencia: years of study
+3545	Without deprivations	carencia en NBI = deprivation (término estadístico)
+3546	With deprivations	carencia en NBI = deprivation
+3552	NBI due to sewage disposal system	evacuación = sewage disposal, coherente con 3431
+3553	NBI due to sewage disposal system. Derived variable for the private household; the value is repeated in all household rows (persons in collective households have 0). Code 2 (Unknown) is documented by INE and has no cases in the file	coherente con 3552
+3560	1 deprivation	carencia en NBI = deprivation
+3561	2 deprivations	carencia en NBI = deprivation
+3562	3 deprivations	carencia en NBI = deprivation
+3563	4 deprivations	carencia en NBI = deprivation
+3564	5 deprivations	carencia en NBI = deprivation
+3565	Dwelling identifier (internal project key)	vocabulario obligatorio: vivienda = dwelling (como en 2011, id 1039)
+3583	Zinc, fibre-cement, aluminium or asphalt felt sheets, or tiles on a frame, with ceiling	frase rota ("or tiles sheets"); ortografía británica (aluminium); cartón asfáltico = asphalt felt
+3584	Zinc, fibre-cement, aluminium or asphalt felt sheets, or tiles on a frame, without ceiling	frase rota ("or tiles sheets"); ortografía británica (aluminium); cartón asfáltico = asphalt felt
+3588	Earth or loose rubble	"suelto" califica al cascote, no a la tierra
+3593	Cistern or dug well	cachimba es un pozo excavado; "hand pump" es un agregado (aljibe = Cistern como en id 162)
+3600	Lighting by battery charger	cargador = battery charger (como en 3601)

@@ -3,7 +3,17 @@
 El diccionario en español (app/static/dicc/dicc_<censo>.json) sigue siendo la única fuente:
 acá no se toca. Este script junta sus textos (título y descripción de cada tabla; etiqueta
 y descripción de cada variable; etiqueta de cada código), los traduce por tandas con el
-modelo y escribe una tabla por censo e idioma:
+modelo y los guarda en UNA tabla por idioma, común a los cuatro censos:
+
+    datos/i18n/diccionario_<idioma>.json                 {texto en español: traducción}
+
+Es una sola tabla a propósito: el mismo texto («Mujer», «Primaria», «No corresponde») tiene
+la misma traducción en los cuatro censos. La primera versión traducía cada censo por separado
+y dejó 289 textos con dos o tres traducciones distintas; se unificó y se revisó entera, línea
+por línea, el 17-dic-2026 (informes/idiomas_20261217/revision_diccionarios/). Las correcciones
+a mano se hacen EN ESA TABLA: el script nunca pisa una traducción que ya existe.
+
+De ella sale lo que carga la página, una tabla por censo e idioma, solo con sus textos:
 
     app/static/dicc/i18n/dicc_<censo>_<idioma>.json      {texto en español: traducción}
 
@@ -11,15 +21,15 @@ La página la carga cuando el idioma no es español y muestra la traducción de 
 que no esté en la tabla se muestra en español. Los nombres de las variables y los códigos no
 se traducen: son los que aparecen en la consulta.
 
-Es incremental: solo manda a traducir lo que falta en la tabla, y quita lo que ya no está
-en el diccionario. Cada traducción se verifica por código antes de guardarse (no vacía, los
+Es incremental: solo manda a traducir lo que falta en la tabla común. Un texto que ya no
+está en ningún diccionario queda en la tabla común (no molesta) y sale de las publicadas. Cada traducción se verifica por código antes de guardarse (no vacía, los
 mismos números y en el mismo orden); la que no pasa se pide una vez más y, si tampoco pasa,
 queda sin traducir y se lista al final.
 
 Uso, desde la raíz y con el venv:
     python datos/i18n_diccionarios.py --contar            # cuántos textos faltan; no llama al modelo
-    python datos/i18n_diccionarios.py                     # traduce lo que falta
-    python datos/i18n_diccionarios.py --censo 2004 --idioma en
+    python datos/i18n_diccionarios.py                     # traduce lo que falta y publica
+    python datos/i18n_diccionarios.py --publicar          # solo regenera las tablas de la página
 """
 import argparse
 import json
@@ -35,6 +45,7 @@ CENSOS = ("1996", "2004", "2011", "2023")
 IDIOMAS = ("en", "fr", "pt")
 DICC = RAIZ / "app" / "static" / "dicc"
 SALIDA = DICC / "i18n"
+COMUN = RAIZ / "datos" / "i18n"
 TANDA = 40
 
 _DESTINO = {"en": "English", "fr": "français", "pt": "português (do Brasil)"}
@@ -121,24 +132,61 @@ def ruta(censo, idioma):
     return SALIDA / ("dicc_%s_%s.json" % (censo, idioma))
 
 
+def ruta_comun(idioma):
+    return COMUN / ("diccionario_%s.json" % idioma)
+
+
 def cargar(censo, idioma):
+    """La tabla publicada de un censo (la que carga la página)."""
     p = ruta(censo, idioma)
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def faltantes(censo, idioma):
-    tabla = cargar(censo, idioma)
-    return [s for s in textos_de(censo) if s not in tabla]
+def cargar_comun(idioma):
+    p = ruta_comun(idioma)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def _tanda(textos, idioma, censo):
+def guardar_comun(idioma, tabla):
+    COMUN.mkdir(parents=True, exist_ok=True)
+    ruta_comun(idioma).write_text(json.dumps(tabla, ensure_ascii=False, indent=0, sort_keys=True),
+                                  encoding="utf-8")
+
+
+def todos_los_textos():
+    """Los textos de los cuatro diccionarios, sin repetir."""
+    vistos, salida = set(), []
+    for c in CENSOS:
+        for s in textos_de(c):
+            if s not in vistos:
+                vistos.add(s)
+                salida.append(s)
+    return salida
+
+
+def faltantes(idioma):
+    tabla = cargar_comun(idioma)
+    return [s for s in todos_los_textos() if s not in tabla]
+
+
+def publicar(idioma):
+    """Escribe las cuatro tablas de la página a partir de la común."""
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    tabla = cargar_comun(idioma)
+    for c in CENSOS:
+        # en el orden del diccionario, para que los cambios se lean en el diff
+        propia = {s: tabla[s] for s in textos_de(c) if s in tabla}
+        ruta(c, idioma).write_text(json.dumps(propia, ensure_ascii=False, indent=0), encoding="utf-8")
+
+
+def _tanda(textos, idioma):
     """Traduce una tanda. Devuelve {original: traducción} solo con las que pasan."""
     import usage_log
     from comun import idiomas, llm
     r = llm.completar(modelo=idiomas.MODELO, esfuerzo=idiomas.ESFUERZO, tope=6000,
                       sistema=sistema(idioma), usuario=json.dumps(textos, ensure_ascii=False),
                       cache_key="censo-diccionario-" + idioma)
-    usage_log.registrar(censo, "traduccion_diccionario", r.uso, idiomas.MODELO, idiomas.ESFUERZO)
+    usage_log.registrar("dicc", "traduccion_diccionario", r.uso, idiomas.MODELO, idiomas.ESFUERZO)
     try:
         arr = idiomas._parsear_arreglo(r.texto, len(textos))
     except idiomas.TraduccionNoVerificada:
@@ -146,42 +194,43 @@ def _tanda(textos, idioma, censo):
     return {o: t.strip() for o, t in zip(textos, arr) if defecto(o, t) is None}
 
 
-def traducir(censo, idioma, hilos=6):
-    SALIDA.mkdir(parents=True, exist_ok=True)
-    vigentes = textos_de(censo)
-    tabla = {k: v for k, v in cargar(censo, idioma).items() if k in set(vigentes)}
+def traducir(idioma, hilos=6):
+    """Traduce lo que falta en la tabla común y publica. Devuelve lo que quedó sin traducir."""
+    tabla = cargar_comun(idioma)
     for vuelta in (1, 2):
-        faltan = [s for s in vigentes if s not in tabla]
+        faltan = [s for s in todos_los_textos() if s not in tabla]
         if not faltan:
             break
         tandas = [faltan[i:i + TANDA] for i in range(0, len(faltan), TANDA)]
         with ThreadPoolExecutor(hilos) as ex:
-            for hecho in ex.map(lambda t: _tanda(t, idioma, censo), tandas):
-                tabla.update(hecho)
-        # se guarda en el orden del diccionario, para que los cambios se lean en el diff
-        ordenada = {s: tabla[s] for s in vigentes if s in tabla}
-        ruta(censo, idioma).write_text(json.dumps(ordenada, ensure_ascii=False, indent=0),
-                                       encoding="utf-8")
-    return [s for s in vigentes if s not in tabla]
+            for hecho in ex.map(lambda t: _tanda(t, idioma), tandas):
+                for k, v in hecho.items():
+                    tabla.setdefault(k, v)          # nunca se pisa una traducción existente
+        guardar_comun(idioma, tabla)
+    publicar(idioma)
+    return [s for s in todos_los_textos() if s not in tabla]
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--contar", action="store_true")
-    ap.add_argument("--censo", choices=CENSOS)
+    ap.add_argument("--publicar", action="store_true")
     ap.add_argument("--idioma", choices=IDIOMAS)
     a = ap.parse_args()
     total = 0
-    for c in ([a.censo] if a.censo else CENSOS):
-        for l in ([a.idioma] if a.idioma else IDIOMAS):
-            if a.contar:
-                f = faltantes(c, l)
-                print("%s %s: %d textos, faltan %d (%d tandas)" % (c, l, len(textos_de(c)), len(f), -(-len(f) // TANDA)))
-                total += -(-len(f) // TANDA)
-            else:
-                sin = traducir(c, l)
-                print("%s %s: %d textos, sin traducir %d" % (c, l, len(textos_de(c)), len(sin)), flush=True)
-                for s in sin[:20]:
-                    print("    ·", s[:110])
-                total += len(sin)
-    print(("tandas (llamadas) pendientes: %d" if a.contar else "textos que quedaron sin traducir: %d") % total)
+    for l in ([a.idioma] if a.idioma else IDIOMAS):
+        if a.contar:
+            f = faltantes(l)
+            print("%s: %d textos, faltan %d (%d tandas)" % (l, len(todos_los_textos()), len(f), -(-len(f) // TANDA)))
+            total += -(-len(f) // TANDA)
+        elif a.publicar:
+            publicar(l)
+            print("%s: publicadas las tablas de los cuatro censos" % l)
+        else:
+            sin = traducir(l)
+            print("%s: %d textos, sin traducir %d" % (l, len(todos_los_textos()), len(sin)), flush=True)
+            for x in sin[:20]:
+                print("    ·", x[:110])
+            total += len(sin)
+    if not a.publicar:
+        print(("tandas (llamadas) pendientes: %d" if a.contar else "textos que quedaron sin traducir: %d") % total)

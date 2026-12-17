@@ -1,0 +1,230 @@
+1212	Liceu ou ciclo básico do ensino secundário	«Ginásio» es una adaptación brasileña en desuso; liceo = liceu, como en el resto del diccionario
+1213	Preparatórios ou segundo ciclo do ensino secundário	error de sentido: «pré-vestibular» es un curso de preparación al ingreso, no el segundo ciclo de secundaria
+1225	Quantos anos concluiu com aprovação nesse nível?	«aprovar anos» no se usa así en portugués (el alumno «é aprovado»)
+1232	Programas gerais centrados na matemática	en portugués la disciplina va en singular
+1233	Programas de sexto ano de direito	«sexto» solo no se entiende en portugués
+1234	Programas de sexto ano de economia	«sexto» solo no se entiende en portugués
+1235	Programas de sexto ano de medicina	«sexto» solo no se entiende en portugués
+1236	Programas de sexto ano de agronomia	«sexto» solo no se entiende en portugués
+1237	Programas de sexto ano de engenharia	«sexto» solo no se entiende en portugués
+1238	Programas de sexto ano de arquitetura	«sexto» solo no se entiende en portugués
+1239	Programas de ensino médio naval	falso amigo: «bacharelado» es un título universitario; bachillerato = ensino médio
+1240	Programas de formação profissional docente especializada na educação primária	concordancia de género (formação ... especializada)
+1241	Programas de formação de ajudante adscrito da educação média	coherencia: ayudante = ajudante
+1242	Programas de formação docente especializada no ensino técnico	concordancia de género
+1243	Programas de formação docente especializada no ensino médio	concordancia de género
+1250	Programas de formação de ajudantes de laboratório em biologia, física ou química	coherencia: ayudante = ajudante (auxiliar queda para «auxiliar»)
+1259	Programas de técnicas de documentação, n.c.o.p.	coherencia: abreviatura única n.c.o.p. (decía n.e.c.)
+1323	Outros programas do primeiro ciclo do terceiro grau que permitem obter um primeiro título universitário ou seu equivalente, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1325	Programas pós-universitários de belas-artes e artes aplicadas	coherencia ortográfica: belas-artes con guion
+1333	Outros programas de ciências sociais e do comportamento	coherencia con el id 1442
+1348	Outros programas de segundo ciclo do terceiro grau, do tipo dos que permitem obter um título universitário superior ou seu equivalente, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1352	Sim, na Universidad del Trabajo del Uruguay (UTU)	regla fija: los nombres de instituciones uruguayas no se traducen
+1359	Quantos anos concluiu com aprovação nesses estudos?	«aprovar anos» no se usa así en portugués
+1365	Programas de datilografia e taquigrafia	terminología de Brasil y coherencia con los ids 1627 y 1968
+1367	Programas de processamento eletrônico de dados	término consagrado en Brasil
+1386	Outros programas de ensino agrícola, silvícola e pesqueiro	concordancia de género (ensino ... pesqueiro)
+1396	Programas de secretariado	«secretaria» es la oficina; la formación es secretariado
+1397	Programas relativos à operação de máquinas de escritório	«manejo» es falso amigo parcial (en Brasil se usa para animales y cultivos)
+1398	Programas de escrituração contábil	teneduría de libros = escrituração contábil; coherencia con el id 1981
+1404	Programas de propagandistas de produtos farmacêuticos	DUDA: en Brasil (CBO) el visitador médico es «propagandista de produtos farmacêuticos»; coherente con el id 1875
+1429	Programas relativos aos ofícios do ramo da construção, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1430	Outros programas de artes e ofícios industriais, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1446	Programas de artes e ofícios industriais, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1451	Programas relativos ao setor de serviços	coherencia con el id 1390
+1465	Na semana passada, fez algo em sua casa para fora, ou ajudou alguém em um negócio, chácara ou trabalhou, embora não recebesse um pagamento regular?	«chacra» quedó en español; en portugués es chácara
+1476	Tenente-General, General ou Coronel do Exército	ortografía: grado compuesto con guion
+1477	Tenente-Coronel do Exército	ortografía: grado compuesto con guion
+1490	Brigadeiro-General, Brigadeiro ou Coronel da Força Aérea	ortografía: grado compuesto con guion
+1491	Tenente-Coronel da Força Aérea	ortografía: grado compuesto con guion
+1497	Oficiais das Forças Armadas, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1501	Cabo de 1ª do Exército	coherencia con los ids 1507-1516 (ordinal 1ª)
+1502	Cabo de 2ª do Exército	coherencia con los ids 1507-1516 (ordinal 2ª)
+1503	Soldado de 1ª do Exército	coherencia con los ids 1507-1516
+1504	Soldado de 2ª do Exército	coherencia con los ids 1507-1516
+1505	Suboficial de 1ª	coherencia con los ids 1507-1516
+1506	Suboficial de 2ª	coherencia con los ids 1507-1516
+1517	Pessoal subalterno das Forças Armadas, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1520	Ministro da Suprema Corte de Justicia, do Tribunal de lo Contencioso Administrativo ou de Tribunal de Apelaciones	DUDA: regla fija, los nombres de instituciones uruguayas no se traducen (estaban traducidos)
+1521	Membros da Corte Electoral, de Juntas Electorales ou Ministros do Tribunal de Cuentas	DUDA: regla fija, los nombres de instituciones uruguayas no se traducen (estaban traducidos)
+1539	Outros gerentes de departamentos n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1553	Profissionais da informática n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1570	Arquitetos, engenheiros e afins n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1578	Engenheiro agrônomo granjeiro	error de sentido: «fazendeiro» es estanciero; granjero (granja: huerta, frutales, aves) = granjeiro
+1580	Engenheiro agrônomo n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1583	Odontólogo	conserva el término (odontólogo existe en portugués) y lo distingue de «dentista» del id 1830
+1584	Odontólogo especialista	coherencia con el id 1583
+1587	Médicos e profissionais afins (exceto o pessoal de enfermagem e parteiras), n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1588	Enfermeiro-chefe	Nurse (Uruguay) = enfermero universitario; título en masculino genérico y coherente con el id 1844
+1589	Enfermeiro	título en masculino genérico (el español «Nurse» no marca género)
+1599	Professor universitário n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1602	Professor de ensino superior em belas-artes	coherencia ortográfica: belas-artes con guion
+1604	Professor de ensino superior n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1610	Professor de ensino secundário em belas-artes	coherencia ortográfica: belas-artes con guion
+1616	Professor de ensino secundário n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1631	Outro profissional do ensino n.c.o.p.	unifica n.c.o.p.
+1636	Conselheiro em orientação profissional	«Orientador em orientação» es redundante; consejero = conselheiro (como en el id 1816)
+1647	Especialistas em organização e administração de empresas e afins n.c.o.p.	unifica n.c.o.p. (además tenía error de número: «classificado»)
+1649	Promotor de justiça	error de sentido y colisión: Fiscal y Procurador (id 1654) quedaban los dos como «Procurador»
+1653	Tabelião público ou notário	falso amigo: «escrivão» en Brasil es actuario judicial o policial; escribano = tabelião
+1655	Escrivão de juízo ou tribunal	error de sentido: el actuario es el escrivão; «oficial de justiça» es el alguacil (id 1901)
+1656	Profissionais do direito n.c.o.p.	unifica n.c.o.p. (además tenía error de número: «classificado»)
+1659	Bibliotecário ou biblioteconomista	«bibliotecólogo» no existe en portugués
+1673	Especialista em semântica ou semiólogo	semiólogo existe en portugués; «semioticista» no es el término habitual
+1704	Pajador ou recitador	«Payador» quedó en español; en portugués (Rio Grande do Sul) es pajador
+1709	Pai de santo	DUDA: «pae» (umbanda) es pai de santo en Brasil; «pai espiritual» se lee como director espiritual católico
+1710	Técnico em física	«técnico físico» se lee como preparador físico
+1711	Técnico em meteorologia ou em climatologia	«meteorólogo» no es portugués (meteorologista, id 1543)
+1731	Técnico mecânico n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1740	Desenhista n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1743	Técnicos industriais em ciências físicas, químicas e da engenharia n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1744	Técnico-chefe em programação informática	ortografía: compuesto con -chefe lleva guion (como redator-chefe, id 1677)
+1757	Fotógrafo n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1774	Operadores de equipamentos ópticos e eletrônicos n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1801	Inspetor n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1808	Técnico em zoologia ou zootecnista	el profesional es zootecnista; «zootécnico» es adjetivo
+1820	Técnico industrial em transformação de matérias-primas n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1826	Inspetor sanitário	falso amigo: «sanidade» es salud mental/cordura; coherencia con sanidad = saúde/sanitário
+1827	Dietólogo ou dietista	colisión con el id 1828 (Nutricionista); se agregaba un término que no está en el español
+1843	Profissionais de nível médio da medicina moderna e da saúde (exceto o pessoal de enfermagem e parteiras) n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1844	Enfermeiro-chefe de nível médio	ortografía: compuesto con -chefe lleva guion
+1851	Professor não diplomado do ensino primário	incoherencia y falso amigo: maestro = professor (ids 1617-1622); «mestre» es quien tiene maestría
+1852	Professor não diplomado da educação pré-escolar ou jardim de infância	maestro = professor, como en los ids 1617-1622
+1853	Professor não diplomado de cegos	maestro = professor, como en los ids 1617-1622
+1854	Professor não diplomado de surdos ou mudos	maestro = professor, como en los ids 1617-1622
+1855	Professor não diplomado de ensino corretivo	maestro = professor, como en los ids 1617-1622
+1856	Professor não diplomado de deficientes mentais	maestro = professor, como en los ids 1617-1622
+1875	Propagandista de produtos farmacêuticos	DUDA: término de la CBO para el visitador médico; coherente con el id 1404
+1880	Leiloeiro ou pregoeiro	«marteloeiro» no existe en portugués
+1883	Profissionais de nível médio em operações financeiras e comerciais, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1888	Agente de agência de colocação	oficina de colocación = agência de colocação (de empregos), no «escritório»
+1896	Agentes comerciais e corretores n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1903	Guarda-livros	«Tenedor» quedó en español; tenedor de libros = guarda-livros
+1907	Aduaneiro, inspetor ou agente de alfândega	coherencia con el id 1886 (aduana = alfândega)
+1915	Funcionário dos serviços de emissão de licenças e alvarás	permiso administrativo = alvará; «permissões» no es el término
+1917	Funcionário de alvarás de construção	permiso de construcción = alvará de construção
+1920	Oficial do Registro de Estado Civil	omisión: se había quitado «de Estado» del nombre del registro uruguayo
+1923	Funcionário não escriturário da administração pública de nível médio	«não de escritório» no es gramatical; oficinista = escriturário (id 2041)
+1929	Decorador de vitrines ou mostruários	«escaparates» quedó en español
+1931	Designer ou decorador de cinema ou teatro	diseñador = designer; «desenhista» es dibujante (ids 1689-1691, 1735-1740, 1936)
+1932	Designer ou desenhista de moda	error de sentido: «modelista» es quien hace moldes; dibujante = desenhista, diseñador = designer
+1933	Designer de joias	diseñador = designer; desenhista queda para dibujante
+1934	Designer de tecidos e malhas	diseñador = designer; desenhista queda para dibujante
+1935	Designer de móveis	diseñador = designer; desenhista queda para dibujante
+1937	Designer de produtos industriais e comerciais	diseñador = designer; desenhista queda para dibujante
+1957	Treinador ou ajudante esportivo ou treinador de educação física	coherencia: ayudante = ajudante
+1958	Piloto de corridas de automóveis	error de sentido: «carretas» es errata del original por «carreras»; «carros automóveis» no significa nada
+1965	Esportista n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+1970	Chefe de operadores de máquinas de processamento de textos	coherencia con el id 1971 (processador de texto)
+1981	Empregado de escrituração contábil	coherencia con los ids 1398 y 1903 (teneduría de libros)
+1984	Empregado em cálculo ou pagamento de salários, ou calculista de folha de pagamento	falso amigo: «liquidante» es el liquidador de una sociedad; liquidar sueldos = calcular a folha de pagamento
+1999	Empregado de registro de estoques ou inventário	«existências» es portugués europeo; en Brasil, estoques
+2011	Chefe de empregados de serviços de transporte rodoviário	transporte por carretera = transporte rodoviário (IBGE/CNAE)
+2012	Controlador administrativo de transporte rodoviário	transporte por carretera = transporte rodoviário
+2014	Empregado de operações de transporte rodoviário	transporte por carretera = transporte rodoviário
+2032	Empregado de serviços postais n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2036	Escrevente público	escribiente = escrevente; «escrivão público» es otro cargo
+2041	Auxiliar administrativo ou outro escriturário n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2046	Caixa n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2047	Cambista	error de sentido: «Câmbio» es la actividad, no la persona
+2052	Empregado de agência de loterias e quinielas	DUDA: quiniela es un juego oficial uruguayo sin equivalente; «apostas» lo confunde con los ids 2050 y 2053
+2053	Recebedor ou corretor de apostas	falso amigo: «corredor» en portugués es quien corre; corredor (intermediario) = corretor
+2054	Vendedor de quiniela	DUDA: error de sentido, el quinielero vende el juego (agente), no es un «apostador de bolões»
+2055	Prestamista de dinheiro	«mutuante» es un término jurídico contractual, no una ocupación
+2064	Atendente de informações ao público	falso amigo: «informante» en portugués es el delator o el entrevistado
+2068	Aeromoça	distingue azafata del comisario de avión (id 2070); antes diferían solo en el género
+2072	Camareiro de navio	el camarero de barco atiende camarotes; «garçom» es solo el mozo de mesa
+2073	Cobrador de ônibus	error de sentido: el guarda de ómnibus cobra el boleto; «fiscal» es el inspector
+2080	Mordomo ou governanta	«ama de chaves» es calco del español; ama de llaves = governanta (ya está)
+2085	Churrasqueiro	término propio del oficio en Brasil
+2093	Cuidadora de abrigo infantil	evita «lar» (vocabulario reservado; aquí hogar es la institución de amparo)
+2094	Ajudante de consultório odontológico ou assistente de consultório odontológico	coherencia: ayudante = ajudante
+2095	Ajudante de enfermagem	coherencia: ayudante = ajudante
+2096	Ajudante de ambulância	coherencia: ayudante = ajudante
+2098	Ajudante de enfermagem domiciliar	coherencia: ayudante = ajudante
+2099	Ajudante de farmácia	coherencia: ayudante = ajudante (auxiliar farmacéutico es el id 1841)
+2100	Ajudante de veterinária	coherencia: ayudante = ajudante
+2101	Trabalhadores dos cuidados pessoais e afins, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2115	Outros trabalhadores de serviços pessoais a particulares, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2128	Policial n.c.o.p.	«Polícia» es la institución; la persona es policial; unifica n.c.o.p.
+2140	Vendedor n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2161	Horticultor, hortelão ou trabalhador qualificado em horticultura	repetía «horticultor» dos veces; hortelano = hortelão
+2164	Cultivador de cogumelos ou champignons	«fungos» es el término biológico; hongos comestibles = cogumelos
+2167	Agricultores e trabalhadores qualificados de cultivos para o mercado n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2169	Criador de gado bovino, cabanheiro ou trabalhador qualificado de gado bovino	repetía «criador»; cabañero = cabanheiro (de cabanha, cría de reproductores)
+2177	Pecuarista ou trabalhador qualificado da pecuária	ganadero = pecuarista (IBGE); «criador» es el de los ids 2169-2175
+2183	Criador de criatório diversificado	criadero = criatório; «criadouro» se usa sobre todo para focos de insectos
+2184	Trabalhador qualificado de criatório diversificado	coherencia con el id 2183
+2192	Criadores e trabalhadores da criação de animais n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2196	Chacareiro, sitiante ou quinteiro	los tres términos quedaron en español
+2200	Derrubador de árvores	error de sentido grave: «tosquiador» es esquilador; talador es quien tala árboles
+2201	Traçador de árvores	«trozador» no existe en portugués; trozar = traçar (cortar en trozas)
+2202	Serrador florestal	«Serra-monte» no significa nada; aserrador de monte = serrador en el monte
+2203	Machadeiro, mateiro ou lenhador	«monteador» quedó en español; el que trabaja en el monte es mateiro
+2222	Caçador de ratões-do-banhado	falso amigo zoológico: la nutria del Río de la Plata (Myocastor coypus) es ratão-do-banhado; «lontra» es otro animal
+2224	Pescadores, caçadores, armadilheiros n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2228	Capataz de mineiros e trabalhadores de pedreira	coherencia: capataz = capataz; cantero aquí es el de la cantera (pedreira), no el de cantaria
+2230	Trabalhador de pedreira ou de granito	cantero = trabajador de cantera (pedreira); coherencia con el id 2228
+2231	Dinamitador, detonador de minas ou pedreiras	error de sentido: el pegador hace las voladuras; «encarregado» era además la palabra usada para capataz
+2232	Capataz de lavrantes de pedra	coherencia: capataz = capataz; labrante = lavrante (id 2234)
+2233	Cortador e desbastador de pedra	la piedra no se «afia»; amolar piedra = desbastar
+2234	Serrador e lavrante de pedra	«serreiro» no existe; aserrador = serrador, labrante = lavrante
+2237	Pedreiro ou ornamentista de monumentos	«adornista» no existe en portugués
+2239	Capataz de alvenaria	coherencia: capataz = capataz en todo el archivo
+2240	Pedreiro de construção	distingue del id 2241 (quedaban dos categorías casi idénticas)
+2241	Pedreiro de alvenaria na construção	colisión con el id 2240: mampostero = pedreiro de alvenaria
+2243	Montador de fôrmas de cimento	«cofrador» es portugués europeo; en Brasil el encofrado es fôrma
+2244	Armador de concreto armado	el oficio en Brasil es armador (armador de ferragens), no «montador»
+2245	Emboçador de concreto	colisión con el id 2270 (Rebocador); enfoscar = emboçar
+2247	Capataz de carpintaria pesada	coherencia: capataz = capataz en todo el archivo
+2255	Carpinteiro n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2262	Oficiais e operários da construção e afins n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2263	Quinchador ou telhador com palha	DUDA: «quincho» quedó en español; quinchador existe en el portugués gaúcho y el quincho es techo de paja
+2265	Telhador n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2268	Azulejista	error y colisión con el id 2266: «ladrilhador» es el embaldosador; azulejista existe en portugués
+2278	Vidraceiro de vitrais artísticos	error de sentido: vidriería artística = vitral; «vitrine» es el escaparate
+2280	Vidraceiro n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2281	Capataz de instalações sanitárias	coherencia: capataz = capataz en todo el archivo
+2288	Encanador ou bombeiro hidráulico	colisión con los ids 2282 y 2287; sanitario/fontanero = encanador / bombeiro hidráulico
+2289	Capataz de eletricidade	coherencia: capataz = capataz en todo el archivo
+2295	Eletricista de palcos e teatros	falso amigo: escenario = palco; «cenário» es el decorado
+2297	Eletricista n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2298	Capataz de pintura	coherencia: capataz = capataz en todo el archivo
+2301	Colocador de papel de parede	error de sentido: «papeleiro» es quien fabrica o vende papel
+2308	Capataz de moldadores e macheiros de fundição	coherencia de capataz; machero (hace los machos del molde) = macheiro, «machador» es quien usa el hacha
+2310	Macheiro de fundição	machero de fundición = macheiro (CBO)
+2311	Matrizeiro de fundição	errata: matrizeiro
+2312	Capataz de soldagem	coherencia: capataz = capataz en todo el archivo
+2317	Soldador n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2318	Capataz de funileiros	coherencia de capataz; chapista = funileiro
+2320	Funileiro de carrocerias	chapista = funileiro (terminología de Brasil)
+2321	Funileiro de móveis de metal	chapista = funileiro, uniforme
+2322	Funileiro em decoração ou ornamentação	chapista = funileiro, uniforme
+2324	Capataz de montadores de estruturas metálicas	coherencia: capataz = capataz en todo el archivo
+2328	Aparelhador	quedó en inglés («Rigger»); aparejador = aparelhador
+2333	Capataz de ferraria	coherencia: capataz = capataz en todo el archivo
+2340	Matrizeiro de ferramentas	errata: matrizeiro
+2345	Chaveiro	error de sentido grave: «latoeiro» es el hojalatero (id 2323); cerrajero = chaveiro
+2346	Capataz de reguladores de máquinas-ferramenta	coherencia de capataz y del plural (ids 2354 y 2377)
+2354	Regulador de máquinas-ferramenta n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2362	Ferreiros, ferramenteiros e afins, n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2363	Capataz de mecânica em veículos automotores	coherencia: capataz = capataz en todo el archivo
+2368	Mecânico de veículos automotores n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2369	Capataz de mecânica em motores de avião	coherencia: capataz = capataz en todo el archivo
+2372	Capataz de mecânica em maquinaria agrícola e industrial	coherencia: capataz = capataz en todo el archivo
+2382	Capataz de mecânicos em eletricidade	coherencia: capataz = capataz en todo el archivo
+2387	Reparador de aparelhos elétricos	coherencia: reparador = reparador (ids 2357 y 2381)
+2388	Mecânico-eletricista n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2389	Capataz de mecânicos de eletrônica	coherencia: capataz = capataz en todo el archivo
+2394	Ajustador eletrônico ou mecânico-eletrônico n.c.o.p.	abreviatura dejada en español; unifica n.c.o.p.
+2396	Reparador de receptores de rádio e televisão	coherencia: reparador = reparador
+2399	Mecânico-reparador de equipamentos ou aparelhos eletrônicos n.c.o.p.	coherencia de reparador; unifica n.c.o.p.
+2400	Capataz de mecânicos de instalações telefônicas ou telegráficas	coherencia: capataz = capataz en todo el archivo
+2402	Reparador de instalações telefônicas ou telegráficas	coherencia: reparador = reparador
+2404	Capataz de instaladores de linhas elétricas	coherencia: capataz = capataz en todo el archivo
+2406	Instalador de linhas telefônicas	«linhas de telefones» no es natural; coherencia con instalações telefônicas (id 2401)
+2408	Emendador de cabos telefônicos	«cabos de telefones» no es natural
+2410	Capataz de mecânicos de instrumentos de precisão	coherencia: capataz = capataz en todo el archivo
+2412	Mecânico-reparador de câmeras fotográficas ou instrumentos de óptica	coherencia: reparador = reparador
+2415	Mecânico ou reparador de instrumentos científicos ou de precisão n.c.o.p.	coherencia de reparador; unifica n.c.o.p.
+2417	Reparador ou afinador de instrumentos musicais	coherencia: reparador = reparador

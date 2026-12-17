@@ -1,0 +1,1211 @@
+0	2023/2011/1996	T		Personas	Personnes
+1	2023	DT		TABLA personas_2023 (SUM(W)):	TABLE personas_2023 (SUM(W)):
+2	2023	VAR	ID_CENSO	Identificador de la persona censada	Identifiant de la personne recensée
+3	2023	DESC	Identificador de la persona censada	Denominación del INE: Identificación de la persona.	Dénomination de l’INE : Identification de la personne.
+4	2023	CAT	Identificador de la persona censada	Identifica una persona en la base ampliada	Identifie une personne dans la base élargie
+5	2023	VAR	DIRECCION_ID	Identificador de la dirección	Identifiant de l’adresse
+6	2023	DESC	Identificador de la dirección	Denominación del INE: Identificación de la dirección.	Dénomination de l’INE : Identification de l’adresse.
+7	2023	CAT	Identificador de la dirección	Dos del departamento y seis del correlativo. Conservar ceros iniciales	Deux du département et six du corrélatif. Conserver les zéros initiaux
+8	2023	CAT	Identificador de la dirección	Persona en situación de calle, sin dato de vivienda u hogar	Personne en situation de rue, sans donnée de logement ou ménage
+9	2023/2004	VAR	DEPARTAMENTO	Código del departamento	Code du département
+10	2023	DESC	Código del departamento	Denominación del INE: Departamento.	Dénomination de l’INE : Département.
+11	2023/2004	VAR	LOCALIDAD	Código de la localidad censal	Code de la localité de recensement
+12	2023	DESC	Código de la localidad censal	Denominación del INE: Localidad.	Dénomination de l’INE : Localité.
+13	2023	CAT	Código de la localidad censal	Combinar con DEPARTAMENTO	Combiner avec DÉPARTEMENT
+14	2023	CAT	Código de la localidad censal	Área rural y localidades agrupadas por el INE	Zone rurale et localités regroupées par l’INE
+15	2023	CAT	Código de la localidad censal	Código de localidad válido en Canelones y Colonia	Code de localité valide à Canelones et Colonia
+16	2023/2011	CAT	Código de la localidad censal	Ignorado	Inconnu
+17	2023	VAR	LOCALIDAD_AGRUP	¿La localidad se agrupó con otra área?	La localité a-t-elle été regroupée avec une autre zone ?
+18	2023	DESC	¿La localidad se agrupó con otra área?	Denominación del INE: Localidad agrupada.	Dénomination de l’INE : Localité regroupée.
+19	2023/2011/2004/1996	CAT	¿La localidad se agrupó con otra área?	No	Non
+20	2023/2011/2004/1996	CAT	¿La localidad se agrupó con otra área?	Sí	Oui
+21	2023/2004	VAR	SECCION	Código de la sección censal	Code de la section de recensement
+22	2023	DESC	Código de la sección censal	Denominación del INE: Sección censal.	Dénomination de l’INE : Section de recensement.
+23	2023	CAT	Código de la sección censal	Combinar con DEPARTAMENTO. En el CSV tiene dos dígitos	Combiner avec DÉPARTEMENT. Dans le CSV, il comporte deux chiffres
+24	2023/2004	CAT	Código de la sección censal	Sección censal de Montevideo	Section de recensement de Montevideo
+25	2023	VAR	SECCION_AGRUP	¿La sección censal fue agrupada?	La section de recensement a-t-elle été regroupée ?
+26	2023	DESC	¿La sección censal fue agrupada?	Denominación del INE: Sección censal agrupada.	Dénomination de l’INE : Section de recensement regroupée.
+27	2023/2004	VAR	SEGMENTO	Código del segmento censal	Code du segment de recensement
+28	2023	DESC	Código del segmento censal	Denominación del INE: Segmento censal.	Dénomination de l’INE : Segment de recensement.
+29	2023	CAT	Código del segmento censal	Tres dígitos. Se interpreta con departamento y sección	Trois chiffres. S’interprète avec département et section
+30	2023	VAR	SEGMENTO_AGRUP	¿El segmento censal fue agrupado?	Le segment de recensement a-t-il été regroupé ?
+31	2023	DESC	¿El segmento censal fue agrupado?	Denominación del INE: Segmento censal agrupado.	Dénomination de l’INE : Segment de recensement regroupé.
+32	2023	VAR	VIVID	Número de vivienda dentro de la dirección	Numéro de logement dans l’adresse
+33	2023	DESC	Número de vivienda dentro de la dirección	Denominación del INE: Número de vivienda.	Dénomination de l’INE : Numéro de logement.
+34	2023	CAT	Número de vivienda dentro de la dirección	Número de orden de la vivienda en la dirección	Numéro d’ordre du logement dans l’adresse
+35	2023	VAR	HOGID	Número de hogar dentro de la vivienda	Numéro de ménage dans le logement
+36	2023	DESC	Número de hogar dentro de la vivienda	Denominación del INE: Número de hogar.	Dénomination de l’INE : Numéro de ménage.
+37	2023	CAT	Número de hogar dentro de la vivienda	Número de orden del hogar en la vivienda	Numéro d’ordre du ménage dans le logement
+38	2023	VAR	PERID	Número de persona dentro del hogar	Numéro de personne dans le ménage
+39	2023	DESC	Número de persona dentro del hogar	Denominación del INE: Número de persona.	Dénomination de l’INE : Numéro de personne.
+40	2023	CAT	Número de persona dentro del hogar	Número de orden. El 99 es válido. Para contar hogares, ver Guía de uso	Numéro d’ordre. 99 est valide. Pour compter les ménages, voir le Guide d’utilisation
+41	2023	VAR	REGION_4	Región de residencia en cuatro categorías	Région de résidence en quatre catégories
+42	2023	DESC	Región de residencia en cuatro categorías	Denominación del INE: Región de 4 categorías.	Dénomination de l’INE : Région de 4 catégories.
+43	2023/2011	CAT	Región de residencia en cuatro categorías	Montevideo	Montevideo
+44	2023	CAT	Región de residencia en cuatro categorías	Interior, localidades de 5.000 habitantes o más	Intérieur, localités de 5.000 habitants ou plus
+45	2023	CAT	Región de residencia en cuatro categorías	Interior, localidades de menos de 5.000 habitantes	Intérieur, localités de moins de 5.000 habitants
+46	2023	CAT	Región de residencia en cuatro categorías	Zona rural	Zone rurale
+47	2023	VAR	AREA	Área urbana o rural	Zone urbaine ou rurale
+48	2023	DESC	Área urbana o rural	Denominación del INE: Área.	Dénomination de l’INE : Zone.
+49	2023	CAT	Área urbana o rural	Urbano	Urbain
+50	2023	CAT	Área urbana o rural	Rural	Rural
+51	2023	VAR	BARRIO85	Barrio aproximado de Montevideo según la delimitación de 1985	Quartier approximatif de Montevideo selon la délimitation de 1985
+52	2023	DESC	Barrio aproximado de Montevideo según la delimitación de 1985	Denominación del INE: Área aproximada a barrio (def. 1985) Montevideo.	Dénomination de l’INE : Zone approximative à quartier (déf. 1985) Montevideo.
+53	2023	CAT	Barrio aproximado de Montevideo según la delimitación de 1985	Nombre del barrio según la delimitación aproximada de 1985	Nom du quartier selon la délimitation approximative de 1985
+54	2023/2011	CAT	Barrio aproximado de Montevideo según la delimitación de 1985	No corresponde	Sans objet
+55	2023	VAR	CCZ	Centro Comunal Zonal de Montevideo	Centre communal zonal de Montevideo
+56	2023	DESC	Centro Comunal Zonal de Montevideo	Denominación del INE: Centro comunal zonal (Montevideo).	Dénomination de l’INE : Centre communal zonal (Montevideo).
+57	2023	CAT	Centro Comunal Zonal de Montevideo	Número del Centro Comunal Zonal	Numéro du Centre communal zonal
+58	2023	VAR	MUNICIPIO_136	Municipio según la división en 136 municipios	Municipalité selon la division en 136 municipalités
+59	2023	DESC	Municipio según la división en 136 municipios	Denominación del INE: Municipio.	Dénomination de l’INE : Municipalité.
+60	2023	CAT	Municipio según la división en 136 municipios	Municipio al que pertenece la vivienda	Municipalité à laquelle appartient le logement
+61	2023	CAT	Municipio según la división en 136 municipios	Área sin municipio asignado. Es un valor válido	Zone sans municipalité assignée. C’est une valeur valide
+62	2023	VAR	VIV_AST	¿La persona reside en un asentamiento irregular?	La personne réside-t-elle dans un établissement informel ?
+63	2023	DESC	¿La persona reside en un asentamiento irregular?	Denominación del INE: Residente en vivienda ubicada en asentamiento irregular.	Dénomination de l’INE : Résident dans un logement situé dans un établissement informel.
+64	2023	CAT	¿La persona reside en un asentamiento irregular?	No corresponde (SIT_CALLE = 1)	Sans objet (SIT_CALLE = 1)
+65	2023	VAR	FUENTE_EXT	Fuente de la información de la persona	Source des informations sur la personne
+66	2023	DESC	Fuente de la información de la persona	Denominación del INE: Modalidad de relevamiento.	Dénomination de l’INE : Modalité de collecte.
+67	2023	CAT	Fuente de la información de la persona	Cuestionario Censal	Questionnaire de recensement
+68	2023	CAT	Fuente de la información de la persona	Registros administrativos	Registres administratifs
+69	2023	VAR	SIT_CALLE	¿La persona está en situación de calle, a la intemperie o en un refugio?	La personne est-elle en situation de rue, à la belle étoile ou dans un refuge ?
+70	2023	DESC	¿La persona está en situación de calle, a la intemperie o en un refugi	Denominación del INE: Persona en situación de calle (intemperie o refugios).	Dénomination de l’INE : Personne en situation de rue (à la belle étoile ou dans des refuges).
+71	2023	VAR	RELEVAMIENTO	Modalidad de relevamiento de la persona	Modalité de collecte de la personne
+72	2023	CAT	Modalidad de relevamiento de la persona	Entrevista presencial asistida por computadora (CAPI)	Entretien en face à face assisté par ordinateur (CAPI)
+73	2023	CAT	Modalidad de relevamiento de la persona	Cuestionario web autoadministrado (CAWI)	Questionnaire web auto-administré (CAWI)
+74	2023	CAT	Modalidad de relevamiento de la persona	Entrevista telefónica asistida por computadora (CATI)	Entretien téléphonique assisté par ordinateur (CATI)
+75	2023	CAT	Modalidad de relevamiento de la persona	Registros de viviendas colectivas	Registres de logements collectifs
+76	2023	CAT	Modalidad de relevamiento de la persona	Situación de calle	Situation de rue
+77	2023	VAR	CUESTIONARIO_COMPLETO	¿Se aplicó el cuestionario completo?	Le questionnaire complet a-t-il été appliqué ?
+78	2023	DESC	¿Se aplicó el cuestionario completo?	Denominación del INE: Personas que responden el cuestionario censal completo.	Dénomination de l’INE : Personnes qui répondent au questionnaire de recensement complet.
+79	2023	VAR	CUESTIONARIO_BASICO	¿Se aplicó el cuestionario básico o reducido?	Le questionnaire de base ou réduit a-t-il été appliqué ?
+80	2023	DESC	¿Se aplicó el cuestionario básico o reducido?	Denominación del INE: Personas que responden el cuestionario censal reducido o básico.	Dénomination de l'INE : Personnes qui répondent au questionnaire de recensement réduit ou de base.
+81	2023	VAR	UNIVERSO	Grupo de población según el tipo de residencia	Groupe de population selon le type de résidence
+82	2023	DESC	Grupo de población según el tipo de residencia	Denominación del INE: Universo.	Dénomination de l'INE : Univers.
+83	2023	CAT	Grupo de población según el tipo de residencia	Viviendas particulares	Logements particuliers
+84	2023	CAT	Grupo de población según el tipo de residencia	Viviendas colectivas	Logements collectifs
+85	2023	VAR	AGREGADO_A_HOGAR_CENSADO	¿Se incorporó al hogar una persona de hasta 15 años a partir de registros administrativos?	Une personne de 15 ans ou moins a-t-elle été ajoutée au ménage à partir de registres administratifs ?
+86	2023	DESC	¿Se incorporó al hogar una persona de hasta 15 años a partir de regist	Denominación del INE: Agregado a hogar censado.	Dénomination de l'INE : Ajouté au ménage recensé.
+87	2023	VAR	MADRE_PERID	Número de persona de la madre del menor incorporado al hogar	Numéro de personne de la mère du mineur ajouté au ménage
+88	2023	DESC	Número de persona de la madre del menor incorporado al hogar	Denominación del INE: Número de persona de la madre.	Dénomination de l'INE : Numéro de personne de la mère.
+89	2023	CAT	Número de persona de la madre del menor incorporado al hogar	PERID de la madre vinculada a la persona agregada	PERID de la mère liée à la personne ajoutée
+90	2023	CAT	Número de persona de la madre del menor incorporado al hogar	No corresponde si AGREGADO_A_HOGAR_CENSADO = 0	Sans objet si AGREGADO_A_HOGAR_CENSADO = 0
+91	2023/2011	VAR	VIVVO00	Tipo de vivienda resumido	Type de logement résumé
+92	2023/2011	CAT	Tipo de vivienda resumido	Particular	Particulier ||| Privé
+93	2023/2011	CAT	Tipo de vivienda resumido	Colectiva	Collectif
+94	2023/2011	CAT	Tipo de vivienda resumido	No relevado	Non collecté
+95	2023	VAR	VIVVO01	Tipo de vivienda detallado	Type de logement détaillé
+96	2023	DESC	Tipo de vivienda detallado	Denominación del INE: Tipo de vivienda.	Dénomination de l'INE : Type de logement.
+97	2023/2011/2004/1996	CAT	Tipo de vivienda detallado	Casa	Maison
+98	2023/2011	CAT	Tipo de vivienda detallado	Apartamento en edificio en altura con ascensor	Appartement dans un immeuble de grande hauteur avec ascenseur
+99	2023/2011	CAT	Tipo de vivienda detallado	Apartamento en edificio en altura sin ascensor	Appartement dans un immeuble de grande hauteur sans ascenseur
+100	2023/2011	CAT	Tipo de vivienda detallado	Apartamento en edificio de una planta	Appartement dans un immeuble d'un étage ||| Appartement dans un immeuble d’un seul étage
+101	2023/2011	CAT	Tipo de vivienda detallado	Apartamento o cuarto en local o vivienda colectiva	Appartement ou chambre dans un local ou logement collectif ||| Appartement ou pièce dans un local ou logement collectif
+102	2023/2011	CAT	Tipo de vivienda detallado	Local no construido para vivienda	Local non construit pour le logement ||| Local non construit pour l’habitation
+103	2023/2011	CAT	Tipo de vivienda detallado	Vivienda móvil (carpa, casa rodante, etc.)	Logement mobile (tente, caravane, etc.) ||| Logement mobile (tente, roulotte, etc.)
+104	2023/2011/2004	CAT	Tipo de vivienda detallado	Otro tipo de vivienda particular	Autre type de logement particulier
+105	2023/2011	CAT	Tipo de vivienda detallado	Hotel, pensión u otra casa de hospedaje	Hôtel, pension ou autre maison d'hébergement ||| Hôtel, pension ou autre maison d’hébergement
+106	2023	CAT	Tipo de vivienda detallado	Hospital, sanatorio (con internación permanente)	Hôpital, sanatorium (avec hospitalisation permanente)
+107	2023/2011/2004/1996	CAT	Tipo de vivienda detallado	Residencial de ancianos	Résidence pour personnes âgées
+108	2023/2011/2004/1996	CAT	Tipo de vivienda detallado	Residencial de estudiantes	Résidence pour étudiants ||| Résidence étudiante
+109	2023/2011/2004/1996	CAT	Tipo de vivienda detallado	Casa de peones	Maison d'ouvriers agricoles ||| Maison de domestiques
+110	2023/2011/2004	CAT	Tipo de vivienda detallado	Internado religioso	Internat religieux
+111	2023	CAT	Tipo de vivienda detallado	Establecimiento de reclusión o penitenciario	Établissement de détention ou pénitentiaire
+112	2023	CAT	Tipo de vivienda detallado	Hogar o centro de atención o protección	Foyer ou centre d'accueil ou de protection
+113	2023/2011/2004	CAT	Tipo de vivienda detallado	Cuartel militar o policial	Casernement militaire ou policier ||| Caserne militaire ou policière
+114	2023/2011	CAT	Tipo de vivienda detallado	Refugios	Refuges
+115	2023	CAT	Tipo de vivienda detallado	Centro de rehabilitación no carcelaria con internación permanente	Centre de réadaptation non carcérale avec hospitalisation permanente
+116	2023/2004	CAT	Tipo de vivienda detallado	Otro tipo de vivienda colectiva	Autre type de logement collectif
+117	2023/2011/1996	VAR	VIVVO02	Condición de ocupación de la vivienda	Condition d'occupation du logement ||| Condition d’occupation du logement
+118	2023	DESC	Condición de ocupación de la vivienda	Denominación del INE: Condición de ocupación resumido.	Dénomination de l'INE : Condition d'occupation résumée.
+119	2023	CAT	Condición de ocupación de la vivienda	Ocupada	Occupé
+120	2023	VAR	VIVVO03	Situación de ocupación o motivo de desocupación	Situation d’occupation ou motif de chômage
+121	2023	DESC	Situación de ocupación o motivo de desocupación	Denominación del INE: Condición de ocupación.	Dénomination de l’INE : Condition d’occupation.
+122	2023/2011	CAT	Situación de ocupación o motivo de desocupación	Ocupada con residentes presentes	Occupé avec des résidents présents
+123	2023	VAR	VIVVO04	¿Hay residentes habituales que no integran el hogar colectivo?	Y a-t-il des résidents habituels qui ne font pas partie du ménage collectif ?
+124	2023	DESC	¿Hay residentes habituales que no integran el hogar colectivo?	Denominación del INE: Residentes habituales que no integran el hogar colectivo.	Dénomination de l’INE : Résidents habituels qui ne font pas partie du ménage collectif.
+125	2023	VAR	VIVDV01	Material predominante en las paredes exteriores	Matériau prédominant des murs extérieurs
+126	2023	DESC	Material predominante en las paredes exteriores	Denominación del INE: Material predominante en paredes exteriores.	Dénomination de l’INE : Matériau prédominant des murs extérieurs.
+127	2023	CAT	Material predominante en las paredes exteriores	Ladrillos, ticholos, piedras o bloques con terminación	Briques, ticholos, pierres ou blocs avec finition
+128	2023	CAT	Material predominante en las paredes exteriores	Ladrillos, ticholos, piedras o bloques sin terminación	Briques, ticholos, pierres ou blocs sans finition
+129	2023	CAT	Material predominante en las paredes exteriores	Materiales livianos (madera o chapa) con revestimiento	Matériaux légers (bois ou tôle) avec revêtement
+130	2023	CAT	Material predominante en las paredes exteriores	Materiales livianos (madera o chapa) sin revestimiento	Matériaux légers (bois ou tôle) sans revêtement
+131	2023	CAT	Material predominante en las paredes exteriores	Sistema constructivo no tradicional de tipo construcción en seco (isopanel, steel frame, wood frame, etc) con terminación	Système constructif non traditionnel de type construction sèche (isopanel, steel frame, wood frame, etc) avec finition
+132	2023	CAT	Material predominante en las paredes exteriores	Sistema constructivo no tradicional de tipo construcción en seco (isopanel, steel frame, wood frame, etc) sin terminación	Système constructif non traditionnel de type construction sèche (isopanel, steel frame, wood frame, etc) sans finition
+133	2023/2011/1996	CAT	Material predominante en las paredes exteriores	Barro (terrón, adobe o fajina)	Argile (motte, adobe ou fajina) ||| Boue (terre, adobe ou fascines) ||| Terre (motte, adobe ou torchis)
+134	2023/2011	CAT	Material predominante en las paredes exteriores	Materiales de desecho	Matériaux de récupération ||| Matériaux de rebut
+135	2023/2011	CAT	Material predominante en las paredes exteriores	Otro material	Autre matériau
+136	2023	VAR	VIVDV02	Material predominante del techo	Matériau prédominant du toit
+137	2023	DESC	Material predominante del techo	Denominación del INE: Material predominante de los techos.	Dénomination de l’INE : Matériau prédominant des toits.
+138	2023	CAT	Material predominante del techo	Planchada de hormigón o bovedilla con protección (tejas u otros)	Dalle en béton ou hourdis avec protection (tuiles ou autres)
+139	2023	CAT	Material predominante del techo	Planchada de hormigón o bovedilla sin protección	Dalle en béton ou hourdis sans protection
+140	2023/2011	CAT	Material predominante del techo	Liviano con cielo raso	Léger avec faux plafond ||| Léger avec plafond
+141	2023/2011	CAT	Material predominante del techo	Liviano sin cielo raso	Léger sans faux plafond ||| Léger sans plafond
+142	2023	CAT	Material predominante del techo	Sistema constructivo no tradicional (isopanel, techo verde, steel frame) con cielo raso	Système constructif non traditionnel (isopanel, toit vert, steel frame) avec faux plafond
+143	2023	CAT	Material predominante del techo	Sistema constructivo no tradicional (isopanel, techo verde, steel frame) sin cielo raso	Système constructif non traditionnel (isopanel, toit vert, steel frame) sans faux plafond
+144	2023/2011	CAT	Material predominante del techo	Quincha	Torchis ||| Quincha
+145	2023	VAR	VIVDV03	Material predominante del piso	Matériau prédominant du sol
+146	2023	DESC	Material predominante del piso	Denominación del INE: Material predominante de los pisos.	Dénomination de l’INE : Matériau prédominant des sols.
+147	2023/2011	CAT	Material predominante del piso	Cerámica, baldosas, piedra laja, madera, moqueta, linóleo, vinílico	Céramique, carreaux, pierre de taille, bois, moquette, linoléum, vinyle
+148	2023/2011	CAT	Material predominante del piso	Arena y portland	Sable et ciment Portland
+149	2023	CAT	Material predominante del piso	Solo contrapiso sin piso	Seulement la chape sans sol
+150	2023/2011	CAT	Material predominante del piso	Tierra sin piso ni contrapiso	Terre sans sol ni chape
+151	2023	VAR	VIVDV11	¿Debieron dejar la vivienda por inundaciones o temporales en los últimos cinco años?	Ont-ils dû quitter le logement à cause d’inondations ou de tempêtes au cours des cinq dernières années ?
+152	2023	DESC	¿Debieron dejar la vivienda por inundaciones o temporales en los últim	Denominación del INE: Eventos adversos en los últimos 5 años.	Dénomination de l’INE : Événements adverses au cours des 5 dernières années.
+153	2023	CAT	¿Debieron dejar la vivienda por inundaciones o temporales en los últim	Sí, por inundaciones	Oui, à cause d’inondations
+154	2023	CAT	¿Debieron dejar la vivienda por inundaciones o temporales en los últim	Sí, por temporales o rachas de viento muy fuertes	Oui, à cause de tempêtes ou de rafales de vent très fortes
+155	2023	CAT	¿Debieron dejar la vivienda por inundaciones o temporales en los últim	Sí, por ambos eventos	Oui, à cause des deux événements
+156	2023	CAT	¿Debieron dejar la vivienda por inundaciones o temporales en los últim	No sabe	Ne sait pas
+157	2023	VAR	VIVDV05	Origen del agua para beber y cocinar	Origine de l’eau pour boire et cuisiner
+158	2023	DESC	Origen del agua para beber y cocinar	Denominación del INE: Origen del agua.	Dénomination de l’INE : Origine de l’eau.
+159	2023/2011	CAT	Origen del agua para beber y cocinar	OSE o red general	OSE ou réseau général
+160	2023/2011	CAT	Origen del agua para beber y cocinar	Pozo surgente protegido	Source jaillissante protégée ||| Puits jaillissant protégé
+161	2023/2011	CAT	Origen del agua para beber y cocinar	Pozo surgente no protegido	Source jaillissante non protégée ||| Puits jaillissant non protégé
+162	2023/2011	CAT	Origen del agua para beber y cocinar	Aljibe	Citerne ||| Aljibe
+163	2023/2011	CAT	Origen del agua para beber y cocinar	Cachimba	Puits ||| Puits superficiel
+164	2023/2011	CAT	Origen del agua para beber y cocinar	Arroyo, río	Cours d'eau, rivière ||| Ruisseau, rivière
+165	2023/2011/1996	CAT	Origen del agua para beber y cocinar	Otro	Autre
+166	2023	VAR	I_VIVDV05	Origen del agua para beber y cocinar tras la imputación	Origine de l'eau pour boire et cuisiner après imputation
+167	2023	DESC	Origen del agua para beber y cocinar tras la imputación	Denominación del INE: Origen del agua imputada.	Dénomination de l'INE : Origine de l'eau imputée.
+168	2023	VAR	I_VIVDV05_TIPO	Procedencia del dato sobre el origen del agua	Provenance de la donnée sur l'origine de l'eau
+169	2023	CAT	Procedencia del dato sobre el origen del agua	Dato original del cuestionario censal	Donnée originale du questionnaire de recensement
+170	2023	CAT	Procedencia del dato sobre el origen del agua	Dato ajustado por imputación	Donnée ajustée par imputation
+171	2023	VAR	VIVDV06	Forma de llegada del agua a la vivienda	Mode d'arrivée de l'eau au logement
+172	2023	DESC	Forma de llegada del agua a la vivienda	Denominación del INE: Llegada de agua.	Dénomination de l'INE : Arrivée de l'eau.
+173	2023/2011/1996	CAT	Forma de llegada del agua a la vivienda	Por cañería dentro de la vivienda	Par tuyauterie à l'intérieur du logement ||| Par canalisation à l'intérieur du logement
+174	2023	CAT	Forma de llegada del agua a la vivienda	Por cañería fuera de la vivienda, a menos de 100 m. de distancia	Par tuyauterie à l'extérieur du logement, à moins de 100 m de distance
+175	2023	CAT	Forma de llegada del agua a la vivienda	Por cañería fuera de la vivienda, a más de 100 m. de distancia	Par tuyauterie à l'extérieur du logement, à plus de 100 m de distance
+176	2023/2011/1996	CAT	Forma de llegada del agua a la vivienda	Por otros medios	Par d'autres moyens
+177	2023/2011	VAR	VIVDV07	Principal medio de alumbrado eléctrico	Principal moyen d'éclairage électrique
+178	2023/2011	CAT	Principal medio de alumbrado eléctrico	UTE o red general	UTE ou réseau général
+179	2023/2011	CAT	Principal medio de alumbrado eléctrico	Cargador eólico de batería	Chargeur éolien de batterie
+180	2023/2011	CAT	Principal medio de alumbrado eléctrico	Cargador solar de batería	Chargeur solaire de batterie
+181	2023/2011	CAT	Principal medio de alumbrado eléctrico	Grupo electrógeno propio	Groupe électrogène propre
+182	2023/2011	CAT	Principal medio de alumbrado eléctrico	Otro eléctrico	Autre électrique
+183	2023/2011/1996	CAT	Principal medio de alumbrado eléctrico	No tiene	N'en a pas ||| N’a pas
+184	2023/2004	VAR	VIVHV01	Cantidad de hogares particulares en la vivienda	Nombre de ménages particuliers dans le logement
+185	2023	DESC	Cantidad de hogares particulares en la vivienda	Denominación del INE: Cantidad de hogares en la vivienda.	Dénomination de l'INE : Nombre de ménages dans le logement.
+186	2023	CAT	Cantidad de hogares particulares en la vivienda	Cantidad observada de hogares particulares	Nombre observé de ménages particuliers
+187	2023	VAR	MATERIALIDAD	Combinación de materiales de paredes, techo y piso	Combinaison de matériaux des murs, du toit et du sol
+188	2023	DESC	Combinación de materiales de paredes, techo y piso	Denominación del INE: NBI materialidad.	Dénomination de l'INE : NBI matérialité.
+189	2023/2011	CAT	Combinación de materiales de paredes, techo y piso	Materiales pesados en paredes y techos y piso resistente	Matériaux lourds dans les murs et les toits et sol résistant
+190	2023/2011	CAT	Combinación de materiales de paredes, techo y piso	Materiales pesados en paredes, techo liviano y piso resistente	Matériaux lourds dans les murs, toit léger et sol résistant
+191	2023/2011	CAT	Combinación de materiales de paredes, techo y piso	Materiales pesados en paredes y techos y piso no resistente	Matériaux lourds dans les murs et les toits et sol non résistant
+192	2023/2011	CAT	Combinación de materiales de paredes, techo y piso	Materiales pesados en paredes, techo liviano y piso no resistente	Matériaux lourds dans les murs, toit léger et sol non résistant
+193	2023/2011	CAT	Combinación de materiales de paredes, techo y piso	Materiales livianos en paredes y techos y piso resistente	Matériaux légers dans les murs et les toits et sol résistant
+194	2023/2011	CAT	Combinación de materiales de paredes, techo y piso	Materiales livianos en paredes y techos y piso no resistente	Matériaux légers dans les murs et les toits et sol non résistant
+195	2023/2011/1996	CAT	Combinación de materiales de paredes, techo y piso	Paredes de barro o adobe, techo liviano y piso resistente	Murs en terre ou adobe, toit léger et sol résistant ||| Murs en terre ou en adobe, toit léger et sol résistant
+196	2023/2011/1996	CAT	Combinación de materiales de paredes, techo y piso	Paredes de barro o adobe, techo liviano y piso no resistente	Murs en terre ou adobe, toit léger et sol non résistant ||| Murs en terre ou en adobe, toit léger et sol non résistant
+197	2023/2011/1996	CAT	Combinación de materiales de paredes, techo y piso	Materiales de desecho en paredes o techos	Matériaux de rebut dans les murs ou les toits
+198	2023/2011	CAT	Combinación de materiales de paredes, techo y piso	Otras combinaciones de materiales	Autres combinaisons de matériaux
+199	2023	VAR	ID_HOGAR	Identificador del hogar en la base de personas	Identifiant du ménage dans la base de personnes
+200	2023	DESC	Identificador del hogar en la base de personas	Denominación del INE: Identificador unico de hogar.	Dénomination de l’INE : Identifiant unique du ménage.
+201	2023	CAT	Identificador del hogar en la base de personas	Se repite entre integrantes del hogar. Ver ausencias en Valores especiales	Se répète entre les membres du ménage. Voir les absences dans Valeurs spéciales
+202	2023	CAT	Identificador del hogar en la base de personas	3.504 personas en situación de calle y 131 con ponderador cero	3.504 personnes en situation de rue et 131 avec pondérateur zéro
+203	2023	VAR	HOGTE01	Régimen de tenencia de la vivienda	Régime de tenure du logement
+204	2023	DESC	Régimen de tenencia de la vivienda	Denominación del INE: Tenencia de la vivienda.	Dénomination de l’INE : Tenure du logement.
+205	2023/2011	CAT	Régimen de tenencia de la vivienda	Propietario	Propriétaire
+206	2023/2011	CAT	Régimen de tenencia de la vivienda	Integrante de una cooperativa de vivienda	Membre d’une coopérative de logement ||| Membre d'une coopérative de logement
+207	2023/2011/1996	CAT	Régimen de tenencia de la vivienda	Inquilino o arrendatario	Locataire ou preneur à bail
+208	2023/2011	CAT	Régimen de tenencia de la vivienda	Usufructuario u ocupante	Usufruitier ou occupant
+209	2023	VAR	HOGTE02	Qué posee el propietario y si aún lo está pagando	Ce que possède le propriétaire et s’il le paie encore
+210	2023	DESC	Qué posee el propietario y si aún lo está pagando	Denominación del INE: Características propietario.	Dénomination de l’INE : Caractéristiques du propriétaire.
+211	2023/2011	CAT	Qué posee el propietario y si aún lo está pagando	De la vivienda y el terreno y la está pagando	Du logement et du terrain et le paie encore ||| Du logement et du terrain et il est en cours de paiement
+212	2023/2011	CAT	Qué posee el propietario y si aún lo está pagando	De la vivienda y el terreno y ya la pagó	Du logement et du terrain et l’a déjà payé ||| Du logement et du terrain et l'a déjà payé
+213	2023/2011	CAT	Qué posee el propietario y si aún lo está pagando	Solamente de la vivienda y la está pagando	Seulement du logement et le paie encore ||| Seulement du logement et il est en cours de paiement
+214	2023/2011	CAT	Qué posee el propietario y si aún lo está pagando	Solamente de la vivienda y ya la pagó	Seulement du logement et l’a déjà payé ||| Seulement du logement et l'a déjà payé
+215	2023	VAR	HOGTE03	Condición del usufructuario u ocupante	Condition de l’usufruitier ou occupant
+216	2023	DESC	Condición del usufructuario u ocupante	Denominación del INE: Características usufructuario u ocupante.	Dénomination de l’INE : Caractéristiques de l’usufruitier ou occupant.
+217	2023	CAT	Condición del usufructuario u ocupante	Por relación de dependencia (trabajo)	Par relation de dépendance (travail)
+218	2023	CAT	Condición del usufructuario u ocupante	Uso gratuito de una vivienda otorgada por el BPS	Usage gratuit d’un logement accordé par le BPS
+219	2023/2011	CAT	Condición del usufructuario u ocupante	Gratuito, vivienda prestada	Gratuit, logement prêté
+220	2023/2011	CAT	Condición del usufructuario u ocupante	Sin permiso del propietario	Sans autorisation du propriétaire
+221	2023	VAR	I_HOGTE02	Situación del propietario tras la imputación	Situation du propriétaire après l’imputation
+222	2023	DESC	Situación del propietario tras la imputación	Denominación del INE: Características propietario imputada.	Dénomination de l’INE : Caractéristiques du propriétaire imputée.
+223	2023	VAR	I_HOGTE02_TIPO	Procedencia del dato sobre la situación del propietario	Provenance de la donnée sur la situation du propriétaire
+224	2023	DESC	Procedencia del dato sobre la situación del propietario	Denominación del INE: Características propietario imputada tipo.	Dénomination de l’INE : Caractéristiques du propriétaire imputée type.
+225	2023	VAR	HOGSH01	Disponibilidad de baño en el hogar	Disponibilité de toilettes dans le ménage
+226	2023	DESC	Disponibilidad de baño en el hogar	Denominación del INE: Disponibilidad de baño.	Dénomination de l’INE : Disponibilité de toilettes.
+227	2023/2011	CAT	Disponibilidad de baño en el hogar	Sí, con cisterna	Oui, avec citerne ||| Oui, avec chasse d'eau
+228	2023/2011	CAT	Disponibilidad de baño en el hogar	Sí, sin cisterna	Oui, sans citerne ||| Oui, sans chasse d'eau
+229	2023/2011	CAT	Disponibilidad de baño en el hogar	No dispone de baño	Ne dispose pas de toilettes ||| Pas de salle de bain
+230	2023	VAR	HOGSH02	Uso exclusivo o compartido del baño	Usage exclusif ou partagé des toilettes
+231	2023	DESC	Uso exclusivo o compartido del baño	Denominación del INE: Uso del baño.	Dénomination de l’INE : Usage des toilettes.
+232	2023/2011	CAT	Uso exclusivo o compartido del baño	De uso exclusivo del hogar	À usage exclusif du ménage
+233	2023/2011/1996	CAT	Uso exclusivo o compartido del baño	Compartido con otros hogares	Partagé avec d’autres ménages ||| Partagée avec d'autres ménages
+234	2023	VAR	HOGSH03	Forma de evacuación del servicio sanitario	Mode d’évacuation du service sanitaire
+235	2023	DESC	Forma de evacuación del servicio sanitario	Denominación del INE: Evacuación del servicio sanitario.	Dénomination de l’INE : Évacuation du service sanitaire.
+236	2023/2011	CAT	Forma de evacuación del servicio sanitario	Red general o saneamiento	Réseau général ou assainissement
+237	2023/2011	CAT	Forma de evacuación del servicio sanitario	Fosa séptica, pozo negro	Fosse septique, puisard
+238	2023/2011	CAT	Forma de evacuación del servicio sanitario	Entubado hacia el arroyo	Canalisé vers le ruisseau
+239	2023/2011	CAT	Forma de evacuación del servicio sanitario	Superficie, hueco en el suelo u otro	Surface, trou dans le sol ou autre
+240	2023	VAR	I_HOGSH03	Evacuación del servicio sanitario tras la imputación	Évacuation des sanitaires après imputation
+241	2023	DESC	Evacuación del servicio sanitario tras la imputación	Denominación del INE: Evacuación del servicio sanitario imputada.	Dénomination de l’INE : Évacuation des sanitaires imputée.
+242	2023	VAR	I_HOGSH03_TIPO	Procedencia del dato sobre la evacuación sanitaria	Provenance de la donnée sur l’évacuation sanitaire
+243	2023	DESC	Procedencia del dato sobre la evacuación sanitaria	Denominación del INE: Evacuación del servicio sanitario imputada tipo.	Dénomination de l’INE : Évacuation des sanitaires imputée type.
+244	2023	VAR	HOGSC01	Disponibilidad de un lugar para cocinar	Disponibilité d’un lieu pour cuisiner
+245	2023	DESC	Disponibilidad de un lugar para cocinar	Denominación del INE: Lugar para cocinar.	Dénomination de l’INE : Lieu pour cuisiner.
+246	2023/2011/1996	CAT	Disponibilidad de un lugar para cocinar	Sí, privado de este hogar	Oui, privé de ce ménage
+247	2023/2011/1996	CAT	Disponibilidad de un lugar para cocinar	Sí, compartido con otros hogares	Oui, partagé avec d’autres ménages ||| Oui, partagé avec d'autres ménages
+248	2023	VAR	HOGHD00	Cantidad de habitaciones, sin contar baños ni cocinas	Nombre de pièces, sans compter les salles de bains ni les cuisines
+249	2023	DESC	Cantidad de habitaciones, sin contar baños ni cocinas	Denominación del INE: Habitaciones totales.	Dénomination de l’INE : Nombre total de pièces.
+250	2023	CAT	Cantidad de habitaciones, sin contar baños ni cocinas	Cantidad observada	Nombre observé
+251	2023	VAR	HOGHD01	Cantidad de habitaciones para dormir	Nombre de pièces pour dormir
+252	2023	DESC	Cantidad de habitaciones para dormir	Denominación del INE: Habitaciones para dormir.	Dénomination de l’INE : Pièces pour dormir.
+253	2023	VAR	HOGSC02	Principal fuente de energía para cocinar	Principale source d’énergie pour cuisiner
+254	2023	DESC	Principal fuente de energía para cocinar	Denominación del INE: Fuente principal de energía para cocinar.	Dénomination de l’INE : Principale source d’énergie pour cuisiner.
+255	2023/2011/1996	CAT	Principal fuente de energía para cocinar	Electricidad	Électricité
+256	2023/2011	CAT	Principal fuente de energía para cocinar	Gas por cañería	Gaz par conduite ||| Gaz par conduites
+257	2023/2011/1996	CAT	Principal fuente de energía para cocinar	Supergás	Supergás
+258	2023/2011/1996	CAT	Principal fuente de energía para cocinar	Queroseno	Kérosène
+259	2023/2011	CAT	Principal fuente de energía para cocinar	Leña o carbón	Bois ou charbon
+260	2023/2011	CAT	Principal fuente de energía para cocinar	Otra fuente	Autre source
+261	2023/2011/1996	CAT	Principal fuente de energía para cocinar	Ninguna	Aucune
+262	2023	VAR	HOGCA01	Principal fuente de energía para calefaccionar	Principale source d’énergie pour chauffer
+263	2023	DESC	Principal fuente de energía para calefaccionar	Denominación del INE: Fuente principal de energía para calefaccionar.	Dénomination de l’INE : Principale source d’énergie pour chauffer.
+264	2023/2011	CAT	Principal fuente de energía para calefaccionar	Leña o derivados	Bois ou dérivés
+265	2023/2011	CAT	Principal fuente de energía para calefaccionar	Gas oil	Gasoil
+266	2023/2011	CAT	Principal fuente de energía para calefaccionar	Fuel-oil	Fuel-oil
+267	2023	VAR	HOGRS01	Forma de eliminación de residuos del hogar	Mode d’élimination des déchets du ménage
+268	2023	DESC	Forma de eliminación de residuos del hogar	Denominación del INE: Disposición de residuos.	Dénomination de l’INE : Élimination des déchets.
+269	2023	CAT	Forma de eliminación de residuos del hogar	La tiran en un contenedor o depósito	Ils les jettent dans un conteneur ou dépôt
+270	2023	CAT	Forma de eliminación de residuos del hogar	La recoge un camión o carrito de basura	Un camion ou un chariot à ordures les collecte
+271	2023	CAT	Forma de eliminación de residuos del hogar	La queman	Ils les brûlent
+272	2023	CAT	Forma de eliminación de residuos del hogar	La entierran	Ils les enterrent
+273	2023	CAT	Forma de eliminación de residuos del hogar	La tiran en un terreno baldío o calle	Ils les jettent sur un terrain vague ou dans la rue
+274	2023	CAT	Forma de eliminación de residuos del hogar	La tiran al río, arroyo o mar	Ils les jettent dans une rivière, un ruisseau ou la mer
+275	2023	CAT	Forma de eliminación de residuos del hogar	Otra forma de desecharla	Autre mode d’élimination
+276	2023	VAR	HOGCE27	¿Tiene calefón, termofón, caldereta o calentador instantáneo?	Dispose-t-il d’un chauffe-eau, d’un thermoplongeur, d’une petite chaudière ou d’un chauffe-eau instantané ?
+277	2023	DESC	¿Tiene calefón, termofón, caldereta o calentador instantáneo?	Denominación del INE: Calefón, termofón, caldereta o calentador instantáneo.	Dénomination de l’INE : Chauffe-eau, thermoplongeur, petite chaudière ou chauffe-eau instantané.
+278	2023	VAR	HOGCE26	¿Tiene colector solar?	Dispose-t-il d’un capteur solaire ?
+279	2023	DESC	¿Tiene colector solar?	Denominación del INE: Colector solar.	Dénomination de l’INE : Capteur solaire.
+280	2023	VAR	HOGCE03	¿Tiene refrigerador o freezer?	Le ménage a-t-il un réfrigérateur ou un congélateur ?
+281	2023	DESC	¿Tiene refrigerador o freezer?	Denominación del INE: Refrigerador o freezer.	Dénomination de l'INE : Réfrigérateur ou congélateur.
+282	2023	VAR	HOGCE04	¿Tiene secadora de ropa?	Le ménage a-t-il un sèche-linge ?
+283	2023	DESC	¿Tiene secadora de ropa?	Denominación del INE: Secadora de ropa.	Dénomination de l'INE : Sèche-linge.
+284	2023	VAR	HOGCE17	¿Tiene aire acondicionado?	Le ménage a-t-il la climatisation ?
+285	2023	DESC	¿Tiene aire acondicionado?	Denominación del INE: Equipo de aire acondicionado.	Dénomination de l'INE : Équipement de climatisation.
+286	2023	VAR	HOGCE17_1	Cantidad de equipos de aire acondicionado	Nombre d'équipements de climatisation
+287	2023	VAR	HOGCE28	¿Tiene computadora, laptop, notebook o tableta?	Le ménage a-t-il un ordinateur, un laptop, un notebook ou une tablette ?
+288	2023	DESC	¿Tiene computadora, laptop, notebook o tableta?	Denominación del INE: Computadora, laptop, notebook o tablet.	Dénomination de l'INE : Ordinateur, laptop, notebook ou tablette.
+289	2023	VAR	HOGCE11	¿Tiene acceso a internet?	Le ménage a-t-il accès à internet ?
+290	2023	DESC	¿Tiene acceso a internet?	Denominación del INE: Acceso a internet.	Dénomination de l'INE : Accès à internet.
+291	2023	VAR	HOGCE22	¿Tiene servicio de streaming?	Le ménage a-t-il un service de streaming ?
+292	2023	DESC	¿Tiene servicio de streaming?	Denominación del INE: Servicio de streaming.	Dénomination de l'INE : Service de streaming.
+293	2023	VAR	HOGCE12_1	¿Tiene ciclomotores o motocicletas?	Le ménage a-t-il des cyclomoteurs ou des motocyclettes ?
+294	2023	DESC	¿Tiene ciclomotores o motocicletas?	Denominación del INE: Ciclomotores o motocicletas.	Dénomination de l'INE : Cyclomoteurs ou motocyclettes.
+295	2023	VAR	HOGCE13	Cantidad de automóviles o camionetas disponibles para el hogar	Nombre d'automobiles ou de camionnettes disponibles pour le ménage
+296	2023	DESC	Cantidad de automóviles o camionetas disponibles para el hogar	Denominación del INE: Automóviles o camionetas.	Dénomination de l'INE : Automobiles ou camionnettes.
+297	2023	CAT	Cantidad de automóviles o camionetas disponibles para el hogar	Cantidad observada. El cero indica que no hay casos	Quantité observée. Le zéro indique qu'il n'y a aucun cas
+298	2023	CAT	Cantidad de automóviles o camionetas disponibles para el hogar	Cantidad sin precisar. Se excluye el 99 de sumas y promedios	Quantité non précisée. Le 99 est exclu des sommes et des moyennes
+299	2023	VAR	HOGMA01	¿El hogar tiene perros o gatos como mascotas?	Le ménage a-t-il des chiens ou des chats comme animaux de compagnie ?
+300	2023	DESC	¿El hogar tiene perros o gatos como mascotas?	Denominación del INE: Mascotas en el hogar (tiene mascotas).	Dénomination de l'INE : Animaux de compagnie dans le ménage (a des animaux de compagnie).
+301	2023	VAR	HOGMA01_1	¿Tiene perros como mascotas?	Le ménage a-t-il des chiens comme animaux de compagnie ?
+302	2023	DESC	¿Tiene perros como mascotas?	Denominación del INE: Perros.	Dénomination de l'INE : Chiens.
+303	2023	VAR	HOGMA01_1_1	Cantidad de perros	Nombre de chiens
+304	2023	VAR	HOGMA01_2	¿Tiene gatos como mascotas?	Le ménage a-t-il des chats comme animaux de compagnie ?
+305	2023	DESC	¿Tiene gatos como mascotas?	Denominación del INE: Gatos.	Dénomination de l'INE : Chats.
+306	2023	VAR	HOGMA01_2_1	Cantidad de gatos	Nombre de chats
+307	2023/2004	VAR	HOGPR01	Cantidad de personas en el hogar	Nombre de personnes dans le ménage
+308	2023	DESC	Cantidad de personas en el hogar	Denominación del INE: Cantidad total de personas.	Dénomination de l'INE : Nombre total de personnes.
+309	2023	CAT	Cantidad de personas en el hogar	Incluye a las personas incorporadas mediante registros administrativos	Inclut les personnes incorporées au moyen de registres administratifs
+310	2023	VAR	HOGPR01_1	Integrantes del hogar de 0 a 2 años	Membres du ménage de 0 à 2 ans
+311	2023	DESC	Integrantes del hogar de 0 a 2 años	Denominación del INE: Cantidad de personas 0-2 años.	Dénomination de l'INE : Nombre de personnes de 0 à 2 ans.
+312	2023	VAR	HOGPR01_2	Integrantes del hogar de 3 a 70 años	Membres du ménage de 3 à 70 ans
+313	2023	DESC	Integrantes del hogar de 3 a 70 años	Denominación del INE: Cantidad de personas 3-70 años.	Dénomination de l'INE : Nombre de personnes de 3 à 70 ans.
+314	2023	VAR	HOGPR01_3	Integrantes del hogar de 71 años o más	Membres du ménage de 71 ans ou plus
+315	2023	DESC	Integrantes del hogar de 71 años o más	Denominación del INE: Cantidad de personas 71 años o más.	Dénomination de l'INE : Nombre de personnes de 71 ans ou plus.
+316	2023/2011	VAR	PERPH02	Sexo al nacer	Sexe à la naissance
+317	2023	CAT	Sexo al nacer	Varón	Homme
+318	2023/2011/2004/1996	CAT	Sexo al nacer	Mujer	Femme
+319	2023	VAR	PERNA01	Edad en años cumplidos	Âge en années révolues
+320	2023	DESC	Edad en años cumplidos	Denominación del INE: Edad.	Dénomination de l’INE : Âge.
+321	2023	CAT	Edad en años cumplidos	Menor de un año. El cero es una edad válida	Moins d’un an. Le zéro est un âge valide
+322	2023	CAT	Edad en años cumplidos	Edad cumplida. El valor 99 representa una edad válida	Âge révolu. La valeur 99 représente un âge valide
+323	2023	VAR	PERNA02_R_ANO	Año de nacimiento	Année de naissance
+324	2023	CAT	Año de nacimiento	Año de nacimiento. En el Excel original figura como PERNA02_ANO	Année de naissance. Dans le fichier Excel original, elle figure comme PERNA02_ANO
+325	2023	VAR	PERPA01	Parentesco con la persona de referencia del hogar	Lien de parenté avec la personne de référence du ménage
+326	2023	DESC	Parentesco con la persona de referencia del hogar	Denominación del INE: Relación de parentesco.	Dénomination de l’INE : Lien de parenté.
+327	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Jefe/a o persona de referencia	Chef/fe ou personne de référence
+328	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Cónyuge	Conjoint/e
+329	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Hijo/a de referente y cónyuge	Fils/fille du/de la référent/e et du conjoint/de la conjointe ||| Fils/fille du/de la référent/e et du conjoint
+330	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Hijo/a sólo del referente	Fils/fille du/de la référent/e seulement ||| Fils/fille uniquement du/de la référent/e
+331	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Hijo/a del cónyuge	Fils/fille du conjoint/de la conjointe ||| Fils/fille du conjoint
+332	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Padre/madre	Père/mère
+333	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Hermano/a	Frère/sœur
+334	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Nieto/a	Petit-fils/petite-fille
+335	2023	CAT	Parentesco con la persona de referencia del hogar	Abuelo/a	Grand-père/grand-mère
+336	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Suegro/a	Beau-père/belle-mère
+337	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Yerno/nuera	Gendre/belle-fille
+338	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Cuñado/a	Beau-frère/belle-sœur
+339	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Otro parentesco distinto de los anteriores	Autre lien de parenté différent des précédents ||| Autre parenté différente des précédentes
+340	2023	CAT	Parentesco con la persona de referencia del hogar	Otro vínculo sin parentesco	Autre lien sans parenté
+341	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Servicio doméstico o familiar del mismo	Personnel de maison ou de famille du même ||| Service domestique ou familial du même
+342	2023/2011	CAT	Parentesco con la persona de referencia del hogar	Miembro de hogar colectivo	Membre d’un ménage collectif
+343	2023	VAR	PERPA02	¿La madre vive en el hogar?	La mère vit-elle dans le ménage ?
+344	2023	DESC	¿La madre vive en el hogar?	Denominación del INE: Madre vive en el hogar.	Dénomination de l’INE : La mère vit dans le ménage.
+345	2023	VAR	PERPA02_1	Número de persona de la madre en el hogar	Numéro de personne de la mère dans le ménage
+346	2023	DESC	Número de persona de la madre en el hogar	Denominación del INE: Número de persona si madre vive en el hogar (PERPA02=1).	Dénomination de l’INE : Numéro de personne si la mère vit dans le ménage (PERPA02=1).
+347	2023	CAT	Número de persona de la madre en el hogar	PERID de la madre cuando PERPA02 = 1	PERID de la mère lorsque PERPA02 = 1
+348	2023	VAR	PERPA03	¿El padre vive en el hogar?	Le père vit-il dans le ménage ?
+349	2023	DESC	¿El padre vive en el hogar?	Denominación del INE: Padre vive en el hogar.	Dénomination de l’INE : Le père vit dans le ménage.
+350	2023	VAR	PERPA03_1	Número de persona del padre en el hogar	Numéro de personne du père dans le ménage
+351	2023	DESC	Número de persona del padre en el hogar	Denominación del INE: Número de persona si padre vive en el hogar (PERPA03=1).	Dénomination de l’INE : Numéro de personne si le père vit dans le ménage (PERPA03=1).
+352	2023	CAT	Número de persona del padre en el hogar	PERID del padre cuando PERPA03 = 1	PERID du père lorsque PERPA03 = 1
+353	2023	VAR	PERER01_1	¿Declara ascendencia afro o negra?	Déclare-t-il/elle une ascendance afro ou noire ?
+354	2023	DESC	¿Declara ascendencia afro o negra?	Denominación del INE: Afro o negra.	Dénomination de l’INE : Afro ou noire.
+355	2023	VAR	PERER01_2	¿Declara ascendencia asiática?	Déclare-t-il/elle une ascendance asiatique ?
+356	2023	DESC	¿Declara ascendencia asiática?	Denominación del INE: Asiática.	Dénomination de l’INE : Asiatique.
+357	2023	VAR	PERER01_3	¿Declara ascendencia blanca?	Déclare-t-il/elle une ascendance blanche ?
+358	2023	DESC	¿Declara ascendencia blanca?	Denominación del INE: Blanca.	Dénomination de l’INE : Blanche.
+359	2023	VAR	PERER01_4	¿Declara ascendencia indígena?	Déclare-t-il/elle une ascendance autochtone ?
+360	2023	DESC	¿Declara ascendencia indígena?	Denominación del INE: Indígena.	Dénomination de l’INE : Indigène.
+361	2023	VAR	PERER01_5	¿Declara otra ascendencia?	Déclare-t-il une autre ascendance ?
+362	2023	DESC	¿Declara otra ascendencia?	Denominación del INE: Otra.	Dénomination de l’INE : Autre.
+363	2023	VAR	PERER02	Ascendencia étnico-racial principal	Ascendance ethno-raciale principale
+364	2023	DESC	Ascendencia étnico-racial principal	Denominación del INE: Ascendencia principal.	Dénomination de l’INE : Ascendance principale.
+365	2023	CAT	Ascendencia étnico-racial principal	Afro o negra	Afro-descendante ou noire
+366	2023	CAT	Ascendencia étnico-racial principal	Asiática	Asiatique
+367	2023/2011	CAT	Ascendencia étnico-racial principal	Blanca	Blanche
+368	2023/2011	CAT	Ascendencia étnico-racial principal	Indígena	Indigène
+369	2023/2011	CAT	Ascendencia étnico-racial principal	Otra	Autre
+370	2023	VAR	PERDI01	Dificultad para ver	Difficulté à voir
+371	2023/2011	CAT	Dificultad para ver	No tiene dificultad	N’a aucune difficulté ||| N’a pas de difficulté
+372	2023	CAT	Dificultad para ver	Tiene alguna dificultad	A une certaine difficulté
+373	2023	CAT	Dificultad para ver	Tiene mucha dificultad	A beaucoup de difficulté
+374	2023	CAT	Dificultad para ver	No puede hacerlo o le resulta imposible	Ne peut pas le faire ou cela lui est impossible
+375	2023	VAR	PERDI02	Dificultad para oír	Difficulté à entendre
+376	2023	VAR	PERDI04	Dificultad para caminar o subir escalones	Difficulté à marcher ou à monter des marches
+377	2023	VAR	PERDI03	Dificultad para comunicarse	Difficulté à communiquer
+378	2023	VAR	PERDI07	Dificultad para recordar o concentrarse	Difficulté à se souvenir ou à se concentrer
+379	2023	VAR	PERDI06	Dificultad para realizar tareas de cuidado personal	Difficulté à effectuer des tâches de soins personnels
+380	2023	VAR	DISC_TIENE	Discapacidad según los seis dominios funcionales	Handicap selon les six domaines fonctionnels
+381	2023	DESC	Discapacidad según los seis dominios funcionales	Denominación del INE: Tiene discapacidad.	Dénomination de l’INE : A un handicap.
+382	2023/1996	CAT	Discapacidad según los seis dominios funcionales	Tiene	A ||| Possède
+383	2023/1996	CAT	Discapacidad según los seis dominios funcionales	Menor de 5 años	Moins de 5 ans
+384	2023	CAT	Discapacidad según los seis dominios funcionales	Sin información válida para clasificar la discapacidad	Sans information valable pour classer le handicap
+385	2023	VAR	DIFICULTAD	Mayor grado de dificultad declarado en los seis dominios	Degré de difficulté le plus élevé déclaré dans les six domaines
+386	2023	DESC	Mayor grado de dificultad declarado en los seis dominios	Denominación del INE: Grado de dificultad.	Dénomination de l’INE : Degré de difficulté.
+387	2023	CAT	Mayor grado de dificultad declarado en los seis dominios	Leve	Léger
+388	2023	CAT	Mayor grado de dificultad declarado en los seis dominios	Moderada	Modéré
+389	2023	CAT	Mayor grado de dificultad declarado en los seis dominios	Severa	Sévère
+390	2023	VAR	PERTEA	¿Recibió un diagnóstico de autismo?	A reçu un diagnostic d’autisme ?
+391	2023	DESC	¿Recibió un diagnóstico de autismo?	Denominación del INE: Diagnóstico de autismo.	Dénomination de l’INE : Diagnostic d’autisme.
+392	2023	CAT	¿Recibió un diagnóstico de autismo?	Sí, fue diagnosticado	Oui, a été diagnostiqué
+393	2023	CAT	¿Recibió un diagnóstico de autismo?	No, no fue diagnosticado	Non, n’a pas été diagnostiqué
+394	2023	VAR	PEREC01	¿Tiene cónyuge o pareja en el hogar?	A un conjoint ou un partenaire dans le ménage ?
+395	2023	DESC	¿Tiene cónyuge o pareja en el hogar?	Denominación del INE: Cónyuge o pareja en el hogar.	Dénomination de l’INE : Conjoint ou partenaire dans le ménage.
+396	2023/2011	CAT	¿Tiene cónyuge o pareja en el hogar?	Sí, tiene cónyuge o pareja en el hogar	Oui, a un conjoint ou un partenaire dans le ménage ||| Oui, a un conjoint ou partenaire dans le ménage
+397	2023	VAR	PEREC02	Número de persona del cónyuge o pareja	Numéro de personne du conjoint ou du partenaire
+398	2023	DESC	Número de persona del cónyuge o pareja	Denominación del INE: Número de persona si cónyuge o pareja en el hogar (PEREC01=1).	Dénomination de l’INE : Numéro de personne si conjoint ou partenaire dans le ménage (PEREC01=1).
+399	2023	CAT	Número de persona del cónyuge o pareja	PERID de la pareja cuando PEREC01 = 1	PERID du partenaire lorsque PEREC01 = 1
+400	2023	VAR	PEREC03	Tipo de unión con el cónyuge o pareja	Type d’union avec le conjoint ou la partenaire
+401	2023	DESC	Tipo de unión con el cónyuge o pareja	Denominación del INE: Tipo de unión.	Dénomination de l’INE : Type d’union.
+402	2023	CAT	Tipo de unión con el cónyuge o pareja	Casamiento civil con pareja de otro sexo	Mariage civil avec une partenaire de sexe différent
+403	2023	CAT	Tipo de unión con el cónyuge o pareja	Casamiento civil con pareja del mismo sexo	Mariage civil avec une partenaire du même sexe
+404	2023/2011	CAT	Tipo de unión con el cónyuge o pareja	Unión libre con pareja de otro sexo	Union libre avec une partenaire de sexe différent ||| Union libre avec partenaire de sexe différent
+405	2023/2011	CAT	Tipo de unión con el cónyuge o pareja	Unión libre con pareja del mismo sexo	Union libre avec une partenaire du même sexe ||| Union libre avec partenaire du même sexe
+406	2023	VAR	PEREC04	Situación conyugal actual	Situation matrimoniale actuelle
+407	2023	DESC	Situación conyugal actual	Denominación del INE: Estado actual.	Dénomination de l’INE : État actuel.
+408	2023/2011	CAT	Situación conyugal actual	Divorciado/a de casamiento	Divorcé(e) d’un mariage
+409	2023	CAT	Situación conyugal actual	Separado de casamiento	Séparé(e) d’un mariage
+410	2023/2011	CAT	Situación conyugal actual	Separado/a de unión libre	Séparé(e) d’une union libre
+411	2023/2011	CAT	Situación conyugal actual	Viudo/a de casamiento	Veuf(ve) d’un mariage ||| Veuf/veuve d’un mariage
+412	2023/2011	CAT	Situación conyugal actual	Viudo/a de unión libre	Veuf(ve) d’une union libre ||| Veuf/veuve d’une union libre
+413	2023	CAT	Situación conyugal actual	Nunca convivió en pareja (soltero/a)	N’a jamais vécu en couple (célibataire)
+414	2023/2011	VAR	PERMI01	Lugar de nacimiento	Lieu de naissance
+415	2023	CAT	Lugar de nacimiento	En este departamento	Dans ce département
+416	2023/2011	CAT	Lugar de nacimiento	En otro departamento	Dans un autre département
+417	2023/2011	CAT	Lugar de nacimiento	En otro país	Dans un autre pays
+418	2023	VAR	PERMI01_2	Departamento de nacimiento si nació en otro departamento	Département de naissance si né(e) dans un autre département
+419	2023	DESC	Departamento de nacimiento si nació en otro departamento	Denominación del INE: Código de departamento asociado a lugar de nacimiento (PERMI01=3).	Dénomination de l’INE : Code de département associé au lieu de naissance (PERMI01=3).
+420	2023	VAR	PERMI01_4	País de nacimiento si nació en el exterior	Pays de naissance si né(e) à l’étranger
+421	2023	DESC	País de nacimiento si nació en el exterior	Denominación del INE: Código de país asociado a lugar de nacimiento (PERMI01=4).	Dénomination de l’INE : Code de pays associé au lieu de naissance (PERMI01=4).
+422	2023	CAT	País de nacimiento si nació en el exterior	Código del país	Code du pays
+423	2023	VAR	PERMI02	Año de llegada a Uruguay para residir en el país	Année d’arrivée en Uruguay pour résider dans le pays
+424	2023	DESC	Año de llegada a Uruguay para residir en el país	Denominación del INE: Año de llegada a Uruguay.	Dénomination de l’INE : Année d’arrivée en Uruguay.
+425	2023	CAT	Año de llegada a Uruguay para residir en el país	Año de llegada al país	Année d’arrivée dans le pays
+426	2023	CAT	Año de llegada a Uruguay para residir en el país	No recuerda	Ne se souvient pas
+427	2023	VAR	PERMI05	¿Siempre residió en esta localidad?	A-t-il/elle toujours résidé dans cette localité ?
+428	2023	DESC	¿Siempre residió en esta localidad?	Denominación del INE: Tiempo de residencia sin interrupciones en esta localidad.	Dénomination de l’INE : Temps de résidence sans interruption dans cette localité.
+429	2023/2011	CAT	¿Siempre residió en esta localidad?	Siempre residió aquí	A toujours résidé ici
+430	2023/2011	CAT	¿Siempre residió en esta localidad?	No siempre residió aquí	N’a pas toujours résidé ici
+431	2023	VAR	PERMI05_1	Años de residencia ininterrumpida en la localidad actual	Années de résidence ininterrompue dans la localité actuelle
+432	2023	DESC	Años de residencia ininterrumpida en la localidad actual	Denominación del INE: Cantidad de años que hace que reside aquí.	Dénomination de l’INE : Nombre d’années depuis lesquelles il/elle réside ici.
+433	2023	CAT	Años de residencia ininterrumpida en la localidad actual	Menos de un año	Moins d’un an
+434	2023	CAT	Años de residencia ininterrumpida en la localidad actual	Cantidad de años de residencia	Nombre d’années de résidence
+435	2023	CAT	Años de residencia ininterrumpida en la localidad actual	Treinta años o más	Trente ans ou plus
+436	2023/2011	VAR	PERMI06	Lugar de residencia anterior	Lieu de résidence précédent
+437	2023	CAT	Lugar de residencia anterior	En otra ciudad o localidad de este departamento	Dans une autre ville ou localité de ce département
+438	2023	VAR	PERMI06_2	Departamento de residencia anterior	Département de résidence précédent
+439	2023	DESC	Departamento de residencia anterior	Denominación del INE: Código de departamento asociado a lugar de residencia anterior (PERMI06=2).	Dénomination de l’INE : Code de département associé au lieu de résidence précédent (PERMI06=2).
+440	2023	VAR	PERMI06_4	País de residencia anterior	Pays de résidence précédent
+441	2023	DESC	País de residencia anterior	Denominación del INE: Código de país asociado a residencia en el extranjero al menos un año (PERMI06=3).	Dénomination de l'INE : Code pays associé à la résidence à l'étranger pendant au moins un an (PERMI06=3).
+442	2023	VAR	PERMI07	Lugar de residencia en 2018	Lieu de résidence en 2018
+443	2023	DESC	Lugar de residencia en 2018	Denominación del INE: Lugar de residencia en 2018 (cinco años antes).	Dénomination de l'INE : Lieu de résidence en 2018 (cinq ans auparavant).
+444	2023	VAR	PERMI07_2	Departamento de residencia en 2018	Département de résidence en 2018
+445	2023	DESC	Departamento de residencia en 2018	Denominación del INE: Código de departamento asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=3).	Dénomination de l'INE : Code de département associé au lieu de résidence en 2018 (cinq ans auparavant) (PERMI07=3).
+446	2023	VAR	PERMI07_4	País de residencia en 2018	Pays de résidence en 2018
+447	2023	DESC	País de residencia en 2018	Denominación del INE: Código de país asociado a lugar de residencia en 2018 (cinco años antes) (PERMI07=4).	Dénomination de l'INE : Code pays associé au lieu de résidence en 2018 (cinq ans auparavant) (PERMI07=4).
+448	2023	CAT	País de residencia en 2018	Residía en el exterior. País no identificable en el listado	Résidait à l'étranger. Pays non identifiable dans la liste
+449	2023	VAR	PERMI03	¿Residió en el exterior al menos un año?	A résidé à l'étranger au moins un an ?
+450	2023	DESC	¿Residió en el exterior al menos un año?	Denominación del INE: Residencia en el extranjero al menos un año.	Dénomination de l'INE : Résidence à l'étranger pendant au moins un an.
+451	2023	VAR	PERMI04	Año de regreso a Uruguay	Année de retour en Uruguay
+452	2023	CAT	Año de regreso a Uruguay	Año de regreso al país	Année de retour dans le pays
+453	2023	VAR	DEPTO_RES_2018	Departamento de residencia en 2018 para personas de 5 años o más	Département de résidence en 2018 pour les personnes de 5 ans ou plus
+454	2023	DESC	Departamento de residencia en 2018 para personas de 5 años o más	Denominación del INE: Departamento de residencia 2018.	Dénomination de l'INE : Département de résidence 2018.
+455	2023	CAT	Departamento de residencia en 2018 para personas de 5 años o más	Exterior	Étranger
+456	2023	CAT	Departamento de residencia en 2018 para personas de 5 años o más	No corresponde a menores de 5 años	Sans objet pour les moins de 5 ans
+457	2023	CAT	Departamento de residencia en 2018 para personas de 5 años o más	No relevado, según el cruce con PERMI07	Non collecté, selon le croisement avec PERMI07
+458	2023	CAT	Departamento de residencia en 2018 para personas de 5 años o más	Ignorado, según el cruce con PERMI07	Inconnu, selon le croisement avec PERMI07
+459	2023	VAR	DEPTO_NACIM	Departamento de nacimiento o exterior	Département de naissance ou étranger
+460	2023	DESC	Departamento de nacimiento o exterior	Denominación del INE: Departamento de nacimiento.	Dénomination de l'INE : Département de naissance.
+461	2023	VAR	ASISTENCIA	Asistencia a un centro educativo tras contrastar los registros	Fréquentation d'un établissement éducatif après confrontation des registres
+462	2023	DESC	Asistencia a un centro educativo tras contrastar los registros	Denominación del INE: Asistencia a centro educativo.	Dénomination de l'INE : Fréquentation d'un établissement éducatif.
+463	2023/1996	CAT	Asistencia a un centro educativo tras contrastar los registros	Asiste	Fréquente
+464	2023/2011	CAT	Asistencia a un centro educativo tras contrastar los registros	No asiste	Ne fréquente pas
+465	2023	VAR	ASISTENCIA_TIPO	Origen del dato de asistencia educativa	Origine de la donnée de fréquentation éducative
+466	2023	DESC	Origen del dato de asistencia educativa	Denominación del INE: Asistencia a centro educativo tipo.	Dénomination de l'INE : Type de fréquentation d'un établissement éducatif.
+467	2023	CAT	Origen del dato de asistencia educativa	Sin imputación a partir de registros administrativos	Sans imputation à partir des registres administratifs
+468	2023	CAT	Origen del dato de asistencia educativa	Dato imputado a partir de registros administrativos	Donnée imputée à partir des registres administratifs
+469	2023	VAR	PERED00	Asistencia a un centro de educación en la primera infancia	Fréquentation d'un établissement d'éducation de la petite enfance
+470	2023	DESC	Asistencia a un centro de educación en la primera infancia	Denominación del INE: Asistencia a centro de eduacion en la primera infancia.	Dénomination de l'INE : Fréquentation d'un établissement d'éducation de la petite enfance.
+471	2023	CAT	Asistencia a un centro de educación en la primera infancia	Sí, asiste a un establecimiento público	Oui, fréquente un établissement public
+472	2023	CAT	Asistencia a un centro de educación en la primera infancia	Sí, asiste a CAIF/CAPI/Nuestros Niños	Oui, fréquente un CAIF/CAPI/Nuestros Niños
+473	2023/2011	CAT	Asistencia a un centro de educación en la primera infancia	Sí, asiste a un centro privado	Oui, fréquente un établissement privé ||| Oui, fréquente un centre privé
+474	2023	VAR	PERED01	Asistencia a un establecimiento de enseñanza	Fréquentation d'un établissement d'enseignement
+475	2023	DESC	Asistencia a un establecimiento de enseñanza	Denominación del INE: Asistencia a establecimiento de enseñanza.	Dénomination de l'INE : Fréquentation d'un établissement d'enseignement.
+476	2023	CAT	Asistencia a un establecimiento de enseñanza	Sí, asiste a un establecimiento privado	Oui, fréquente un établissement privé
+477	2023/2011	CAT	Asistencia a un establecimiento de enseñanza	No asiste pero asistió	Ne fréquente pas mais a fréquenté
+478	2023/2011/1996	CAT	Asistencia a un establecimiento de enseñanza	Nunca asistió	N'a jamais fréquenté ||| N’a jamais fréquenté
+479	2023	CAT	Asistencia a un establecimiento de enseñanza	Asiste, pero se desconoce el tipo de establecimiento	Fréquente, mais le type d'établissement est inconnu
+480	2023	VAR	PERED02	Ubicación del centro de enseñanza	Localisation de l’établissement d’enseignement
+481	2023	CAT	Ubicación del centro de enseñanza	En la misma localidad	Dans la même localité
+482	2023	CAT	Ubicación del centro de enseñanza	En otra ciudad o localidad del mismo departamento	Dans une autre ville ou localité du même département
+483	2023	CAT	Ubicación del centro de enseñanza	No corresponde por enseñanza a distancia	Sans objet pour enseignement à distance
+484	2023	VAR	PERED03	Nivel educativo que cursa actualmente	Niveau d’études suivi actuellement
+485	2023	DESC	Nivel educativo que cursa actualmente	Denominación del INE: Nivel que cursa actualmente.	Dénomination de l’INE : Niveau suivi actuellement.
+486	2023	CAT	Nivel educativo que cursa actualmente	Educación Inicial o Educación Preescolar	Éducation initiale ou éducation préscolaire
+487	2023/2011	CAT	Nivel educativo que cursa actualmente	Primaria común	Primaire ordinaire
+488	2023/2011	CAT	Nivel educativo que cursa actualmente	Primaria especial	Primaire spéciale
+489	2023	CAT	Nivel educativo que cursa actualmente	Educación Media básica o Ciclo Básico (liceo o UTU)	Enseignement secondaire inférieur ou cycle de base (lycée ou UTU)
+490	2023	CAT	Nivel educativo que cursa actualmente	Educación Media superior o Bachillerato (liceo o UTU)	Enseignement secondaire supérieur ou baccalauréat (lycée ou UTU)
+491	2023	CAT	Nivel educativo que cursa actualmente	Curso de UTU que no acredita ciclo básico ni bachillerato	Cours de UTU qui ne valide ni le cycle de base ni le baccalauréat
+492	2023/2011	CAT	Nivel educativo que cursa actualmente	Magisterio o profesorado	École normale ou formation d’enseignant ||| Formation d’instituteur ou de professeur
+493	2023/2011	CAT	Nivel educativo que cursa actualmente	Terciario no universitario	Supérieur non universitaire
+494	2023	CAT	Nivel educativo que cursa actualmente	Universidad o similar (carrera de grado o licenciatura)	Université ou similaire (cursus de grade ou licence)
+495	2023	CAT	Nivel educativo que cursa actualmente	Posgrado (diploma, maestría, doctorado)	Postgrade (diplôme, master, doctorat)
+496	2023	VAR	PERED05_1	¿Aprobó algún año del nivel que cursa?	A-t-il validé une année du niveau qu’il suit ?
+497	2023	DESC	¿Aprobó algún año del nivel que cursa?	Denominación del INE: Tiene años aprobados en el nivel que cursa actualmente - para asistentes actuales.	Dénomination de l’INE : A des années validées dans le niveau qu’il suit actuellement - pour les personnes qui suivent actuellement.
+498	2023	VAR	PERED05_1_1	Años aprobados en el nivel que cursa	Années validées dans le niveau qu’il suit
+499	2023	DESC	Años aprobados en el nivel que cursa	Denominación del INE: Cantidad de años aprobados en el nivel alcanzado - para asistentes actuales.	Dénomination de l’INE : Nombre d’années validées dans le niveau atteint - pour les personnes qui suivent actuellement.
+500	2023	CAT	Años aprobados en el nivel que cursa	Ningún año aprobado en ese nivel	Aucune année validée à ce niveau
+501	2023	CAT	Años aprobados en el nivel que cursa	Años aprobados observados. El Excel de origen indica 1 a 9	Années validées observées. Le fichier Excel d’origine indique 1 à 9
+502	2023	VAR	PERED03_1	Nivel educativo más alto que cursó	Niveau d’études le plus élevé suivi
+503	2023	DESC	Nivel educativo más alto que cursó	Denominación del INE: Nivel mas alto que cursó.	Dénomination de l’INE : Niveau le plus élevé suivi.
+504	2023	VAR	PERED04	¿Finalizó ese nivel educativo?	A-t-il terminé ce niveau d’études ?
+505	2023	DESC	¿Finalizó ese nivel educativo?	Denominación del INE: Finalizó el nivel.	Dénomination de l’INE : A terminé le niveau.
+506	2023	VAR	PERED05_2	¿Aprobó años en el nivel más alto que cursó? Personas que ya no asisten	A-t-il validé des années dans le niveau le plus élevé suivi ? Personnes qui ne suivent plus
+507	2023	DESC	¿Aprobó años en el nivel más alto que cursó? Personas que ya no asiste	Denominación del INE: Tiene años aprobados en el nivel mas alto que cursó  - para quienes no asisten pero asistieron.	Dénomination de l’INE : A des années validées dans le niveau le plus élevé suivi - pour celles qui ne suivent plus mais ont suivi.
+508	2023	VAR	PERED05_2_1	Años aprobados en el nivel más alto cursado por quienes ya no asisten	Années validées dans le niveau le plus élevé suivi par celles qui ne suivent plus
+509	2023	DESC	Años aprobados en el nivel más alto cursado por quienes ya no asisten	Denominación del INE: Cantidad de años aprobados en el nivel mas alto cursado - para quienes no asisten pero asistieron.	Dénomination de l’INE : Nombre d’années validées dans le niveau le plus élevé suivi - pour celles qui ne suivent plus mais ont suivi.
+510	2023	VAR	CODIGO_CARRERA	Área, orientación o carrera del nivel educativo más alto	Domaine, orientation ou filière du niveau d’études le plus élevé
+511	2023	DESC	Área, orientación o carrera del nivel educativo más alto	Denominación del INE: Area, orientación o carrera del nivel educativo mas alto alcanzado. Clasificador Nacional de Educación CNED_08 (nivel + destino + sector). Cada código agrupa varias carreras o cursos. Catálogo en la tabla cned08	Dénomination de l’INE : Domaine, orientation ou filière du niveau d’études le plus élevé atteint. Classificateur national de l’éducation CNED_08 (niveau + destination + secteur). Chaque code regroupe plusieurs filières ou cours. Catalogue dans le tableau cned08
+512	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — media básica (destino 21)	Ingénierie et professions connexes — secondaire inférieur (destination 21) ||| Ingénierie et professions apparentées — secondaire inférieur (destination 21)
+513	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — media básica (destino 21)	Industrie et production — secondaire inférieur (destination 21)
+514	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — media básica (destino 21)	Agriculture, sylviculture et pêche — secondaire inférieur (destination 21)
+515	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — media básica (destino 21)	Services personnels — secondaire inférieur (destination 21) ||| Services personnels — niveau secondaire inférieur (destin 21)
+516	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — media básica (destino 22)	Industrie et production — secondaire inférieur (destination 22) ||| Industrie et production — niveau secondaire inférieur (destin 22)
+517	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Artes — media básica (destino 23)	Arts — secondaire inférieur (destination 23) ||| Arts — niveau secondaire inférieur (destin 23)
+518	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — media básica (destino 23)	Enseignement commercial et administration — secondaire inférieur (destination 23)
+519	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Informática — media básica (destino 23)	Informatique — secondaire inférieur (destination 23) ||| Informatique — niveau secondaire inférieur (destin 23)
+520	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — media básica (destino 23)	Ingénierie et professions apparentées — secondaire de base (destination 23) ||| Ingénierie et professions apparentées — niveau secondaire inférieur (destin 23)
+521	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — media básica (destino 23)	Industrie et production — secondaire de base (destination 23) ||| Industrie et production — niveau secondaire inférieur (destin 23)
+522	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Arquitectura y construcción — media básica (destino 23)	Architecture et construction — secondaire de base (destination 23) ||| Architecture et construction — niveau secondaire inférieur (destin 23)
+523	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — media básica (destino 23)	Agriculture, sylviculture et pêche — secondaire de base (destination 23)
+524	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Medicina — media básica (destino 23)	Médecine — secondaire de base (destination 23)
+525	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — media básica (destino 23)	Services personnels — secondaire de base (destination 23)
+526	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Cursos de programas básicos que no se dictan actualmente	Cours de programmes de base qui ne sont pas dispensés actuellement ||| Cours de programmes de base qui ne sont actuellement pas dispensés
+527	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Bachillerato diversificado	Baccalauréat diversifié
+528	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Humanidades — media superior (destino 31)	Humanités — secondaire supérieur (destination 31)
+529	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de transporte — media superior (destino 31)	Services de transport — secondaire supérieur (destination 31)
+530	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Formación de personal docente y ciencias de la educación — media superior (destino 32)	Formation du personnel enseignant et sciences de l'éducation — secondaire supérieur (destination 32)
+531	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Artes — media superior (destino 32)	Arts — secondaire supérieur (destination 32) ||| Arts — niveau secondaire supérieur (destin 32)
+532	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — media superior (destino 32)	Enseignement commercial et administration — secondaire supérieur (destination 32) ||| Enseignement commercial et administration — niveau secondaire supérieur (destin 32)
+533	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias físicas — media superior (destino 32)	Sciences physiques — secondaire supérieur (destination 32) ||| Sciences physiques — niveau secondaire supérieur (destin 32)
+534	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Informática — media superior (destino 32)	Informatique — secondaire supérieur (destination 32) ||| Informatique — niveau secondaire supérieur (destin 32)
+535	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — media superior (destino 32)	Ingénierie et professions apparentées — secondaire supérieur (destination 32) ||| Ingénierie et professions apparentées — niveau secondaire supérieur (destin 32)
+536	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — media superior (destino 32)	Industrie et production — secondaire supérieur (destination 32) ||| Industrie et production — niveau secondaire supérieur (destin 32)
+537	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Arquitectura y construcción — media superior (destino 32)	Architecture et construction — secondaire supérieur (destination 32) ||| Architecture et construction — niveau secondaire supérieur (destin 32)
+538	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — media superior (destino 32)	Agriculture, sylviculture et pêche — secondaire supérieur (destination 32) ||| Agriculture, sylviculture et pêche — niveau secondaire supérieur (destin 32)
+539	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — media superior (destino 32)	Services personnels — secondaire supérieur (destination 32) ||| Services personnels — niveau secondaire supérieur (destin 32)
+540	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de transporte — media superior (destino 32)	Services de transport — secondaire supérieur (destination 32) ||| Services de transport — niveau secondaire supérieur (destin 32)
+541	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Protección del medio ambiente — media superior (destino 32)	Protection de l'environnement — secondaire supérieur (destination 32)
+542	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Artes — media superior (destino 33)	Arts — secondaire supérieur (destination 33) ||| Arts — niveau secondaire supérieur (destin 33)
+543	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Periodismo e información — media superior (destino 33)	Journalisme et information — secondaire supérieur (destination 33) ||| Journalisme et information — niveau secondaire supérieur (destin 33)
+544	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — media superior (destino 33)	Enseignement commercial et administration — secondaire supérieur (destination 33)
+545	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Derecho — media superior (destino 33)	Droit — secondaire supérieur (destination 33)
+546	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Informática — media superior (destino 33)	Informatique — secondaire supérieur (destination 33)
+547	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — media superior (destino 33)	Ingénierie et professions apparentées — secondaire supérieur (destination 33)
+548	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — media superior (destino 33)	Industrie et production — secondaire supérieur (destination 33) ||| Industrie et production — niveau secondaire supérieur (destin 33)
+549	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Arquitectura y construcción — media superior (destino 33)	Architecture et construction — secondaire supérieur (destination 33)
+550	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — media superior (destino 33)	Agriculture, sylviculture et pêche — secondaire supérieur (destination 33)
+551	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Medicina — media superior (destino 33)	Médecine — secondaire supérieur (destination 33) ||| Médecine — niveau secondaire supérieur (destin 33)
+552	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — media superior (destino 33)	Services personnels — secondaire supérieur (destination 33)
+553	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de transporte — media superior (destino 33)	Services de transport — secondaire supérieur (destination 33)
+554	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Protección del medio ambiente — media superior (destino 33)	Protection de l'environnement — secondaire supérieur (destination 33)
+555	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Cursos de programas intermedios que no se dictan actualmente	Cours de programmes intermédiaires qui ne sont pas dispensés actuellement ||| Cours de programmes intermédiaires qui ne sont actuellement pas dispensés
+556	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Formación de personal docente y ciencias de la educación — terciaria (destino 51)	Formation du personnel enseignant et sciences de l'éducation — tertiaire (destination 51) ||| Formation du personnel enseignant et sciences de l'éducation — tertiaire (destin 51)
+557	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Artes — terciaria (destino 51)	Arts — tertiaire (destination 51) ||| Arts — tertiaire (destin 51)
+558	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Humanidades — terciaria (destino 51)	Humanités — tertiaire (destination 51) ||| Humanités — tertiaire (destin 51)
+559	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias sociales y del comportamiento — terciaria (destino 51)	Sciences sociales et du comportement — tertiaire (destination 51) ||| Sciences sociales et du comportement — tertiaire (destin 51)
+560	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Periodismo e información — terciaria (destino 51)	Journalisme et information — tertiaire (destination 51) ||| Journalisme et information — tertiaire (destin 51)
+561	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — terciaria (destino 51)	Enseignement commercial et administration — tertiaire (destination 51) ||| Enseignement commercial et administration — tertiaire (destin 51)
+562	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Derecho — terciaria (destino 51)	Droit — tertiaire (destination 51) ||| Droit — tertiaire (destin 51)
+563	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias de la vida — terciaria (destino 51)	Sciences de la vie — tertiaire (destination 51) ||| Sciences de la vie — tertiaire (destin 51)
+564	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias físicas — terciaria (destino 51)	Sciences physiques — tertiaire (destination 51) ||| Sciences physiques — tertiaire (destin 51)
+565	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Matemáticas y estadística — terciaria (destino 51)	Mathématiques et statistique — tertiaire (destination 51) ||| Mathématiques et statistiques — tertiaire (destin 51)
+566	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Informática — terciaria (destino 51)	Informatique — tertiaire (destination 51)
+567	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — terciaria (destino 51)	Ingénierie et professions apparentées — tertiaire (destination 51) ||| Ingénierie et professions apparentées — tertiaire (destin 51)
+568	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — terciaria (destino 51)	Industrie et production — tertiaire (destination 51) ||| Industrie et production — tertiaire (destin 51)
+569	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Arquitectura y construcción — terciaria (destino 51)	Architecture et construction — tertiaire (destination 51) ||| Architecture et construction — tertiaire (destin 51)
+570	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — terciaria (destino 51)	Agriculture, sylviculture et pêche — tertiaire (destination 51) ||| Agriculture, sylviculture et pêche — tertiaire (destin 51)
+571	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Veterinaria — terciaria (destino 51)	Vétérinaire — tertiaire (destination 51)
+572	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Medicina — terciaria (destino 51)	Médecine — tertiaire (destination 51)
+573	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios sociales — terciaria (destino 51)	Services sociaux — tertiaire (destination 51)
+574	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — terciaria (destino 51)	Services personnels — tertiaire (destination 51)
+575	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de transporte — terciaria (destino 51)	Services de transport — tertiaire (destination 51)
+576	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Protección del medio ambiente — terciaria (destino 51)	Protection de l’environnement — tertiaire (destination 51)
+577	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de seguridad — terciaria (destino 51)	Services de sécurité — tertiaire (destination 51)
+578	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Formación de personal docente y ciencias de la educación — terciaria (destino 52)	Formation du personnel enseignant et sciences de l’éducation — tertiaire (destination 52)
+579	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Artes — terciaria (destino 52)	Arts — tertiaire (destination 52)
+580	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Humanidades — terciaria (destino 52)	Humanités — tertiaire (destination 52)
+581	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias sociales y del comportamiento — terciaria (destino 52)	Sciences sociales et du comportement — tertiaire (destination 52)
+582	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Periodismo e información — terciaria (destino 52)	Journalisme et information — tertiaire (destination 52)
+583	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — terciaria (destino 52)	Enseignement commercial et administration — tertiaire (destination 52)
+584	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Derecho — terciaria (destino 52)	Droit — tertiaire (destination 52)
+585	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias de la vida — terciaria (destino 52)	Sciences de la vie — tertiaire (destination 52)
+586	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias físicas — terciaria (destino 52)	Sciences physiques — tertiaire (destination 52)
+587	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Informática — terciaria (destino 52)	Informatique — tertiaire (destination 52)
+588	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — terciaria (destino 52)	Ingénierie et professions apparentées — tertiaire (destination 52)
+589	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — terciaria (destino 52)	Industrie et production — tertiaire (destination 52)
+590	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Veterinaria — terciaria (destino 52)	Vétérinaire — tertiaire (destination 52)
+591	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Medicina — terciaria (destino 52)	Médecine — tertiaire (destination 52)
+592	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — terciaria (destino 52)	Services personnels — tertiaire (destination 52)
+593	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Protección del medio ambiente — terciaria (destino 52)	Protection de l’environnement — tertiaire (destination 52)
+594	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Humanidades — terciaria (destino 53)	Humanités — tertiaire (destination 53)
+595	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Periodismo e información — terciaria (destino 53)	Journalisme et information — tertiaire (destination 53)
+596	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — terciaria (destino 53)	Enseignement commercial et administration — tertiaire (destination 53)
+597	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias físicas — terciaria (destino 53)	Sciences physiques — tertiaire (destination 53)
+598	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Informática — terciaria (destino 53)	Informatique — tertiaire (destination 53)
+599	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — terciaria (destino 53)	Ingénierie et professions apparentées — tertiaire (destination 53)
+600	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — terciaria (destino 53)	Industrie et production — tertiaire (destin 53) ||| Industrie et production — tertiaire (destination 53)
+601	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Arquitectura y construcción — terciaria (destino 53)	Architecture et construction — tertiaire (destin 53) ||| Architecture et construction — tertiaire (destination 53)
+602	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — terciaria (destino 53)	Agriculture, sylviculture et pêche — tertiaire (destin 53) ||| Agriculture, sylviculture et pêche — tertiaire (destination 53)
+603	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — terciaria (destino 53)	Services personnels — tertiaire (destin 53) ||| Services personnels — tertiaire (destination 53)
+604	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de transporte — terciaria (destino 53)	Services de transport — tertiaire (destin 53) ||| Services de transport — tertiaire (destination 53)
+605	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Cursos de programas terciarios que no se dictan actualmente	Cours de programmes tertiaires qui ne sont pas dispensés actuellement
+606	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias sociales y del comportamiento — terciaria superior (posgrado) (destino 61)	Sciences sociales et du comportement — tertiaire supérieur (postgrade) (destin 61)
+607	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias de la vida — terciaria superior (posgrado) (destino 61)	Sciences de la vie — tertiaire supérieur (postgrade) (destin 61)
+608	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Formación de personal docente y ciencias de la educación — terciaria superior (posgrado) (destino 62)	Formation du personnel enseignant et sciences de l'éducation — tertiaire supérieur (postgrade) (destin 62) ||| Formation du personnel enseignant et sciences de l’éducation — tertiaire supérieur (troisième cycle) (destination 62)
+609	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Artes — terciaria superior (posgrado) (destino 62)	Arts — tertiaire supérieur (postgrade) (destin 62) ||| Arts — tertiaire supérieur (troisième cycle) (destination 62)
+610	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Humanidades — terciaria superior (posgrado) (destino 62)	Humanités — tertiaire supérieur (postgrade) (destin 62) ||| Humanités — tertiaire supérieur (troisième cycle) (destination 62)
+611	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias sociales y del comportamiento — terciaria superior (posgrado) (destino 62)	Sciences sociales et du comportement — tertiaire supérieur (postgrade) (destin 62) ||| Sciences sociales et du comportement — tertiaire supérieur (troisième cycle) (destination 62)
+612	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Periodismo e información — terciaria superior (posgrado) (destino 62)	Journalisme et information — tertiaire supérieur (postgrade) (destin 62) ||| Journalisme et information — tertiaire supérieur (troisième cycle) (destination 62)
+613	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — terciaria superior (posgrado) (destino 62)	Enseignement commercial et administration — tertiaire supérieur (postgrade) (destin 62) ||| Enseignement commercial et administration — tertiaire supérieur (troisième cycle) (destination 62)
+614	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Derecho — terciaria superior (posgrado) (destino 62)	Droit — tertiaire supérieur (postgrade) (destin 62) ||| Droit — tertiaire supérieur (troisième cycle) (destination 62)
+615	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias de la vida — terciaria superior (posgrado) (destino 62)	Sciences de la vie — tertiaire supérieur (postgrade) (destin 62) ||| Sciences de la vie — tertiaire supérieur (troisième cycle) (destination 62)
+616	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias físicas — terciaria superior (posgrado) (destino 62)	Sciences physiques — tertiaire supérieur (postgrade) (destin 62) ||| Sciences physiques — tertiaire supérieur (troisième cycle) (destination 62)
+617	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Matemáticas y estadística — terciaria superior (posgrado) (destino 62)	Mathématiques et statistique — tertiaire supérieur (postgrade) (destin 62) ||| Mathématiques et statistique — tertiaire supérieur (troisième cycle) (destination 62)
+618	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Informática — terciaria superior (posgrado) (destino 62)	Informatique — tertiaire supérieur (postgrade) (destin 62) ||| Informatique — tertiaire supérieur (troisième cycle) (destination 62)
+619	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — terciaria superior (posgrado) (destino 62)	Ingénierie et professions apparentées — tertiaire supérieur (postgrade) (destin 62) ||| Ingénierie et professions apparentées — tertiaire supérieur (troisième cycle) (destination 62)
+620	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Arquitectura y construcción — terciaria superior (posgrado) (destino 62)	Architecture et construction — tertiaire supérieur (postgrade) (destin 62) ||| Architecture et construction — tertiaire supérieur (troisième cycle) (destination 62)
+621	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — terciaria superior (posgrado) (destino 62)	Agriculture, sylviculture et pêche — tertiaire supérieur (postgrade) (destin 62) ||| Agriculture, sylviculture et pêche — tertiaire supérieur (troisième cycle) (destination 62)
+622	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Veterinaria — terciaria superior (posgrado) (destino 62)	Médecine vétérinaire — tertiaire supérieur (postgrade) (destin 62) ||| Vétérinaire — tertiaire supérieur (troisième cycle) (destination 62)
+623	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Medicina — terciaria superior (posgrado) (destino 62)	Médecine — tertiaire supérieur (postgrade) (destin 62) ||| Médecine — tertiaire supérieur (troisième cycle) (destination 62)
+624	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios sociales — terciaria superior (posgrado) (destino 62)	Services sociaux — tertiaire supérieur (postgrade) (destin 62) ||| Services sociaux — tertiaire supérieur (troisième cycle) (destination 62)
+625	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de transporte — terciaria superior (posgrado) (destino 62)	Services de transport — tertiaire supérieur (postgrade) (destin 62)
+626	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Protección del medio ambiente — terciaria superior (posgrado) (destino 62)	Protection de l'environnement — tertiaire supérieur (postgrade) (destin 62)
+627	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de seguridad — terciaria superior (posgrado) (destino 62)	Services de sécurité — tertiaire supérieur (postgrade) (destin 62) ||| Services de sécurité — tertiaire supérieur (troisième cycle) (destination 62)
+628	2023/2011	CAT	Área, orientación o carrera del nivel educativo más alto	Cursos de programas superiores que no se dictan actualmente	Cours de programmes supérieurs qui ne sont pas dispensés actuellement
+629	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Formación de personal docente y ciencias de la educación — no formal (destino 82)	Formation du personnel enseignant et sciences de l'éducation — non formelle (destin 82)
+630	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Artes — no formal (destino 82)	Arts — non formelle (destin 82)
+631	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Humanidades — no formal (destino 82)	Humanités — non formelle (destin 82)
+632	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — no formal (destino 82)	Enseignement commercial et administration — non formelle (destin 82)
+633	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias de la vida — no formal (destino 82)	Sciences de la vie — non formelle (destin 82)
+634	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ciencias físicas — no formal (destino 82)	Sciences physiques — non formelle (destin 82)
+635	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Informática — no formal (destino 82)	Informatique — non formelle (destin 82)
+636	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — no formal (destino 82)	Ingénierie et professions apparentées — non formelle (destin 82)
+637	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — no formal (destino 82)	Industrie et production — non formelle (destin 82)
+638	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Arquitectura y construcción — no formal (destino 82)	Architecture et construction — non formelle (destin 82)
+639	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — no formal (destino 82)	Agriculture, sylviculture et pêche — non formelle (destin 82)
+640	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — no formal (destino 82)	Services personnels — non formel (destination 82)
+641	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de seguridad — no formal (destino 82)	Services de sécurité — non formel (destination 82)
+642	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Formación de personal docente y ciencias de la educación — no formal (destino 83)	Formation du personnel enseignant et sciences de l’éducation — non formel (destination 83)
+643	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Artes — no formal (destino 83)	Arts — non formel (destination 83)
+644	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Periodismo e información — no formal (destino 83)	Journalisme et information — non formel (destination 83)
+645	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Enseñanza comercial y administración — no formal (destino 83)	Enseignement commercial et administration — non formel (destination 83)
+646	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Matemáticas y estadística — no formal (destino 83)	Mathématiques et statistique — non formel (destination 83)
+647	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Ingeniería y profesiones afines — no formal (destino 83)	Ingénierie et professions connexes — non formel (destination 83)
+648	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Industria y producción — no formal (destino 83)	Industrie et production — non formel (destination 83)
+649	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Arquitectura y construcción — no formal (destino 83)	Architecture et construction — non formel (destination 83)
+650	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Agricultura, silvicultura y pesca — no formal (destino 83)	Agriculture, sylviculture et pêche — non formel (destination 83)
+651	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Veterinaria — no formal (destino 83)	Vétérinaire — non formel (destination 83)
+652	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Medicina — no formal (destino 83)	Médecine — non formel (destination 83)
+653	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios sociales — no formal (destino 83)	Services sociaux — non formel (destination 83)
+654	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios personales — no formal (destino 83)	Services personnels — non formel (destination 83)
+655	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Servicios de transporte — no formal (destino 83)	Services de transport — non formel (destination 83)
+656	2023	CAT	Área, orientación o carrera del nivel educativo más alto	Sectores desconocidos y no especificados — no formal (destino 83)	Secteurs inconnus et non spécifiés — non formel (destination 83)
+657	2023/2011	VAR	NIVELEDU_4_MAS	Máximo nivel educativo alcanzado	Niveau d’éducation le plus élevé atteint ||| Niveau d’études le plus élevé atteint
+658	2023	DESC	Máximo nivel educativo alcanzado	Denominación del INE: Maximo nivel alcanzado.	Dénomination de l’INE : Niveau maximum atteint.
+659	2023	CAT	Máximo nivel educativo alcanzado	Menor de 4 años	Moins de 4 ans
+660	2023/2011/1996	CAT	Máximo nivel educativo alcanzado	Preescolar	Préscolaire
+661	2023/2011/1996	CAT	Máximo nivel educativo alcanzado	Primaria	Primaire
+662	2023	CAT	Máximo nivel educativo alcanzado	Educación media básica o Ciclo Básico (liceo / UTU)	Enseignement moyen inférieur ou cycle de base (lycée / UTU)
+663	2023	CAT	Máximo nivel educativo alcanzado	Educación media superior o Bachillerato (liceo / UTU)	Enseignement moyen supérieur ou baccalauréat (lycée / UTU)
+664	2023	CAT	Máximo nivel educativo alcanzado	Capacitaciones o cursos de UTU que no acreditan Ciclo Básico ni Bachillerato	Formations ou cours de l’UTU ne validant ni le cycle de base ni le baccalauréat
+665	2023/2011	CAT	Máximo nivel educativo alcanzado	Universidad o similar	Université ou similaire
+666	2023/2011	CAT	Máximo nivel educativo alcanzado	Posgrado (Diploma/Maestría/Doctorado)	Postgraduate (Diplôme/Maîtrise/Doctorat) ||| Postgrade (Diplôme/Master/Doctorat)
+667	2023	VAR	TOTAL_ANIOS_ESTUDIO	Años de educación formal aprobados	Années d’éducation formelle validées
+668	2023	DESC	Años de educación formal aprobados	Denominación del INE: Total de años de estudio acumulados.	Dénomination de l’INE : Total des années d’études accumulées.
+669	2023	CAT	Años de educación formal aprobados	Cantidad de años aprobados. Cero es un valor válido	Nombre d’années validées. Zéro est une valeur valide
+670	2023	VAR	PERAL01	¿Trabajó algún día de la semana anterior?	A-t-il travaillé un jour de la semaine précédente ?
+671	2023	DESC	¿Trabajó algún día de la semana anterior?	Denominación del INE: Trabajó algún día de la semana pasada.	Dénomination de l’INE : A travaillé un jour de la semaine dernière.
+672	2023/2011	CAT	¿Trabajó algún día de la semana anterior?	Sí, trabajó	Oui, a travaillé
+673	2023/2011	CAT	¿Trabajó algún día de la semana anterior?	No trabajó	N’a pas travaillé
+674	2023	VAR	PERAL13	Actividad realizada durante al menos una hora la semana anterior	Activité réalisée pendant au moins une heure la semaine précédente
+675	2023	DESC	Actividad realizada durante al menos una hora la semana anterior	Denominación del INE: Actividad durante la semana pasada, al menos 1 hora.	Dénomination de l’INE : Activité pendant la semaine dernière, au moins 1 heure.
+676	2023	CAT	Actividad realizada durante al menos una hora la semana anterior	Hizo un trabajo puntual remunerado en dinero o en especie	A effectué un travail ponctuel rémunéré en argent ou en nature
+677	2023	CAT	Actividad realizada durante al menos una hora la semana anterior	Colaboró en el cuidado de animales, cultivos o huerta para fines distintos del consumo propio	A collaboré à la prise en charge d’animaux, de cultures ou du potager à des fins autres que la consommation propre
+678	2023	CAT	Actividad realizada durante al menos una hora la semana anterior	Colaboró en un negocio familiar sin recibir remuneración	A collaboré dans une entreprise familiale sans recevoir de rémunération
+679	2023	CAT	Actividad realizada durante al menos una hora la semana anterior	No realizó actividades generadoras de ingresos	N’a pas réalisé d’activités génératrices de revenus
+680	2023	VAR	PERAL03	¿Tiene un trabajo o negocio al que volverá?	A-t-il un emploi ou une entreprise où il retournera ?
+681	2023	DESC	¿Tiene un trabajo o negocio al que volverá?	Denominación del INE: Trabajo o negocio al que seguro volverá.	Dénomination de l'INE : Emploi ou entreprise où il retournera sûrement.
+682	2023/2011	CAT	¿Tiene un trabajo o negocio al que volverá?	Sí, tiene un trabajo o negocio al que volverá	Oui, a un emploi ou une entreprise où il retournera ||| Oui, a un travail ou une entreprise auquel il retournera
+683	2023/2011	CAT	¿Tiene un trabajo o negocio al que volverá?	No tiene trabajo o negocio al que volver	N'a pas d'emploi ou d'entreprise où retourner ||| N’a pas de travail ni d’entreprise où retourner
+684	2023	VAR	PERAL04	¿Buscó trabajo en las últimas cuatro semanas?	A-t-il cherché du travail au cours des quatre dernières semaines ?
+685	2023	DESC	¿Buscó trabajo en las últimas cuatro semanas?	Denominación del INE: Las últimas cuatro semanas buscó trabajo.	Dénomination de l'INE : Au cours des quatre dernières semaines, a cherché du travail.
+686	2023	VAR	PERAL06	Gran grupo de ocupación según la CIUO-08	Grand groupe de profession selon la CIUO-08
+687	2023	DESC	Gran grupo de ocupación según la CIUO-08	Denominación del INE: Tipo de ocupación (según CIUO-08).	Dénomination de l'INE : Type de profession (selon CIUO-08).
+688	2023	CAT	Gran grupo de ocupación según la CIUO-08	Ocupaciones militares	Professions militaires
+689	2023	CAT	Gran grupo de ocupación según la CIUO-08	Directores y gerentes	Dirigeants et cadres de direction
+690	2023	CAT	Gran grupo de ocupación según la CIUO-08	Profesionales científicos e intelectuales	Professionnels des sciences et des techniques
+691	2023	CAT	Gran grupo de ocupación según la CIUO-08	Técnicos y profesionales de nivel medio	Techniciens et professions intermédiaires
+692	2023	CAT	Gran grupo de ocupación según la CIUO-08	Personal de apoyo administrativo	Personnel de soutien administratif
+693	2023	CAT	Gran grupo de ocupación según la CIUO-08	Trabajadores de los servicios y vendedores de comercios y mercados	Employés de type services administratifs et commerciaux
+694	2023	CAT	Gran grupo de ocupación según la CIUO-08	Agricultores y trabajadores calificados agropecuarios, forestales y pesqueros	Agriculteurs et ouvriers qualifiés de l'agriculture, de la sylviculture et de la pêche
+695	2023	CAT	Gran grupo de ocupación según la CIUO-08	Oficiales, operarios y artesanos de artes mecánicas y de otros oficios	Artisans et ouvriers des métiers de l'artisanat et des métiers connexes
+696	2023	CAT	Gran grupo de ocupación según la CIUO-08	Operadores de instalaciones y máquinas y ensambladores	Conducteurs d'installations et de machines et ouvriers de l'assemblage
+697	2023	CAT	Gran grupo de ocupación según la CIUO-08	Ocupaciones elementales	Professions élémentaires
+698	2023	VAR	PERAL08	Categoría de la ocupación	Catégorie de profession
+699	2023	DESC	Categoría de la ocupación	Denominación del INE: Categoría de ocupación.	Dénomination de l'INE : Catégorie de profession.
+700	2023	CAT	Categoría de la ocupación	Asalariado/a privado/a	Salarié/e privé/e
+701	2023	CAT	Categoría de la ocupación	Asalariado/a público/a	Salarié/e public/que
+702	2023	CAT	Categoría de la ocupación	Miembro de cooperativa de trabajo (incluye sociales y de artistas)	Membre d'une coopérative de travail (y compris sociales et d'artistes)
+703	2023	CAT	Categoría de la ocupación	Patrón/a	Patron/ne
+704	2023/1996	CAT	Categoría de la ocupación	Trabajador por cuenta propia	Travailleur/se indépendant/e ||| Travailleur à son propre compte
+705	2023/1996	CAT	Categoría de la ocupación	Trabajador familiar no remunerado	Travailleur familial non rémunéré
+706	2023	CAT	Categoría de la ocupación	Trabajador de un programa social de empleo	Travailleur d'un programme social d'emploi
+707	2023	VAR	PERAL09	Lugar o modalidad de trabajo	Lieu ou mode de travail
+708	2023	DESC	Lugar o modalidad de trabajo	Denominación del INE: Lugar dónde realiza el trabajo.	Dénomination de l'INE : Lieu où le travail est réalisé.
+709	2023	CAT	Lugar o modalidad de trabajo	Teletrabajo (exclusivo)	Télétravail (exclusif)
+710	2023	CAT	Lugar o modalidad de trabajo	Teletrabajo híbrido (semipresencial)	Télétravail hybride (semi-présentiel)
+711	2023	CAT	Lugar o modalidad de trabajo	En esta vivienda (no incluye teletrabajo)	Dans ce logement (n'inclut pas le télétravail)
+712	2023	CAT	Lugar o modalidad de trabajo	Fuera de la vivienda, en la misma localidad	Hors du logement, dans la même localité
+713	2023	CAT	Lugar o modalidad de trabajo	En otra localidad o paraje del mismo departamento	Dans une autre localité ou hameau du même département
+714	2023/2011	CAT	Lugar o modalidad de trabajo	Trabajo itinerante (en más de una localidad)	Travail itinérant (dans plus d'une localité) ||| Travail itinérant (dans plus d’une localité)
+715	2023	VAR	PERAL09_2	Departamento de trabajo si trabaja en otro departamento	Département de travail s'il travaille dans un autre département
+716	2023	DESC	Departamento de trabajo si trabaja en otro departamento	Denominación del INE: Código de departamento asociado a lugar dónde realiza el trabajo (PERAL09=4).	Dénomination de l'INE : Code de département associé au lieu où le travail est réalisé (PERAL09=4).
+717	2023	VAR	PERAL09_4	País de trabajo previsto por el INE. Esta versión no permite identificarlo	Pays de travail prévu par l'INE. Cette version ne permet pas de l'identifier
+718	2023	DESC	País de trabajo previsto por el INE. Esta versión no permite identific	Denominación del INE: Código de país asociado a lugar dónde realiza el trabajo (atención: en la base esta columna repite los códigos de PERAL09 y no trae códigos de país). Atención: En la base esta columna repite los códigos de PERAL09 y no trae códigos de país; para quienes trabajan en otro país usar PERAL09=5	Dénomination de l'INE : Code de pays associé au lieu où le travail est réalisé (attention : dans la base, cette colonne répète les codes de PERAL09 et ne contient pas de codes de pays). Attention : Dans la base, cette colonne répète les codes de PERAL09 et ne contient pas de codes de pays ; pour ceux qui travaillent dans un autre pays, utiliser PERAL09=5
+719	2023	CAT	País de trabajo previsto por el INE. Esta versión no permite identific	Sin equivalencia con un país. Para lugar o modalidad, usar PERAL09	Sans équivalence avec un pays. Pour le lieu ou le mode, utiliser PERAL09
+720	2023	CAT	País de trabajo previsto por el INE. Esta versión no permite identific	Trabajo en el exterior. País no identificable	Travaille à l’étranger. Pays non identifiable
+721	2023/1996	VAR	PERAL11	¿Es jubilado o pensionista?	Est-il retraité ou pensionné ? ||| Est-il/elle retraité(e) ou pensionné(e) ?
+722	2023	DESC	¿Es jubilado o pensionista?	Denominación del INE: Jubilado/a o pensionista.	Dénomination de l’INE : Retraité/e ou pensionné/e.
+723	2023	VAR	PERAL14_4	Participación en las tareas domésticas	Participation aux tâches domestiques
+724	2023	DESC	Participación en las tareas domésticas	Denominación del INE: Realiza las tareas domésticas.	Dénomination de l’INE : Effectue les tâches domestiques.
+725	2023	CAT	Participación en las tareas domésticas	Sí, de forma exclusiva	Oui, exclusivement
+726	2023	CAT	Participación en las tareas domésticas	Se encarga de forma compartida	Prend en charge de manière partagée
+727	2023	VAR	PERAL14_5	Cuidado de integrantes del hogar	Soins apportés aux membres du ménage
+728	2023	DESC	Cuidado de integrantes del hogar	Denominación del INE: Realiza las tareas de cuidado a algún miembro del hogar.	Dénomination de l’INE : Effectue des tâches de soins à un membre du ménage.
+729	2023	VAR	I_PERAL06	Gran grupo de ocupación tras la imputación (CIUO-08)	Grand groupe d’occupation après l’imputation (CIUO-08)
+730	2023	VAR	I_PERAL06_TIPO	Método de clasificación de la ocupación	Méthode de classification de l’occupation
+731	2023	DESC	Método de clasificación de la ocupación	Denominación del INE: Clasificación de tipo de ocupación.	Dénomination de l’INE : Classification du type d’occupation.
+732	2023	CAT	Método de clasificación de la ocupación	Clasificación inicial por máquina de vectores de soporte	Classification initiale par machine à vecteurs de support
+733	2023	CAT	Método de clasificación de la ocupación	Clasificación manual	Classification manuelle
+734	2023	CAT	Método de clasificación de la ocupación	Clasificación mediante bosque aleatorio (Random Forest)	Classification par forêt aléatoire (Random Forest)
+735	2023	CAT	Método de clasificación de la ocupación	Sin método asignado cuando I_PERAL06 vale 7777, 8888 o 9898	Sans méthode attribuée lorsque I_PERAL06 vaut 7777, 8888 ou 9898
+736	2023/2011	VAR	POBPCOAC	Condición de actividad económica	Condition d’activité économique
+737	2023/2011	CAT	Condición de actividad económica	Menor de 12 años	Moins de 12 ans
+738	2023/2011	CAT	Condición de actividad económica	Ocupados	Occupés
+739	2023	CAT	Condición de actividad económica	Desocupados	Chômeurs
+740	2023/2011	CAT	Condición de actividad económica	Inactivos, jubilados o pensionistas	Inactifs, retraités ou pensionnés
+741	2023	CAT	Condición de actividad económica	Inactivos, otras causas	Inactifs, autres causes
+742	2023	VAR	PERFM01	Total de hijas e hijos nacidos vivos	Nombre total de filles et de garçons nés vivants
+743	2023	DESC	Total de hijas e hijos nacidos vivos	Denominación del INE: Cantidad de hijas e hijos nacidos vivos.	Dénomination de l’INE : Nombre de filles et de garçons nés vivants.
+744	2023	VAR	PERFM01_2	Hijas nacidas vivas	Filles nées vivantes
+745	2023	DESC	Hijas nacidas vivas	Denominación del INE: Cantidad de hijas nacidas vivas.	Dénomination de l’INE : Nombre de filles nées vivantes.
+746	2023	VAR	PERFM01_3	Hijos varones nacidos vivos	Garçons nés vivants
+747	2023	DESC	Hijos varones nacidos vivos	Denominación del INE: Cantidad de hijos nacidas vivos.	Dénomination de l’INE : Nombre de garçons nés vivants.
+748	2023	VAR	PERFM02	Hijas e hijos que siguen vivos	Filles et garçons encore en vie
+749	2023	DESC	Hijas e hijos que siguen vivos	Denominación del INE: Cantidad de hijas e hijos vivos actualmente.	Dénomination de l’INE : Nombre de filles et de garçons actuellement en vie.
+750	2023	VAR	PERFM04_1	Año de nacimiento del último hijo o hija	Année de naissance du dernier enfant
+751	2023	DESC	Año de nacimiento del último hijo o hija	Denominación del INE: Año de nacimiento del último hijo/a.	Dénomination de l’INE : Année de naissance du dernier enfant.
+752	2023	CAT	Año de nacimiento del último hijo o hija	Año del último nacimiento	Année de la dernière naissance
+753	2023	VAR	PERFM05	Año de nacimiento del primer hijo o hija	Année de naissance du premier enfant
+754	2023	DESC	Año de nacimiento del primer hijo o hija	Denominación del INE: Año de nacimiento del primer hijo/a.	Dénomination de l’INE : Année de naissance du premier enfant.
+755	2023	CAT	Año de nacimiento del primer hijo o hija	Año del primer nacimiento	Année de la première naissance
+756	2023	VAR	ID_UPM	Identificador de la unidad primaria de muestreo	Identifiant de l’unité primaire d’échantillonnage
+757	2023	DESC	Identificador de la unidad primaria de muestreo	Denominación del INE: Identificador unico de la unidad primaria de muestreo (upm).	Dénomination de l’INE : Identifiant unique de l’unité primaire d’échantillonnage (upm).
+758	2023	CAT	Identificador de la unidad primaria de muestreo	Se utiliza con ESTRATO, TR y W para calcular errores estándar	Utilisé avec ESTRATO, TR et W pour calculer les erreurs standard
+759	2023	VAR	W	Ponderador de la persona	Pondérateur de la personne
+760	2023	DESC	Ponderador de la persona	Denominación del INE: Ponderador.	Dénomination de l’INE : Pondérateur.
+761	2023	CAT	Ponderador de la persona	Factor de expansión. La suma de W estima la población	Facteur d’expansion. La somme de W estime la population
+762	2023	CAT	Ponderador de la persona	Registro con peso cero. No aporta a la suma ponderada	Enregistrement avec poids nul. Ne contribue pas à la somme pondérée
+763	2023	VAR	ESTRATO	Estrato del diseño muestral	Strate du plan d’échantillonnage
+764	2023	DESC	Estrato del diseño muestral	Denominación del INE: Estrato.	Dénomination de l’INE : Strate.
+765	2023	CAT	Estrato del diseño muestral	Identificador del estrato. Conservar los ceros iniciales del CSV	Identifiant de la strate. Conserver les zéros initiaux du CSV
+766	2023	VAR	TR	Tasa de muestreo para la corrección por población finita	Taux d’échantillonnage pour la correction de population finie
+767	2023	DESC	Tasa de muestreo para la corrección por población finita	Denominación del INE: Tasa de muestreo.	Dénomination de l’INE : Taux d’échantillonnage.
+768	2023	CAT	Tasa de muestreo para la corrección por población finita	Tasa para estimar errores estándar. El límite inferior está redondeado	Taux pour estimer les erreurs standard. La limite inférieure est arrondie
+769	2023	CAT	Tasa de muestreo para la corrección por población finita	Sin tasa en 131 filas con ponderador cero	Sans taux dans 131 lignes avec pondérateur nul
+770	2023	VAR	PERED08	¿Sabe leer y escribir?	Sait-il lire et écrire ?
+771	2023	DESC	¿Sabe leer y escribir?	Denominación del INE: Sabe leer o escribr.	Dénomination de l’INE : Sait lire ou écrit.
+772	2023/1996	T		Viviendas	Logements
+773	2023	DT		TABLA viviendas_2023 (COUNT(*)):	TABLE logements_2023 (COUNT(*)) :
+774	2023	CAT	Código de la sección censal	Área sin identificar. Conservar el departamento y el registro de vivienda	Zone non identifiée. Conserver le département et l’enregistrement du logement
+775	2023	DESC	Región de residencia en cuatro categorías	Denominación del INE: Región en 4 categorías.	Dénomination de l’INE : Région en 4 catégories.
+776	2023	DESC	Condición de ocupación de la vivienda	Denominación del INE: Condición de ocupación resumida.	Dénomination de l’INE : Condition d’occupation résumée.
+777	2023	CAT	Condición de ocupación de la vivienda	Desocupada	Vide
+778	2023/2011	CAT	Situación de ocupación o motivo de desocupación	Ocupada con residentes ausentes	Occupé avec des résidents absents
+779	2023	CAT	Situación de ocupación o motivo de desocupación	Desocupada, de uso temporal u ocasional	Vide, à usage temporaire ou occasionnel
+780	2023	CAT	Situación de ocupación o motivo de desocupación	Desocupada, para alquilar o vender	Vide, à louer ou à vendre
+781	2023	CAT	Situación de ocupación o motivo de desocupación	Desocupada, en construcción o reparación	Vide, en construction ou en réparation
+782	2023	CAT	Situación de ocupación o motivo de desocupación	Desocupada, ruinosa, destruida, inhabitable o tapiada	Vide, en ruine, détruit, inhabitable ou muré
+783	2023	CAT	Situación de ocupación o motivo de desocupación	Desocupada, vacante	Vide, vacant
+784	2023	CAT	Situación de ocupación o motivo de desocupación	Desocupada, motivo ignorado	Vide, motif inconnu
+785	2011	DT		Una fila por persona: 3.285.877 registros cargados.	Une ligne par personne : 3.285.877 enregistrements chargés.
+786	2011	VAR	ID_VIVIENDA	Identificador único de vivienda	Identifiant unique du logement
+787	2011/1996	VAR	DPTO	Departamento	Département
+788	2011	CAT	Departamento	Artigas	Artigas
+789	2011	CAT	Departamento	Canelones	Canelones
+790	2011	CAT	Departamento	Cerro Largo	Cerro Largo
+791	2011	CAT	Departamento	Colonia	Colonia
+792	2011	CAT	Departamento	Durazno	Durazno
+793	2011	CAT	Departamento	Flores	Flores
+794	2011	CAT	Departamento	Florida	Florida
+795	2011	CAT	Departamento	Lavalleja	Lavalleja
+796	2011	CAT	Departamento	Maldonado	Maldonado
+797	2011	CAT	Departamento	Paysandú	Paysandú
+798	2011	CAT	Departamento	Río Negro	Río Negro
+799	2011	CAT	Departamento	Rivera	Rivera
+800	2011	CAT	Departamento	Rocha	Rocha
+801	2011	CAT	Departamento	Salto	Salto
+802	2011	CAT	Departamento	San José	San José
+803	2011	CAT	Departamento	Soriano	Soriano
+804	2011	CAT	Departamento	Tacuarembó	Tacuarembó
+805	2011	CAT	Departamento	Treinta y Tres	Treinta y Tres
+806	2011/1996	VAR	LOC	Localidad	Localité
+807	2011/1996	VAR	SECC	Sección censal	Section de recensement
+808	2011/1996	VAR	SEGM	Segmento censal	Segment de recensement
+809	2011/1996	VAR	VIVID	Número de vivienda	Numéro de logement
+810	2011	VAR	CCZ	Centro comunal zonal (Montevideo)	Centre communal de zone (Montevideo)
+811	2011	VAR	BARRIO85	Área aproximada a barrio (Montevideo)	Zone approximative par quartier (Montevideo)
+812	2011	VAR	sp_2010	Seccional Policial	Poste de police
+813	2011	VAR	PLANILLA	Vivienda particular relevada en planilla	Logement particulier relevé sur formulaire
+814	2011	VAR	MA	Vivienda particular con moradores ausentes	Logement particulier avec occupants absents
+815	2011	CAT	Vivienda particular con moradores ausentes	Población censada	Population recensée
+816	2011	CAT	Vivienda particular con moradores ausentes	Población imputada en una vivienda particular con moradores ausentes	Population imputée dans un logement particulier avec occupants absents
+817	2011/1996	VAR	VIVVO01	Tipo de vivienda	Type de logement
+818	2011	CAT	Tipo de vivienda	Hospital, sanatorio (con internación)	Hôpital, sanatorium (avec hospitalisation)
+819	2011	CAT	Tipo de vivienda	Establecimiento de reclusión, penitenciarios	Établissement de détention, pénitentiaire
+820	2011	CAT	Tipo de vivienda	Hogar de guarda o similar	Foyer d’accueil ou similaire
+821	2011	CAT	Tipo de vivienda	Otra colectiva	Autre collectif
+822	2011	CAT	Tipo de vivienda	Ignorado particular	Particulier inconnu
+823	2011	CAT	Tipo de vivienda	Secreto estadístico	Secret statistique
+824	2011	CAT	Condición de ocupación de la vivienda	Desocupada: de uso temporal u ocasional	Vacant : à usage temporaire ou occasionnel
+825	2011	CAT	Condición de ocupación de la vivienda	Desocupada: para alquilar o vender	Vacant : à louer ou à vendre
+826	2011	CAT	Condición de ocupación de la vivienda	Desocupada: en construcción o reparación	Vacant : en construction ou en réparation
+827	2011	CAT	Condición de ocupación de la vivienda	Desocupada: ruinosa, destruida o inhabitable, tapiada	Vacant : en ruine, détruit ou inhabitable, muré
+828	2011	CAT	Condición de ocupación de la vivienda	Desocupada: vacante	Vacant : inoccupé
+829	2011	CAT	Condición de ocupación de la vivienda	Desocupada: ignorado	Vacant : inconnu
+830	2011	VAR	VIVVO04	Residentes habituales que no integran el hogar colectivo	Résidents habituels n’appartenant pas au ménage collectif
+831	2011	VAR	VIVDV01	Material predominante en paredes exteriores	Matériau prédominant des murs extérieurs
+832	2011	CAT	Material predominante en paredes exteriores	Ladrillos, ticholos, piedras o bloques CON terminación	Briques, ticholos, pierres ou blocs AVEC finition
+833	2011	CAT	Material predominante en paredes exteriores	Ladrillos, ticholos, piedras o bloques SIN terminación	Briques, ticholos, pierres ou blocs SANS finition
+834	2011	CAT	Material predominante en paredes exteriores	Materiales livianos (madera o chapa) CON revestimiento	Matériaux légers (bois ou tôle) AVEC revêtement
+835	2011	CAT	Material predominante en paredes exteriores	Materiales livianos (madera o chapa) SIN revestimiento	Matériaux légers (bois ou tôle) SANS revêtement
+836	2011	VAR	VIVDV02	Material predominante de los techos	Matériau prédominant des toits
+837	2011	CAT	Material predominante de los techos	Planchada de hormigón o bovedilla con o sin tejas	Dalle en béton ou hourdis avec ou sans tuiles
+838	2011	VAR	VIVDV03	Material predominante de los pisos	Matériau prédominant des sols
+839	2011	CAT	Material predominante de los pisos	Sólo contrapiso sin piso	Seulement chape sans sol
+840	2011/1996	VAR	VIVDV05	Origen del agua	Origine de l'eau
+841	2011	VAR	VIVDV06	Llegada de agua	Arrivée de l'eau
+842	2011	CAT	Llegada de agua	Por cañería fuera de la vivienda - A menos de 100 m. de distancia	Par canalisation à l'extérieur du logement - À moins de 100 m de distance
+843	2011	CAT	Llegada de agua	Por cañería fuera de la vivienda - A más de 100 m. de distancia	Par canalisation à l'extérieur du logement - À plus de 100 m de distance
+844	2011	VAR	VIVHV01	Identificación cantidad de hogares	Identification du nombre de ménages
+845	2011	CAT	Identificación cantidad de hogares	Sí (hogar único)	Oui (ménage unique)
+846	2011	CAT	Identificación cantidad de hogares	No (más de un hogar)	Non (plus d'un ménage)
+847	2011	VAR	VIVHV01_1	Cantidad de hogares	Nombre de ménages
+848	2011	VAR	CATEVIV	Categoría de vivienda por materiales	Catégorie de logement selon les matériaux
+849	2011	CAT	Categoría de vivienda por materiales	Sin dato	Sans donnée
+850	2011	VAR	HOGID	Identificador único de hogar	Identifiant unique de ménage
+851	2011/1996	VAR	HOGTE01	Tenencia de la vivienda	Statut d'occupation du logement ||| Statut d’occupation du logement
+852	2011	VAR	HOGTE02	Propietarios	Propriétaires
+853	2011	VAR	HOGTE03	Usufructuarios	Usufruitiers
+854	2011	CAT	Usufructuarios	Relación de dependencia (trabajo)	Relation de dépendance (travail)
+855	2011	CAT	Usufructuarios	Gratuito, otorgada por el BPS	Gratuit, accordé par le BPS
+856	2011	VAR	HOGHD00	Habitaciones totales	Pièces totales
+857	2011/1996	VAR	HOGHD01	Habitaciones para dormir	Pièces pour dormir ||| Pièces à coucher
+858	2011	VAR	HOGSH01	Disponibilidad de baño	Disponibilité de salle de bain
+859	2011	VAR	HOGSH02	El baño es	La salle de bain est
+860	2011	VAR	HOGSH03	Evacuación sanitaria	Évacuation sanitaire
+861	2011/1996	VAR	HOGSC01	Lugar para cocinar	Lieu pour cuisiner
+862	2011	VAR	HOGSC02	Fuente principal de energía para cocinar	Source principale d'énergie pour cuisiner
+863	2011	CAT	Fuente principal de energía para cocinar	Ninguna, no cocina	Aucune, ne cuisine pas
+864	2011	VAR	HOGCA01	Fuente principal de energía para calefacciónar	Source principale d'énergie pour le chauffage
+865	2011	VAR	HOGCE01	Calefón, termofón o caldereta	Chauffe-eau, chauffe-bain ou chaudière
+866	2011/1996	VAR	HOGCE02	Calentador instantáneo	Chauffe-eau instantané
+867	2011	VAR	HOGCE03	Refrigerador o freezer	Réfrigérateur ou congélateur
+868	2011	VAR	HOGCE04	Secadora de ropa	Sèche-linge
+869	2011	VAR	HOGCE05	Radio	Radio
+870	2011	VAR	HOGCE06	Cantidad TV color	Nombre de téléviseurs couleur
+871	2011	VAR	HOGCE07	Teléfono fijo	Téléphone fixe
+872	2011	VAR	HOGCE08	Teléfono celular	Téléphone cellulaire
+873	2011	VAR	HOGCE09	Cantidad XO Plan Ceibal	Nombre d'XO Plan Ceibal
+874	2011	VAR	HOGCE10	Cantidad PC o laptops	Nombre de PC ou d'ordinateurs portables
+875	2011	VAR	HOGCE11	Acceso a Internet	Accès à Internet
+876	2011	VAR	HOGCE12	Cantidad ciclomotores o motocicletas	Nombre de cyclomoteurs ou motos
+877	2011	VAR	HOGCE13	Cantidad automóviles o camionetas	Nombre d'automobiles ou camionnettes
+878	2011	VAR	HOGPR01	Cantidad total de personas	Nombre total de personnes
+879	2011	VAR	HOGPR02	Cantidad hombres en el hogar	Nombre d'hommes dans le ménage
+880	2011	VAR	HOGPR03	Cantidad mujeres en el hogar	Nombre de femmes dans le ménage
+881	2011	VAR	PERID	Número de persona	Numéro de personne
+882	2011/2004/1996	CAT	Sexo al nacer	Hombre	Homme
+883	2011/1996	VAR	PERNA01	Edad	Âge
+884	2011	VAR	PERNA02	Mes y año de nacimiento	Mois et année de naissance
+885	2011	VAR	PERPA01	Relación de parentesco	Lien de parenté
+886	2011	CAT	Relación de parentesco	Otro no pariente	Autre non-parent
+887	2011	VAR	PERPA02	Madre del nieto/a u otro pariente/no pariente del menor que integra el hogar	Mère du petit-fils/de la petite-fille ou autre parent/non-parent du mineur qui fait partie du ménage
+888	2011	VAR	PERPA03	Padre del nieto/a u otro pariente/no pariente del menor que integra el hogar	Père du petit-fils/de la petite-fille ou autre parent/non-parent du mineur qui fait partie du ménage
+889	2011	VAR	PERER01_1	Ascendencia afro o negra	Ascendance afro ou noire
+890	2011	VAR	PERER01_2	Ascendencia asiática o amarilla	Ascendance asiatique ou jaune
+891	2011	VAR	PERER01_3	Ascendencia blanca	Ascendance blanche
+892	2011	VAR	PERER01_4	Ascendencia indígena	Ascendance indigène
+893	2011	VAR	PERER01_5	Otra ascendencia	Autre ascendance
+894	2011	VAR	PERER02	Ascendencia principal	Ascendance principale
+895	2011	CAT	Ascendencia principal	Afro o Negra	Afro ou Noire
+896	2011	CAT	Ascendencia principal	Asiática o Amarilla	Asiatique ou Jaune
+897	2011	CAT	Ascendencia principal	Ninguna (no hay una principal)	Aucune (il n’y a pas de principale)
+898	2011	VAR	PEREC01	Cónyuge o pareja en el hogar	Conjoint ou partenaire dans le ménage
+899	2011	VAR	PEREC02	Número de persona que es cónyuge o pareja en el hogar	Numéro de la personne qui est le conjoint ou partenaire dans le ménage
+900	2011	VAR	PEREC03	Tipo de unión	Type d’union
+901	2011	CAT	Tipo de unión	Casamiento civil	Mariage civil
+902	2011	VAR	PEREC04	Estado actual	État actuel
+903	2011	CAT	Estado actual	Casado/a (incluye separado y aun no se divorció)	Marié(e) (y compris séparé et non encore divorcé)
+904	2011	CAT	Estado actual	Soltero/a (nunca se casó ni vivió en unión libre)	Célibataire (n’a jamais été marié(e) ni vécu en union libre)
+905	2011	CAT	Lugar de nacimiento	En esta localidad o paraje	Dans cette localité ou ce lieu-dit
+906	2011	CAT	Lugar de nacimiento	En otra localidad o paraje de este departamento	Dans une autre localité ou lieu-dit de ce département
+907	2011	VAR	PERMI01_1	Código de localidad asociada a lugar de nacimiento en otra localidad o paraje de este departamento	Code de la localité associé au lieu de naissance dans une autre localité ou lieu-dit de ce département
+908	2011	VAR	PERMI01_2	Código de departamento asociado a lugar de nacimiento en otro departamento	Code du département associé au lieu de naissance dans un autre département
+909	2011	VAR	PERMI01_3	Código de localidad asociada a lugar de nacimiento en otro departamento	Code de la localité associé au lieu de naissance dans un autre département
+910	2011	VAR	PERMI01_4	Código de país asociado a lugar de nacimiento	Code du pays associé au lieu de naissance
+911	2011	VAR	PERMI02	Año de llegada a Uruguay	Année d’arrivée en Uruguay
+912	2011	VAR	PERMI02_1	Período de llegada a Uruguay	Période d’arrivée en Uruguay
+913	2011	CAT	Período de llegada a Uruguay	Antes de 1970	Avant 1970
+914	2011	VAR	PERMI05	Tiempo de residencia sin interrupciones en esta ciudad o localidad	Durée de résidence sans interruption dans cette ville ou localité
+915	2011	VAR	PERMI05_1	Cantidad de años que hace que reside aquí	Nombre d’années de résidence ici
+916	2011	VAR	PERMI06_1	Código de localidad asociada a lugar de residencia anterior en otra localidad o paraje de este departamento	Code de la localité associé au lieu de résidence précédent dans une autre localité ou lieu-dit de ce département
+917	2011	VAR	PERMI06_2	Código de departamento asociado a lugar de residencia anterior en otro departamento	Code du département associé au lieu de résidence précédent dans un autre département
+918	2011	VAR	PERMI06_3	Código de localidad asociada a lugar de residencia anterior en otro departamento	Code de la localité associé au lieu de résidence précédent dans un autre département
+919	2011	VAR	PERMI06_4	Código de país asociado a lugar de residencia anterior en otro país	Code du pays associé au lieu de résidence précédent dans un autre pays
+920	2011	VAR	PERMI07	Lugar de residencia cinco años antes	Lieu de résidence cinq ans auparavant
+921	2011	VAR	PERMI07_1	Código de localidad asociada a lugar de residencia cinco años antes en otra localidad o paraje de este departamento	Code de la localité associé au lieu de résidence cinq ans auparavant dans une autre localité ou lieu-dit de ce département
+922	2011	VAR	PERMI07_2	Código de departamento asociado a lugar de residencia cinco años antes en otro departamento	Code du département associé au lieu de résidence cinq ans auparavant dans un autre département
+923	2011	VAR	PERMI07_3	Código de localidad asociada a lugar de residencia cinco años antes en otro departamento	Code de la localité associé au lieu de résidence cinq ans auparavant dans un autre département
+924	2011	VAR	PERMI07_4	Código de país asociado a lugar de residencia cinco años antes en otro país	Code du pays associé au lieu de résidence cinq ans auparavant dans un autre pays
+925	2011	VAR	PERED00	Asistencia actual a centro de educación inicial o preescolar	Fréquentation actuelle d’un centre d’éducation initiale ou préscolaire
+926	2011	CAT	Asistencia actual a centro de educación inicial o preescolar	Sí, asiste a un centro público	Oui, fréquente un centre public
+927	2011	CAT	Asistencia actual a centro de educación inicial o preescolar	Sí, asiste a un CAIF	Oui, fréquente un CAIF
+928	2011	VAR	PERED01	Asistencia actual a establecimiento de enseñanza	Fréquentation actuelle d’un établissement d’enseignement
+929	2011	CAT	Asistencia actual a establecimiento de enseñanza	Sí, a un establecimiento público	Oui, dans un établissement public
+930	2011	CAT	Asistencia actual a establecimiento de enseñanza	Sí, a un establecimiento privado	Oui, dans un établissement privé
+931	2011	VAR	PERED02	Ubicación del centro educativo	Localisation du centre éducatif
+932	2011	CAT	Ubicación del centro educativo	En otra localidad de este departamento	Dans une autre localité de ce département
+933	2011	CAT	Ubicación del centro educativo	No corresponde (educación a distancia)	Sans objet (enseignement à distance)
+934	2011	VAR	PERED02_1	Código de localidad asociada a ubicación del centro educativo en otra localidad de este departamento	Code de la localité associé à la localisation du centre éducatif dans une autre localité de ce département
+935	2011	VAR	PERED02_2	Código de departamento asociado a ubicación del centro educativo en otro departamento	Code du département associé à l’emplacement du centre éducatif dans un autre département
+936	2011	VAR	PERED02_3	Código de localidad asociada a ubicación del centro educativo en otro departamento	Code de la localité associée à l’emplacement du centre éducatif dans une autre localité
+937	2011	VAR	PERED02_4	Código de país asociado a ubicación del centro educativo en otro país	Code du pays associé à l’emplacement du centre éducatif dans un autre pays
+938	2011	VAR	PERED03_r	Nivel que cursa actualmente	Niveau actuellement suivi
+939	2011	CAT	Nivel que cursa actualmente	Ciclo Básico Liceo (1ero a 3ro)	Cycle de base du lycée (1er à 3e)
+940	2011	CAT	Nivel que cursa actualmente	Ciclo Básico UTU (1ero a 3ro)	Cycle de base UTU (1er à 3e)
+941	2011	CAT	Nivel que cursa actualmente	Bachillerato Secundario (4to a 6to)	Baccalauréat secondaire (4e à 6e)
+942	2011	CAT	Nivel que cursa actualmente	Bachillerato UTU (4to a 6to)	Baccalauréat UTU (4e à 6e)
+943	2011	CAT	Nivel que cursa actualmente	Enseñanza Técnica/Formación Profesional UTU	Enseignement technique/formation professionnelle UTU
+944	2011	CAT	Nivel que cursa actualmente	Magisterio o Profesorado	Formation d’instituteur ou de professeur
+945	2011	CAT	Nivel que cursa actualmente	Universidad o Instituto Universitario (Carrera de grado o Licenciatura)	Université ou Institut universitaire (cursus de premier cycle ou licence)
+946	2011	VAR	PERED03_1_r	Nivel más alto que cursó	Niveau le plus élevé suivi
+947	2011	VAR	PERED03_2_r	Nivel más alto alcanzado (Planillas)	Niveau le plus élevé atteint (Tableaux)
+948	2011	CAT	Nivel más alto alcanzado (Planillas)	Ciclo Básico	Cycle de base
+949	2011	CAT	Nivel más alto alcanzado (Planillas)	Bachillerato	Baccalauréat
+950	2011	CAT	Nivel más alto alcanzado (Planillas)	Educación Técnica	Enseignement technique
+951	2011	CAT	Nivel más alto alcanzado (Planillas)	Terciario sin especificar	Supérieur non précisé
+952	2011	VAR	PERED04_r	Finalizó ese nivel	A terminé ce niveau
+953	2011/1996	VAR	PERED05_r	Años aprobados en ese nivel	Années validées à ce niveau ||| Années validées dans ce niveau
+954	2011	VAR	PERED06_r	Para hacer ese curso se exige/exigía	Pour suivre ce cursus, il est/était exigé
+955	2011	CAT	Para hacer ese curso se exige/exigía	Maestría completa	Master complet
+956	2011	CAT	Para hacer ese curso se exige/exigía	Grado universitario	Diplôme universitaire
+957	2011	CAT	Para hacer ese curso se exige/exigía	Cuarto Secundaria	Quatrième du secondaire
+958	2011	VAR	CODIGO_CARRERA	Código área, orientación, curso o carrera	Code de domaine, orientation, cursus ou carrière
+959	2011	DESC	Código área, orientación, curso o carrera	Clasificador Nacional de Educación CNED_08 (nivel + destino + sector). Cada código agrupa varias carreras o cursos. Catálogo en la tabla cned08	Classificateur national de l’éducation CNED_08 (niveau + destination + secteur). Chaque code regroupe plusieurs cursus ou cours. Catalogue dans le tableau cned08
+960	2011	CAT	Código área, orientación, curso o carrera	Código sin correspondencia en el CNED_08	Code sans correspondance dans le CNED_08
+961	2011	CAT	Código área, orientación, curso o carrera	Educación inicial	Éducation initiale
+962	2011	CAT	Código área, orientación, curso o carrera	Educación primaria (común y especial; incluye alfabetización)	Éducation primaire (ordinaire et spéciale ; comprend l’alphabétisation)
+963	2011	CAT	Código área, orientación, curso o carrera	Media básica: área, curso o carrera sin especificar	Secondaire inférieur : domaine, cursus ou carrière non spécifié
+964	2011	CAT	Código área, orientación, curso o carrera	Ciclo básico	Cycle de base
+965	2011	CAT	Código área, orientación, curso o carrera	Código fuera de la versión 2019 del CNED_08 (por su estructura: media básica, sector arquitectura y construcción)	Code hors de la version 2019 du CNED_08 (en raison de sa structure : secondaire inférieur, secteur architecture et construction)
+966	2011	CAT	Código área, orientación, curso o carrera	Media superior: área, curso o carrera sin especificar	Niveau secondaire supérieur : domaine, cours ou filière non précisé
+967	2011	CAT	Código área, orientación, curso o carrera	Terciaria: área, curso o carrera sin especificar	Tertiaire : domaine, cours ou filière non précisé
+968	2011	CAT	Código área, orientación, curso o carrera	Terciaria superior (posgrado): área, curso o carrera sin especificar	Tertiaire supérieur (troisième cycle) : domaine, cours ou filière non spécifié
+969	2011/1996	VAR	PERED08	Sabe leer y escribir	Sait lire et écrire
+970	2011	VAR	Años_estudio	Cantidad de años aprobados	Nombre d’années approuvées
+971	2011	VAR	PERAL01	Trabajó por lo menos una hora durante la semana pasada	A travaillé au moins une heure pendant la semaine dernière
+972	2011	VAR	PERAL02	Trabajó en casa o ayudó en negocio, cuidado de animales, cultivos o huerta	A travaillé à la maison ou a aidé dans une entreprise, pour des animaux, des cultures ou un potager
+973	2011	VAR	PERAL03	Trabajo o negocio al que seguro volverá	Travail ou entreprise auquel il retournera à coup sûr
+974	2011	VAR	PERAL04	Las últimas cuatro semanas buscó trabajo	Au cours des quatre dernières semaines, a cherché du travail
+975	2011	VAR	PERAL05	Ha trabajado antes	A déjà travaillé
+976	2011	VAR	PERAL09	Lugar donde realiza el trabajo	Lieu où il exerce son travail
+977	2011	CAT	Lugar donde realiza el trabajo	En esta localidad, en esta vivienda	Dans cette localité, dans ce logement
+978	2011	CAT	Lugar donde realiza el trabajo	Esta localidad, fuera de esta vivienda	Cette localité, en dehors de ce logement
+979	2011	VAR	PERAL09_1	Código de localidad asociada a lugar donde realiza el trabajo en otra localidad o paraje de este departamento	Code de localité associé au lieu où il exerce son travail dans une autre localité ou un hameau de ce département
+980	2011	VAR	PERAL09_2	Código de departamento asociado a lugar donde realiza el trabajo en otro departamento	Code de département associé au lieu où il exerce son travail dans un autre département
+981	2011	VAR	PERAL09_3	Código de localidad asociada a lugar donde realiza el trabajo en otro departamento	Code de localité associé au lieu où il exerce son travail dans un autre département
+982	2011	VAR	PERAL09_4	Código de país asociado a lugar donde realiza el trabajo en otro país	Code de pays associé au lieu où il exerce son travail dans un autre pays
+983	2011	VAR	PERAL10	Actividad laboral en la vivienda, ¿espacio exclusivo?	Activité professionnelle dans le logement, espace exclusif ?
+984	2011/1996	VAR	PERAL11	Jubilado o pensionista	Retraité ou pensionné
+985	2011	VAR	PERAL12	Quehaceres del hogar	Travaux domestiques
+986	2011/1996	VAR	PERFM01	Hijos nacidos vivos	Enfants nés vivants
+987	2011	VAR	PERFM01_1	Hijos nacidos vivos ignorados	Enfants nés vivants inconnus
+988	2011/1996	VAR	PERFM02	Hijos vivos actualmente	Enfants vivants actuellement
+989	2011	VAR	PERFM02_1	Hijos vivos actualmente ignorados	Enfants vivants actuellement inconnus
+990	2011	VAR	PERFM04_1	Año de nacimiento del último hijo/a	Année de naissance du dernier enfant
+991	2011	VAR	PERFM04_2	Mes de nacimiento de último hijo/a	Mois de naissance du dernier enfant
+992	2011	VAR	PERFM05	Año de nacimiento del primer hijo/a	Année de naissance du premier enfant
+993	2011	VAR	PERDI01	Dificultad permanente para ver	Difficulté permanente à voir
+994	2011	CAT	Dificultad permanente para ver	Sí, alguna dificultad	Oui, une difficulté quelconque
+995	2011	CAT	Dificultad permanente para ver	Sí, mucha dificultad	Oui, beaucoup de difficulté
+996	2011	CAT	Dificultad permanente para ver	Sí, no puede hacerlo	Oui, ne peut pas le faire
+997	2011	VAR	PERDI02	Dificultad permanente para oír	Difficulté permanente à entendre
+998	2011	VAR	PERDI04	Dificultad permanente para caminar o subir escalones	Difficulté permanente à marcher ou à monter des marches
+999	2011	VAR	PERDI05	Dificultad permanente para entender y/o aprender	Difficulté permanente à comprendre et/ou apprendre
+1000	2011	CAT	Condición de actividad económica	Desocupados buscan trabajo por primera vez	Chômeurs cherchant un travail pour la première fois
+1001	2011	CAT	Condición de actividad económica	Desocupados propiamente dichos	Chômeurs proprement dits
+1002	2011	CAT	Condición de actividad económica	Inactivos, otra causas	Inactifs, autres causes
+1003	2011	VAR	NBI_MAT	NBI – materialidad de la vivienda	NBI – matérialité du logement
+1004	2011	CAT	NBI – materialidad de la vivienda	Sin necesidades básicas insatisfechas	Sans besoins de base insatisfaits
+1005	2011	CAT	NBI – materialidad de la vivienda	Con necesidades básicas insatisfechas	Avec besoins de base insatisfaits
+1006	2011	CAT	NBI – materialidad de la vivienda	No corresponde (viviendas colectivas)	Sans objet (logements collectifs)
+1007	2011	VAR	NBI_HAC	NBI – espacio habitable	NBI – espace habitable
+1008	2011	VAR	NBI_COC	NBI – espacio apropiado para cocinar	NBI – espace approprié pour cuisiner
+1009	2011	VAR	NBI_VIV	NBI – vivienda decorosa	NBI – logement décent
+1010	2011	VAR	NBI_AGUA	NBI – acceso al agua potable	NBI – accès à l’eau potable
+1011	2011	VAR	NBI_SANEA	NBI – saneamiento	NBI – assainissement
+1012	2011	VAR	NBI_ELECT	NBI – acceso a la energía eléctrica	NBI – accès à l’énergie électrique
+1013	2011	VAR	NBI_CALEF	NBI – calefacción de ambientes	NBI – chauffage des pièces
+1014	2011	VAR	NBI_REFRIG	NBI – refrigeración de alimentos	NBI – réfrigération des aliments
+1015	2011	VAR	NBI_CALENTADOR	NBI – agua caliente para el baño	NBI – eau chaude pour le bain
+1016	2011	VAR	NBI_CONFORT	NBI – artículos básicos de confort	NBI – articles de confort de base
+1017	2011	VAR	NBI_EDUCACIÓN	NBI – acceso a la educación	NBI – accès à l’éducation
+1018	2011	VAR	NBI_CANTIDAD	Cantidad de necesidades básicas insatisfechas (NBI)	Nombre de besoins de base insatisfaits (NBI)
+1019	2011	CAT	Cantidad de necesidades básicas insatisfechas (NBI)	Con una necesidad básica insatisfecha	Avec un besoin de base insatisfait
+1020	2011	CAT	Cantidad de necesidades básicas insatisfechas (NBI)	Con dos necesidades básicas insatisfechas	Avec deux besoins de base insatisfaits
+1021	2011	CAT	Cantidad de necesidades básicas insatisfechas (NBI)	Con tres o más necesidades básicas insatisfechas	Avec trois besoins de base insatisfaits ou plus
+1022	2011	T		Columnas derivadas	Colonnes dérivées
+1023	2011	DT		Agregadas por el proyecto sobre las variables crudas del INE.	Ajoutées par le projet sur les variables brutes de l'INE.
+1024	2011	DESC	Departamento	Nombre del departamento, en MAYÚSCULAS y sin tilde (derivada de DPTO).	Nom du département, en MAJUSCULES et sans accent (dérivé de DPTO).
+1025	2011/1996	VAR	sexo	Sexo	Sexe
+1026	2011	DESC	Sexo	'Hombres' | 'Mujeres' (derivada de PERPH02).	'Hommes' | 'Femmes' (dérivé de PERPH02).
+1027	2011	DESC	Edad	Años cumplidos, de 0 a 111 (derivada de PERNA01).	Années révolues, de 0 à 111 (dérivé de PERNA01).
+1028	2011	VAR	asc_afro	Mención de ascendencia afro o negra	Mention d'ascendance afro ou noire
+1029	2011	DESC	Mención de ascendencia afro o negra	'Si' | 'No' | NULL (derivada de PERER01_1). Es la MENCIÓN: quien se declara afrodescendiente aunque también declare otra ascendencia. Para contar afrodescendientes se usa esta variable, no asc_principal.	'Oui' | 'Non' | NULL (dérivé de PERER01_1). Il s'agit de la MENTION : personne qui se déclare d'ascendance afrodescendante même si elle déclare aussi une autre ascendance. Pour compter les afrodescendants, on utilise cette variable, et non asc_principal.
+1030	2011	DESC	Ascendencia principal	'Afro o Negra', 'Asiática o Amarilla', 'Blanca', 'Indígena', 'Otra', 'Ninguna' o NULL (derivada de PERER02). La responden todas las personas que declararon al menos una ascendencia; NULL son las que no declararon ninguna. 'Ninguna' significa que declaró varias y no eligió una principal. Es DISTINTA de la mención: hay menos personas con ascendencia principal afro que con mención de ascendencia afro.	'Afro ou Noire', 'Asiatique ou Jaune', 'Blanche', 'Indigène', 'Autre', 'Aucune' ou NULL (dérivé de PERER02). Répondu par toutes les personnes ayant déclaré au moins une ascendance ; NULL correspond à celles qui n’en ont déclaré aucune. 'Aucune' signifie qu’elle en a déclaré plusieurs et n’a pas choisi une principale. C’est DIFFÉRENT de la mention : il y a moins de personnes avec une ascendance principale afro qu’avec une mention d'ascendance afro.
+1031	2011	VAR	DISC_TIENE	Tiene discapacidad	A un handicap
+1032	2011	DESC	Tiene discapacidad	1 = tiene | 0 = no tiene | 9 = no relevado o ignorado | NULL = fuera del cuadro del INE (viviendas con moradores ausentes y secreto estadístico). Derivada de PERDI01, PERDI02, PERDI04 y PERDI05 con el criterio del cuadro que publica el INE para 2011: tiene discapacidad quien declara al menos alguna dificultad permanente para ver, oír, caminar o subir escalones (2 años y más) o entender y/o aprender (6 años y más). El porcentaje se calcula sobre todas las personas con dato en la variable, incluido el código 9: 15,9 %. No es comparable con DISC_TIENE del Censo 2023, que exige mucha dificultad o no poder hacerlo.	1 = a ; 0 = n’en a pas ; 9 = non collecté ou inconnu ; NULL = hors du champ de l’INE (logements avec occupants absents et secret statistique). Dérivée de PERDI01, PERDI02, PERDI04 et PERDI05 selon le critère du tableau publié par l’INE pour 2011 : a un handicap toute personne qui déclare au moins une difficulté permanente à voir, entendre, marcher ou monter des marches (2 ans et plus) ou à comprendre et/ou apprendre (6 ans et plus). Le pourcentage est calculé sur toutes les personnes avec donnée dans la variable, y compris le code 9 : 15,9 %. Non comparable avec DISC_TIENE du Recensement 2023, qui exige beaucoup de difficulté ou l’impossibilité de le faire.
+1033	2011	VAR	DIFICULTAD	Grado de dificultad	Degré de difficulté
+1034	2011	DESC	Grado de dificultad	0 = menor de 5 años | 1 = no tiene | 2 = leve | 3 = moderada | 4 = severa | 5 = no relevado | 6 = ignorado | NULL = viviendas con moradores ausentes y secreto estadístico. Derivada de PERDI01, PERDI02, PERDI04 y PERDI05 con la regla de la variable DIFICULTAD del Censo 2023: el mayor grado de dificultad declarado entre los dominios relevados, en la población de 5 años y más (leve = alguna dificultad, moderada = mucha dificultad, severa = no puede hacerlo). El Censo 2011 relevó cuatro dominios (ver, oír, caminar o subir escalones, entender y/o aprender) y el de 2023 seis. Los porcentajes por grado se calculan sobre las personas con respuesta válida (códigos 1 a 4).	0 = moins de 5 ans | 1 = n’a pas de difficulté | 2 = légère | 3 = modérée | 4 = sévère | 5 = non collecté | 6 = inconnu | NULL = logements avec occupants absents et secret statistique. Dérivée de PERDI01, PERDI02, PERDI04 et PERDI05 selon la règle de la variable DIFICULTAD du Recensement 2023 : le plus grand degré de difficulté déclaré parmi les domaines relevés, dans la population de 5 ans et plus (légère = quelque difficulté, modérée = beaucoup de difficulté, sévère = ne peut pas le faire). Le Recensement 2011 a relevé quatre domaines (voir, entendre, marcher ou monter des marches, comprendre et/ou apprendre) et celui de 2023, six. Les pourcentages par degré sont calculés sur les personnes avec réponse valide (codes 1 à 4).
+1035	2011	VAR	nbi	Cantidad de NBI del hogar	Nombre de NBI du ménage
+1036	2011	DESC	Cantidad de NBI del hogar	De 0 a 3, TOPEADA: el 3 significa '3 o más', no existe el 4. Es del hogar y se repite en cada integrante (derivada de NBI_CANTIDAD).	De 0 à 3, PLAFONNÉ : le 3 signifie '3 ou plus', il n’existe pas de 4. C’est pour le ménage et cela se répète pour chaque membre (dérivée de NBI_CANTIDAD).
+1037	2011	VAR	hogar_key	Identificador de hogar	Identifiant du ménage
+1038	2011	DESC	Identificador de hogar	ID_VIVIENDA || '-' || HOGID. Clave interna del proyecto: para contar hogares, COUNT(DISTINCT hogar_key).	ID_VIVIENDA || '-' || HOGID. Clé interne du projet : pour compter les ménages, COUNT(DISTINCT hogar_key).
+1039	2011	VAR	vivienda_key	Identificador de vivienda	Identifiant du logement
+1040	2011	DESC	Identificador de vivienda	= ID_VIVIENDA. Clave interna del proyecto: para contar viviendas, COUNT(DISTINCT vivienda_key).	= ID_VIVIENDA. Clé interne du projet : pour compter les logements, COUNT(DISTINCT vivienda_key).
+1041	2011/1996	VAR	codsec	Código de sección censal	Code de section de recensement
+1042	2011	DESC	Código de sección censal	departamento*100 + SECC.	département*100 + SECC.
+1043	2011	VAR	codloc	Código de localidad	Code de localité
+1044	2011	DESC	Código de localidad	departamento*1000 + LOC. Es la clave del JOIN con la tabla localidades.	département*1000 + LOC. C’est la clé du JOIN avec la table des localités.
+1045	2004	T		Personas, hogares y viviendas	Personnes, ménages et logements
+1046	2004	DT		TABLA censo2004:	TABLE censo2004:
+1047	2004	CAT	Código del departamento	El nombre del departamento figura en nom_dpto	Le nom du département figure dans nom_dpto
+1048	2004	CAT	Código de la sección censal	Código de dos dígitos. Se conserva el cero inicial	Code à deux chiffres. Le zéro initial est conservé
+1049	2004	CAT	Código del segmento censal	Código de tres dígitos. Se interpreta junto con dpto y secc	Code à trois chiffres. Il se lit avec dpto et secc
+1050	2004	CAT	Código de la localidad censal	Área urbana. El código se interpreta junto con dpto	Zone urbaine. Le code se lit avec dpto
+1051	2004	CAT	Código de la localidad censal	Área rural del departamento	Zone rurale du département
+1052	2004	VAR	urb_rur	Área en que se ubica la vivienda	Zone où se situe le logement
+1053	2004	CAT	Área en que se ubica la vivienda	Área amanzanada (urbana)	Zone lotie (urbaine)
+1054	2004	CAT	Área en que se ubica la vivienda	Área no amanzanada (rural)	Zone non lotie (rurale)
+1055	2004	VAR	barrio	Código del barrio de Montevideo	Code du quartier de Montevideo
+1056	2004	CAT	Código del barrio de Montevideo	El nombre del barrio figura en nom_barrio	Le nom du quartier figure dans nom_barrio
+1057	2004	CAT	Código del barrio de Montevideo	No corresponde fuera de Montevideo	Sans objet hors de Montevideo
+1058	2004	VAR	nom_dpto	Nombre del departamento	Nom du département
+1059	2004	CAT	Nombre del departamento	Nombre asociado al código dpto	Nom associé au code dpto
+1060	2004	VAR	nom_loc	Nombre de la localidad censal	Nom de la localité de recensement
+1061	2004	CAT	Nombre de la localidad censal	Nombre asociado a la combinación de dpto y loc	Nom associé à la combinaison de dpto et loc
+1062	2004	CAT	Nombre de la localidad censal	Área rural del departamento (loc = 900)	Zone rurale du département (loc = 900)
+1063	2004	VAR	nom_barrio	Nombre del barrio de Montevideo	Nom du quartier de Montevideo
+1064	2004	CAT	Nombre del barrio de Montevideo	Nombre asociado al código barrio	Nom associé au code quartier
+1065	2004	VAR	ccz	Número del Centro Comunal Zonal de Montevideo	Numéro du Centre communal de zone de Montevideo
+1066	2004	CAT	Número del Centro Comunal Zonal de Montevideo	Centro Comunal Zonal al que pertenece la vivienda	Centre communal de zone auquel appartient le logement
+1067	2004	VAR	secpol	Número de la seccional policial	Numéro du commissariat de police
+1068	2004	CAT	Número de la seccional policial	Seccional policial dentro del departamento	Commissariat de police dans le département
+1069	2004	CAT	Número de la seccional policial	Seccional sin identificar. Código sin etiqueta en el diccionario	Commissariat non identifié. Code sans étiquette dans le dictionnaire
+1070	2004	VAR	asentamien	¿La vivienda está en un asentamiento irregular?	Le logement est-il situé dans une implantation irrégulière ?
+1071	2004	CAT	¿La vivienda está en un asentamiento irregular?	Fuera de un asentamiento irregular	Hors d'une implantation irrégulière
+1072	2004	CAT	¿La vivienda está en un asentamiento irregular?	En un asentamiento irregular	Dans une implantation irrégulière
+1073	2004	VAR	id_viv	Identificador de la vivienda	Identifiant du logement
+1074	2004	CAT	Identificador de la vivienda	Se repite en las filas de una misma vivienda	Se répète dans les lignes d'un même logement
+1075	2004	VAR	uso_viv	Uso principal de la vivienda	Usage principal du logement
+1076	2004	CAT	Uso principal de la vivienda	Vivienda particular	Logement particulier
+1077	2004	CAT	Uso principal de la vivienda	Vivienda colectiva	Logement collectif
+1078	2004	VAR	tipviv_p	Tipo de vivienda particular	Type de logement particulier
+1079	2004/1996	CAT	Tipo de vivienda particular	Apartamento	Appartement
+1080	2004	CAT	Tipo de vivienda particular	En un local no destinado a vivienda	Dans un local non destiné à l’habitation
+1081	2004	CAT	Tipo de vivienda particular	No corresponde en viviendas colectivas	Sans objet dans les logements collectifs
+1082	2004	CAT	Tipo de vivienda particular	Posible dato perdido. Código sin etiqueta en el diccionario	Donnée possible manquante. Code sans libellé dans le dictionnaire
+1083	2004	CAT	Cantidad de hogares particulares en la vivienda	Cantidad de hogares particulares residentes	Nombre de ménages particuliers résidents
+1084	2004	CAT	Cantidad de hogares particulares en la vivienda	Vivienda particular desocupada o vivienda colectiva	Logement particulier vacant ou logement collectif
+1085	2004	VAR	desocupada	Motivo de desocupación de la vivienda particular	Motif de vacance du logement particulier
+1086	2004	CAT	Motivo de desocupación de la vivienda particular	Para alquilar o vender	À louer ou à vendre
+1087	2004	CAT	Motivo de desocupación de la vivienda particular	En la etapa final de construcción o reparación	À l’étape finale de construction ou de réparation
+1088	2004	CAT	Motivo de desocupación de la vivienda particular	De uso temporal	À usage temporaire
+1089	2004	CAT	Motivo de desocupación de la vivienda particular	Por otras causas	Pour d’autres causes
+1090	2004	CAT	Motivo de desocupación de la vivienda particular	No corresponde si es una vivienda particular ocupada o colectiva	Sans objet s’il s’agit d’un logement particulier occupé ou collectif
+1091	2004	VAR	tipviv_c	Tipo de vivienda colectiva	Type de logement collectif
+1092	2004	CAT	Tipo de vivienda colectiva	Hotel o similar	Hôtel ou similaire
+1093	2004	CAT	Tipo de vivienda colectiva	Hospital o sanatorio con internación	Hôpital ou sanatorium avec hospitalisation
+1094	2004	CAT	Tipo de vivienda colectiva	Establecimiento de reclusión	Établissement de détention
+1095	2004/1996	CAT	Tipo de vivienda colectiva	Asilo	Asile
+1096	2004	CAT	Tipo de vivienda colectiva	No corresponde en viviendas particulares	Sans objet dans les logements particuliers
+1097	2004	VAR	habitual_c	¿Residen habitualmente en la vivienda personas que integran el hogar colectivo?	Des personnes appartenant au ménage collectif résident-elles habituellement dans le logement ?
+1098	2004	VAR	habitual_n	¿Residen habitualmente en la vivienda personas que no integran el hogar colectivo?	Des personnes n’appartenant pas au ménage collectif résident-elles habituellement dans le logement ?
+1099	2004	CAT	¿Residen habitualmente en la vivienda personas que no integran el hoga	No corresponde en viviendas particulares. En dos viviendas colectivas no consta la respuesta	Sans objet dans les logements particuliers. Dans deux logements collectifs, la réponse n’est pas indiquée
+1100	2004	VAR	nfondo_com	Cantidad de hogares particulares en la vivienda colectiva	Nombre de ménages particuliers dans le logement collectif
+1101	2004	CAT	Cantidad de hogares particulares en la vivienda colectiva	En viviendas colectivas no hay hogares particulares registrados. En viviendas particulares no corresponde	Dans les logements collectifs, il n’y a pas de ménages particuliers enregistrés. Dans les logements particuliers, sans objet
+1102	2004	VAR	viv_hog	Cantidad de hogares en la vivienda	Nombre de ménages dans le logement
+1103	2004	CAT	Cantidad de hogares en la vivienda	El cero indica que la vivienda no tiene hogares registrados	Le zéro indique que le logement n’a pas de ménages enregistrés
+1104	2004	VAR	viv_pers	Cantidad de personas en la vivienda	Nombre de personnes dans le logement
+1105	2004	CAT	Cantidad de personas en la vivienda	El cero indica que la vivienda no tiene residentes habituales	Le zéro indique que le logement n’a pas de résidents habituels
+1106	2004	VAR	viv_homb	Cantidad de hombres en la vivienda	Nombre d’hommes dans le logement
+1107	2004	CAT	Cantidad de hombres en la vivienda	El cero indica que no hay hombres registrados en la vivienda	Le zéro indique qu’il n’y a pas d’hommes enregistrés dans le logement
+1108	2004	VAR	viv_muj	Cantidad de mujeres en la vivienda	Nombre de femmes dans le logement
+1109	2004	CAT	Cantidad de mujeres en la vivienda	El cero indica que no hay mujeres registradas en la vivienda	Le zéro indique qu'il n'y a pas de femmes enregistrées dans le logement
+1110	2004	VAR	tipohogar	Tipo de hogar	Type de ménage
+1111	2004	CAT	Tipo de hogar	Hogar particular	Ménage particulier
+1112	2004	CAT	Tipo de hogar	Hogar colectivo	Ménage collectif
+1113	2004	CAT	Tipo de hogar	No corresponde en filas sin hogar (per = 0)	Sans objet dans les lignes sans ménage (per = 0)
+1114	2004	VAR	nhogar	Número de orden del hogar dentro de la vivienda	Numéro d'ordre du ménage dans le logement
+1115	2004	CAT	Número de orden del hogar dentro de la vivienda	Hogar particular, según su orden dentro de la vivienda	Ménage particulier, selon son ordre dans le logement
+1116	2004	CAT	Número de orden del hogar dentro de la vivienda	Identificador observado en dos hogares particulares de viviendas colectivas	Identifiant observé dans deux ménages particuliers de logements collectifs
+1117	2004	CAT	Cantidad de personas en el hogar	Personas que residen habitualmente en el hogar	Personnes qui résident habituellement dans le ménage
+1118	2004	VAR	hog_homb	Cantidad de hombres en el hogar	Nombre d'hommes dans le ménage
+1119	2004	CAT	Cantidad de hombres en el hogar	Hombres que residen habitualmente en el hogar	Hommes qui résident habituellement dans le ménage
+1120	2004	CAT	Cantidad de hombres en el hogar	Hogar sin hombres registrados (per = 1) o fila sin hogar (per = 0)	Ménage sans hommes enregistrés (per = 1) ou ligne sans ménage (per = 0)
+1121	2004	VAR	hog_muj	Cantidad de mujeres en el hogar	Nombre de femmes dans le ménage
+1122	2004	CAT	Cantidad de mujeres en el hogar	Mujeres que residen habitualmente en el hogar	Femmes qui résident habituellement dans le ménage
+1123	2004	CAT	Cantidad de mujeres en el hogar	Hogar sin mujeres registradas (per = 1) o fila sin hogar (per = 0)	Ménage sans femmes enregistrées (per = 1) ou ligne sans ménage (per = 0)
+1124	2004	VAR	nro_person	Número de orden de la persona dentro del hogar	Numéro d'ordre de la personne dans le ménage
+1125	2004	CAT	Número de orden de la persona dentro del hogar	Se interpreta junto con id_viv y nhogar	S'interprète avec id_viv et nhogar
+1126	2004	CAT	Número de orden de la persona dentro del hogar	No corresponde en filas sin persona (per = 0)	Sans objet dans les lignes sans personne (per = 0)
+1127	2004	VAR	sexo	Sexo de la persona	Sexe de la personne
+1128	2004	VAR	edad	Edad de la persona en años cumplidos	Âge de la personne en années révolues
+1129	2004	CAT	Edad de la persona en años cumplidos	Años cumplidos al momento del censo	Années révolues au moment du recensement
+1130	2004	CAT	Edad de la persona en años cumplidos	Menor de un año si per = 1. Si per = 0, no corresponde	Moins d'un an si per = 1. Si per = 0, sans objet
+1131	2004	VAR	viv	Registro para contar viviendas	Enregistrement pour compter les logements
+1132	2004	VAR	hog	Registro para contar hogares	Enregistrement pour compter les ménages
+1133	2004	VAR	per	Registro para contar personas	Enregistrement pour compter les personnes
+1134	2004	VAR	fuente	Archivo de origen del registro (control de carga: csv o dbf)	Fichier d'origine de l'enregistrement (contrôle de chargement : csv ou dbf)
+1135	2004/1996	T		Nomenclátor	Nomenclateur
+1136	2004/1996	DT		NOMENCLÁTOR (solo para JOIN por nombre, nunca como tabla de hechos):	NOMENCLATEUR (seulement pour JOIN par nom, jamais comme table de faits): ||| NOMENCLATEUR (uniquement pour JOIN par nom, jamais comme table de faits):
+1137	1996	DT		TABLA personas_1996:	TABLE personnes_1996:
+1138	1996	DESC	Departamento	Código de departamento censal. Etiquetas en cod_departamentos	Code de département censal. Étiquettes dans cod_departamentos
+1139	1996	DESC	Segmento censal	Código de segmento censal. Mínima unidad de publicación de microdatos	Code de segment de recensement. Unité minimale de publication des microdonnées
+1140	1996	DESC	Localidad	Código de localidad censal. Etiquetas en cod_localidades_1963_2023 (cod_1996)	Code de localité censal. Étiquettes dans cod_localidades_1963_2023 (cod_1996)
+1141	1996	DESC	Número de vivienda	Número de orden de la vivienda dentro del segmento	Numéro d'ordre du logement dans le segment
+1142	1996	CAT	Tipo de vivienda	Apartamento o cuarto en una escuela, fábrica u otro establecimiento	Appartement ou chambre dans une école, une usine ou un autre établissement
+1143	1996	CAT	Tipo de vivienda	Local no construido para habitación	Local non construit pour l'habitation
+1144	1996	CAT	Tipo de vivienda	Vivienda móvil (carpa, casa rodante u otra similar)	Logement mobile (tente, caravane ou autre similaire)
+1145	1996	CAT	Tipo de vivienda	Otra vivienda particular	Autre logement particulier
+1146	1996	CAT	Tipo de vivienda	Hotel, tiempo compartido, parador o motel	Hôtel, séjour partagé, auberge ou motel
+1147	1996	CAT	Tipo de vivienda	Hospital o sanatorio	Hôpital ou sanatorium
+1148	1996	CAT	Tipo de vivienda	Otra vivienda colectiva	Autre logement collectif
+1149	1996	CAT	Tipo de vivienda	Persona sin vivienda (caminante)	Personne sans logement (itinérante)
+1150	1996	CAT	Tipo de vivienda	15=Vivienda particular de tipo ignorado, 16=Vivienda colectiva de tipo ignorado	15=Logement particulier de type inconnu, 16=Logement collectif de type inconnu
+1151	1996	VAR	barrio	Barrio (Montevideo)	Quartier (Montevideo)
+1152	1996	DESC	Barrio (Montevideo)	Código de barrio (sólo Montevideo). Etiquetas en cod_barrios_mvd	Code de quartier (Montevideo seulement). Étiquettes dans cod_barrios_mvd
+1153	1996	VAR	ccz	Centro Comunal Zonal (Montevideo)	Centre communal zonal (Montevideo)
+1154	1996	DESC	Centro Comunal Zonal (Montevideo)	Número de Centro Comunal Zonal (sólo Montevideo)	Numéro de centre communal zonal (Montevideo seulement)
+1155	1996	VAR	hogarviv	Número de hogar en la vivienda	Numéro de ménage dans le logement
+1156	1996	DESC	Número de hogar en la vivienda	Número de orden del hogar dentro de la vivienda. 00 = hogar colectivo	Numéro d'ordre du ménage dans le logement. 00 = ménage collectif
+1157	1996	VAR	parentesco	Parentesco	Parenté
+1158	1996	CAT	Parentesco	Jefe o jefa del hogar	Chef ou cheffe du ménage
+1159	1996	CAT	Parentesco	Cónyuge o pareja en unión libre	Conjoint ou conjointe en union libre
+1160	1996	CAT	Parentesco	Hijo o hija	Fils ou fille
+1161	1996	CAT	Parentesco	Hijo o hija del cónyuge o de la pareja	Fils ou fille du conjoint ou de la conjointe, ou du partenaire
+1162	1996	CAT	Parentesco	Yerno o nuera	Gendre ou bru
+1163	1996	CAT	Parentesco	Nieto o nieta	Petit-fils ou petite-fille
+1164	1996	CAT	Parentesco	Padres o suegros	Parents ou beaux-parents
+1165	1996	CAT	Parentesco	Otro pariente	Autre parent
+1166	1996	CAT	Parentesco	Personal de servicio doméstico y sus familiares	Personnel de service domestique et ses proches
+1167	1996	CAT	Parentesco	No pariente	Non apparenté
+1168	1996	CAT	Parentesco	Residente de un hogar colectivo	Résident d’un ménage collectif
+1169	1996	DESC	Sexo	¿Es hombre o mujer?	Est-ce un homme ou une femme ?
+1170	1996	DESC	Edad	¿Cuántos años cumplidos tiene? Menores de 1 año: 00. Mayores de 99 años: 99 (tope superior)	Combien d’années révolues a-t-il/elle ? Moins de 1 an : 00. Plus de 99 ans : 99 (plafond supérieur)
+1171	1996	CAT	Jubilado o pensionista	9=Ignorado	9=Inconnu
+1172	1996	VAR	saludtot	Cobertura de salud	Couverture de santé
+1173	1996	DESC	Cobertura de salud	¿Tiene actualmente derechos vigentes en alguna institución para atender su salud, en servicios de cobertura total?	A-t-il/elle actuellement des droits en vigueur dans une institution pour prendre en charge sa santé, dans des services de couverture totale ?
+1174	1996	CAT	Cobertura de salud	Ministerio de Salud Pública (MSP) con carné vigente	Ministère de la Santé publique (MSP) avec carte en vigueur
+1175	1996	CAT	Cobertura de salud	Mutualista, cooperativa médica u otra institución similar	Mutuelle, coopérative médicale ou autre institution similaire
+1176	1996	CAT	Cobertura de salud	Sanidad militar	Santé militaire
+1177	1996	CAT	Cobertura de salud	Sanidad policial	Santé policière
+1178	1996	CAT	Cobertura de salud	Otros servicios de cobertura total	Autres services de couverture totale
+1179	1996	VAR	saludpar	Cobertura de salud parcial	Couverture de santé partielle
+1180	1996	DESC	Cobertura de salud parcial	¿Y en servicios de cobertura parcial?	Et dans des services de couverture partielle ?
+1181	1996	CAT	Cobertura de salud parcial	Asignaciones familiares	Allocations familiales
+1182	1996	CAT	Cobertura de salud parcial	Unidades móviles de emergencia	Unités mobiles d’urgence
+1183	1996	CAT	Cobertura de salud parcial	Otros seguros parciales	Autres assurances partielles
+1184	1996	VAR	habitaqui	Reside en esta localidad	Réside dans cette localité
+1185	1996	DESC	Reside en esta localidad	¿En qué localidad o paraje vive habitualmente?	Dans quelle localité ou hameau vit-il/elle habituellement ?
+1186	1996	CAT	Reside en esta localidad	Vive habitualmente en esta localidad o paraje	Vit habituellement dans cette localité ou hameau
+1187	1996	VAR	habdepc	Departamento o país de residencia	Département ou pays de résidence
+1188	1996	DESC	Departamento o país de residencia	Departamento o país donde vive habitualmente. Etiquetas en cod_departamentos y cod_localidad_1996	Département ou pays où il/elle vit habituellement. Étiquettes dans cod_departamentos et cod_localidad_1996
+1189	1996	VAR	hablocc	Localidad de residencia	Localité de résidence
+1190	1996	DESC	Localidad de residencia	Localidad donde vive habitualmente. Etiquetas en cod_localidad_1996	Localité où il/elle vit habituellement. Étiquettes dans cod_localidad_1996
+1191	1996	VAR	menor5	Residencia hace 5 años (menores de 5)	Résidence il y a 5 ans (moins de 5 ans)
+1192	1996	DESC	Residencia hace 5 años (menores de 5)	¿En qué localidad o paraje vivía habitualmente hace 5 años en esta fecha?	Dans quelle localité ou hameau vivait-il/elle habituellement il y a 5 ans à cette date ?
+1193	1996	VAR	hace5aqui	Residía en esta localidad hace 5 años	Résidait dans cette localité il y a 5 ans
+1194	1996	CAT	Residía en esta localidad hace 5 años	Hace cinco años vivía en esta localidad o paraje	Il y a cinq ans, vivait dans cette localité ou hameau
+1195	1996	VAR	hac5depc	Departamento o país de residencia hace 5 años	Département ou pays de résidence il y a 5 ans
+1196	1996	DESC	Departamento o país de residencia hace 5 años	Departamento o país donde vivía hace 5 años	Département ou pays où vivait il y a 5 ans
+1197	1996	VAR	hac5loc	Localidad de residencia hace 5 años	Localité de résidence il y a 5 ans
+1198	1996	DESC	Localidad de residencia hace 5 años	Localidad donde vivía hace 5 años	Localité où vivait il y a 5 ans
+1199	1996	VAR	nacioaqui	Nació en esta localidad	Est né dans cette localité
+1200	1996	DESC	Nació en esta localidad	¿En qué localidad o paraje pasó a vivir cuando nació?	Dans quelle localité ou hameau est-il allé vivre à la naissance ?
+1201	1996	CAT	Nació en esta localidad	Al nacer, pasó a vivir en esta localidad o paraje	À la naissance, est allé vivre dans cette localité ou hameau
+1202	1996	VAR	nacdepc	Departamento o país de nacimiento	Département ou pays de naissance
+1203	1996	DESC	Departamento o país de nacimiento	Departamento o país donde pasó a vivir cuando nació	Département ou pays où il est allé vivre à la naissance
+1204	1996	VAR	naclocc	Localidad de nacimiento	Localité de naissance
+1205	1996	DESC	Localidad de nacimiento	Localidad donde pasó a vivir cuando nació	Localité où il est allé vivre à la naissance
+1206	1996	VAR	llegada	Año de llegada al Uruguay	Année d’arrivée en Uruguay
+1207	1996	DESC	Año de llegada al Uruguay	Si reside en Uruguay y nació en el extranjero, ¿en qué año llegó al Uruguay para vivir en él? Dos últimos dígitos del año (precedido de 19 en el formulario). Solo tiene dato en residentes habituales en Uruguay. El 99 es año ignorado: aparece en nacidos en el exterior que no declararon el año y también cuando se desconoce el lugar de nacimiento	S’il réside en Uruguay et est né à l’étranger, en quelle année est-il arrivé en Uruguay pour y vivre ? Deux derniers chiffres de l’année (précédés de 19 sur le formulaire). Donnée seulement pour les résidents habituels en Uruguay. 99 est l’année ignorée : apparaît chez les personnes nées à l’étranger qui n’ont pas déclaré l’année et aussi quand le lieu de naissance est inconnu
+1208	1996	CAT	Año de llegada al Uruguay	99=Ignorado	99=Ignoré
+1209	1996	DESC	Sabe leer y escribir	¿Sabe leer y escribir? (si sólo lee o sólo escribe, no)	Sait-il lire et écrire ? (s’il lit seulement ou écrit seulement, non)
+1210	1996	VAR	nivel	Nivel educativo más alto al que asistió	Niveau d’études le plus élevé fréquenté

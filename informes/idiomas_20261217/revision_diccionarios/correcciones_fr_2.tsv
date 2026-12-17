@@ -1,0 +1,278 @@
+1211	Parmi les niveaux d’enseignement suivants, quel est le plus élevé que vous avez fréquenté ?	sintaxis incorrecta («le plus élevé fréquenté»); trato de usted (vous) como en 1218, 1359 y 1455
+1212	Liceo ou cycle de base du secondaire	DUDA: «lycée» es falso amigo (en francés es el segundo ciclo); el liceo uruguayo aquí es el ciclo básico; se deja el término local
+1213	Preparatorios ou deuxième cycle du secondaire	DUDA: «classes préparatoires» es falso amigo (en Francia son estudios posteriores al bachillerato); se deja el término local
+1215	Formation des enseignants	término estándar para «formación docente»
+1216	Études militaires ou policières	«carrera» = estudios cursados; «carrière» en francés es la trayectoria laboral
+1218	Concernant ce niveau, actuellement, vous... ?	agregaba el verbo «fréquentez», que no está en la pregunta y no encaja con las categorías (abandonó, finalizó)
+1225	Combien d’années avez-vous validées dans ce niveau ?	unifica el trato de usted (vous) como en 1359
+1227	Orientation ou filière suivie	coherencia con la descripción 1228 («filière»)
+1228	Quelle est l’orientation ou la filière suivie ? Codifiée selon le manuel UY96EDUCCO. Uniquement pour ceux qui ont coché le groupe b à la question 12. Classification nationale de l’éducation CNED-95 (degré + secteur + programme). Catalogue complet dans la table cned95	«Classement» → «Classification» (igual que 1362); tabla de la base = «table», no «tableau»
+1230	Programmes généraux centrés sur les lettres et les sciences sociales	«humanidades» = «lettres» (CITE); «sciences humaines et sciences sociales» se solapaba; unifica con 1246, 1275, 1326 y 1332
+1233	Programmes de sixième année, orientation droit	es sexto año de secundaria con orientación; «sixième année de droit» se lee como sexto año de la carrera
+1234	Programmes de sixième année, orientation économie	ídem 1233
+1235	Programmes de sixième année, orientation médecine	ídem 1233
+1236	Programmes de sixième année, orientation agronomie	ídem 1233
+1237	Programmes de sixième année, orientation ingénierie	ídem 1233
+1238	Programmes de sixième année, orientation architecture	ídem 1233
+1241	Programmes de formation d’assistant d’éducation de l’enseignement secondaire	DUDA: «adjoint rattaché» es un calco de «adscrito»; el adscripto es un cargo de apoyo educativo en el liceo
+1246	Programmes de lettres	unifica «humanidades» = «lettres»
+1269	Programmes de traduction	«traductorado» es la carrera de traducción; no incluye «interprète»
+1275	Autres programmes de lettres	unifica «humanidades» = «lettres»
+1302	Programmes d’odontologie et de stomatologie	elisión incorrecta («d’stomatologie»)
+1305	Programmes de génie chimique	término establecido («génie chimique»); unifica con 1308
+1306	Programmes de génie civil	término establecido («génie civil»)
+1307	Programmes de génie électrique et électronique	término establecido; unifica con 1308
+1309	Programmes d’ingénierie agronomique	«génie agronomique» no se usa
+1310	Autres programmes d’ingénierie	coherencia con 1304 («Programmes d’ingénierie»)
+1319	Programmes d’enseignement militaire relatifs à l’armée de terre	«ejército» = «armée de terre»; «l’armée» sola abarca todas las fuerzas
+1320	Programmes d’enseignement militaire relatifs à l’armée de l’air	unifica con los grados (1490-1496, «Armée de l’air»)
+1323	Autres programmes du premier cycle du troisième degré permettant d’obtenir un premier diplôme universitaire ou son équivalent, n.c.a.	resto de español («n.c.o.e»)
+1325	Programmes postuniversitaires des beaux-arts et des arts appliqués	coherencia con 1395 y 1440
+1326	Programmes postuniversitaires de lettres	elisión incorrecta («de humanités»); unifica «lettres»
+1332	Autres programmes postuniversitaires de lettres	elisión incorrecta («de humanités»); unifica «lettres»
+1343	Programmes postuniversitaires d’ingénierie	coherencia con 1304
+1348	Autres programmes du deuxième cycle du troisième degré, du type de ceux qui permettent d’obtenir un diplôme universitaire supérieur ou son équivalent, n.c.a.	«n.d.a.» → «n.c.a.» (uniforme)
+1351	Suivez-vous ou avez-vous suivi des études techniques ou commerciales d’une durée de 6 mois ou plus ?	pregunta sin sujeto; trato de usted
+1352	Oui, à l’Universidad del Trabajo del Uruguay (UTU)	nombre de institución uruguaya: no se traduce
+1356	Concernant ce cours, actuellement, vous	agregaba el verbo «êtes»; coherencia con 1218
+1361	Études techniques ou commerciales suivies	en francés va en plural («études»)
+1362	Quelles sont les études techniques ou commerciales suivies ? Codifiées selon le manuel UY96EDUCCO. Classification nationale de l’éducation CNED-95 (degré + secteur + programme). Catalogue complet dans la table cned95	«grado» = «degré» (como en 1228 y en «troisième degré»); plural «études»; «table»
+1363	Programmes de formation d’auxiliaire de l’éducation préscolaire et des jardins d’enfants	«auxiliar» = «auxiliaire»; «préprimaire» → «préscolaire» (como 1392 y 1425)
+1380	Programmes de formation d’auxiliaires de laboratoire	«auxiliar» = «auxiliaire» (uniforme)
+1386	Autres programmes d’enseignement agricole, sylvicole et halieutique	unifica con 1345
+1389	Programmes de coiffure et de soins esthétiques	«esthétique personnelle» es un calco
+1397	Programmes relatifs à l’utilisation des machines de bureau	«conduite» no se dice de máquinas de oficina
+1398	Programmes de tenue de livres	«teneduría de libros» = «tenue de livres» (como 1903 y 1981), distinto de «comptabilité»
+1406	Programmes relatifs au secteur de l’alimentation et des boissons	unifica «ramo» = «secteur» (1369, 1370, 1372)
+1409	Programmes relatifs au secteur de l’habillement et similaires	unifica con 1378 («secteur de l’habillement»)
+1439	Programmes de visiteur social	unifica con 1928 («Visiteur social»)
+1441	Programmes d’arts appliqués	artículo sobrante
+1443	Programmes commerciaux, de formation administrative et d’administration	«administración» = «administration» como en el resto
+1448	Programmes d’enseignement agricole, sylvicole et halieutique	unifica con 1345 y 1385 («sylvicole»)
+1453	Autres programmes d’enseignement qui ne peuvent être définis par degrés	«grados» = «degrés» (CITE)
+1456	En union libre	término estadístico para la unión de hecho; «en union» incluiría también a los casados
+1457	Marié(e)	convención francesa para el femenino
+1458	Divorcé(e)	convención francesa para el femenino
+1459	Séparé(e) d’une union libre ou d’un mariage	elisión incorrecta («de union»)
+1460	Veuf/veuve d’une union libre ou d’un mariage	elisión incorrecta («de union»)
+1463	Au cours de la semaine dernière, avez-vous travaillé au moins une heure ?	unifica el trato de usted (vous)
+1464	Travail sans rémunération régulière	error de sentido: decía «trabajo no remunerado regular»; es trabajo sin pago regular
+1465	La semaine dernière, avez-vous fait chez vous quelque chose pour l’extérieur, aidé quelqu’un dans un commerce ou une petite exploitation agricole, ou travaillé, même sans recevoir de rémunération régulière ?	resto de español («chacra»); trato de usted
+1467	La semaine dernière, étiez-vous en congé de maladie, en vacances, suspendu(e), etc., tout en ayant un emploi ?	concordancia rota («mais a un emploi»); trato de usted
+1469	Au cours des quatre dernières semaines, avez-vous recherché un emploi ?	unifica el trato de usted (vous)
+1471	Avez-vous déjà travaillé ?	unifica el trato de usted (vous)
+1473	Profession, métier ou emploi qui lui procure (procurait) les revenus les plus élevés, codifiée en COTA70. Libellés dans la table cota70. Les dénominations de la COTA-70 sont tronquées à 40 caractères dans le fichier de l’INE (192 sur 408). La même profession figure, avec la dénomination complète, dans ciuo88	tabla de la base = «table», no «tableau»
+1475	Classification nationale uniforme des professions CNUO-95, adaptation uruguayenne de la CIUO-88 (5 chiffres : grand groupe, sous-grand groupe, sous-groupe, groupe de base et profession). Catalogue complet dans la table cnuo96. Pour comparer avec le Recensement 2023, chaque profession possède en outre son grand groupe, sous-grand groupe, sous-groupe et groupe de base de la CIUO-08 (équivalence élaborée pour cette application à partir de la liste des dénominations de professions de l’INE et de l’Encuesta Continua de Hogares 2011 ; il ne s’agit pas d’une classification officielle de l’INE)	niveles oficiales de la CITP en francés: «sous-grand groupe» y «groupe de base»; «table»
+1476	Lieutenant-général, général ou colonel de l’Armée de terre	«Ejército» = «Armée de terre» (se distingue de la «Armée de l’air»)
+1477	Lieutenant-colonel de l’Armée de terre	«Ejército» = «Armée de terre»
+1478	Commandant de l’Armée de terre	falso amigo: «major» en francés es un grado de suboficial; «Mayor» = «Commandant»
+1479	Capitaine de l’Armée de terre	«Ejército» = «Armée de terre»
+1480	Lieutenant de 1re classe de l’Armée de terre	resto de español («1°»); unifica con 1507-1516
+1481	Lieutenant de 2e classe de l’Armée de terre	resto de español («2°»)
+1482	Sous-lieutenant de l’Armée de terre	«Ejército» = «Armée de terre»
+1487	Enseigne de vaisseau	grado naval francés; «sous-lieutenant de vaisseau» no existe
+1488	Enseigne de frégate	coherencia con 1487
+1489	Aspirant de marine	«garde marine» es un calco; el guardiamarina es el «aspirant»
+1490	Général de division aérienne, général de brigade aérienne ou colonel de l’Armée de l’air	DUDA: falso amigo, «brigadier» en francés es un grado de tropa; en la Fuerza Aérea uruguaya son grados de oficial general
+1492	Commandant de l’Armée de l’air	falso amigo: «Mayor» = «Commandant»
+1494	Lieutenant de 1re classe de l’Armée de l’air	resto de español («1°»)
+1495	Lieutenant de 2e classe de l’Armée de l’air	resto de español («2°»)
+1497	Officiers des forces armées, n.c.a.	resto de español («n.c.b.o.e.»)
+1498	Sous-officier major de l’Armée de terre	unifica con 1511 («Sous-officier major»)
+1499	Sergent de 1re classe de l’Armée de terre	resto de español («1°»)
+1501	Caporal de 1re classe de l’Armée de terre	resto de español («1a.»); unifica con 1507
+1502	Caporal de 2e classe de l’Armée de terre	resto de español («2a.»)
+1503	Soldat de 1re classe de l’Armée de terre	resto de español («1a.»)
+1504	Soldat de 2e classe de l’Armée de terre	resto de español («2a.»)
+1505	Sous-officier de 1re classe	resto de español («1a.»)
+1506	Sous-officier de 2e classe	resto de español («2a.»)
+1512	Sergent de 1re classe de l’Armée de l’air	faltaba «de»; uniforme con 1513
+1517	Personnel subalterne des forces armées, n.c.a.	sigla inexistente («n.c.b.e.»); minúscula como en 1497
+1520	Magistrat de la Suprema Corte de Justicia, du Tribunal de lo Contencioso Administrativo ou d’un Tribunal de Apelaciones	falso amigo: «ministro» aquí es un juez, no un «ministre»; instituciones uruguayas sin traducir
+1521	Membres de la Corte Electoral, des Juntas Electorales ou magistrats du Tribunal de Cuentas	«ministres» falso amigo; «junte» tiene otra connotación; instituciones uruguayas sin traducir
+1522	Cadres supérieurs de l’administration publique	título de la CITP-88
+1539	Autres responsables de département n.c.a.	sigla inexistente («n.c.b.e.»)
+1553	Professionnels de l’informatique n.c.a.	resto de español («n.c.b.o.e.»)
+1558	Ingénieur électronicien	«électronique» no es nombre de oficio
+1570	Architectes, ingénieurs et assimilés n.c.a.	resto de español («n.c.b.o.e.»)
+1574	Écologue	falso amigo: «écologiste» es el militante; el científico es «écologue»
+1577	Ingénieur agronome en agriculture et élevage	calco («agricole-élevage»)
+1578	Ingénieur agronome en horticulture et productions fermières	DUDA: «granjero» no es «éleveur»; la granja en Uruguay es horticultura, fruticultura y cría menor
+1580	Ingénieur agronome n.c.a.	resto de español («n.c.b.o.e.»)
+1586	Pharmacien	el químico farmacéutico es el «pharmacien»; «pharmacien chimiste» es un grado militar
+1631	Autre professionnel de l’enseignement n.c.a.	resto de español («n.c.b.o.e.»)
+1632	Expert-comptable	DUDA: el contador público (título universitario) es el «expert-comptable»
+1634	Comptable qualifié	DUDA: el perito contable es un título intermedio; «expert-comptable» corresponde al contador público (1632)
+1635	Analyste des emplois	término de la CITP («analyste des emplois»)
+1647	Spécialistes en organisation et administration d’entreprises et assimilés n.c.a.	resto de español («n.c.b.o.e.»)
+1653	Notaire	«notaire public ou notaire» era redundante
+1654	Avoué	error de sentido: «Procureur» ya es el fiscal (1649); el procurador es un auxiliar que tramita ante los juzgados
+1656	Professionnels du droit n.c.a.	resto de español («n.c.b.o.e.»)
+1688	Artiste peintre	término francés; «peintre artistique» es un calco
+1690	Dessinateur-concepteur en arts graphiques	calco («dessinateur de conception»)
+1694	Artiste créateur	término de la CITP («artistes créateurs»)
+1709	Pae (prêtre de culte afro-brésilien)	DUDA: «agent spirituel» no dice nada; el pae es el sacerdote de umbanda
+1716	Surveillant de travaux	«Contremaître» queda reservado a «Capataz»; el sobrestante vigila obras
+1719	Technicien électronicien	«électronique» no es nombre de oficio
+1720	Technicien électronicien en matériel informatique	ídem 1719
+1733	Technicien des mines	término habitual
+1743	Techniciens industriels en sciences physiques, chimiques et de l’ingénieur n.c.a.	«de la ingeniería» = «de l’ingénieur»
+1757	Photographe n.c.a.	resto de español («n.c.b.o.e.»)
+1774	Opérateurs d’équipements optiques et électroniques n.c.a.	resto de español («n.c.b.o.e.»)
+1779	Marin de la marine marchande	«marin marchand» no se dice
+1784	Pilote fluvial	término habitual
+1800	Inspecteur de la circulation	artículo faltante
+1801	Inspecteur n.c.a.	resto de español («n.c.b.o.e.»)
+1820	Technicien industriel en transformation des matières premières n.c.a.	resto de español («n.c.b.o.e.»)
+1843	Professionnels de niveau intermédiaire de la médecine moderne et de la santé (sauf le personnel infirmier et les sages-femmes) n.c.a.	«de sage-femme» incorrecto; «de niveau intermédiaire» uniforme
+1844	Infirmier chef de niveau intermédiaire	«de niveau intermédiaire» uniforme (1883, 1902, 1927)
+1845	Infirmier de niveau intermédiaire	«de niveau intermédiaire» uniforme
+1846	Sage-femme de niveau intermédiaire	«de niveau intermédiaire» uniforme
+1847	Guérisseur-naturopathe	falso amigo: «naturiste» en francés es nudista
+1851	Instituteur non diplômé de l’enseignement primaire	«Maestro» = «Instituteur» como en 1617-1622
+1852	Instituteur non diplômé de l’éducation préscolaire ou du jardin d’enfants	«Maestro» = «Instituteur»; «maternel» no traduce «jardín de infantes» de forma uniforme
+1853	Instituteur non diplômé pour aveugles	«Maestro» = «Instituteur»
+1854	Instituteur non diplômé pour sourds ou muets	«Maestro» = «Instituteur»
+1855	Instituteur non diplômé d’enseignement correctif	«Maestro» = «Instituteur»
+1856	Instituteur non diplômé pour déficients mentaux	«Maestro» = «Instituteur»
+1858	Pilote instructeur de vol	orden de las palabras
+1861	Courtier en devises	DUDA: falso amigo, «agent de change» en francés es el corredor de bolsa; el agente de cambio opera con moneda extranjera
+1871	Vendeur ou placier	«courtier de place» es un calco; el corredor de plaza es el «placier»
+1876	Chef des acheteurs	uniforme con «Chef des vendeurs» (2137)
+1880	Vendeur aux enchères ou commissaire-priseur	«venteur» no existe
+1882	Expert d’assurances ou de sinistres	término del oficio («expert en sinistres»)
+1883	Professionnels de niveau intermédiaire en opérations financières et commerciales, n.c.a.	resto de español («n.c.b.o.e.»)
+1895	Agent chargé de démarches administratives	calco («gestionnaire de démarches auprès des bureaux»)
+1896	Agents commerciaux et courtiers n.c.a.	resto de español («n.c.b.o.e.»)
+1897	Secrétaire de direction	término francés para «secretario ejecutivo»
+1899	Auxiliaire de cabinet d’avocat	«Auxiliar» = «Auxiliaire» (uniforme)
+1900	Auxiliaire d’étude notariale ou clerc aux minutes	«protocole» es error de sentido: el protocolista lleva el protocolo (registro) notarial
+1904	Auxiliaire statistique	«Auxiliar» = «Auxiliaire» (uniforme)
+1906	Secrétaire administratif dans l’administration publique	minúscula como en 1922 y 1923
+1938	Annonceur de radio	forma de la CITP («annonceurs de radio, de télévision»)
+1939	Annonceur de télévision	forma de la CITP
+1944	Chef de fanfare ou de groupe musical	«banda» = «fanfare»; «chef d’orchestre» ya está en 1943
+1949	Acrobate, équilibriste ou trapéziste	errata («équilibrist»)
+1958	Pilote de courses automobiles	error de sentido grave: «cocher» es cochero; es piloto de carreras («carretas» es errata del original)
+1963	Basketteur	término francés
+1971	Opérateur sur machine de traitement de texte	forma de la CITP
+1972	Télexiste	término del oficio
+1974	Chef des clavistes ou opérateurs de saisie de données	el digitador es el «claviste», no el «dactylo» (mecanógrafo, 1968)
+1975	Claviste ou opérateur de saisie de données	ídem 1974
+1977	Opérateur de machine à facturer	la facturadora es la máquina
+1983	Employé de caisse	se distingue de «Cajero» = «Caissier» (2043-2046)
+1984	Employé au calcul ou au paiement des salaires, ou agent de paie	«liquidateur de traitements» es un calco
+1985	Employé aux comptes courants et escomptes	«descuentos» bancarios = «escomptes», no «remises»
+1989	Employé d’actuariat	«actuariel» no se aplica a personas
+1999	Employé de registre des stocks ou d’inventaire	preposición faltante
+2013	Employé à la répartition des véhicules	anglicismo («dispatching»)
+2021	Employé à l’expédition sur les navires ou les quais	anglicismo («dispatching»); uniforme con 2009
+2032	Employé des services postaux n.c.a.	resto de español («n.c.b.o.e.»)
+2041	Auxiliaire administratif ou autre employé de bureau n.c.a.	«Auxiliar» = «Auxiliaire» («Aide» es «Ayudante»); resto de español («n.c.b.o.e.»)
+2045	Guichetier de spectacles publics	el boletero vende entradas; «Caissier» queda para «Cajero»
+2046	Caissier n.c.a.	resto de español («n.c.b.o.e.»)
+2052	Employé d’agence de loteries et de quiniela	error de sentido: la quiniela es un juego de números, no apuestas hípicas
+2053	Preneur ou courtier de paris	«corredor» = «courtier» (uniforme)
+2054	Vendeur de billets de quiniela	error de sentido grave: «turfiste» es el apostador de carreras de caballos
+2063	Employé de voyages de compagnie aérienne ou maritime	calco («entreprises de ligne aérienne»)
+2064	Agent d’information du public	calco («informateur au public»)
+2067	Opérateur de central téléphonique	género: «le central téléphonique»
+2070	Commissaire de bord	término del oficio
+2072	Garçon de cabine de navire	el camarero de barco atiende camarotes; uniforme con 2292 («navires»)
+2073	Receveur d’autobus	el guarda de ómnibus cobra el boleto: «receveur» (CITP: «contrôleurs et receveurs»)
+2080	Majordome, gouvernante ou intendante de maison	error de sentido: «femme de chambre» es mucama, no ama de llaves
+2081	Administrateur de terrain de camping	calco («camp de tourisme»)
+2090	Cantinier et tavernier	«serveur de bar» es otro oficio (2088)
+2091	Garde d’enfants ou baby-sitter	«nounou» es coloquial
+2093	Garde d’enfants en foyer d’accueil pour enfants	«en foyer» era ambiguo (hogar infantil = institución)
+2094	Aide de cabinet dentaire ou assistant de cabinet dentaire	repetía dos veces «assistant»; «Ayudante» = «Aide»
+2095	Aide-soignant	«Ayudante» = «Aide»; término de la CITP («aides-soignants»)
+2096	Aide-ambulancier	«Ayudante» = «Aide»
+2098	Aide-soignant à domicile	«Ayudante» = «Aide»; término de la CITP
+2099	Aide de pharmacie	«Ayudante» = «Aide»
+2100	Aide vétérinaire	«Ayudante» = «Aide»; además chocaba con 1839 («Assistant vétérinaire»)
+2103	Coiffeuse pour dames	DUDA: «coiffeuse et coiffeur» no traduce «peinadora y peluquera» (peluquería de señoras; 2102 es la de caballeros)
+2104	Esthéticien	masculino genérico uniforme
+2110	Accompagnant d’autobus scolaire	«ómnibus» = «autobus» (como 2073)
+2111	Garde-malade	término francés
+2112	Chef des employés des pompes funèbres	uniforme con los demás «Chef des employés»
+2113	Ensevelisseur ou embaumeur	«empaumeur» no existe con ese sentido
+2117	Devin	«divinateur» no es el nombre del oficio
+2129	Geôlier ou gardien de prison	repetía «de prison ou de prison»
+2130	Sauveteur ou maître-nageur	error de sentido: «baigneur» es el bañista
+2145	Vendeur sur étal de marché	la feria en Uruguay es el mercado callejero, no una «foire»
+2151	Agriculteur ou travailleur qualifié de la culture de légumes ou de produits fermiers	DUDA: «granja» no es «exploitation agricole» en general (ver 1578)
+2156	Arboriculteur fruitier ou travailleur qualifié des arbres fruitiers	precisión («fruticultor»)
+2160	Contremaître de travailleurs qualifiés de jardins maraîchers, serres, pépinières et jardins	error de sentido: «huerta» es huerto de hortalizas, no «verger» (frutales)
+2167	Agriculteurs et travailleurs qualifiés des cultures destinées aux marchés n.c.a.	forma de la CITP («cultures destinées aux marchés»)
+2169	Éleveur de bovins, éleveur de reproducteurs de race ou travailleur qualifié de l’élevage bovin	error de sentido: el cabañero cría reproductores de raza, no es «gardien de bétail»
+2173	Éleveur de porcs ou travailleur qualifié de l’élevage porcin	«travailleur qualifié de porcs» es un calco
+2186	Soigneur d’animaux dans un parc zoologique ou dans des réserves naturelles	término del oficio («soigneur»)
+2189	Éleveur de vers de terre	«vers» solo es impreciso (lombrices)
+2190	Dresseur de chevaux	«dompteur» es de fieras
+2192	Éleveurs et travailleurs de l’élevage d’animaux n.c.a.	resto de español («n.c.b.o.e.»)
+2201	Tronçonneur d’arbres	falso sentido: «débiteur» es deudor
+2202	Scieur en forêt	«de monte» = en el monte; «scieur de bois» perdía el sentido
+2214	Pêcheur en rivière	preposición
+2221	Chasseur d’otaries	error de sentido grave: el lobo de mar es el lobo marino (otaria), no el «loup de mer» (pez o marino viejo)
+2222	Chasseur de ragondins	DUDA: en el Río de la Plata «nutria» es el coipo (ragondin), no la «loutre»
+2224	Pêcheurs, chasseurs, trappeurs n.c.a.	resto de español («n.c.b.o.e.»)
+2231	Dynamiteur, boutefeu de mines ou de carrières	«poseur de mines» remite a minas explosivas; el oficio es «boutefeu»
+2242	Paveur	«pavementeur» no existe
+2244	Ferrailleur de béton armé	término del oficio en francés
+2247	Contremaître de grosse charpenterie	calco («charpenterie lourde»)
+2249	Menuisier d’atelier	el carpintero de taller es «menuisier»
+2252	Menuisier de portes et fenêtres	puertas y ventanas son obra de «menuisier»
+2253	Menuisier de décors	los decorados son obra de «menuisier»
+2254	Charpentier-menuisier d’entretien	abarca los dos oficios
+2255	Charpentier-menuisier n.c.a.	abarca los dos oficios del grupo
+2260	Étayeur de bâtiment	ortografía («étaieur»)
+2262	Artisans et ouvriers du bâtiment et assimilés n.c.a.	«Oficiales y operarios» = «Artisans et ouvriers» (CITP)
+2263	Couvreur en chaume	resto de español («quincho»); «Techador» = «Couvreur» (CITP)
+2264	Couvreur en tuiles	«Techador» = «Couvreur»; «poseur de tuiles» es redundante
+2265	Couvreur n.c.a.	«Techador» = «Couvreur» (CITP)
+2278	Vitrier d’art	«verreries artistiques» es un calco
+2280	Vitrier n.c.a.	resto de español («n.c.b.o.e.»)
+2281	Contremaître en plomberie sanitaire	«de sanitaire» no se entiende
+2286	Creuseur de puits d’eau	«excavateur» es una máquina
+2287	Ouvrier en installations sanitaires ou plombier	«ouvrier de sanitaire» no se entiende
+2288	Plombier sanitaire ou fontainier	«Sanitaire» solo no es un oficio
+2294	Électricien d’entretien de bâtiments	uniforme con 2261 («entretien de bâtiments»)
+2296	Technicien en enseignes lumineuses	los letreros luminosos son «enseignes lumineuses»
+2297	Électricien n.c.a.	resto de español («n.c.b.o.e.»)
+2299	Peintre de constructions et de bâtiments	«edificios» = «bâtiments» (uniforme)
+2302	Peintre-décorateur de bâtiments	«edificios» = «bâtiments» (uniforme)
+2308	Contremaître de mouleurs et noyauteurs de fonderie	«Capataz» = «Contremaître» (uniforme)
+2312	Contremaître de soudure	«Capataz» = «Contremaître» (uniforme)
+2318	Contremaître de tôliers	«Capataz» = «Contremaître» (uniforme)
+2324	Contremaître de monteurs de structures métalliques	«Capataz» = «Contremaître» (uniforme)
+2326	Riveteur	errata («rivetéur»)
+2329	Monteur ou épisseur de câbles	«empalmador» = «épisseur» como en 2407 y 2408
+2333	Contremaître de forge	«Capataz» = «Contremaître» (uniforme)
+2336	Fondeur de pièces moulées	error de sentido: «mouliste» hace moldes; el fundidor es «fondeur»
+2340	Matriceur d’outils	«matricero» = «matriceur»; «modeleur» es otro oficio
+2343	Ajusteur-outilleur de machines	agregaba «outils»; «ajustador» = «ajusteur»
+2346	Contremaître de régleurs de machines-outils	«Capataz» = «Contremaître» (uniforme)
+2347	Régleur-conducteur de perceuse à métaux	forma de la CITP («régleurs-conducteurs de machines-outils»)
+2348	Régleur-tourneur ou conducteur de tour à métaux	forma de la CITP
+2349	Régleur-conducteur de raboteuse à métaux	forma de la CITP
+2350	Régleur-conducteur de fraiseuse à métaux	forma de la CITP
+2351	Régleur-conducteur de meuleuse à métaux	forma de la CITP
+2352	Régleur-conducteur de rectifieuse à métaux	forma de la CITP
+2353	Régleur-conducteur d’extrudeuse de métaux	forma de la CITP
+2354	Régleur de machines-outils n.c.a.	sigla inexistente («n.c.d.a.»)
+2362	Forgerons, outilleurs et assimilés, n.c.a.	sigla inexistente («n.c.d.a.»)
+2368	Mécanicien de véhicules à moteur n.c.a.	sigla inexistente («n.c.d.a.»)
+2388	Mécanicien-électricien n.c.a.	resto de español («n.c.b.o.e.»)
+2390	Ajusteur-électronicien d’ordinateurs ou mécanicien d’ordinateurs	«ajustador» = «ajusteur» (como 2371); forma de la CITP («ajusteurs électroniciens»)
+2391	Ajusteur-électronicien de machines industrielles	ídem 2390
+2392	Ajusteur-électronicien d’appareils d’enregistrement et de transmission du son et de l’image	ídem 2390
+2393	Ajusteur-électronicien de télévision, radio ou radar	ídem 2390
+2394	Ajusteur-électronicien ou mécanicien-électronicien n.c.a.	ídem 2390; resto de español («n.c.b.o.e.»)
+2397	Mécanicien-électronicien d’appareils d’enregistrement et de transmission du son et de l’image	«électronique» no es nombre de oficio
+2399	Mécanicien-réparateur d’équipements ou d’appareils électroniques n.c.a.	resto de español («n.c.b.o.e.»)
+2414	Technicien de laboratoire dentaire et de prothèses dentaires	«laborantin dentaire» no es el término del oficio
+2415	Mécanicien ou réparateur d’instruments scientifiques ou de précision n.c.a.	resto de español («n.c.b.o.e.»)
+2416	Facteur d’instruments de musique ou luthier	término del oficio y de la CITP («facteurs d’instruments de musique»)
+2418	Joaillier	término de la CITP; coherente con «joaillerie» (1381)
+2420	Tailleur-polisseur en joaillerie	errata («poliisseur»); el tallador talla, no cincela

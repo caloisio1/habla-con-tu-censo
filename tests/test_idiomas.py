@@ -449,3 +449,41 @@ def test_una_pregunta_ya_en_espanol_no_se_vuelve_a_traducir(monkeypatch):
     monkeypatch.setattr(idiomas, "traducir_respuesta", lambda r, idioma, censo, avisar=None: r.update(idioma=idioma))
     r = main._responder(main.Pregunta(texto="¿Cuántas personas viven en Salto?", censo="2023", idioma="en", origen="es"))
     assert not llamado and r["pregunta_es"] == "¿Cuántas personas viven en Salto?" and r["idioma"] == "en"
+
+
+def test_un_mismo_texto_del_diccionario_tiene_una_sola_traduccion_en_los_cuatro_censos():
+    """Las tablas de la página salen de una tabla común por idioma: no puede haber «Mujer»
+    traducido de una forma en un censo y de otra en otro."""
+    m = _dicc_i18n()
+    for idioma in m.IDIOMAS:
+        comun = m.cargar_comun(idioma)
+        for censo in m.CENSOS:
+            for es, tr in m.cargar(censo, idioma).items():
+                assert comun.get(es) == tr, (idioma, censo, es, tr, comun.get(es))
+
+
+def test_el_diccionario_traducido_esta_completo_y_con_el_vocabulario_fijo():
+    import re
+    m = _dicc_i18n()
+    for idioma in m.IDIOMAS:
+        assert m.faltantes(idioma) == [], (idioma, m.faltantes(idioma)[:5])
+    en, pt = m.cargar_comun("en"), m.cargar_comun("pt")
+    assert en["Personas"] == "Persons" and en["Mujer"] == "Female" and en["Hombre"] == "Male"
+    assert not [v for v in en.values() if re.search(r"\bpeople\b", v, re.I)]
+    assert pt["Asiste"] != "Assiste"            # falso amigo corregido en la revisión
+
+
+def test_el_diccionario_traducido_no_traduce_nombres_tecnicos_ni_valores_guardados():
+    """Lo que en español es un nombre de tabla, de columna o un valor guardado en la base tiene
+    que estar idéntico en la traducción: es lo que aparece en la consulta."""
+    import re
+    m = _dicc_i18n()
+    tec = re.compile(r"\b[A-Za-z]+_[A-Za-z0-9_]+\b|\b[A-Z]{2,}[0-9][A-Z0-9_]*\b|SUM\(W\)|COUNT\(\*\)")
+    for idioma in m.IDIOMAS:
+        tabla = m.cargar_comun(idioma)
+        mal = [(k, v) for k, v in tabla.items() if any(t not in v for t in tec.findall(k))]
+        assert not mal, (idioma, mal[:3])
+        k = next(x for x in tabla if x.startswith("'Hombres' | 'Mujeres'"))
+        assert "'Hombres' | 'Mujeres'" in tabla[k]
+        # y cada traducción pasa el control de siempre (no vacía, mismos números)
+        assert not [(k, v) for k, v in tabla.items() if m.defecto(k, v)]

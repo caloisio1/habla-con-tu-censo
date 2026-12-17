@@ -1,0 +1,1211 @@
+1211	1996	DESC	Nivel educativo más alto al que asistió	De los siguientes niveles de enseñanza, ¿cuál es el más alto al que asistió?	Of the following levels of education, which is the highest you attended?
+1212	1996	CAT	Nivel educativo más alto al que asistió	Liceo o ciclo básico de secundaria	Secondary school or lower secondary cycle
+1213	1996	CAT	Nivel educativo más alto al que asistió	Preparatorios o segundo ciclo de secundaria	Upper secondary or second cycle of secondary
+1214	1996	CAT	Nivel educativo más alto al que asistió	Universidad	University
+1215	1996	CAT	Nivel educativo más alto al que asistió	Formación docente	Teacher training
+1216	1996	CAT	Nivel educativo más alto al que asistió	Carrera militar o policial	Military or police career
+1217	1996	VAR	finalizo	Asistencia y finalización del nivel educativo declarado	Attendance and completion of the declared educational level
+1218	1996	DESC	Asistencia y finalización del nivel educativo declarado	Con respecto a ese nivel, ¿actualmente Ud...?	With regard to that level, are you currently...?
+1219	1996	CAT	Asistencia y finalización del nivel educativo declarado	Asiste a un establecimiento público	Attends a public institution
+1220	1996	CAT	Asistencia y finalización del nivel educativo declarado	Asiste a un establecimiento privado	Attends a private institution
+1221	1996	CAT	Asistencia y finalización del nivel educativo declarado	Abandonó los estudios	Dropped out of studies
+1222	1996	CAT	Asistencia y finalización del nivel educativo declarado	Finalizó el nivel	Completed the level
+1223	1996	CAT	Asistencia y finalización del nivel educativo declarado	Asiste, sin especificar si el establecimiento es público o privado	Attends, without specifying whether the institution is public or private
+1224	1996	CAT	Asistencia y finalización del nivel educativo declarado	No asiste, sin especificar si abandonó los estudios o finalizó el nivel	Does not attend, without specifying whether dropped out of studies or completed the level
+1225	1996	DESC	Años aprobados en ese nivel	¿Cuántos años aprobó en ese nivel?	How many years did you pass in that level?
+1226	1996	CAT	Años aprobados en ese nivel	8 o más años aprobados en el nivel indicado	8 or more years passed in the indicated level
+1227	1996	VAR	carrerc	Orientación o carrera cursada	Field of study or career pursued
+1228	1996	DESC	Orientación o carrera cursada	¿Cuál es la orientación o carrera cursada? Codificada según el manual UY96EDUCCO. Sólo para quienes marcaron el grupo b en la pregunta 12. Clasificador Nacional de Educación CNED-95 (grado + sector + programa). Catálogo completo en la tabla cned95	What is the orientation or course of study? Coded according to manual UY96EDUCCO. Only for those who marked group b in question 12. National Classification of Education CNED-95 (grade + sector + program). Complete catalogue in table cned95
+1229	1996	CAT	Orientación o carrera cursada	Programas generales en los que no predomina de modo especial ninguna materia	General programs in which no subject is especially predominant
+1230	1996	CAT	Orientación o carrera cursada	Programas generales centrados en las humanidades y las ciencias sociales	General programs focused on the humanities and social sciences
+1231	1996	CAT	Orientación o carrera cursada	Programas generales centrados en las ciencias naturales	General programs focused on the natural sciences
+1232	1996	CAT	Orientación o carrera cursada	Programas generales centrados en las matemáticas	General programs focused on mathematics
+1233	1996	CAT	Orientación o carrera cursada	Programas de sexto de derecho	Sixth-year law programs
+1234	1996	CAT	Orientación o carrera cursada	Programas de sexto de economía	Sixth-year economics programs
+1235	1996	CAT	Orientación o carrera cursada	Programas de sexto de medicina	Sixth-year medicine programs
+1236	1996	CAT	Orientación o carrera cursada	Programas de sexto de agronomía	Sixth-year agronomy programs
+1237	1996	CAT	Orientación o carrera cursada	Programas de sexto de ingeniería	Sixth-year engineering programs
+1238	1996	CAT	Orientación o carrera cursada	Programas de sexto de arquitectura	Sixth-year architecture programs
+1239	1996	CAT	Orientación o carrera cursada	Programas de bachillerato naval	Naval baccalaureate programs
+1240	1996	CAT	Orientación o carrera cursada	Programas de formación profesional docente especializado en la educación primaria	Teacher training programs specialized in primary education
+1241	1996	CAT	Orientación o carrera cursada	Programas de formación de ayudante adscrito de educación media	Training programs for assistant secondary education teachers
+1242	1996	CAT	Orientación o carrera cursada	Programas de formación docente especializado en la educación técnica	Teacher training programs specialized in technical education
+1243	1996	CAT	Orientación o carrera cursada	Programas de formación docente especializado en la enseñanza media	Teacher training programs specialized in secondary education
+1244	1996	CAT	Orientación o carrera cursada	Otros programas de formación de personal docente	Other teacher training programs
+1245	1996	CAT	Orientación o carrera cursada	Programas generales de bellas artes	General fine arts programs
+1246	1996	CAT	Orientación o carrera cursada	Programas de humanidades	Humanities programs
+1247	1996	CAT	Orientación o carrera cursada	Programas de religión y teología	Religion and theology programs
+1248	1996	CAT	Orientación o carrera cursada	Programas de economía	Economics programs
+1249	1996	CAT	Orientación o carrera cursada	Programas de derecho	Law programs
+1250	1996	CAT	Orientación o carrera cursada	Programas de formación de ayudantes de laboratorio en biología, física o química	Laboratory assistant training programs in biology, physics or chemistry
+1251	1996	CAT	Orientación o carrera cursada	Programas de formación de comadronas	Midwifery training programs
+1252	1996	CAT	Orientación o carrera cursada	Programas de técnicas médicas de los rayos X	X-ray medical techniques programs
+1253	1996	CAT	Orientación o carrera cursada	Otros programas de técnicas de diagnóstico y tratamiento exceptuada la técnica odontológica	Other diagnostic and treatment techniques programs except dental techniques
+1254	1996	CAT	Orientación o carrera cursada	Programas de técnica odontológica	Dental techniques programs
+1255	1996	CAT	Orientación o carrera cursada	Otros programas de diagnóstico y tratamiento médico	Other medical diagnosis and treatment programs
+1256	1996	CAT	Orientación o carrera cursada	Programas relativos a los oficios de la electricidad y la electrónica	Programs related to electricity and electronics trades
+1257	1996	CAT	Orientación o carrera cursada	Programas de formación de técnicos veterinarios	Veterinary technician training programs
+1258	1996	CAT	Orientación o carrera cursada	Programas de nutrición y organización del régimen alimentario familiar	Nutrition and family diet organization programs
+1259	1996	CAT	Orientación o carrera cursada	Programas de técnicas de documentación, n.c.o.e	Documentation techniques programs, n.e.c.
+1260	1996	CAT	Orientación o carrera cursada	Programas de formación de personal del Cuerpo de Policía y otros servicios de orden público	Training programs for police force personnel and other public order services
+1261	1996	CAT	Orientación o carrera cursada	Programas de formación de personal de los servicios de prevención y extinción de incendios	Training programs for fire prevention and fire-fighting personnel
+1262	1996	CAT	Orientación o carrera cursada	Programas de formación de personal de marina mercante	Training programs for merchant marine personnel
+1263	1996	CAT	Orientación o carrera cursada	Programas de ciencias de la educación	Education sciences programs
+1264	1996	CAT	Orientación o carrera cursada	Programas de formación de personal docente con una especialización	Teacher training programs with a specialization
+1265	1996	CAT	Orientación o carrera cursada	Programas generales de estudios de arte	General art studies programs
+1266	1996	CAT	Orientación o carrera cursada	Programas de dibujo y pintura	Drawing and painting programs
+1267	1996	CAT	Orientación o carrera cursada	Programas de música	Music programs
+1268	1996	CAT	Orientación o carrera cursada	Otros programas de artes y artes aplicadas	Other programs in arts and applied arts
+1269	1996	CAT	Orientación o carrera cursada	Programas de traductorado	Programs in translation
+1270	1996	CAT	Orientación o carrera cursada	Programas de enseñanza de la lengua corriente o vernácula y de su literatura	Programs in the teaching of modern or vernacular language and literature
+1271	1996	CAT	Orientación o carrera cursada	Programas de lingüística	Programs in linguistics
+1272	1996	CAT	Orientación o carrera cursada	Programas de historia	Programs in history
+1273	1996	CAT	Orientación o carrera cursada	Programas de arqueología	Programs in archaeology
+1274	1996	CAT	Orientación o carrera cursada	Programas de filosofía	Programs in philosophy
+1275	1996	CAT	Orientación o carrera cursada	Otros programas de humanidades	Other programs in humanities
+1276	1996	CAT	Orientación o carrera cursada	Programas universitarios de religión y teología	University programs in religion and theology
+1277	1996	CAT	Orientación o carrera cursada	Programas de ciencias políticas	Programs in political science
+1278	1996	CAT	Orientación o carrera cursada	Programas de sociología	Programs in sociology
+1279	1996	CAT	Orientación o carrera cursada	Programas de antropología	Programs in anthropology
+1280	1996	CAT	Orientación o carrera cursada	Programas de psicología	Programs in psychology
+1281	1996	CAT	Orientación o carrera cursada	Programas de geografía	Programs in geography
+1282	1996	CAT	Orientación o carrera cursada	Programas generales de administración de empresas	General programs in business administration
+1283	1996	CAT	Orientación o carrera cursada	Programas de administración de empresas, con una especialización en contabilidad	Programs in business administration, with a specialization in accounting
+1284	1996	CAT	Orientación o carrera cursada	Programas de administración	Programs in administration
+1285	1996	CAT	Orientación o carrera cursada	Programas de administración de empresas con otras especializaciones	Programs in business administration with other specializations
+1286	1996	CAT	Orientación o carrera cursada	Programas generales de derecho	General programs in law
+1287	1996	CAT	Orientación o carrera cursada	Programas relativos al derecho internacional	Programs in international law
+1288	1996	CAT	Orientación o carrera cursada	Programas de formación de notarios	Programs for notary training
+1289	1996	CAT	Orientación o carrera cursada	Programas de ciencias biológicas	Programs in biological sciences
+1290	1996	CAT	Orientación o carrera cursada	Programas de bioquímica	Programs in biochemistry
+1291	1996	CAT	Orientación o carrera cursada	Programas de química	Programs in chemistry
+1292	1996	CAT	Orientación o carrera cursada	Programas de ciencias geológicas	Programs in geological sciences
+1293	1996	CAT	Orientación o carrera cursada	Programas de física	Programs in physics
+1294	1996	CAT	Orientación o carrera cursada	Programas de astronomía	Programs in astronomy
+1295	1996	CAT	Orientación o carrera cursada	Programas de meteorología	Programs in meteorology
+1296	1996	CAT	Orientación o carrera cursada	Programas de oceanografía	Programs in oceanography
+1297	1996	CAT	Orientación o carrera cursada	Otros programas de ciencias naturales	Other programs in natural sciences
+1298	1996	CAT	Orientación o carrera cursada	Programas generales de matemática	General programs in mathematics
+1299	1996	CAT	Orientación o carrera cursada	Programas de informática	Programs in computer science
+1300	1996	CAT	Orientación o carrera cursada	Programas de medicina y cirugía	Programs in medicine and surgery
+1301	1996	CAT	Orientación o carrera cursada	Programas de formación de enfermeras y enfermeros	Programs in nursing training
+1302	1996	CAT	Orientación o carrera cursada	Programas de odontología y estomotología	Programs in dentistry and stomatology
+1303	1996	CAT	Orientación o carrera cursada	Otros programas de enseñanza médica y paramédica	Other programs in medical and paramedical education
+1304	1996	CAT	Orientación o carrera cursada	Programas de ingeniería	Programs in engineering
+1305	1996	CAT	Orientación o carrera cursada	Programas de ingeniería química	Programs in chemical engineering
+1306	1996	CAT	Orientación o carrera cursada	Programas de ingeniería civil	Programs in civil engineering
+1307	1996	CAT	Orientación o carrera cursada	Programas de ingeniería eléctrica y electrónica	Programs in electrical and electronic engineering
+1308	1996	CAT	Orientación o carrera cursada	Programas de ingeniería mecánica	Mechanical engineering programs
+1309	1996	CAT	Orientación o carrera cursada	Programas de ingeniería agronómica	Agricultural engineering programs
+1310	1996	CAT	Orientación o carrera cursada	Otros programas de ingeniería	Other engineering programs
+1311	1996	CAT	Orientación o carrera cursada	Programas de arquitectura y urbanismo	Architecture and urban planning programs
+1312	1996	CAT	Orientación o carrera cursada	Programas de veterinaria	Veterinary medicine programs
+1313	1996	CAT	Orientación o carrera cursada	Programas universitarios de turismo	University tourism programs
+1314	1996	CAT	Orientación o carrera cursada	Programas generales de comunicación social	General social communication programs
+1315	1996	CAT	Orientación o carrera cursada	Programas de periodismo	Journalism programs
+1316	1996	CAT	Orientación o carrera cursada	Programas de formación de especialistas de radio y televisión	Radio and television specialist training programs
+1317	1996	CAT	Orientación o carrera cursada	Programas de bibliotecología	Librarianship programs
+1318	1996	CAT	Orientación o carrera cursada	Programas de enseñanza militar relativos a la armada nacional	Military education programs related to the national navy
+1319	1996	CAT	Orientación o carrera cursada	Programas de enseñanza militar relativos al ejército	Military education programs related to the army
+1320	1996	CAT	Orientación o carrera cursada	Programas de enseñanza militar relativos a la fuerza aérea	Military education programs related to the air force
+1321	1996	CAT	Orientación o carrera cursada	Programas de formación de personal para los servicios sociales	Training programs for social services personnel
+1322	1996	CAT	Orientación o carrera cursada	Programas de educación física	Physical education programs
+1323	1996	CAT	Orientación o carrera cursada	Otros programas del primer ciclo del tercer grado que permiten obtener un primer título universitario o su equivalente, n.c.o.e	Other programs of the first cycle of the third degree that lead to a first university degree or its equivalent, n.c.o.e
+1324	1996	CAT	Orientación o carrera cursada	Programas Postuniversitarios de ciencias de la educación	Post-university programs in educational sciences
+1325	1996	CAT	Orientación o carrera cursada	Programas Postuniversitarios de bellas artes y artes aplicadas	Post-university programs in fine arts and applied arts
+1326	1996	CAT	Orientación o carrera cursada	Programas Postuniversitarios de humanidades	Post-university programs in humanities
+1327	1996	CAT	Orientación o carrera cursada	Programa postuniversitario de enseñanza de la lengua corriente o vernácula y de su literatura	Post-university program in the teaching of the current or vernacular language and its literature
+1328	1996	CAT	Orientación o carrera cursada	Programas Postuniversitarios en Lingüística	Post-university programs in Linguistics
+1329	1996	CAT	Orientación o carrera cursada	Programas postuniversitarios en Historia	Post-university programs in History
+1330	1996	CAT	Orientación o carrera cursada	Programas postuniversitarios en Arqueología	Post-university programs in Archaeology
+1331	1996	CAT	Orientación o carrera cursada	Programas postuniversitarios en Filosofía	Post-university programs in Philosophy
+1332	1996	CAT	Orientación o carrera cursada	Otros programas postuniversitarios de humanidades	Other post-university programs in humanities
+1333	1996	CAT	Orientación o carrera cursada	Otros programas de ciencias sociales y del comportamiento	Other programs in social and behavioral sciences
+1334	1996	CAT	Orientación o carrera cursada	Programas de administración de empresas, con una especialización en mercadeo y comercialización	Business administration programs, with a specialization in marketing and commercialization
+1335	1996	CAT	Orientación o carrera cursada	Programas de administración de empresas, con otras especializaciones	Business administration programs, with other specializations
+1336	1996	CAT	Orientación o carrera cursada	Programas de derecho internacional	International law programs
+1337	1996	CAT	Orientación o carrera cursada	Otros programas de derecho	Other law programs
+1338	1996	CAT	Orientación o carrera cursada	Programas generales de ciencias naturales	General natural sciences programs
+1339	1996	CAT	Orientación o carrera cursada	Programas generales de matemáticas	General mathematics programs
+1340	1996	CAT	Orientación o carrera cursada	Programas de especialidades médicas	Medical specialties programs
+1341	1996	CAT	Orientación o carrera cursada	Programas de especialidades dentales y odontológicas	Dental and odontological specialties programs
+1342	1996	CAT	Orientación o carrera cursada	Otros programas de ciencias médicas	Other medical sciences programs
+1343	1996	CAT	Orientación o carrera cursada	Programas postuniversitarios de ingeniería	Post-university engineering programs
+1344	1996	CAT	Orientación o carrera cursada	Programas postuniversitarios de arquitectura y urbanismo	Post-university architecture and urban planning programs
+1345	1996	CAT	Orientación o carrera cursada	Programas postuniversitarios de enseñanza agrícola, silvícola y pesquera	Post-university programs in agricultural, forestry and fishery teaching
+1346	1996	CAT	Orientación o carrera cursada	Programas postuniversitarios de economía doméstica	Post-university home economics programs
+1347	1996	CAT	Orientación o carrera cursada	Programas postuniversitarios de documentación y de comunicación social	Post-university documentation and social communication programs
+1348	1996	CAT	Orientación o carrera cursada	Otros programas de segundo ciclo del tercer grado, del tipo de los que permiten obtener un título universitario superior o su equivalente, n.c.o.e	Other second-cycle programmes of the third level, of the type that lead to a higher university degree or equivalent, n.e.c.
+1349	1996	CAT	Orientación o carrera cursada	Información insuficientemente especificada	Insufficiently specified information
+1350	1996	VAR	tecnicos	Cursa o cursó estudios técnicos	Attending or attended technical studies
+1351	1996	DESC	Cursa o cursó estudios técnicos	¿Cursa o cursó estudios técnicos o comerciales, de 6 meses o más de duración?	Do you attend or did you attend technical or commercial studies of 6 months or more in duration?
+1352	1996	CAT	Cursa o cursó estudios técnicos	Sí, en la Universidad del Trabajo del Uruguay (UTU)	Yes, at the University of Labour of Uruguay (UTU)
+1353	1996	CAT	Cursa o cursó estudios técnicos	Sí, en otro instituto público	Yes, at another public institute
+1354	1996	CAT	Cursa o cursó estudios técnicos	Sí, en un instituto privado	Yes, at a private institute
+1355	1996	VAR	niveltec	Situación en el curso técnico	Status in the technical course
+1356	1996	DESC	Situación en el curso técnico	Con respecto a ese curso, ¿actualmente ud	Regarding that course, are you currently
+1357	1996	CAT	Situación en el curso técnico	Finalizó los estudios	Completed the studies
+1358	1996	VAR	fintec	Años aprobados en estudios técnicos	Approved years in technical studies
+1359	1996	DESC	Años aprobados en estudios técnicos	¿Cuántos años aprobó en esos estudios?	How many years did you pass in those studies?
+1360	1996	CAT	Años aprobados en estudios técnicos	8 o más años aprobados en estudios técnicos o comerciales	8 or more years approved in technical or commercial studies
+1361	1996	VAR	tecnsc	Estudio técnico o comercial cursado	Technical or commercial study attended
+1362	1996	DESC	Estudio técnico o comercial cursado	¿Cuál es el estudio técnico o comercial cursado? Codificado según el manual UY96EDUCCO. Clasificador Nacional de Educación CNED-95 (grado + sector + programa). Catálogo completo en la tabla cned95	What is the technical or commercial study attended? Coded according to the UY96EDUCCO manual. National Classification of Education CNED-95 (level + sector + programme). Full catalogue in table cned95
+1363	1996	CAT	Estudio técnico o comercial cursado	Programas de formación de auxiliar preescolar y de jardines de la infancia	Pre-primary and kindergarten assistant training programmes
+1364	1996	CAT	Estudio técnico o comercial cursado	Programas generales de enseñanza comercial	General commercial education programmes
+1365	1996	CAT	Estudio técnico o comercial cursado	Programas de mecanografía y taquigrafía	Typing and shorthand programmes
+1366	1996	CAT	Estudio técnico o comercial cursado	Otros programas de enseñanza comercial	Other commercial education programmes
+1367	1996	CAT	Estudio técnico o comercial cursado	Programas de tratamiento electrónico de datos	Electronic data processing programmes
+1368	1996	CAT	Estudio técnico o comercial cursado	Programas básicos de formación de personal auxiliar de sanidad	Basic training programmes for auxiliary health personnel
+1369	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios del ramo de la alimentación	Programmes related to trades in the food sector
+1370	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios del ramo de la construcción	Programmes related to trades in the construction sector
+1371	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios de la electricidad	Programmes related to electrical trades
+1372	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios del ramo del metal	Programmes related to trades in the metal sector
+1373	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a la mecánica y la reparación mecánica	Programmes related to mechanics and mechanical repair
+1374	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios de la madera	Programmes related to trades in the wood sector
+1375	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a la calefacción, el acondicionamiento de aire y la refrigeración	Programmes related to heating, air conditioning and refrigeration
+1376	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios del cuero	Programmes related to trades in leatherworking
+1377	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios textiles	Programmes related to textile trades
+1378	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios del ramo de la confección y similares	Programmes related to trades in clothing and similar sectors
+1379	1996	CAT	Estudio técnico o comercial cursado	Programas de artes gráficas y encuadernación	Graphic arts and binding programmes
+1380	1996	CAT	Estudio técnico o comercial cursado	Programas de formación de auxiliares de laboratorio	Laboratory assistant training programmes
+1381	1996	CAT	Estudio técnico o comercial cursado	Programas de joyería	Jewellery programmes
+1382	1996	CAT	Estudio técnico o comercial cursado	Programas de artesanías	Crafts programmes
+1383	1996	CAT	Estudio técnico o comercial cursado	Otros programas de artes y oficios industriales	Other industrial arts and crafts programmes
+1384	1996	CAT	Estudio técnico o comercial cursado	Programas de enseñanza agrícola	Agricultural education programmes
+1385	1996	CAT	Estudio técnico o comercial cursado	Programas de enseñanza silvícola	Forestry education programmes
+1386	1996	CAT	Estudio técnico o comercial cursado	Otros programas de enseñanza agrícola, silvícola y pesquera	Other agricultural, forestry and fishing education programmes
+1387	1996	CAT	Estudio técnico o comercial cursado	Programas básicos de economía doméstica	Basic home economics programmes
+1388	1996	CAT	Estudio técnico o comercial cursado	Programas básicos de transporte	Basic transport programmes
+1389	1996	CAT	Estudio técnico o comercial cursado	Programas de peluquería y estética personal	Hairdressing and personal beauty programmes
+1390	1996	CAT	Estudio técnico o comercial cursado	Otros programas relativos al sector de los servicios	Other programmes related to the services sector
+1391	1996	CAT	Estudio técnico o comercial cursado	Otros programas de enseñanza de primer ciclo del segundo grado	Other programmes of first-cycle second-level education
+1392	1996	CAT	Estudio técnico o comercial cursado	Programas de formación de maestros de educación preescolar y de jardines de la infancia	Programmes for training pre-school and kindergarten teachers
+1393	1996	CAT	Estudio técnico o comercial cursado	Programas de pintura y dibujo	Painting and drawing programmes
+1394	1996	CAT	Estudio técnico o comercial cursado	Programas de fotografía y cinematografía	Photography and cinematography programmes
+1395	1996	CAT	Estudio técnico o comercial cursado	Otros programas de bellas artes y artes aplicadas	Other fine arts and applied arts programmes
+1396	1996	CAT	Estudio técnico o comercial cursado	Programas de secretaría	Secretarial programmes
+1397	1996	CAT	Estudio técnico o comercial cursado	Programas relativos al manejo de máquinas de oficina	Programmes related to the operation of office machines
+1398	1996	CAT	Estudio técnico o comercial cursado	Programas de teneduría de libros	Bookkeeping programmes
+1399	1996	CAT	Estudio técnico o comercial cursado	Programas de formación de técnicos en informática	Programmes for training computer technicians
+1400	1996	CAT	Estudio técnico o comercial cursado	Código sin denominación en el manual CNED-95	Code without denomination in the CNED-95 manual
+1401	1996	CAT	Estudio técnico o comercial cursado	Programas calificados de formación de personal auxiliar de sanidad	Qualified health auxiliary personnel training programmes
+1402	1996	CAT	Estudio técnico o comercial cursado	Programas calificados de formación de personal de enfermería	Qualified nursing personnel training programmes
+1403	1996	CAT	Estudio técnico o comercial cursado	Programas de farmacia	Pharmacy programmes
+1404	1996	CAT	Estudio técnico o comercial cursado	Programas de visitadores médicos	Medical representative programmes
+1405	1996	CAT	Estudio técnico o comercial cursado	Otros programas de formación de personal calificado de sanidad	Other programmes for the training of qualified health personnel
+1406	1996	CAT	Estudio técnico o comercial cursado	Programas relativos al ramo de la alimentación y las bebidas	Programmes related to the food and beverages sector
+1407	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios del ramo de la electricidad y de la electrónica	Programmes related to trades in the electricity and electronics sector
+1408	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios del metal	Programmes related to metal trades
+1409	1996	CAT	Estudio técnico o comercial cursado	Programas relativos al ramo de la confección y similares	Programmes related to the clothing sector and similar
+1410	1996	CAT	Estudio técnico o comercial cursado	Programas de dibujo industrial	Industrial drawing programmes
+1411	1996	CAT	Estudio técnico o comercial cursado	Programas de formación de técnicos de obras públicas	Programmes for training civil works technicians
+1412	1996	CAT	Estudio técnico o comercial cursado	Programas de formación de técnicos de electricidad y electrónica	Programmes for training electricity and electronics technicians
+1413	1996	CAT	Estudio técnico o comercial cursado	Otros programas de formación de técnicos	Other technician training programmes
+1414	1996	CAT	Estudio técnico o comercial cursado	Programas generales de agricultura	General agriculture programmes
+1415	1996	CAT	Estudio técnico o comercial cursado	Otros programas de agricultura	Other agriculture programmes
+1416	1996	CAT	Estudio técnico o comercial cursado	Programas calificados de economía doméstica	Qualified home economics programmes
+1417	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los servicios postales	Programmes related to postal services
+1418	1996	CAT	Estudio técnico o comercial cursado	Otros programas relativos a las comunicaciones	Other programmes related to communications
+1419	1996	CAT	Estudio técnico o comercial cursado	Otros programas relativos a transporte y comunicaciones	Other programmes related to transport and communications
+1420	1996	CAT	Estudio técnico o comercial cursado	Programas de hotelería y restaurantes	Hotel and restaurant programmes
+1421	1996	CAT	Estudio técnico o comercial cursado	Programas de turismo	Tourism programmes
+1422	1996	CAT	Estudio técnico o comercial cursado	Programas de seguros	Insurance programmes
+1423	1996	CAT	Estudio técnico o comercial cursado	Programas calificados de comunicación social	Qualified social communication programmes
+1424	1996	CAT	Estudio técnico o comercial cursado	Otros programas de enseñanza de segundo ciclo del segundo grado	Other programmes of second-cycle second-level education
+1425	1996	CAT	Estudio técnico o comercial cursado	Programas de formación de personal docente especializado en la educación preescolar y de jardines de infancia	Programmes for training teaching staff specialized in pre-school and kindergarten education
+1426	1996	CAT	Estudio técnico o comercial cursado	Programas de arte dramático	Dramatic art programmes
+1427	1996	CAT	Estudio técnico o comercial cursado	Otros programas de matemática e informática	Other programs in mathematics and computer science
+1428	1996	CAT	Estudio técnico o comercial cursado	Programas de formación de enfermeros y enfermeras	Nursing programs
+1429	1996	CAT	Estudio técnico o comercial cursado	Programas relativos a los oficios del ramo de la construcción, n.c.o.e	Programs related to construction trades, n.e.c.
+1430	1996	CAT	Estudio técnico o comercial cursado	Otros programas de artes y oficios industriales, n.c.o.e	Other programs in industrial arts and crafts, n.e.c.
+1431	1996	CAT	Estudio técnico o comercial cursado	Programas de técnicas químicas y de materiales	Programs in chemical and materials techniques
+1432	1996	CAT	Estudio técnico o comercial cursado	Programas de técnicas de obras públicas	Programs in public works techniques
+1433	1996	CAT	Estudio técnico o comercial cursado	Programas de técnicas eléctricas y electrónicas	Programs in electrical and electronic techniques
+1434	1996	CAT	Estudio técnico o comercial cursado	Programas de técnicas aplicadas a la organización industrial	Programs in techniques applied to industrial organization
+1435	1996	CAT	Estudio técnico o comercial cursado	Otros programas de formación de técnicas	Other programs in technical training
+1436	1996	CAT	Estudio técnico o comercial cursado	Programas generales de economía doméstica	General home economics programs
+1437	1996	CAT	Estudio técnico o comercial cursado	Programas de periodismo y comunicación social	Programs in journalism and social communication
+1438	1996	CAT	Estudio técnico o comercial cursado	Otros programas de documentación y de comunicación social	Other programs in documentation and social communication
+1439	1996	CAT	Estudio técnico o comercial cursado	Programas de visitador social	Social work programs
+1440	1996	CAT	Estudio técnico o comercial cursado	Programas generales de bellas artes y artes aplicadas	General programs in fine arts and applied arts
+1441	1996	CAT	Estudio técnico o comercial cursado	Programas de artes aplicadas	Programs in applied arts
+1442	1996	CAT	Estudio técnico o comercial cursado	Programas de ciencias sociales y del comportamiento	Programs in social and behavioural sciences
+1443	1996	CAT	Estudio técnico o comercial cursado	Programas comerciales, de formación administrativa y de administración	Business, administrative and management programs
+1444	1996	CAT	Estudio técnico o comercial cursado	Programas de ciencias naturales	Programs in natural sciences
+1445	1996	CAT	Estudio técnico o comercial cursado	Programas relacionados con la sanidad	Programs related to health
+1446	1996	CAT	Estudio técnico o comercial cursado	Programas de artes y oficios industriales, n.c.o.e	Programs in industrial arts and crafts, n.e.c.
+1447	1996	CAT	Estudio técnico o comercial cursado	Programas de arquitectura	Architecture programs
+1448	1996	CAT	Estudio técnico o comercial cursado	Programas de educación agrícola, silvícola y pesquera	Agricultural, forestry and fishery education programs
+1449	1996	CAT	Estudio técnico o comercial cursado	Programas de economía doméstica	Home economics programs
+1450	1996	CAT	Estudio técnico o comercial cursado	Programas de transportes y comunicaciones	Transport and communication programs
+1451	1996	CAT	Estudio técnico o comercial cursado	Programas relativos al sector de los servicios	Programs related to the services sector
+1452	1996	CAT	Estudio técnico o comercial cursado	Programas de documentación y de comunicación social	Documentation and social communication programs
+1453	1996	CAT	Estudio técnico o comercial cursado	Otros programas de educación que no pueden definirse por grados	Other programs of education that cannot be defined by levels
+1454	1996	VAR	estado	Estado conyugal	Marital status
+1455	1996	DESC	Estado conyugal	¿Cuál es, de hecho, su estado conyugal actual?	What is, in fact, your current marital status?
+1456	1996	CAT	Estado conyugal	Unido/a	Living together
+1457	1996	CAT	Estado conyugal	Casado/a	Married
+1458	1996	CAT	Estado conyugal	Divorciado/a	Divorced
+1459	1996	CAT	Estado conyugal	Separado/a de unión o matrimonio	Separated from union or marriage
+1460	1996	CAT	Estado conyugal	Viudo/a de unión o matrimonio	Widowed from union or marriage
+1461	1996	CAT	Estado conyugal	Soltero/a	Single
+1462	1996	VAR	trabajo	Trabajó la semana pasada	Worked last week
+1463	1996	DESC	Trabajó la semana pasada	Durante la semana pasada, ¿trabajó al menos una hora?	During the last week, did you work at least one hour?
+1464	1996	VAR	sinpago	Trabajo sin pago regular	Unpaid work on a regular basis
+1465	1996	DESC	Trabajo sin pago regular	La semana pasada, ¿hizo algo en su casa para afuera, o ayudó a alguien en un negocio, chacra o trabajó aunque no recibiera un pago regular?	Last week, did you do anything at home for others, or help someone in a business, farm, or work even if you did not receive regular pay?
+1466	1996	VAR	licencia	De licencia, con trabajo	On leave, with job
+1467	1996	DESC	De licencia, con trabajo	La semana pasada, ¿estuvo de licencia por enfermedad, vacaciones, suspendido, etc., pero tiene trabajo?	Last week, was this person on sick leave, vacation, suspended, etc., but still has a job?
+1468	1996	VAR	buscotrab	Buscó trabajo en las últimas 4 semanas	Looked for work in the last 4 weeks
+1469	1996	DESC	Buscó trabajo en las últimas 4 semanas	Durante las últimas cuatro semanas ¿buscó trabajo?	During the last four weeks, did this person look for work?
+1470	1996	VAR	algunavez	Trabajó alguna vez	Worked at any time
+1471	1996	DESC	Trabajó alguna vez	¿Alguna vez trabajó?	Has this person ever worked?
+1472	1996	VAR	cota70	Ocupación (COTA-70)	Occupation (COTA-70)
+1473	1996	DESC	Ocupación (COTA-70)	Ocupación, profesión u oficio que le proporciona (proporcionaba) los mayores ingresos, codificada en COTA70. Etiquetas en la tabla cota70. Las denominaciones de la COTA-70 vienen cortadas a 40 caracteres en el archivo del INE (192 de 408). La misma ocupación está, con la denominación completa, en ciuo88	Occupation, profession or trade that provides (provided) the highest income, coded in COTA70. Labels in the cota70 table. COTA-70 titles are truncated to 40 characters in the INE file (192 of 408). The same occupation is, with the full title, in ciuo88
+1474	1996	VAR	ciuo88	Ocupación (CIUO-88)	Occupation (CIUO-88)
+1475	1996	DESC	Ocupación (CIUO-88)	Clasificación Nacional Uniforme de Ocupaciones CNUO-95, adaptación uruguaya de la CIUO-88 (5 dígitos: gran grupo, subgrupo principal, subgrupo, grupo primario y ocupación). Catálogo completo en la tabla cnuo96. Para comparar con el Censo 2023, cada ocupación tiene además su gran grupo, subgrupo principal, subgrupo y grupo primario de la CIUO-08 (equivalencia elaborada para esta aplicación con el listado de denominaciones de ocupaciones del INE y la Encuesta Continua de Hogares 2011; no es una clasificación oficial del INE)	National Standard Classification of Occupations CNUO-95, Uruguayan adaptation of CIUO-88 (5 digits: major group, submajor group, minor group, unit group and occupation). Full catalogue in the cnuo96 table. To compare with the 2023 Census, each occupation also has its major group, submajor group, minor group and unit group of CIUO-08 (equivalence developed for this application using the INE list of occupation titles and the 2011 Continuous Household Survey; it is not an official INE classification)
+1476	1996	CAT	Ocupación (CIUO-88)	Teniente General, General o Coronel del Ejército	Lieutenant General, General or Colonel of the Army
+1477	1996	CAT	Ocupación (CIUO-88)	Teniente Coronel del Ejército	Lieutenant Colonel of the Army
+1478	1996	CAT	Ocupación (CIUO-88)	Mayor del Ejército	Major of the Army
+1479	1996	CAT	Ocupación (CIUO-88)	Capitán del Ejército	Captain of the Army
+1480	1996	CAT	Ocupación (CIUO-88)	Teniente 1° del Ejército	1st Lieutenant of the Army
+1481	1996	CAT	Ocupación (CIUO-88)	Teniente 2° del Ejército	2nd Lieutenant of the Army
+1482	1996	CAT	Ocupación (CIUO-88)	Alférez del Ejército	Ensign of the Army
+1483	1996	CAT	Ocupación (CIUO-88)	Vice Almirante, Contra Almirante o Capitán de Navío	Vice Admiral, Rear Admiral or Ship-of-the-Line Captain
+1484	1996	CAT	Ocupación (CIUO-88)	Capitán de Fragata	Frigate Captain
+1485	1996	CAT	Ocupación (CIUO-88)	Capitán de Corbeta	Corvette Captain
+1486	1996	CAT	Ocupación (CIUO-88)	Teniente de Navío	Naval Lieutenant
+1487	1996	CAT	Ocupación (CIUO-88)	Alférez de Navío	Naval Ensign
+1488	1996	CAT	Ocupación (CIUO-88)	Alférez de Fragata	Frigate Ensign
+1489	1996	CAT	Ocupación (CIUO-88)	Guardia Marina	Midshipman
+1490	1996	CAT	Ocupación (CIUO-88)	Brigadier General, Brigadier o Coronel de la Fuerza Aérea	Brigadier General, Brigadier or Colonel of the Air Force
+1491	1996	CAT	Ocupación (CIUO-88)	Teniente Coronel de la Fuerza Aérea	Lieutenant Colonel of the Air Force
+1492	1996	CAT	Ocupación (CIUO-88)	Mayor de la Fuerza Aérea	Major of the Air Force
+1493	1996	CAT	Ocupación (CIUO-88)	Capitán de la Fuerza Aérea	Captain of the Air Force
+1494	1996	CAT	Ocupación (CIUO-88)	Teniente 1° de la Fuerza Aérea	1st Lieutenant of the Air Force
+1495	1996	CAT	Ocupación (CIUO-88)	Teniente 2° de la Fuerza Aérea	2nd Lieutenant of the Air Force
+1496	1996	CAT	Ocupación (CIUO-88)	Alférez de la Fuerza Aérea	Ensign of the Air Force
+1497	1996	CAT	Ocupación (CIUO-88)	Oficiales de las Fuerzas Armadas, n.c.b.o.e.	Military officers, n.e.c.
+1498	1996	CAT	Ocupación (CIUO-88)	Sub-Oficial Mayor del Ejército	Master Warrant Officer of the Army
+1499	1996	CAT	Ocupación (CIUO-88)	Sargento 1° del Ejército	1st Sergeant of the Army
+1500	1996	CAT	Ocupación (CIUO-88)	Sargento	Sergeant
+1501	1996	CAT	Ocupación (CIUO-88)	Cabo de 1a. del Ejército	1st Corporal of the Army
+1502	1996	CAT	Ocupación (CIUO-88)	Cabo de 2a. del Ejército	2nd Corporal of the Army
+1503	1996	CAT	Ocupación (CIUO-88)	Soldado de 1a. del Ejército	1st-Class Soldier of the Army
+1504	1996	CAT	Ocupación (CIUO-88)	Soldado de 2a. del Ejército	2nd-Class Soldier of the Army
+1505	1996	CAT	Ocupación (CIUO-88)	Sub-Oficial de 1a.	1st Warrant Officer
+1506	1996	CAT	Ocupación (CIUO-88)	Sub-Oficial de 2a.	2nd Warrant Officer
+1507	1996	CAT	Ocupación (CIUO-88)	Cabo de 1a. de la Armada	1st Class Petty Officer of the Navy
+1508	1996	CAT	Ocupación (CIUO-88)	Cabo de 2a. de la Armada	2nd Class Petty Officer of the Navy
+1509	1996	CAT	Ocupación (CIUO-88)	Marinero de 1a.	1st Class Seaman
+1510	1996	CAT	Ocupación (CIUO-88)	Marinero de 2a.	2nd Class Seaman
+1511	1996	CAT	Ocupación (CIUO-88)	Sub-Oficial Mayor de la Fuerza Aérea	Chief Non-Commissioned Officer of the Air Force
+1512	1996	CAT	Ocupación (CIUO-88)	Sargento 1° de la Fuerza Aérea	1st Sergeant of the Air Force
+1513	1996	CAT	Ocupación (CIUO-88)	Cabo de 1a. de la Fuerza Aérea	1st Class Petty Officer of the Air Force
+1514	1996	CAT	Ocupación (CIUO-88)	Cabo de 2a. de la Fuerza Aérea	2nd Class Petty Officer of the Air Force
+1515	1996	CAT	Ocupación (CIUO-88)	Soldado de 1a. de la Fuerza Aérea	1st Class Soldier of the Air Force
+1516	1996	CAT	Ocupación (CIUO-88)	Soldado de 2a. de la Fuerza Aérea	2nd Class Soldier of the Air Force
+1517	1996	CAT	Ocupación (CIUO-88)	Personal Subalterno de las Fuerzas Armadas, n.c.b.o.e.	Other Ranks of the Armed Forces, n.c.b.o.e.
+1518	1996	CAT	Ocupación (CIUO-88)	Miembro del Poder Ejecutivo nacional o departamental	Member of the national or departmental Executive Branch
+1519	1996	CAT	Ocupación (CIUO-88)	Miembro de los Cuerpos Legislativos nacionales o departamentales	Member of the national or departmental Legislative Bodies
+1520	1996	CAT	Ocupación (CIUO-88)	Ministro de Suprema Corte de Justicia, Tribunal de lo Contencioso Administrativo o Tribunal de Apelaciones	Minister of the Supreme Court of Justice, Administrative Litigation Court or Court of Appeals
+1521	1996	CAT	Ocupación (CIUO-88)	Miembros de Corte Electoral, Juntas Electorales o Ministros del Tribunal de Cuentas	Members of the Electoral Court, Electoral Boards or Ministers of the Court of Accounts
+1522	1996	CAT	Ocupación (CIUO-88)	Personal Directivo de la Administración Pública	Senior Officials of the Public Administration
+1523	1996	CAT	Ocupación (CIUO-88)	Dirigente o administrador de partido político	Leader or administrator of political party
+1524	1996	CAT	Ocupación (CIUO-88)	Dirigente o administrador de organización de empleadores	Leader or administrator of employers' organization
+1525	1996	CAT	Ocupación (CIUO-88)	Dirigente o administrador de organización de trabajadores	Leader or administrator of workers' organization
+1526	1996	CAT	Ocupación (CIUO-88)	Dirigente o administrador de otra organización de interés socioeconómico	Leader or administrator of another socio-economic interest organization
+1527	1996	CAT	Ocupación (CIUO-88)	Dirigente o administrador de organización humanitaria	Leader or administrator of humanitarian organization
+1528	1996	CAT	Ocupación (CIUO-88)	Dirigente o administrador de organización de protección de la fauna, de la naturaleza, ecologista o del medio ambiente	Leader or administrator of fauna, nature, environmental protection or ecologist organization
+1529	1996	CAT	Ocupación (CIUO-88)	Presidente o Director de empresa u Organización	President or Director of company or organization
+1530	1996	CAT	Ocupación (CIUO-88)	Gerente General de empresa u Organización	General Manager of company or organization
+1531	1996	CAT	Ocupación (CIUO-88)	Gerente de departamento de producción y operaciones	Department manager of production and operations
+1532	1996	CAT	Ocupación (CIUO-88)	Gerente de departamento financiero o administrativo	Department manager of finance or administration
+1533	1996	CAT	Ocupación (CIUO-88)	Gerente de departamento de personal o de relaciones laborales	Department manager of personnel or labour relations
+1534	1996	CAT	Ocupación (CIUO-88)	Gerente de departamento de ventas o comercialización	Department manager of sales or marketing
+1535	1996	CAT	Ocupación (CIUO-88)	Gerente de departamento de publicidad o de relaciones públicas	Department manager of advertising or public relations
+1536	1996	CAT	Ocupación (CIUO-88)	Gerente de departamento de compras, abastecimiento o distribución	Department manager of purchasing, supply or distribution
+1537	1996	CAT	Ocupación (CIUO-88)	Gerente de departamento de informática	Department manager of information technology
+1538	1996	CAT	Ocupación (CIUO-88)	Gerente de departamento en investigación y desarrollo	Department manager in research and development
+1539	1996	CAT	Ocupación (CIUO-88)	Otros gerentes de departamentos n.c.b.o.e.	Other department managers n.c.b.o.e.
+1540	1996	CAT	Ocupación (CIUO-88)	Dueño o gerente de pequeña empresa	Owner or manager of small business
+1541	1996	CAT	Ocupación (CIUO-88)	Físico	Physicist
+1542	1996	CAT	Ocupación (CIUO-88)	Astrónomo	Astronomer
+1543	1996	CAT	Ocupación (CIUO-88)	Meteorólogo o climatólogo	Meteorologist or climatologist
+1544	1996	CAT	Ocupación (CIUO-88)	Químico investigador	Research chemist
+1545	1996	CAT	Ocupación (CIUO-88)	Geólogo o geofísico	Geologist or geophysicist
+1546	1996	CAT	Ocupación (CIUO-88)	Oceanógrafo	Oceanographer
+1547	1996	CAT	Ocupación (CIUO-88)	Paleontólogo	Paleontologist
+1548	1996	CAT	Ocupación (CIUO-88)	Demógrafo	Demographer
+1549	1996	CAT	Ocupación (CIUO-88)	Estadístico	Statistician
+1550	1996	CAT	Ocupación (CIUO-88)	Analista de sistemas informáticos	Computer systems analyst
+1551	1996	CAT	Ocupación (CIUO-88)	Ingeniero en sistemas informáticos	Computer systems engineer
+1552	1996	CAT	Ocupación (CIUO-88)	Programador informático	Computer programmer
+1553	1996	CAT	Ocupación (CIUO-88)	Profesionales de la informática n.c.b.o.e.	Computing professionals n.e.c.
+1554	1996	CAT	Ocupación (CIUO-88)	Arquitecto de edificios	Building architect
+1555	1996	CAT	Ocupación (CIUO-88)	Planificador de tránsito o urbanista	Traffic planner or urban planner
+1556	1996	CAT	Ocupación (CIUO-88)	Ingeniero civil	Civil engineer
+1557	1996	CAT	Ocupación (CIUO-88)	Ingeniero electricista	Electrical engineer
+1558	1996	CAT	Ocupación (CIUO-88)	Ingeniero electrónico	Electronic engineer
+1559	1996	CAT	Ocupación (CIUO-88)	Ingeniero de telecomunicaciones	Telecommunications engineer
+1560	1996	CAT	Ocupación (CIUO-88)	Ingeniero mecánico	Mechanical engineer
+1561	1996	CAT	Ocupación (CIUO-88)	Ingeniero mecánico en construcción naval	Mechanical engineer in shipbuilding
+1562	1996	CAT	Ocupación (CIUO-88)	Ingeniero químico o químico industrial	Chemical engineer or industrial chemist
+1563	1996	CAT	Ocupación (CIUO-88)	Ingeniero metalúrgico o en minería	Metallurgical engineer or mining engineer
+1564	1996	CAT	Ocupación (CIUO-88)	Agrimensor o ingeniero agrimensor	Surveyor or land surveyor engineer
+1565	1996	CAT	Ocupación (CIUO-88)	Cartógrafo	Cartographer
+1566	1996	CAT	Ocupación (CIUO-88)	Topógrafo	Surveyor
+1567	1996	CAT	Ocupación (CIUO-88)	Fotogrametrista	Photogrammetrist
+1568	1996	CAT	Ocupación (CIUO-88)	Ingeniero industrial	Industrial engineer
+1569	1996	CAT	Ocupación (CIUO-88)	Ingeniero en organización y métodos	Engineer in organization and methods
+1570	1996	CAT	Ocupación (CIUO-88)	Arquitectos, ingenieros y afines n.c.b.o.e.	Architects, engineers and related professionals n.e.c.
+1571	1996	CAT	Ocupación (CIUO-88)	Biólogo	Biologist
+1572	1996	CAT	Ocupación (CIUO-88)	Botánico	Botanist
+1573	1996	CAT	Ocupación (CIUO-88)	Zoólogo	Zoologist
+1574	1996	CAT	Ocupación (CIUO-88)	Ecólogo	Ecologist
+1575	1996	CAT	Ocupación (CIUO-88)	Farmacólogo, biofísico o bioquímico	Pharmacologist, biophysicist or biochemist
+1576	1996	CAT	Ocupación (CIUO-88)	Patólogo	Pathologist
+1577	1996	CAT	Ocupación (CIUO-88)	Ingeniero agrónomo agrícola-ganadero	Agricultural-livestock engineer
+1578	1996	CAT	Ocupación (CIUO-88)	Ingeniero agrónomo granjero	Farmer agricultural engineer
+1579	1996	CAT	Ocupación (CIUO-88)	Ingeniero agrónomo forestal	Forestry agricultural engineer
+1580	1996	CAT	Ocupación (CIUO-88)	Ingeniero agrónomo n.c.b.o.e.	Agricultural engineer n.e.c.
+1581	1996	CAT	Ocupación (CIUO-88)	Médico en medicina general	General medicine physician
+1582	1996	CAT	Ocupación (CIUO-88)	Médico especialista	Specialist physician
+1583	1996	CAT	Ocupación (CIUO-88)	Odontólogo	Dentist
+1584	1996	CAT	Ocupación (CIUO-88)	Odontólogo especialista	Specialist dentist
+1585	1996	CAT	Ocupación (CIUO-88)	Veterinario	Veterinarian
+1586	1996	CAT	Ocupación (CIUO-88)	Químico farmacéutico	Pharmaceutical chemist
+1587	1996	CAT	Ocupación (CIUO-88)	Médicos y profesionales afines (excepto el personal de enfermería y partería), n.c.b.o.e.	Physicians and related professionals (except nursing and midwifery personnel), n.e.c.
+1588	1996	CAT	Ocupación (CIUO-88)	Nurse jefe	Head nurse
+1589	1996	CAT	Ocupación (CIUO-88)	Nurse	Nurse
+1590	1996	CAT	Ocupación (CIUO-88)	Partera	Midwife
+1591	1996	CAT	Ocupación (CIUO-88)	Profesor universitario de ciencias físicas y químicas	University professor in physical and chemical sciences
+1592	1996	CAT	Ocupación (CIUO-88)	Profesor universitario de ingeniería y arquitectura	University professor in engineering and architecture
+1593	1996	CAT	Ocupación (CIUO-88)	Profesor universitario de ciencias biológicas y médicas	University professor in biological and medical sciences
+1594	1996	CAT	Ocupación (CIUO-88)	Profesor universitario de ciencias exactas	University professor in exact sciences
+1595	1996	CAT	Ocupación (CIUO-88)	Profesor universitario de ciencias económicas y comerciales	University professor in economics and business
+1596	1996	CAT	Ocupación (CIUO-88)	Profesor universitario de derecho	University professor in law
+1597	1996	CAT	Ocupación (CIUO-88)	Profesor universitario de ciencias agronómicas	University professor in agronomic sciences
+1598	1996	CAT	Ocupación (CIUO-88)	Profesor universitario de ciencias sociales	University professor in social sciences
+1599	1996	CAT	Ocupación (CIUO-88)	Profesor universitario n.c.b.o.e.	University professor n.e.c.
+1600	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza superior en artes industriales	Higher education teacher in industrial arts
+1601	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza superior en tecnología, electricidad, electrónica o construcción	Higher education teacher in technology, electricity, electronics or construction
+1602	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza superior en bellas artes	Higher education teacher in fine arts
+1603	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza superior en ciencias militares	Higher education teacher in military sciences
+1604	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza superior n.c.b.o.e.	Higher education teacher n.e.c.
+1605	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en idioma español o literatura	Secondary education teacher in Spanish language or literature
+1606	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en ciencias exactas o naturales	Secondary education teacher in exact or natural sciences
+1607	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en ciencias biológicas	Secondary education teacher in biological sciences
+1608	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en lenguas extranjeras	Secondary education teacher in foreign languages
+1609	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en ciencias sociales	Secondary education teacher in social sciences
+1610	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en bellas artes	Secondary education teacher in fine arts
+1611	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en contabilidad, comercio y secretariado	Secondary education teacher in accounting, commerce and secretarial studies
+1612	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en ciencias agrícolas	Secondary education teacher in agricultural sciences
+1613	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en artes industriales o tecnologías	Secondary education teacher in industrial arts or technologies
+1614	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en informática	Secondary education teacher in computing
+1615	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria en educación física	Secondary education teacher in physical education
+1616	1996	CAT	Ocupación (CIUO-88)	Profesor de enseñanza secundaria n.c.b.o.e.	Secondary education teacher n.e.c.
+1617	1996	CAT	Ocupación (CIUO-88)	Maestro titulado de la enseñanza primaria	Qualified primary school teacher
+1618	1996	CAT	Ocupación (CIUO-88)	Maestro titulado de la enseñanza preescolar	Qualified preschool teacher
+1619	1996	CAT	Ocupación (CIUO-88)	Maestro especializado en enseñanza para ciegos	Teacher specialized in education for the blind
+1620	1996	CAT	Ocupación (CIUO-88)	Maestro especializado en enseñanza para sordos o mudos	Teacher specialized in education for the deaf or mute
+1621	1996	CAT	Ocupación (CIUO-88)	Maestro especializado en enseñanza para deficientes mentales	Teacher specialized in education for the mentally deficient
+1622	1996	CAT	Ocupación (CIUO-88)	Maestro especializado en enseñanza correctiva	Teacher specialized in remedial education
+1623	1996	CAT	Ocupación (CIUO-88)	Especialista en métodos pedagógicos o en material didáctico	Specialist in pedagogical methods or teaching materials
+1624	1996	CAT	Ocupación (CIUO-88)	Inspector de la enseñanza secundaria	Secondary school inspector
+1625	1996	CAT	Ocupación (CIUO-88)	Inspector de la enseñanza primaria	Primary school inspector
+1626	1996	CAT	Ocupación (CIUO-88)	Profesores de idiomas extranjeros	Foreign language teachers
+1627	1996	CAT	Ocupación (CIUO-88)	Profesor de taquigrafía o dactilografía	Typing or shorthand teacher
+1628	1996	CAT	Ocupación (CIUO-88)	Profesor de instrumentos musicales	Music teacher
+1629	1996	CAT	Ocupación (CIUO-88)	Profesor de canto o solfeo	Singing or solfège teacher
+1630	1996	CAT	Ocupación (CIUO-88)	Maestra de ballet	Ballet teacher
+1631	1996	CAT	Ocupación (CIUO-88)	Otro profesional de la enseñanza n.c.b.o.e.	Other teaching professional n.e.c.
+1632	1996	CAT	Ocupación (CIUO-88)	Contador público	Public accountant
+1633	1996	CAT	Ocupación (CIUO-88)	Auditor contable	Accounting auditor
+1634	1996	CAT	Ocupación (CIUO-88)	Perito contable	Accounting expert
+1635	1996	CAT	Ocupación (CIUO-88)	Analista ocupacional	Occupational analyst
+1636	1996	CAT	Ocupación (CIUO-88)	Consejero en orientación profesional	Vocational counsellor
+1637	1996	CAT	Ocupación (CIUO-88)	Conciliador laboral	Labour conciliator
+1638	1996	CAT	Ocupación (CIUO-88)	Especialista en relaciones profesionales	Industrial relations specialist
+1639	1996	CAT	Ocupación (CIUO-88)	Especialista en seguridad en el trabajo	Occupational safety specialist
+1640	1996	CAT	Ocupación (CIUO-88)	Licenciado en administración	Degree in business administration
+1641	1996	CAT	Ocupación (CIUO-88)	Técnico en administración o administrador de empresas	Business administration technician or company administrator
+1642	1996	CAT	Ocupación (CIUO-88)	Analista financiero	Financial analyst
+1643	1996	CAT	Ocupación (CIUO-88)	Analista de mercados (marketing)	Market analyst (marketing)
+1644	1996	CAT	Ocupación (CIUO-88)	Agente de marcas y patentes	Trade marks and patents agent
+1645	1996	CAT	Ocupación (CIUO-88)	Especialista en relaciones públicas	Public relations specialist
+1646	1996	CAT	Ocupación (CIUO-88)	Publicista responsable de campaña publicitaria	Advertising campaign manager
+1647	1996	CAT	Ocupación (CIUO-88)	Especialistas en organización y administración de empresas y afines n.c.b.o.e.	Specialists in business organization and administration and related professionals n.e.c.
+1648	1996	CAT	Ocupación (CIUO-88)	Abogado	Lawyer
+1649	1996	CAT	Ocupación (CIUO-88)	Fiscal	Public prosecutor
+1650	1996	CAT	Ocupación (CIUO-88)	Juez Letrado de Primera Instancia	First instance judge
+1651	1996	CAT	Ocupación (CIUO-88)	Juez de Paz	Justice of the peace judge
+1652	1996	CAT	Ocupación (CIUO-88)	Magistrado del Tribunal de Faltas	Magistrate of the Misdemeanours Court
+1653	1996	CAT	Ocupación (CIUO-88)	Escribano público o notario	Public notary
+1654	1996	CAT	Ocupación (CIUO-88)	Procurador	Legal representative
+1655	1996	CAT	Ocupación (CIUO-88)	Actuario de Juzgado o Tribunal	Court or tribunal clerk
+1656	1996	CAT	Ocupación (CIUO-88)	Profesionales del derecho n.c.b.o.e.	Law professionals n.e.c.
+1657	1996	CAT	Ocupación (CIUO-88)	Archivero	Archivist
+1658	1996	CAT	Ocupación (CIUO-88)	Conservador de museo	Museum curator
+1659	1996	CAT	Ocupación (CIUO-88)	Bibliotecario o bibliotecólogo	Librarian or library scientist
+1660	1996	CAT	Ocupación (CIUO-88)	Documentalista o catalogador de biblioteca	Bibliography or library cataloguer
+1661	1996	CAT	Ocupación (CIUO-88)	Economista	Economist
+1662	1996	CAT	Ocupación (CIUO-88)	Econometrista	Econometrician
+1663	1996	CAT	Ocupación (CIUO-88)	Antropólogo	Anthropologist
+1664	1996	CAT	Ocupación (CIUO-88)	Sociólogo	Sociologist
+1665	1996	CAT	Ocupación (CIUO-88)	Geógrafo	Geographer
+1666	1996	CAT	Ocupación (CIUO-88)	Arqueólogo	Archaeologist
+1667	1996	CAT	Ocupación (CIUO-88)	Filósofo	Philosopher
+1668	1996	CAT	Ocupación (CIUO-88)	Historiador	Historian
+1669	1996	CAT	Ocupación (CIUO-88)	Politólogo o especialista en ciencia política	Political scientist or specialist in political science
+1670	1996	CAT	Ocupación (CIUO-88)	Genealogista	Genealogist
+1671	1996	CAT	Ocupación (CIUO-88)	Traductor público	Sworn translator
+1672	1996	CAT	Ocupación (CIUO-88)	Intérprete de idiomas	Interpreter
+1673	1996	CAT	Ocupación (CIUO-88)	Especialista en semántica o semiólogo	Specialist in semantics or semiologist
+1674	1996	CAT	Ocupación (CIUO-88)	Psicólogo	Psychologist
+1675	1996	CAT	Ocupación (CIUO-88)	Psicoterapeuta	Psychotherapist
+1676	1996	CAT	Ocupación (CIUO-88)	Asistente social	Social worker
+1677	1996	CAT	Ocupación (CIUO-88)	Redactor jefe de diarios o revistas	Chief editor of newspapers or magazines
+1678	1996	CAT	Ocupación (CIUO-88)	Escritor, libretista o autor	Writer, scriptwriter or author
+1679	1996	CAT	Ocupación (CIUO-88)	Periodista	Journalist
+1680	1996	CAT	Ocupación (CIUO-88)	Reportero o cronista	Reporter or chronicler
+1681	1996	CAT	Ocupación (CIUO-88)	Redactor	Editor
+1682	1996	CAT	Ocupación (CIUO-88)	Secretario de redacción	Editorial secretary
+1683	1996	CAT	Ocupación (CIUO-88)	Crítico de cine, teatro, radio y T.V.	Film, theatre, radio and TV critic
+1684	1996	CAT	Ocupación (CIUO-88)	Comentarista	Commentator
+1685	1996	CAT	Ocupación (CIUO-88)	Corresponsal de medios de información	Information media correspondent
+1686	1996	CAT	Ocupación (CIUO-88)	Editor de libros	Book editor
+1687	1996	CAT	Ocupación (CIUO-88)	Escultor	Sculptor
+1688	1996	CAT	Ocupación (CIUO-88)	Pintor artístico	Artistic painter
+1689	1996	CAT	Ocupación (CIUO-88)	Dibujante publicitario	Advertising illustrator
+1690	1996	CAT	Ocupación (CIUO-88)	Dibujante proyectista en artes gráficas	Graphic design draughtsman
+1691	1996	CAT	Ocupación (CIUO-88)	Dibujante caricaturista y de dibujos animados	Caricaturist and cartoonist
+1692	1996	CAT	Ocupación (CIUO-88)	Restaurador de cuadros y obras de arte	Restorer of paintings and works of art
+1693	1996	CAT	Ocupación (CIUO-88)	Maquetista	Model maker
+1694	1996	CAT	Ocupación (CIUO-88)	Artista creativo	Creative artist
+1695	1996	CAT	Ocupación (CIUO-88)	Compositor	Composer
+1696	1996	CAT	Ocupación (CIUO-88)	Cantante concertista	Concert singer
+1697	1996	CAT	Ocupación (CIUO-88)	Cantante de música popular	Popular music singer
+1698	1996	CAT	Ocupación (CIUO-88)	Músico instrumentista de concierto	Concert instrumental musician
+1699	1996	CAT	Ocupación (CIUO-88)	Músico instrumentista popular	Popular instrumental musician
+1700	1996	CAT	Ocupación (CIUO-88)	Coreógrafo	Choreographer
+1701	1996	CAT	Ocupación (CIUO-88)	Bailarín de danza clásica y moderna	Classical and modern dance dancer
+1702	1996	CAT	Ocupación (CIUO-88)	Director de escena en cine o teatro	Stage director in film or theatre
+1703	1996	CAT	Ocupación (CIUO-88)	Actor	Actor
+1704	1996	CAT	Ocupación (CIUO-88)	Payador o recitador	Payador or reciter
+1705	1996	CAT	Ocupación (CIUO-88)	Obispo, arzobispo, sacerdote o párroco	Bishop, archbishop, priest or parish priest
+1706	1996	CAT	Ocupación (CIUO-88)	Rabino	Rabbi
+1707	1996	CAT	Ocupación (CIUO-88)	Monje o monja	Monk or nun
+1708	1996	CAT	Ocupación (CIUO-88)	Pastor protestante	Protestant pastor
+1709	1996	CAT	Ocupación (CIUO-88)	Pae espiritual	Spiritual leader
+1710	1996	CAT	Ocupación (CIUO-88)	Técnico físico	Physical technician
+1711	1996	CAT	Ocupación (CIUO-88)	Técnico meteorólogo o en climatología	Meteorological or climatology technician
+1712	1996	CAT	Ocupación (CIUO-88)	Técnico en geología	Geology technician
+1713	1996	CAT	Ocupación (CIUO-88)	Técnico químico	Chemical technician
+1714	1996	CAT	Ocupación (CIUO-88)	Técnico agrimensor	Surveying technician
+1715	1996	CAT	Ocupación (CIUO-88)	Técnico o calculista en ingeniería civil	Civil engineering technician or estimator
+1716	1996	CAT	Ocupación (CIUO-88)	Sobrestante	Site foreman
+1717	1996	CAT	Ocupación (CIUO-88)	Inspector técnico en ingeniería civil	Civil engineering technical inspector
+1718	1996	CAT	Ocupación (CIUO-88)	Técnico electricista o electrotécnico	Electrical or electrotechnical technician
+1719	1996	CAT	Ocupación (CIUO-88)	Técnico electrónico	Electronic technician
+1720	1996	CAT	Ocupación (CIUO-88)	Técnico electrónico en material informático	Electronic technician in computer hardware
+1721	1996	CAT	Ocupación (CIUO-88)	Técnico en telecomunicaciones (radio o radar)	Telecommunications technician (radio or radar)
+1722	1996	CAT	Ocupación (CIUO-88)	Técnico en telecomunicaciones (teléfono)	Telecommunications technician (telephone)
+1723	1996	CAT	Ocupación (CIUO-88)	Técnico en telecomunicaciones (televisión)	Telecommunications technician (television)
+1724	1996	CAT	Ocupación (CIUO-88)	Técnico mecánico en calefacción, refrigeración y ventilación	Mechanical technician in heating, refrigeration and ventilation
+1725	1996	CAT	Ocupación (CIUO-88)	Técnico mecánico en automóviles	Mechanical technician in automobiles
+1726	1996	CAT	Ocupación (CIUO-88)	Técnico mecánico en motores	Mechanical technician in engines
+1727	1996	CAT	Ocupación (CIUO-88)	Técnico mecánico en maquinaria y herramientas industriales	Mechanical technician in industrial machinery and tools
+1728	1996	CAT	Ocupación (CIUO-88)	Técnico mecánico en maquinaria y herramientas agrícolas	Mechanical technician in agricultural machinery and tools
+1729	1996	CAT	Ocupación (CIUO-88)	Técnico mecánico en aeronáutica	Mechanical technician in aeronautics
+1730	1996	CAT	Ocupación (CIUO-88)	Técnico mecánico en construcción naval	Mechanical technician in shipbuilding
+1731	1996	CAT	Ocupación (CIUO-88)	Técnico mecánico n.c.b.o.e.	Mechanical technician n.e.c.
+1732	1996	CAT	Ocupación (CIUO-88)	Técnico en química industrial	Industrial chemistry technician
+1733	1996	CAT	Ocupación (CIUO-88)	Técnico en minería	Mining technician
+1734	1996	CAT	Ocupación (CIUO-88)	Técnico metalúrgico	Metallurgical technician
+1735	1996	CAT	Ocupación (CIUO-88)	Dibujante en arquitectura	Draftsman in architecture
+1736	1996	CAT	Ocupación (CIUO-88)	Dibujante en ingeniería civil, eléctrica, mecánica o naval	Draftsman in civil, electrical, mechanical or naval engineering
+1737	1996	CAT	Ocupación (CIUO-88)	Dibujante en cartografía o topografía	Draftsman in cartography or topography
+1738	1996	CAT	Ocupación (CIUO-88)	Dibujante en ilustraciones técnicas	Draftsman in technical illustrations
+1739	1996	CAT	Ocupación (CIUO-88)	Dibujante en diseño industrial	Draftsman in industrial design
+1740	1996	CAT	Ocupación (CIUO-88)	Dibujante n.c.b.o.e.	Draftsman n.e.c.
+1741	1996	CAT	Ocupación (CIUO-88)	Técnico en estudio de tiempos y movimientos	Technician in time and motion study
+1742	1996	CAT	Ocupación (CIUO-88)	Técnico en cálculo de costos y cantidades	Technician in cost and quantity estimation
+1743	1996	CAT	Ocupación (CIUO-88)	Técnicos industriales en ciencias físicas, químicas y de la ingeniería n.c.b.o.e.	Industrial technicians in physical sciences, chemistry and engineering n.e.c.
+1744	1996	CAT	Ocupación (CIUO-88)	Técnico jefe en programación informática	Senior computer programming technician
+1745	1996	CAT	Ocupación (CIUO-88)	Técnico en análisis informático	Computer analysis technician
+1746	1996	CAT	Ocupación (CIUO-88)	Técnico en programación informática	Computer programming technician
+1747	1996	CAT	Ocupación (CIUO-88)	Técnico en servicios informáticos para usuarios	Computer services technician for users
+1748	1996	CAT	Ocupación (CIUO-88)	Operador PC o técnico en control de equipos informáticos	PC operator or computer equipment control technician
+1749	1996	CAT	Ocupación (CIUO-88)	Operador de equipos informáticos periféricos	Peripheral computer equipment operator
+1750	1996	CAT	Ocupación (CIUO-88)	Fotógrafo retratista	Portrait photographer
+1751	1996	CAT	Ocupación (CIUO-88)	Fotógrafo aéreo	Aerial photographer
+1752	1996	CAT	Ocupación (CIUO-88)	Fotógrafo científico	Scientific photographer
+1753	1996	CAT	Ocupación (CIUO-88)	Fotógrafo publicitario	Advertising photographer
+1754	1996	CAT	Ocupación (CIUO-88)	Fotógrafo de microfilmación	Microfilming photographer
+1755	1996	CAT	Ocupación (CIUO-88)	Fotógrafo de policía	Police photographer
+1756	1996	CAT	Ocupación (CIUO-88)	Fotógrafo de prensa o reportero gráfico	Press photographer or photojournalist
+1757	1996	CAT	Ocupación (CIUO-88)	Fotógrafo n.c.b.o.e.	Photographer n.e.c.
+1758	1996	CAT	Ocupación (CIUO-88)	Operador de grabación de sonido en discos, en radio o en televisión	Sound recording operator on discs, in radio or television
+1759	1996	CAT	Ocupación (CIUO-88)	Técnico de equipos de grabación en cinta magnética, en discos o en video	Magnetic tape, disc or video recording equipment technician
+1760	1996	CAT	Ocupación (CIUO-88)	Camarógrafo de televisión o de cine	Television or film cameraman
+1761	1996	CAT	Ocupación (CIUO-88)	Operador de equipo de grabación de imagen y sonido	Image and sound recording equipment operator
+1762	1996	CAT	Ocupación (CIUO-88)	Operador de estación emisora de radio o de televisión	Radio or television transmitter station operator
+1763	1996	CAT	Ocupación (CIUO-88)	Operador de equipos móviles de radiodifusión o de televisión	Mobile broadcasting or television equipment operator
+1764	1996	CAT	Ocupación (CIUO-88)	Operador de aparatos de estudio de radio o de televisión	Radio or television studio equipment operator
+1765	1996	CAT	Ocupación (CIUO-88)	Operador de equipos de radiotelefonía	Radiotelephony equipment operator
+1766	1996	CAT	Ocupación (CIUO-88)	Operador de radio para navegación aérea o marítima	Radio operator for air or sea navigation
+1767	1996	CAT	Ocupación (CIUO-88)	Técnico de sala de control en radio o en televisión	Control room technician in radio or television
+1768	1996	CAT	Ocupación (CIUO-88)	Operador de cabina de proyección cinematográfica	Motion picture projection booth operator
+1769	1996	CAT	Ocupación (CIUO-88)	Operador de equipos de radiodifusión, televisión o cine	Radio, television or film broadcasting equipment operator
+1770	1996	CAT	Ocupación (CIUO-88)	Operador de electrocardiografía	Electrocardiography operator
+1771	1996	CAT	Ocupación (CIUO-88)	Operador de electroencefalografía	Electroencephalography operator
+1772	1996	CAT	Ocupación (CIUO-88)	Operador de radiografía o rayos X	Radiography or X-ray operator
+1773	1996	CAT	Ocupación (CIUO-88)	Operador de aparatos de diagnóstico y tratamientos médicos	Medical diagnostic and treatment equipment operator
+1774	1996	CAT	Ocupación (CIUO-88)	Operadores de equipos ópticos y electrónicos n.c.b.o.e.	Optical and electronic equipment operators n.e.c.
+1775	1996	CAT	Ocupación (CIUO-88)	Jefe de máquinas naval	Ship engineer
+1776	1996	CAT	Ocupación (CIUO-88)	Oficial maquinista naval	Marine engineer officer
+1777	1996	CAT	Ocupación (CIUO-88)	Jefe de maniobras en puerto	Port manoeuvres supervisor
+1778	1996	CAT	Ocupación (CIUO-88)	Capitán de barco de navegación marítima, fluvial o lacustre	Captain of sea, river or lake vessel
+1779	1996	CAT	Ocupación (CIUO-88)	Marino mercante	Merchant seaman
+1780	1996	CAT	Ocupación (CIUO-88)	Patrón de barco o yate	Boat or yacht skipper
+1781	1996	CAT	Ocupación (CIUO-88)	Oficial de navegación o de cubierta	Navigation or deck officer
+1782	1996	CAT	Ocupación (CIUO-88)	Capitán de puerto	Harbour master
+1783	1996	CAT	Ocupación (CIUO-88)	Práctico de puerto	Harbour pilot
+1784	1996	CAT	Ocupación (CIUO-88)	Práctico de río	River pilot
+1785	1996	CAT	Ocupación (CIUO-88)	Comandante de aeronave	Aircraft commander
+1786	1996	CAT	Ocupación (CIUO-88)	Piloto de aeronave	Aircraft pilot
+1787	1996	CAT	Ocupación (CIUO-88)	Oficial navegante de aeronave	Aircraft navigator officer
+1788	1996	CAT	Ocupación (CIUO-88)	Oficial mecánico de vuelo	Flight engineer officer
+1789	1996	CAT	Ocupación (CIUO-88)	Jefe de torre de control en aeropuerto	Airport control tower chief
+1790	1996	CAT	Ocupación (CIUO-88)	Controlador de tráfico aéreo	Air traffic controller
+1791	1996	CAT	Ocupación (CIUO-88)	Técnico en seguridad de tráfico aéreo	Air traffic safety technician
+1792	1996	CAT	Ocupación (CIUO-88)	Inspector de obras y edificios	Building and construction inspector
+1793	1996	CAT	Ocupación (CIUO-88)	Inspector o investigador de incendios	Fire inspector or investigator
+1794	1996	CAT	Ocupación (CIUO-88)	Técnico en prevención de incendios	Fire prevention technician
+1795	1996	CAT	Ocupación (CIUO-88)	Inspector de seguridad y salud en trabajo	Occupational safety and health inspector
+1796	1996	CAT	Ocupación (CIUO-88)	Inspector de seguridad y salud en protección de los consumidores, en medio ambiente o en establecimientos y fábricas	Occupational safety and health inspector in consumer protection, environment or in establishments and factories
+1797	1996	CAT	Ocupación (CIUO-88)	Inspector en control de calidad de productos	Product quality control inspector
+1798	1996	CAT	Ocupación (CIUO-88)	Inspector de vehículos	Vehicle inspector
+1799	1996	CAT	Ocupación (CIUO-88)	Inspector en control de calidad de servicios	Service quality control inspector
+1800	1996	CAT	Ocupación (CIUO-88)	Inspector de tránsito	Traffic inspector
+1801	1996	CAT	Ocupación (CIUO-88)	Inspector n.c.b.o.e.	Inspector n.c.b.o.e.
+1802	1996	CAT	Ocupación (CIUO-88)	Jefe técnico en ciencias biológicas	Chief technician in biological sciences
+1803	1996	CAT	Ocupación (CIUO-88)	Técnico en bacteriología	Bacteriology technician
+1804	1996	CAT	Ocupación (CIUO-88)	Técnico en hematología o en banco de sangre	Haematology or blood bank technician
+1805	1996	CAT	Ocupación (CIUO-88)	Técnico en biología, bioquímica o biofísica	Biology, biochemistry or biophysics technician
+1806	1996	CAT	Ocupación (CIUO-88)	Técnico en anatomía o fisiología	Anatomy or physiology technician
+1807	1996	CAT	Ocupación (CIUO-88)	Técnico en farmacología	Pharmacology technician
+1808	1996	CAT	Ocupación (CIUO-88)	Técnico en zoología o zootécnico	Zoology technician or animal husbandry technician
+1809	1996	CAT	Ocupación (CIUO-88)	Técnico en botánica	Botany technician
+1810	1996	CAT	Ocupación (CIUO-88)	Taxidermista	Taxidermist
+1811	1996	CAT	Ocupación (CIUO-88)	Técnico de laboratorio	Laboratory technician
+1812	1996	CAT	Ocupación (CIUO-88)	Técnico agrónomo	Agricultural technician
+1813	1996	CAT	Ocupación (CIUO-88)	Técnico en arboricultura, floricultura u horticultura	Arboriculture, floriculture or horticulture technician
+1814	1996	CAT	Ocupación (CIUO-88)	Técnico forestal o en silvicultura	Forestry technician
+1815	1996	CAT	Ocupación (CIUO-88)	Técnico en riego	Irrigation technician
+1816	1996	CAT	Ocupación (CIUO-88)	Consejero agrícola o forestal	Agricultural or forestry adviser
+1817	1996	CAT	Ocupación (CIUO-88)	Técnico en alimentos	Food technician
+1818	1996	CAT	Ocupación (CIUO-88)	Técnico textil	Textile technician
+1819	1996	CAT	Ocupación (CIUO-88)	Técnico en cuero y calzado	Leather and footwear technician
+1820	1996	CAT	Ocupación (CIUO-88)	Técnico industrial en transformación de materias primas n.c.b.o.e.	Industrial technician in raw material processing n.c.b.o.e.
+1821	1996	CAT	Ocupación (CIUO-88)	Técnico en control de calidad	Quality control technician
+1822	1996	CAT	Ocupación (CIUO-88)	Asistente médico	Medical assistant
+1823	1996	CAT	Ocupación (CIUO-88)	Practicante de medicina	Medical intern
+1824	1996	CAT	Ocupación (CIUO-88)	Instrumentista médico	Medical instrument technician
+1825	1996	CAT	Ocupación (CIUO-88)	Higienista	Hygienist
+1826	1996	CAT	Ocupación (CIUO-88)	Inspector de sanidad	Health inspector
+1827	1996	CAT	Ocupación (CIUO-88)	Dietólogo o dietista	Dietitian
+1828	1996	CAT	Ocupación (CIUO-88)	Nutricionista	Nutritionist
+1829	1996	CAT	Ocupación (CIUO-88)	Óptico o técnico en oftalmología	Optician or ophthalmic technician
+1830	1996	CAT	Ocupación (CIUO-88)	Asistente de dentista	Dental assistant
+1831	1996	CAT	Ocupación (CIUO-88)	Higienista dental	Dental hygienist
+1832	1996	CAT	Ocupación (CIUO-88)	Fisioterapeuta	Physiotherapist
+1833	1996	CAT	Ocupación (CIUO-88)	Terapeuta en readaptación física o profesional	Physical or occupational rehabilitation therapist
+1834	1996	CAT	Ocupación (CIUO-88)	Quiropráctico	Chiropractor
+1835	1996	CAT	Ocupación (CIUO-88)	Podólogo	Podiatrist
+1836	1996	CAT	Ocupación (CIUO-88)	Masajista o kinesiólogo	Masseur or kinesiology therapist
+1837	1996	CAT	Ocupación (CIUO-88)	Técnico en ortopedia y prótesis	Orthotics and prosthetics technician
+1838	1996	CAT	Ocupación (CIUO-88)	Técnico en gimnasia médica	Medical gymnastics technician
+1839	1996	CAT	Ocupación (CIUO-88)	Asistente veterinario	Veterinary assistant
+1840	1996	CAT	Ocupación (CIUO-88)	Técnico veterinario en inseminación artificial	Veterinary technician in artificial insemination
+1841	1996	CAT	Ocupación (CIUO-88)	Asistente o auxiliar farmacéutico	Pharmacy assistant or aide
+1842	1996	CAT	Ocupación (CIUO-88)	Técnico en homeopatía	Homeopathy technician
+1843	1996	CAT	Ocupación (CIUO-88)	Profesionales de nivel medio de la medicina moderna y la salud (excepto el personal de enfermería y partería) n.c.b.o.e.	Medium-level professionals in modern medicine and health (except nursing and midwifery personnel) n.e.c.
+1844	1996	CAT	Ocupación (CIUO-88)	Enfermero jefe de nivel medio	Mid-level head nurse
+1845	1996	CAT	Ocupación (CIUO-88)	Enfermero de nivel medio	Mid-level nurse
+1846	1996	CAT	Ocupación (CIUO-88)	Partera de nivel medio	Mid-level midwife
+1847	1996	CAT	Ocupación (CIUO-88)	Curandero-naturista	Healer-naturopath
+1848	1996	CAT	Ocupación (CIUO-88)	Herbolario	Herbalist
+1849	1996	CAT	Ocupación (CIUO-88)	Acupuntor	Acupuncturist
+1850	1996	CAT	Ocupación (CIUO-88)	Curandero religioso o por sugestión	Religious or suggestion healer
+1851	1996	CAT	Ocupación (CIUO-88)	Maestro no titulado de la enseñanza primaria	Unqualified primary school teacher
+1852	1996	CAT	Ocupación (CIUO-88)	Maestro no titulado de educación preescolar o jardín de infantes	Unqualified pre-primary or kindergarten teacher
+1853	1996	CAT	Ocupación (CIUO-88)	Maestro no titulado de ciegos	Unqualified teacher of the blind
+1854	1996	CAT	Ocupación (CIUO-88)	Maestro no titulado de sordos o mudos	Unqualified teacher of the deaf or mute
+1855	1996	CAT	Ocupación (CIUO-88)	Maestro no titulado de enseñanza correctiva	Unqualified corrective education teacher
+1856	1996	CAT	Ocupación (CIUO-88)	Maestro no titulado de deficientes mentales	Unqualified teacher of the mentally disabled
+1857	1996	CAT	Ocupación (CIUO-88)	Instructor de conducción de vehículos automotores	Motor vehicle driving instructor
+1858	1996	CAT	Ocupación (CIUO-88)	Piloto instructor de vuelo	Flight instructor pilot
+1859	1996	CAT	Ocupación (CIUO-88)	Instructor de navegación a vela	Sailing instructor
+1860	1996	CAT	Ocupación (CIUO-88)	Agente de bolsa	Stockbroker
+1861	1996	CAT	Ocupación (CIUO-88)	Agente de cambio	Exchange agent
+1862	1996	CAT	Ocupación (CIUO-88)	Corredor de valores o de bolsa	Securities or stockbroker
+1863	1996	CAT	Ocupación (CIUO-88)	Asesor de inversiones	Investment adviser
+1864	1996	CAT	Ocupación (CIUO-88)	Código 34115 (fuera del manual CNUO-95)	Code 34115 (outside the CNUO-95 manual)
+1865	1996	CAT	Ocupación (CIUO-88)	Asegurador, agente o corredor de seguros	Insurer, insurance agent or broker
+1866	1996	CAT	Ocupación (CIUO-88)	Agente inmobiliario o corredor de bienes raíces	Real estate agent or broker
+1867	1996	CAT	Ocupación (CIUO-88)	Administrador de propiedades inmuebles	Real estate property manager
+1868	1996	CAT	Ocupación (CIUO-88)	Agente de turismo o de viajes	Travel agent
+1869	1996	CAT	Ocupación (CIUO-88)	Organizador de viajes	Travel organizer
+1870	1996	CAT	Ocupación (CIUO-88)	Agente de ventas	Sales agent
+1871	1996	CAT	Ocupación (CIUO-88)	Vendedor o corredor de plaza	Salesperson or broker
+1872	1996	CAT	Ocupación (CIUO-88)	Viajante de comercio	Commercial traveler
+1873	1996	CAT	Ocupación (CIUO-88)	Representante de ventas	Sales representative
+1874	1996	CAT	Ocupación (CIUO-88)	Distribuidor	Distributor
+1875	1996	CAT	Ocupación (CIUO-88)	Visitador médico	Medical representative
+1876	1996	CAT	Ocupación (CIUO-88)	Jefe de compradores	Purchasing supervisor
+1877	1996	CAT	Ocupación (CIUO-88)	Comprador de mercaderías	Merchandise buyer
+1878	1996	CAT	Ocupación (CIUO-88)	Comprador de servicios	Services buyer
+1879	1996	CAT	Ocupación (CIUO-88)	Comprador de mercaderías y suministros	Merchandise and supplies buyer
+1880	1996	CAT	Ocupación (CIUO-88)	Rematador o martillero	Auctioneer
+1881	1996	CAT	Ocupación (CIUO-88)	Tasador	Appraiser
+1882	1996	CAT	Ocupación (CIUO-88)	Tasador de seguros o siniestros	Insurance or claims appraiser
+1883	1996	CAT	Ocupación (CIUO-88)	Profesionales de nivel medio en operaciones financieras y comerciales, n.c.b.o.e.	Technicians in financial and commercial operations, n.e.c.
+1884	1996	CAT	Ocupación (CIUO-88)	Agente de compras	Purchasing agent
+1885	1996	CAT	Ocupación (CIUO-88)	Consignatario	Consignee
+1886	1996	CAT	Ocupación (CIUO-88)	Despachante o declarante de aduana	Customs clearance agent or declarant
+1887	1996	CAT	Ocupación (CIUO-88)	Agente marítimo	Shipping agent
+1888	1996	CAT	Ocupación (CIUO-88)	Agente de oficina de colocación	Employment office clerk
+1889	1996	CAT	Ocupación (CIUO-88)	Funcionario de servicio de empleo	Employment service officer
+1890	1996	CAT	Ocupación (CIUO-88)	Agente deportivo	Sports agent
+1891	1996	CAT	Ocupación (CIUO-88)	Agente de publicidad	Advertising agent
+1892	1996	CAT	Ocupación (CIUO-88)	Agente musical, teatral o artístico	Musical, theatrical or artistic agent
+1893	1996	CAT	Ocupación (CIUO-88)	Representante de servicios a empresas	Business services representative
+1894	1996	CAT	Ocupación (CIUO-88)	Agente literario	Literary agent
+1895	1996	CAT	Ocupación (CIUO-88)	Gestor de trámites ante oficinas	Procedures clerk
+1896	1996	CAT	Ocupación (CIUO-88)	Agentes comerciales y corredores n.c.b.o.e.	Commercial agents and brokers n.e.c.
+1897	1996	CAT	Ocupación (CIUO-88)	Secretario ejecutivo	Executive secretary
+1898	1996	CAT	Ocupación (CIUO-88)	Taquígrafo de actas	Court reporter
+1899	1996	CAT	Ocupación (CIUO-88)	Auxiliar de bufete de abogado	Lawyer’s office assistant
+1900	1996	CAT	Ocupación (CIUO-88)	Auxiliar de escribanía o protocolista	Notary or protocolist assistant
+1901	1996	CAT	Ocupación (CIUO-88)	Alguacil de juzgado	Court bailiff
+1902	1996	CAT	Ocupación (CIUO-88)	Empleado de seguros de nivel medio	Intermediate-level insurance clerk
+1903	1996	CAT	Ocupación (CIUO-88)	Tenedor de libros	Bookkeeper
+1904	1996	CAT	Ocupación (CIUO-88)	Auxiliar estadístico	Statistical assistant
+1905	1996	CAT	Ocupación (CIUO-88)	Funcionario o agente administrativo de consulado	Consular administrative officer or agent
+1906	1996	CAT	Ocupación (CIUO-88)	Secretario administrativo en la Administración Pública	Administrative secretary in the Public Administration
+1907	1996	CAT	Ocupación (CIUO-88)	Aduanero, inspector o agente de aduana	Customs officer, customs inspector or customs agent
+1908	1996	CAT	Ocupación (CIUO-88)	Inspector de inmigración	Immigration inspector
+1909	1996	CAT	Ocupación (CIUO-88)	Inspector de policía de frontera	Border police inspector
+1910	1996	CAT	Ocupación (CIUO-88)	Recaudador de impuestos	Tax collector
+1911	1996	CAT	Ocupación (CIUO-88)	Funcionario del fisco	Revenue officer
+1912	1996	CAT	Ocupación (CIUO-88)	Inspector de impuestos	Tax inspector
+1913	1996	CAT	Ocupación (CIUO-88)	Funcionario de prestaciones de seguridad social	Social security benefits officer
+1914	1996	CAT	Ocupación (CIUO-88)	Inspector de seguridad social	Social security inspector
+1915	1996	CAT	Ocupación (CIUO-88)	Funcionario de servicios de expedición de licencias y permisos	Licensing and permit issuing officer
+1916	1996	CAT	Ocupación (CIUO-88)	Funcionario de inmigración	Immigration officer
+1917	1996	CAT	Ocupación (CIUO-88)	Funcionario de permisos de construcción	Building permit officer
+1918	1996	CAT	Ocupación (CIUO-88)	Inspector de trabajo y salarios	Labour and wages inspector
+1919	1996	CAT	Ocupación (CIUO-88)	Funcionario técnico de los registros electorales	Electoral register technical officer
+1920	1996	CAT	Ocupación (CIUO-88)	Oficial del Registro de Estado Civil	Civil Registry officer
+1921	1996	CAT	Ocupación (CIUO-88)	Funcionario técnico de los registros públicos	Public records technical officer
+1922	1996	CAT	Ocupación (CIUO-88)	Otros inspectores de la Administración Pública de nivel medio	Other medium-level public administration inspectors
+1923	1996	CAT	Ocupación (CIUO-88)	Funcionario no oficinista de la administración pública de nivel medio	Medium-level non-clerical public administration officer
+1924	1996	CAT	Ocupación (CIUO-88)	Inspector de policía	Police inspector
+1925	1996	CAT	Ocupación (CIUO-88)	Agente o funcionario de policía en investigaciones	Police detective or officer in investigations
+1926	1996	CAT	Ocupación (CIUO-88)	Detective privado	Private detective
+1927	1996	CAT	Ocupación (CIUO-88)	Trabajador social de nivel medio	Medium-level social worker
+1928	1996	CAT	Ocupación (CIUO-88)	Visitador social de nivel medio	Medium-level social visitor
+1929	1996	CAT	Ocupación (CIUO-88)	Decorador de vidrieras o escaparates	Shop window decorator
+1930	1996	CAT	Ocupación (CIUO-88)	Decorador de interiores o de exposiciones	Interior or exhibition decorator
+1931	1996	CAT	Ocupación (CIUO-88)	Diseñador o decorador de cine o teatro	Film or theatre designer
+1932	1996	CAT	Ocupación (CIUO-88)	Diseñador o dibujante de modas	Fashion designer or illustrator
+1933	1996	CAT	Ocupación (CIUO-88)	Diseñador de joyas	Jewellery designer
+1934	1996	CAT	Ocupación (CIUO-88)	Diseñador de telas y tejidos	Textile designer
+1935	1996	CAT	Ocupación (CIUO-88)	Diseñador de muebles	Furniture designer
+1936	1996	CAT	Ocupación (CIUO-88)	Dibujante de carteles	Poster artist
+1937	1996	CAT	Ocupación (CIUO-88)	Diseñador de productos industriales y comerciales	Industrial and commercial product designer
+1938	1996	CAT	Ocupación (CIUO-88)	Locutor de radio	Radio announcer
+1939	1996	CAT	Ocupación (CIUO-88)	Locutor de televisión	Television announcer
+1940	1996	CAT	Ocupación (CIUO-88)	Presentador animador de espectáculos públicos, radio o televisión	Public show, radio or television presenter or entertainer
+1941	1996	CAT	Ocupación (CIUO-88)	Comentarista entrevistador de televisión	Television commentator or interviewer
+1942	1996	CAT	Ocupación (CIUO-88)	Cronista o locutor de noticiarios	Newsreader or announcer
+1943	1996	CAT	Ocupación (CIUO-88)	Director de orquesta de baile	Dance orchestra conductor
+1944	1996	CAT	Ocupación (CIUO-88)	Director de banda o grupo musical	Band or musical group conductor
+1945	1996	CAT	Ocupación (CIUO-88)	Músico o cantor ambulante	Street musician or singer
+1946	1996	CAT	Ocupación (CIUO-88)	Músico o cantor de cabaret	Cabaret musician or singer
+1947	1996	CAT	Ocupación (CIUO-88)	Bailarín de baile popular	Popular dancer
+1948	1996	CAT	Ocupación (CIUO-88)	Bailarín de cabaret	Cabaret dancer
+1949	1996	CAT	Ocupación (CIUO-88)	Acróbata, equilibrista o trapecista	Acrobat, tightrope walker or trapeze artist
+1950	1996	CAT	Ocupación (CIUO-88)	Hipnotizador o ilusionista	Hypnotist or illusionist
+1951	1996	CAT	Ocupación (CIUO-88)	Payaso o cómico de circo	Clown or circus comic
+1952	1996	CAT	Ocupación (CIUO-88)	Prestidigitador o mago	Conjurer or magician
+1953	1996	CAT	Ocupación (CIUO-88)	Domador o amaestrador de fieras	Beast tamer or trainer
+1954	1996	CAT	Ocupación (CIUO-88)	Titiritero o artista de marionetas	Puppeteer or marionette artist
+1955	1996	CAT	Ocupación (CIUO-88)	Imitador	Impersonator
+1956	1996	CAT	Ocupación (CIUO-88)	Director técnico deportivo	Sports technical director
+1957	1996	CAT	Ocupación (CIUO-88)	Entrenador o ayudante deportivo o entrenador de educación física	Coach or sports assistant or physical education coach
+1958	1996	CAT	Ocupación (CIUO-88)	Piloto de carretas de automóviles	Motor vehicle driver
+1959	1996	CAT	Ocupación (CIUO-88)	Funcionario de organización deportiva	Sports organization official
+1960	1996	CAT	Ocupación (CIUO-88)	Arbitro o juez deportivo	Referee or sports judge
+1961	1996	CAT	Ocupación (CIUO-88)	Jockey	Jockey
+1962	1996	CAT	Ocupación (CIUO-88)	Futbolista	Footballer
+1963	1996	CAT	Ocupación (CIUO-88)	Basquetbolista	Basketball player
+1964	1996	CAT	Ocupación (CIUO-88)	Ciclista	Cyclist
+1965	1996	CAT	Ocupación (CIUO-88)	Deportista n.c.b.o.e.	Sportsperson n.e.c.
+1966	1996	CAT	Ocupación (CIUO-88)	Predicador	Preacher
+1967	1996	CAT	Ocupación (CIUO-88)	Diácono	Deacon
+1968	1996	CAT	Ocupación (CIUO-88)	Mecanógrafo	Typist
+1969	1996	CAT	Ocupación (CIUO-88)	Taquígrafo	Stenographer
+1970	1996	CAT	Ocupación (CIUO-88)	Jefe de operadores de máquinas de tratamiento de textos	Supervisor of word-processing machine operators
+1971	1996	CAT	Ocupación (CIUO-88)	Operador de máquina con procesador de texto	Word processor operator
+1972	1996	CAT	Ocupación (CIUO-88)	Teletipista de telex	Telex operator
+1973	1996	CAT	Ocupación (CIUO-88)	Operador de telégrafo, telegrafista o radiotelegrafista	Telegraph operator, telegrapher or radiotelegraph operator
+1974	1996	CAT	Ocupación (CIUO-88)	Jefe de digitadores u operadores de entrada de datos	Supervisor of data entry clerks or operators
+1975	1996	CAT	Ocupación (CIUO-88)	Digitador u operador de entrada de datos	Data entry clerk or operator
+1976	1996	CAT	Ocupación (CIUO-88)	Operador de máquinas contables	Accounting machine operator
+1977	1996	CAT	Ocupación (CIUO-88)	Operador de facturadora	Invoicing machine operator
+1978	1996	CAT	Ocupación (CIUO-88)	Secretario	Secretary
+1979	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de contabilidad y cálculo de costos	Supervisor of accounting and cost calculation clerks
+1980	1996	CAT	Ocupación (CIUO-88)	Empleado de contabilidad	Accounting clerk
+1981	1996	CAT	Ocupación (CIUO-88)	Empleado de teneduría de libros	Bookkeeping clerk
+1982	1996	CAT	Ocupación (CIUO-88)	Empleado de cálculo de costos y presupuesto	Cost and budget clerk
+1983	1996	CAT	Ocupación (CIUO-88)	Empleado de caja	Cashier
+1984	1996	CAT	Ocupación (CIUO-88)	Empleado en cálculo o pago de salarios, o liquidador de sueldos	Payroll clerk or salary clerk
+1985	1996	CAT	Ocupación (CIUO-88)	Empleado en cuentas corrientes y descuentos	Current accounts and discounts clerk
+1986	1996	CAT	Ocupación (CIUO-88)	Empleado de facturación	Invoicing clerk
+1987	1996	CAT	Ocupación (CIUO-88)	Auxiliar o ayudante contable	Accounting assistant or clerk
+1988	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de servicios estadísticos y financieros	Head of statistical and financial services clerks
+1989	1996	CAT	Ocupación (CIUO-88)	Empleado actuarial	Actuarial clerk
+1990	1996	CAT	Ocupación (CIUO-88)	Empleado en estadística	Statistics clerk
+1991	1996	CAT	Ocupación (CIUO-88)	Empleado de servicios financieros	Financial services clerk
+1992	1996	CAT	Ocupación (CIUO-88)	Empleado de registro de títulos, acciones u otros valores	Securities, share or other securities registry clerk
+1993	1996	CAT	Ocupación (CIUO-88)	Empleado de bancos	Bank clerk
+1994	1996	CAT	Ocupación (CIUO-88)	Empleado de bolsa	Stockbroker's clerk
+1995	1996	CAT	Ocupación (CIUO-88)	Empleado de oficinas de impuestos	Tax office clerk
+1996	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de control de abastecimiento e inventario	Head of supply and inventory control clerks
+1997	1996	CAT	Ocupación (CIUO-88)	Empleado de servicio de almacenaje	Storage clerk
+1998	1996	CAT	Ocupación (CIUO-88)	Empleado de recepción, embarque y expedición de mercadería	Goods receiving, loading and dispatch clerk
+1999	1996	CAT	Ocupación (CIUO-88)	Empleado de registro de existencias o inventario	Stock or inventory registry clerk
+2000	1996	CAT	Ocupación (CIUO-88)	Empleado de control de peso	Weight control clerk
+2001	1996	CAT	Ocupación (CIUO-88)	Empleado de depósito	Store clerk
+2002	1996	CAT	Ocupación (CIUO-88)	Empleado de movimiento de mercaderías	Goods movement clerk
+2003	1996	CAT	Ocupación (CIUO-88)	Empleado de cálculo de materiales	Materials calculation clerk
+2004	1996	CAT	Ocupación (CIUO-88)	Empleado de planificación de la producción	Production planning clerk
+2005	1996	CAT	Ocupación (CIUO-88)	Empleado de abastecimiento de materiales	Materials supply clerk
+2006	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de servicios de transporte ferroviario	Head of railway transport services clerks
+2007	1996	CAT	Ocupación (CIUO-88)	Controlador administrativo de transporte ferroviario	Rail transport administrative controller
+2008	1996	CAT	Ocupación (CIUO-88)	Empleado de movimiento de trenes	Train movement clerk
+2009	1996	CAT	Ocupación (CIUO-88)	Empleado de despacho de ferrocarril	Railway dispatch clerk
+2010	1996	CAT	Ocupación (CIUO-88)	Empleado de transporte ferroviario	Rail transport clerk
+2011	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de servicios de transporte por carretera	Head of road transport services clerks
+2012	1996	CAT	Ocupación (CIUO-88)	Controlador administrativo de transporte por carretera	Road transport administrative controller
+2013	1996	CAT	Ocupación (CIUO-88)	Empleado de despacho de vehículos	Vehicle dispatch clerk
+2014	1996	CAT	Ocupación (CIUO-88)	Empleado de operaciones de transporte por carretera	Road transport operations clerk
+2015	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de servicios de transporte aéreo	Head of air transport services clerks
+2016	1996	CAT	Ocupación (CIUO-88)	Controlador administrativo de tráfico aéreo	Air traffic administrative controller
+2017	1996	CAT	Ocupación (CIUO-88)	Empleado de expedición en transporte aéreo	Air transport dispatch clerk
+2018	1996	CAT	Ocupación (CIUO-88)	Empleado en operaciones de transporte aéreo	Air transport operations clerk
+2019	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de servicio de transporte marítimo o fluvial	Head of maritime or inland water transport services clerks
+2020	1996	CAT	Ocupación (CIUO-88)	Controlador administrativo en transporte marítimo	Maritime transport administrative controller
+2021	1996	CAT	Ocupación (CIUO-88)	Empleado de despacho en barcos o muelles	Shipping or dock dispatch clerk
+2022	1996	CAT	Ocupación (CIUO-88)	Empleado en operaciones de transporte marítimo o fluvial	Maritime or inland water transport operations clerk
+2023	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de biblioteca	Head of library clerks
+2024	1996	CAT	Ocupación (CIUO-88)	Archivista o empleado de archivo	Archivist or records clerk
+2025	1996	CAT	Ocupación (CIUO-88)	Empleado o asistente de biblioteca	Library clerk or assistant
+2026	1996	CAT	Ocupación (CIUO-88)	Operador de fotocopiadora	Photocopier operator
+2027	1996	CAT	Ocupación (CIUO-88)	Operador de copiadora de planos	Copying machine operator for plans
+2028	1996	CAT	Ocupación (CIUO-88)	Supervisor de correo o jefe de empleados de servicios de correos	Mail supervisor or head of postal workers
+2029	1996	CAT	Ocupación (CIUO-88)	Cartero	Mail carrier
+2030	1996	CAT	Ocupación (CIUO-88)	Clasificador de correspondencia	Mail sorter
+2031	1996	CAT	Ocupación (CIUO-88)	Repartidor de telegramas o encomiendas	Telegram or parcel delivery worker
+2032	1996	CAT	Ocupación (CIUO-88)	Empleado de servicios de correo n.c.b.o.e.	Postal service worker n.e.c.
+2033	1996	CAT	Ocupación (CIUO-88)	Codificador de datos	Data coder
+2034	1996	CAT	Ocupación (CIUO-88)	Corrector de pruebas de imprenta	Proofreader
+2035	1996	CAT	Ocupación (CIUO-88)	Empleado de máquina franqueadora	Postage meter machine operator
+2036	1996	CAT	Ocupación (CIUO-88)	Escribiente público	Public scribe
+2037	1996	CAT	Ocupación (CIUO-88)	Jefe o encargado de oficinas administrativas	Head or supervisor of administrative offices
+2038	1996	CAT	Ocupación (CIUO-88)	Empleado de registro de personal	Personnel records clerk
+2039	1996	CAT	Ocupación (CIUO-88)	Empleado de registro de guías y repertorios	Guide and repertory records clerk
+2040	1996	CAT	Ocupación (CIUO-88)	Empleado marcador de tiempo de trabajo	Timekeeping clerk
+2041	1996	CAT	Ocupación (CIUO-88)	Auxiliar administrativo u otro oficinista n.c.b.o.e.	Administrative assistant or other clerk n.e.c.
+2042	1996	CAT	Ocupación (CIUO-88)	Jefe de cajeros o Encargado de contabilidad de caja	Chief cashier or cash accounting supervisor
+2043	1996	CAT	Ocupación (CIUO-88)	Cajero de banco, casa bancaria o casa de cambio	Bank cashier, bank teller or exchange office cashier
+2044	1996	CAT	Ocupación (CIUO-88)	Cajero de mostrador o de oficina	Counter or office cashier
+2045	1996	CAT	Ocupación (CIUO-88)	Boletero de espectáculos públicos	Public entertainment ticket seller
+2046	1996	CAT	Ocupación (CIUO-88)	Cajero n.c.b.o.e.	Cashier n.e.c.
+2047	1996	CAT	Ocupación (CIUO-88)	Cambista	Money changer
+2048	1996	CAT	Ocupación (CIUO-88)	Empleado de operaciones de cambio	Exchange operations clerk
+2049	1996	CAT	Ocupación (CIUO-88)	Empleado de ventanilla de correos	Post office counter clerk
+2050	1996	CAT	Ocupación (CIUO-88)	Jefe de receptores de apuestas o de sala de casinos	Head of betting office receivers or casino room attendants
+2051	1996	CAT	Ocupación (CIUO-88)	Crupier de sala de juegos	Croupier
+2052	1996	CAT	Ocupación (CIUO-88)	Empleado de agencia de loterías y quinielas	Lottery and quiniela agency clerk
+2053	1996	CAT	Ocupación (CIUO-88)	Receptor o corredor de apuesta	Bet receiver or bookmaker
+2054	1996	CAT	Ocupación (CIUO-88)	Quinielero	Quiniela seller
+2055	1996	CAT	Ocupación (CIUO-88)	Prestamista de dinero	Money lender
+2056	1996	CAT	Ocupación (CIUO-88)	Cobrador de alquileres	Rent collector
+2057	1996	CAT	Ocupación (CIUO-88)	Cobrador de facturas o deudas	Bills or debts collector
+2058	1996	CAT	Ocupación (CIUO-88)	Cobrador de donativos de obras de caridad	Charity donations collector
+2059	1996	CAT	Ocupación (CIUO-88)	Encuestadores	Survey interviewers
+2060	1996	CAT	Ocupación (CIUO-88)	Recopilador de datos	Data collector
+2061	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de agencias de viajes	Head of travel agency employees
+2062	1996	CAT	Ocupación (CIUO-88)	Empleado de agencia de viajes	Travel agency clerk
+2063	1996	CAT	Ocupación (CIUO-88)	Empleado de viajes de empresas de línea aérea o de línea marítima	Airline or shipping company travel clerk
+2064	1996	CAT	Ocupación (CIUO-88)	Informante al público	Public information clerk
+2065	1996	CAT	Ocupación (CIUO-88)	Recepcionista	Receptionist
+2066	1996	CAT	Ocupación (CIUO-88)	Telefonista	Telephone operator
+2067	1996	CAT	Ocupación (CIUO-88)	Operador de central telefónica	Telephone switchboard operator
+2068	1996	CAT	Ocupación (CIUO-88)	Azafata de avión	Aircraft stewardess
+2069	1996	CAT	Ocupación (CIUO-88)	Azafata de información de aeropuerto	Airport information stewardess
+2070	1996	CAT	Ocupación (CIUO-88)	Comisario de avión	Aircraft purser
+2071	1996	CAT	Ocupación (CIUO-88)	Mayordomo de barco	Ship steward
+2072	1996	CAT	Ocupación (CIUO-88)	Camarero de barco	Ship waiter
+2073	1996	CAT	Ocupación (CIUO-88)	Guarda de ómnibus	Bus conductor
+2074	1996	CAT	Ocupación (CIUO-88)	Guarda de tren	Train conductor
+2075	1996	CAT	Ocupación (CIUO-88)	Guía de museos	Museum guide
+2076	1996	CAT	Ocupación (CIUO-88)	Guía de turismo	Tourist guide
+2077	1996	CAT	Ocupación (CIUO-88)	Guía de viajes y excursiones	Travel and excursion guide
+2078	1996	CAT	Ocupación (CIUO-88)	Guía de parques naturales	Natural park guide
+2079	1996	CAT	Ocupación (CIUO-88)	Ecónomo	Steward
+2080	1996	CAT	Ocupación (CIUO-88)	Mayordomo, gobernanta o ama de llaves	Housekeeper, housekeeper or maid
+2081	1996	CAT	Ocupación (CIUO-88)	Administrador de campamento de turismo	Tourist camp manager
+2082	1996	CAT	Ocupación (CIUO-88)	Administrador de hogar estudiantil	Student residence manager
+2083	1996	CAT	Ocupación (CIUO-88)	Jefe de cocina	Head cook
+2084	1996	CAT	Ocupación (CIUO-88)	Cocinero	Cook
+2085	1996	CAT	Ocupación (CIUO-88)	Asador de parrilla	Grill cook
+2086	1996	CAT	Ocupación (CIUO-88)	Pastelero o repostero	Pastry chef or confectioner
+2087	1996	CAT	Ocupación (CIUO-88)	Jefe de mozos	Head waiter
+2088	1996	CAT	Ocupación (CIUO-88)	Mozo o camarero de bar o restorán	Waiter or bar or restaurant waiter
+2089	1996	CAT	Ocupación (CIUO-88)	Barman	Barman
+2090	1996	CAT	Ocupación (CIUO-88)	Cantinero y tabernero	Barkeeper and tavern keeper
+2091	1996	CAT	Ocupación (CIUO-88)	Niñera o baby-sitter	Nanny or baby-sitter
+2092	1996	CAT	Ocupación (CIUO-88)	Auxiliar de guardería escolar	School nursery assistant
+2093	1996	CAT	Ocupación (CIUO-88)	Cuidadora de hogar infantil	Childcare worker
+2094	1996	CAT	Ocupación (CIUO-88)	Ayudante de consultorio dental o asistente de consultorio dental	Dental office assistant or dental office assistant
+2095	1996	CAT	Ocupación (CIUO-88)	Ayudante de enfermería	Nursing assistant
+2096	1996	CAT	Ocupación (CIUO-88)	Ayudante de ambulancia	Ambulance attendant
+2097	1996	CAT	Ocupación (CIUO-88)	Camillero	Stretcher-bearer
+2098	1996	CAT	Ocupación (CIUO-88)	Ayudante de enfermería a domicilio	Home nursing assistant
+2099	1996	CAT	Ocupación (CIUO-88)	Ayudante de farmacia	Pharmacy assistant
+2100	1996	CAT	Ocupación (CIUO-88)	Ayudante de veterinaria	Veterinary assistant
+2101	1996	CAT	Ocupación (CIUO-88)	Trabajadores de los cuidados personales y afines, n.c.b.o.e.	Personal care and related workers, not elsewhere classified
+2102	1996	CAT	Ocupación (CIUO-88)	Peluquero o barbero	Hairdresser or barber
+2103	1996	CAT	Ocupación (CIUO-88)	Peinadora y peluquera	Hairdresser and hair stylist
+2104	1996	CAT	Ocupación (CIUO-88)	Esteticista	Beautician
+2105	1996	CAT	Ocupación (CIUO-88)	Cosmetólogo	Cosmetologist
+2106	1996	CAT	Ocupación (CIUO-88)	Manicura	Manicurist
+2107	1996	CAT	Ocupación (CIUO-88)	Pedicuro	Pedicure
+2108	1996	CAT	Ocupación (CIUO-88)	Maquillador de cine o teatro	Film or theatre makeup artist
+2109	1996	CAT	Ocupación (CIUO-88)	Acompañante o Ama de compañía	Companion or paid companion
+2110	1996	CAT	Ocupación (CIUO-88)	Acompañante de ómnibus escolar	School bus attendant
+2111	1996	CAT	Ocupación (CIUO-88)	Cuidador de enfermos	Nursemaid
+2112	1996	CAT	Ocupación (CIUO-88)	Jefe de empleados de pompas fúnebres	Funeral services employees supervisor
+2113	1996	CAT	Ocupación (CIUO-88)	Amortajador o embalsamador	Mortician or embalmer
+2114	1996	CAT	Ocupación (CIUO-88)	Empleado de pompas fúnebres	Funeral services employee
+2115	1996	CAT	Ocupación (CIUO-88)	Otros trabajadores de servicios personales a particulares, n.c.b.o.e.	Other personal services workers to private individuals, n.e.c.
+2116	1996	CAT	Ocupación (CIUO-88)	Astrólogo	Astrologer
+2117	1996	CAT	Ocupación (CIUO-88)	Adivinador	Fortune-teller
+2118	1996	CAT	Ocupación (CIUO-88)	Quiromántico	Palmist
+2119	1996	CAT	Ocupación (CIUO-88)	Cartomántico	Cartomancer
+2120	1996	CAT	Ocupación (CIUO-88)	Jefe de bomberos	Fire chief
+2121	1996	CAT	Ocupación (CIUO-88)	Bombero	Firefighter
+2122	1996	CAT	Ocupación (CIUO-88)	Oficial de policía	Police officer
+2123	1996	CAT	Ocupación (CIUO-88)	Sub-oficial de policía	Police non-commissioned officer
+2124	1996	CAT	Ocupación (CIUO-88)	Agente de policía	Police officer
+2125	1996	CAT	Ocupación (CIUO-88)	Agente de policía de tránsito	Traffic police officer
+2126	1996	CAT	Ocupación (CIUO-88)	Agente de policía de carreteras	Highway police officer
+2127	1996	CAT	Ocupación (CIUO-88)	Coracero o granadero	Cuirassier or grenadier
+2128	1996	CAT	Ocupación (CIUO-88)	Policía n.c.b.o.e.	Police officer n.e.c.
+2129	1996	CAT	Ocupación (CIUO-88)	Carcelero o guardián de cárcel o prisión	Jailer or prison guard
+2130	1996	CAT	Ocupación (CIUO-88)	Salvavidas o bañero	Lifeguard or bath attendant
+2131	1996	CAT	Ocupación (CIUO-88)	Guardaespaldas	Bodyguard
+2132	1996	CAT	Ocupación (CIUO-88)	Guardián de costa o playa	Coast or beach guard
+2133	1996	CAT	Ocupación (CIUO-88)	Guardián de reserva natural o guardabosque	Nature reserve guard or forest ranger
+2134	1996	CAT	Ocupación (CIUO-88)	Jefe de modelos de moda, arte o publicidad	Supervisor of fashion, art or advertising models
+2135	1996	CAT	Ocupación (CIUO-88)	Modelo de modas	Fashion model
+2136	1996	CAT	Ocupación (CIUO-88)	Modelo de publicidad	Advertising model
+2137	1996	CAT	Ocupación (CIUO-88)	Jefe de vendedores	Sales supervisors
+2138	1996	CAT	Ocupación (CIUO-88)	Vendedor en mostrador	Counter salesperson
+2139	1996	CAT	Ocupación (CIUO-88)	Vendedor en estación de gasolina	Gas station attendant
+2140	1996	CAT	Ocupación (CIUO-88)	Vendedor n.c.b.o.e.	Salesperson n.e.c.
+2141	1996	CAT	Ocupación (CIUO-88)	Promotor de ventas o demostrador	Sales promoter or demonstrator
+2142	1996	CAT	Ocupación (CIUO-88)	Promotor-vendedor de servicios	Service sales promoter-salesperson
+2143	1996	CAT	Ocupación (CIUO-88)	Vendedor de puesto callejero	Street stall vendor
+2144	1996	CAT	Ocupación (CIUO-88)	Vendedor de quiosco o Quiosquero	Kiosk vendor or newsagent
+2145	1996	CAT	Ocupación (CIUO-88)	Vendedor de puesto de feria	Fair stall vendor
+2146	1996	CAT	Ocupación (CIUO-88)	Capataz de trabajadores calificados de cultivos extensivos	Foreman of skilled field crop workers
+2147	1996	CAT	Ocupación (CIUO-88)	Agricultor o trabajador calificado de cultivo de algodón	Cotton crop farmer or skilled worker
+2148	1996	CAT	Ocupación (CIUO-88)	Agricultor o trabajador calificado de cultivo de arroz	Rice crop farmer or skilled worker
+2149	1996	CAT	Ocupación (CIUO-88)	Agricultor o trabajador calificado de cultivo de caña de azúcar	Sugar cane crop farmer or skilled worker
+2150	1996	CAT	Ocupación (CIUO-88)	Agricultor o trabajador calificado de cultivo de cereales	Cereal crop farmer or skilled worker
+2151	1996	CAT	Ocupación (CIUO-88)	Agricultor o trabajador calificado de cultivo de hortalizas o de granja	Vegetable or farm crop farmer or skilled worker
+2152	1996	CAT	Ocupación (CIUO-88)	Agricultor o trabajador calificado de cultivo de tabaco	Tobacco crop farmer or skilled worker
+2153	1996	CAT	Ocupación (CIUO-88)	Trabajador agrícola calificado en irrigación	Skilled agricultural worker in irrigation
+2154	1996	CAT	Ocupación (CIUO-88)	Trabajador agrícola calificado en cultivo extensivo	Skilled agricultural worker in extensive cultivation
+2155	1996	CAT	Ocupación (CIUO-88)	Capataz de trabajadores calificados de plantaciones de árboles y arbustos	Foreman of skilled workers in tree and shrub plantations
+2156	1996	CAT	Ocupación (CIUO-88)	Fruticultor o trabajador calificado de árboles frutales	Fruit grower or skilled worker in fruit tree cultivation
+2157	1996	CAT	Ocupación (CIUO-88)	Arboricultor de arbustos	Shrub arboriculturist
+2158	1996	CAT	Ocupación (CIUO-88)	Viticultor o trabajador agrícola calificado en viticultura	Viticulturist or skilled agricultural worker in viticulture
+2159	1996	CAT	Ocupación (CIUO-88)	Código 61129 (fuera del manual CNUO-95)	Code 61129 (outside the CNUO-95 manual)
+2160	1996	CAT	Ocupación (CIUO-88)	Capataz de trabajadores calificados de huertas, invernaderos, viveros y jardines	Foreman of skilled workers in orchards, greenhouses, nurseries and gardens
+2161	1996	CAT	Ocupación (CIUO-88)	Horticultor, hortelano o trabajador calificado en horticultura	Horticulturist, gardener or skilled worker in horticulture
+2162	1996	CAT	Ocupación (CIUO-88)	Jardinero	Gardener
+2163	1996	CAT	Ocupación (CIUO-88)	Trabajador agrícola calificado de vivero	Skilled agricultural nursery worker
+2164	1996	CAT	Ocupación (CIUO-88)	Cultivador de hongos o champiñones	Mushroom grower
+2165	1996	CAT	Ocupación (CIUO-88)	Floricultor	Floriculturist
+2166	1996	CAT	Ocupación (CIUO-88)	Agricultor o trabajador agrícola calificado en policultivos	Farmer or skilled agricultural worker in mixed crops
+2167	1996	CAT	Ocupación (CIUO-88)	Agricultores y trabajadores calificados de cultivos para el mercado n.c.b.o.e.	Farmers and skilled workers in market crops n.c.b.o.e.
+2168	1996	CAT	Ocupación (CIUO-88)	Capataz de trabajadores en cría de ganado o producción de leche y derivados	Foreman of workers in livestock raising or milk and dairy production
+2169	1996	CAT	Ocupación (CIUO-88)	Criador de ganado bovino, cabañero o trabajador calificado de ganado bovino	Cattle breeder, cattle rancher or skilled worker in cattle raising
+2170	1996	CAT	Ocupación (CIUO-88)	Criador de ganado lechero, ordeñador u otros trabajadores calificados de la producción de leche	Dairy cattle breeder, milker or other skilled workers in milk production
+2171	1996	CAT	Ocupación (CIUO-88)	Criador de ganado ovino, esquilador u otros trabajadores calificados de ganado lanar	Sheep breeder, shearer or other skilled workers in sheep raising
+2172	1996	CAT	Ocupación (CIUO-88)	Criador de caballos	Horse breeder
+2173	1996	CAT	Ocupación (CIUO-88)	Criador de ganado porcino o trabajador calificado de ganado porcino	Pig breeder or skilled worker in pig raising
+2174	1996	CAT	Ocupación (CIUO-88)	Cunicultor o trabajador calificado de cría de conejos	Rabbit breeder or skilled worker in rabbit raising
+2175	1996	CAT	Ocupación (CIUO-88)	Criador de perros, gatos y animales domésticos afines	Breeder of dogs, cats and similar domestic animals
+2176	1996	CAT	Ocupación (CIUO-88)	Inseminador de ganado	Animal inseminator
+2177	1996	CAT	Ocupación (CIUO-88)	Ganadero o trabajador calificado de ganadería	Cattle rancher or skilled worker in livestock raising
+2178	1996	CAT	Ocupación (CIUO-88)	Capataz de trabajadores calificados de la avicultura	Foreman of skilled workers in poultry farming
+2179	1996	CAT	Ocupación (CIUO-88)	Avicultor	Poultry farmer
+2180	1996	CAT	Ocupación (CIUO-88)	Trabajador calificado de la avicultura	Skilled worker in poultry farming
+2181	1996	CAT	Ocupación (CIUO-88)	Apicultor	Beekeeper
+2182	1996	CAT	Ocupación (CIUO-88)	Trabajador calificado en apicultura	Skilled worker in beekeeping
+2183	1996	CAT	Ocupación (CIUO-88)	Criador de criadero diversificado	Diversified breeding farmer
+2184	1996	CAT	Ocupación (CIUO-88)	Trabajador calificado de criadero diversificado	Skilled worker in diversified breeding
+2185	1996	CAT	Ocupación (CIUO-88)	Criador de aves y pájaros domésticos	Breeder of domestic birds and fowl
+2186	1996	CAT	Ocupación (CIUO-88)	Cuidador de animales en parque zoológico o en reservas naturales	Animal caretaker in zoo or nature reserves
+2187	1996	CAT	Ocupación (CIUO-88)	Criador o trabajador de animales no domésticos para pieles finas	Breeder or worker of non-domestic animals for fine furs
+2188	1996	CAT	Ocupación (CIUO-88)	Adiestrador de perros	Dog trainer
+2189	1996	CAT	Ocupación (CIUO-88)	Criador de lombrices	Worm breeder
+2190	1996	CAT	Ocupación (CIUO-88)	Domador de caballos	Horse tamer
+2191	1996	CAT	Ocupación (CIUO-88)	Entrenador de caballos de carrera	Racehorse trainer
+2192	1996	CAT	Ocupación (CIUO-88)	Criadores y trabajadores de la cría de animales n.c.b.o.e.	Breeders and animal breeding workers n.e.c.
+2193	1996	CAT	Ocupación (CIUO-88)	Capataz de trabajadores agropecuarios calificados	Foreman of skilled agricultural workers
+2194	1996	CAT	Ocupación (CIUO-88)	Productor agropecuario	Agricultural producer
+2195	1996	CAT	Ocupación (CIUO-88)	Trabajador agropecuario calificado	Skilled agricultural worker
+2196	1996	CAT	Ocupación (CIUO-88)	Chacarero, chacrero o quintero	Smallholder, market gardener or vegetable grower
+2197	1996	CAT	Ocupación (CIUO-88)	Supervisor forestal o capataz de trabajadores forestales calificados	Foreman or supervisor of skilled forestry workers
+2198	1996	CAT	Ocupación (CIUO-88)	Escalador podador de árboles	Tree climber pruner
+2199	1996	CAT	Ocupación (CIUO-88)	Podador	Pruner
+2200	1996	CAT	Ocupación (CIUO-88)	Talador	Feller
+2201	1996	CAT	Ocupación (CIUO-88)	Trozador de árboles	Tree bucker
+2202	1996	CAT	Ocupación (CIUO-88)	Aserrador de monte	Forest sawyer
+2203	1996	CAT	Ocupación (CIUO-88)	Hachero, monteador o leñador	Woodcutter, logger or lumberjack
+2204	1996	CAT	Ocupación (CIUO-88)	Plantador de árboles	Tree planter
+2205	1996	CAT	Ocupación (CIUO-88)	Descortezador de árboles	Tree debarker
+2206	1996	CAT	Ocupación (CIUO-88)	Trabajador forestal calificado	Skilled forestry worker
+2207	1996	CAT	Ocupación (CIUO-88)	Carbonero de carbón vegetal	Charcoal burner
+2208	1996	CAT	Ocupación (CIUO-88)	Piscicultor	Fish farmer
+2209	1996	CAT	Ocupación (CIUO-88)	Marisquero	Shellfish gatherer
+2210	1996	CAT	Ocupación (CIUO-88)	Trabajador calificado de piscicultura	Skilled aquaculture worker
+2211	1996	CAT	Ocupación (CIUO-88)	Capataz de pescadores de agua dulce y en aguas costeras	Foreman of freshwater and coastal fishers
+2212	1996	CAT	Ocupación (CIUO-88)	Buzo pescador	Diver fisher
+2213	1996	CAT	Ocupación (CIUO-88)	Pescador de mejillones o mariscos	Mussel or shellfish fisher
+2214	1996	CAT	Ocupación (CIUO-88)	Pescador de ríos	River fisher
+2215	1996	CAT	Ocupación (CIUO-88)	Pescador costero	Coastal fisher
+2216	1996	CAT	Ocupación (CIUO-88)	Trabajador calificado en pesca de agua dulce o aguas costeras	Skilled freshwater or coastal fishery worker
+2217	1996	CAT	Ocupación (CIUO-88)	Capataz de pescadores de alta mar	Foreman of deep-sea fishers
+2218	1996	CAT	Ocupación (CIUO-88)	Pescador de altura	Deep-sea fisher
+2219	1996	CAT	Ocupación (CIUO-88)	Trabajador calificado de pesca en alta mar	Skilled deep-sea fishery worker
+2220	1996	CAT	Ocupación (CIUO-88)	Cazador	Hunter
+2221	1996	CAT	Ocupación (CIUO-88)	Cazador de lobos de mar	Seal hunter
+2222	1996	CAT	Ocupación (CIUO-88)	Cazador de nutrias	Otter hunter
+2223	1996	CAT	Ocupación (CIUO-88)	Trampero de pieles	Fur trapper
+2224	1996	CAT	Ocupación (CIUO-88)	Pescadores, cazadores, tramperos n.c.b.o.e.	Fishers, hunters, trappers n.e.c.
+2225	1996	CAT	Ocupación (CIUO-88)	Agricultor de subsistencia	Subsistence farmer
+2226	1996	CAT	Ocupación (CIUO-88)	Trabajador agropecuario de subsistencia	Subsistence agricultural worker
+2227	1996	CAT	Ocupación (CIUO-88)	Código 69282 (fuera del manual CNUO-95)	Code 69282 (outside the CNUO-95 manual)
+2228	1996	CAT	Ocupación (CIUO-88)	Capataz de mineros y canteros	Foreman of miners and quarry workers
+2229	1996	CAT	Ocupación (CIUO-88)	Minero	Miner
+2230	1996	CAT	Ocupación (CIUO-88)	Cantero o granitero	Quarry worker or granite worker
+2231	1996	CAT	Ocupación (CIUO-88)	Dinamitero, pegador de minas o canteras	Blaster, mine or quarry shot-firer
+2232	1996	CAT	Ocupación (CIUO-88)	Capataz de labrantes y labradores de piedra	Foreman of stonecutters and stonemasons
+2233	1996	CAT	Ocupación (CIUO-88)	Cortador y amolador de piedra	Stone cutter and grinder
+2234	1996	CAT	Ocupación (CIUO-88)	Aserrador y labrante de piedra	Stone sawyer and stoneworker
+2235	1996	CAT	Ocupación (CIUO-88)	Tallador, grabador y pulidor de piedra	Stone carver, engraver and polisher
+2236	1996	CAT	Ocupación (CIUO-88)	Clasificador de piedras	Stone sorter
+2237	1996	CAT	Ocupación (CIUO-88)	Mampostero o adornista de monumentos	Mason or monument adornist
+2238	1996	CAT	Ocupación (CIUO-88)	Constructor de casas o edificios con materiales tradicionales	House or building constructor with traditional materials
+2239	1996	CAT	Ocupación (CIUO-88)	Capataz de albañilería	Foreman of bricklaying
+2240	1996	CAT	Ocupación (CIUO-88)	Albañil de construcción	Construction bricklayer
+2241	1996	CAT	Ocupación (CIUO-88)	Mampostero de construcción	Construction stonemason
+2242	1996	CAT	Ocupación (CIUO-88)	Pavimentador	Paver
+2243	1996	CAT	Ocupación (CIUO-88)	Encofrador de cemento	Concrete formwork maker
+2244	1996	CAT	Ocupación (CIUO-88)	Armador de hormigón armado	Reinforced concrete assembler
+2245	1996	CAT	Ocupación (CIUO-88)	Enfoscador de hormigón	Concrete plasterer
+2246	1996	CAT	Ocupación (CIUO-88)	Cementista	Cement worker
+2247	1996	CAT	Ocupación (CIUO-88)	Capataz de carpintería gruesa	Foreman of rough carpentry
+2248	1996	CAT	Ocupación (CIUO-88)	Carpintero de construcción	Construction carpenter
+2249	1996	CAT	Ocupación (CIUO-88)	Carpintero de taller	Workshop carpenter
+2250	1996	CAT	Ocupación (CIUO-88)	Carpintero de armado	Assembly carpenter
+2251	1996	CAT	Ocupación (CIUO-88)	Carpintero de astillero naval	Shipyard carpenter
+2252	1996	CAT	Ocupación (CIUO-88)	Carpintero de puertas y ventanas	Door and window carpenter
+2253	1996	CAT	Ocupación (CIUO-88)	Carpintero de decorados	Set carpenter
+2254	1996	CAT	Ocupación (CIUO-88)	Carpintero de trabajos de mantenimiento	Maintenance carpenter
+2255	1996	CAT	Ocupación (CIUO-88)	Carpintero n.c.b.o.e.	Carpenter n.e.c.
+2256	1996	CAT	Ocupación (CIUO-88)	Montador de andamios	Scaffold erector
+2257	1996	CAT	Ocupación (CIUO-88)	Demoledor de edificios u operario especializado en demolición	Building demolisher or specialized demolition worker
+2258	1996	CAT	Ocupación (CIUO-88)	Ensamblador o montador de elementos prefabricados	Assembling or mounting worker of prefabricated elements
+2259	1996	CAT	Ocupación (CIUO-88)	Pocero	Well digger
+2260	1996	CAT	Ocupación (CIUO-88)	Apuntalador de edificación	Building shorer
+2261	1996	CAT	Ocupación (CIUO-88)	Operario de mantenimiento de edificios	Building maintenance worker
+2262	1996	CAT	Ocupación (CIUO-88)	Oficiales y operarios de la construcción y afines n.c.b.o.e.	Officials and workers in construction and related trades n.e.c.
+2263	1996	CAT	Ocupación (CIUO-88)	Quinchador o techador con quincho	Thatched-roof worker or thatcher with quincho
+2264	1996	CAT	Ocupación (CIUO-88)	Techador con tejas o entejador	Tiler or roof tiler
+2265	1996	CAT	Ocupación (CIUO-88)	Techador n.c.b.o.e.	Roof tiler n.e.c.
+2266	1996	CAT	Ocupación (CIUO-88)	Embaldosador o enlosador	Tile layer or flagstone layer
+2267	1996	CAT	Ocupación (CIUO-88)	Parquetero, colocador o pulidor de pisos de madera	Wood floor layer, installer or polisher
+2268	1996	CAT	Ocupación (CIUO-88)	Azulejista	Tiler
+2269	1996	CAT	Ocupación (CIUO-88)	Marmolista	Mason and marble worker
+2270	1996	CAT	Ocupación (CIUO-88)	Revocador	Plasterer
+2271	1996	CAT	Ocupación (CIUO-88)	Estucador-decorador de yeso	Stucco decorator
+2272	1996	CAT	Ocupación (CIUO-88)	Yesero o enlucidor con yeso	Plasterer or renderer
+2273	1996	CAT	Ocupación (CIUO-88)	Instalador de aislación térmica	Thermal insulation installer
+2274	1996	CAT	Ocupación (CIUO-88)	Instalador de refrigeración o climatización	Refrigeration or air conditioning installer
+2275	1996	CAT	Ocupación (CIUO-88)	Operario de trabajos de aislación	Insulation work operative
+2276	1996	CAT	Ocupación (CIUO-88)	Vidriero-colocador	Glazier-installer
+2277	1996	CAT	Ocupación (CIUO-88)	Vidriero de automóviles	Automobile glazier
+2278	1996	CAT	Ocupación (CIUO-88)	Vidriero de vidrierías artísticas	Art glass glazier
+2279	1996	CAT	Ocupación (CIUO-88)	Operario de trabajos de vidriería	Glasswork operative
+2280	1996	CAT	Ocupación (CIUO-88)	Vidriero n.c.b.o.e.	Glazier n.e.c.
+2281	1996	CAT	Ocupación (CIUO-88)	Capataz de sanitaria	Sanitation foreman
+2282	1996	CAT	Ocupación (CIUO-88)	Instalador sanitario	Sanitary installer
+2283	1996	CAT	Ocupación (CIUO-88)	Instalador de tuberías de gas	Gas piping installer
+2284	1996	CAT	Ocupación (CIUO-88)	Instalador de tuberías de ventilación	Ventilation piping installer
+2285	1996	CAT	Ocupación (CIUO-88)	Colocador de tubos y conductos	Pipe and duct layer
+2286	1996	CAT	Ocupación (CIUO-88)	Excavador de pozos de agua	Water well digger
+2287	1996	CAT	Ocupación (CIUO-88)	Operario de sanitaria o plomero	Sanitary work operative or plumber
+2288	1996	CAT	Ocupación (CIUO-88)	Sanitario o fontanero	Sanitary worker or plumber
+2289	1996	CAT	Ocupación (CIUO-88)	Capataz de electricidad	Electricity foreman
+2290	1996	CAT	Ocupación (CIUO-88)	Instalador electricista o electricista de construcción	Electrical installer or construction electrician
+2291	1996	CAT	Ocupación (CIUO-88)	Electricista de alumbrado	Lighting electrician
+2292	1996	CAT	Ocupación (CIUO-88)	Electricista de aeronaves o buques	Aircraft or ship electrician
+2293	1996	CAT	Ocupación (CIUO-88)	Electricista en vehículos de motor	Motor vehicle electrician
+2294	1996	CAT	Ocupación (CIUO-88)	Electricista de mantenimiento de edificios	Building maintenance electrician
+2295	1996	CAT	Ocupación (CIUO-88)	Electricista de escenarios y teatros	Stage and theatre electrician
+2296	1996	CAT	Ocupación (CIUO-88)	Luminotécnico en letreros luminosos	Lighting sign technician
+2297	1996	CAT	Ocupación (CIUO-88)	Electricista n.c.b.o.e.	Electrician n.e.c.
+2298	1996	CAT	Ocupación (CIUO-88)	Capataz de pintura	Painting foreman
+2299	1996	CAT	Ocupación (CIUO-88)	Pintor de construcciones y edificios	Construction and building painter
+2300	1996	CAT	Ocupación (CIUO-88)	Pintor de casco de buques	Ship hull painter
+2301	1996	CAT	Ocupación (CIUO-88)	Empapelador	Wallpaper hanger
+2302	1996	CAT	Ocupación (CIUO-88)	Pintor-decorador de edificios	Building decorator painter
+2303	1996	CAT	Ocupación (CIUO-88)	Pintor o barnizador de productos manufacturados	Painter or varnisher of manufactured products
+2304	1996	CAT	Ocupación (CIUO-88)	Pintor de vehículos	Vehicle painter
+2305	1996	CAT	Ocupación (CIUO-88)	Pintor o barnizador de metales	Painter or varnisher of metal
+2306	1996	CAT	Ocupación (CIUO-88)	Limpiador de fachadas con chorros de arena o vapor	Sandblaster or steam cleaner of facades
+2307	1996	CAT	Ocupación (CIUO-88)	Deshollinador	Soot sweeper
+2308	1996	CAT	Ocupación (CIUO-88)	Capataz de moldeadores y macheros de fundición	Foreman of foundry moulders and core makers
+2309	1996	CAT	Ocupación (CIUO-88)	Moldeador de fundición	Foundry moulder
+2310	1996	CAT	Ocupación (CIUO-88)	Machero de fundición	Foundry core maker
+2311	1996	CAT	Ocupación (CIUO-88)	Matricero de fundición	Foundry die maker
+2312	1996	CAT	Ocupación (CIUO-88)	Capataz de soldadura	Welding foreman
+2313	1996	CAT	Ocupación (CIUO-88)	Soldador con soplete a gas	Gas torch welder
+2314	1996	CAT	Ocupación (CIUO-88)	Soldador por arco eléctrico	Electric arc welder
+2315	1996	CAT	Ocupación (CIUO-88)	Soldador por resistencia eléctrica o puntos	Electric resistance or spot welder
+2316	1996	CAT	Ocupación (CIUO-88)	Oxicortador	Oxy-fuel cutter
+2317	1996	CAT	Ocupación (CIUO-88)	Soldador n.c.b.o.e.	Welder n.e.c.
+2318	1996	CAT	Ocupación (CIUO-88)	Capataz de chapistas	Foreman of sheet metal workers
+2319	1996	CAT	Ocupación (CIUO-88)	Calderero de cobre y aleaciones ligeras	Copper and light alloy boiler maker
+2320	1996	CAT	Ocupación (CIUO-88)	Chapista de carrocerías	Body panel beater
+2321	1996	CAT	Ocupación (CIUO-88)	Chapista de muebles de metal	Metal furniture sheet metal worker
+2322	1996	CAT	Ocupación (CIUO-88)	Chapista en decoración u ornamentación	Sheet metal worker in decoration or ornamentation
+2323	1996	CAT	Ocupación (CIUO-88)	Hojalatero	Tinplate worker
+2324	1996	CAT	Ocupación (CIUO-88)	Capataz de montadores de estructuras metálicas	Foreman of structural metal erectors
+2325	1996	CAT	Ocupación (CIUO-88)	Montador de estructuras y armazones metálicas	Structural metal and framework erector
+2326	1996	CAT	Ocupación (CIUO-88)	Remachador	Riveter
+2327	1996	CAT	Ocupación (CIUO-88)	Armador de blindaje de buques	Ship armourer
+2328	1996	CAT	Ocupación (CIUO-88)	Aparejador	Rigger
+2329	1996	CAT	Ocupación (CIUO-88)	Montador o empalmador de cables	Cable installer or splicer
+2330	1996	CAT	Ocupación (CIUO-88)	Buzo	Diver
+2331	1996	CAT	Ocupación (CIUO-88)	Hombre rana de salvamento	Rescue frogman
+2332	1996	CAT	Ocupación (CIUO-88)	Operario de trabajos subacuáticos	Underwater worker
+2333	1996	CAT	Ocupación (CIUO-88)	Capataz de herrería	Blacksmithing foreman
+2334	1996	CAT	Ocupación (CIUO-88)	Herrero	Blacksmith
+2335	1996	CAT	Ocupación (CIUO-88)	Forjador	Forging smith
+2336	1996	CAT	Ocupación (CIUO-88)	Fundidor de piezas de moldeo	Moulder of moulded parts
+2337	1996	CAT	Ocupación (CIUO-88)	Trefilador de alambre	Wire drawer
+2338	1996	CAT	Ocupación (CIUO-88)	Martillador	Hammerman
+2339	1996	CAT	Ocupación (CIUO-88)	Herramentista	Toolmaker
+2340	1996	CAT	Ocupación (CIUO-88)	Matricero de herramientas	Tool die maker
+2341	1996	CAT	Ocupación (CIUO-88)	Mecánico ajustador de herramientas y matrices	Machine tool fitter and die maker
+2342	1996	CAT	Ocupación (CIUO-88)	Trazador de metales	Metal marker
+2343	1996	CAT	Ocupación (CIUO-88)	Ajustador herramentista de máquinas	Machine tool fitter
+2344	1996	CAT	Ocupación (CIUO-88)	Armero	Armourer
+2345	1996	CAT	Ocupación (CIUO-88)	Cerrajero	Locksmith
+2346	1996	CAT	Ocupación (CIUO-88)	Capataz de reguladores de máquinas herramientas	Foreman of machine tool setters
+2347	1996	CAT	Ocupación (CIUO-88)	Regulador-operador de taladradora de metales	Metal drilling machine setter-operator
+2348	1996	CAT	Ocupación (CIUO-88)	Regulador-tornero u operador de torno de metales	Metal lathe setter-operator
+2349	1996	CAT	Ocupación (CIUO-88)	Regulador-operador de cepilladora de metales	Metal planer setter-operator
+2350	1996	CAT	Ocupación (CIUO-88)	Regulador-operador de fresadora de metales	Metal milling machine setter-operator
+2351	1996	CAT	Ocupación (CIUO-88)	Regulador-operador de esmeriladora de metales	Metal grinding machine setter-operator
+2352	1996	CAT	Ocupación (CIUO-88)	Regulador-operador de rectificadora de metales	Metal grinding machine operator
+2353	1996	CAT	Ocupación (CIUO-88)	Regulador-operador de extrusora de metales	Metal extrusion machine setter-operator
+2354	1996	CAT	Ocupación (CIUO-88)	Regulador de máquinas herramientas n.c.b.o.e.	Machine tools operator n.c.b.o.e.
+2355	1996	CAT	Ocupación (CIUO-88)	Afilador de herramientas	Tool sharpener
+2356	1996	CAT	Ocupación (CIUO-88)	Afilador de cuchillería, sierras y otros instrumentos cortantes	Cutlery, saws and other cutting instruments sharpener
+2357	1996	CAT	Ocupación (CIUO-88)	Amolador o reparador de sierras	Saw grinder or repairer
+2358	1996	CAT	Ocupación (CIUO-88)	Bruñidor de metales	Metal burnisher
+2359	1996	CAT	Ocupación (CIUO-88)	Pulidor de metales	Metal polisher
+2360	1996	CAT	Ocupación (CIUO-88)	Limpiador de metales	Metal cleaner
+2361	1996	CAT	Ocupación (CIUO-88)	Rectificador de metales	Metal grinder
+2362	1996	CAT	Ocupación (CIUO-88)	Herreros, herramentistas y afines, n.c.b.o.e.	Blacksmiths, toolmakers and related workers, n.c.b.o.e.
+2363	1996	CAT	Ocupación (CIUO-88)	Capataz de mecánica en vehículos de motor	Foreman of motor vehicle mechanics
+2364	1996	CAT	Ocupación (CIUO-88)	Mecánico de automóviles	Automobile mechanic
+2365	1996	CAT	Ocupación (CIUO-88)	Mecánico de ferrocarriles	Railway mechanic
+2366	1996	CAT	Ocupación (CIUO-88)	Mecánico de camiones, autobuses o tractores	Truck, bus or tractor mechanic
+2367	1996	CAT	Ocupación (CIUO-88)	Mecánico de motocicletas o bicicletas	Motorcycle or bicycle mechanic
+2368	1996	CAT	Ocupación (CIUO-88)	Mecánico de vehículos de motor n.c.b.o.e.	Motor vehicle mechanic n.c.b.o.e.
+2369	1996	CAT	Ocupación (CIUO-88)	Capataz de mecánica en motores de avión	Foreman of aircraft engine mechanics
+2370	1996	CAT	Ocupación (CIUO-88)	Mecánico de motores de avión	Aircraft engine mechanic
+2371	1996	CAT	Ocupación (CIUO-88)	Ajustador de motores de avión	Aircraft engine fitter
+2372	1996	CAT	Ocupación (CIUO-88)	Capataz de mecánica en maquinaria agrícola e industrial	Foreman of agricultural and industrial machinery mechanics
+2373	1996	CAT	Ocupación (CIUO-88)	Mecánico de máquinas agrícolas	Agricultural machinery mechanic
+2374	1996	CAT	Ocupación (CIUO-88)	Mecánico de máquinas de la construcción	Construction machinery mechanic
+2375	1996	CAT	Ocupación (CIUO-88)	Mecánico de maquinaria industrial	Industrial machinery mechanic
+2376	1996	CAT	Ocupación (CIUO-88)	Mecánico de máquinas de la minería	Mining machinery mechanic
+2377	1996	CAT	Ocupación (CIUO-88)	Mecánico de máquinas herramientas	Machine tools mechanic
+2378	1996	CAT	Ocupación (CIUO-88)	Mecánico de turbinas o de motores agrícolas e industriales diesel	Agricultural and industrial diesel turbine or engine mechanic
+2379	1996	CAT	Ocupación (CIUO-88)	Mecánico naval	Naval mechanic
+2380	1996	CAT	Ocupación (CIUO-88)	Montador-instalador de maquinaria	Machinery fitter-installer
+2381	1996	CAT	Ocupación (CIUO-88)	Mecánico ajustador o reparador de máquinas	Machine adjuster or repairer
+2382	1996	CAT	Ocupación (CIUO-88)	Capataz de mecánicos en electricidad	Foreman of electrical mechanics
+2383	1996	CAT	Ocupación (CIUO-88)	Electricista de aparatos de señalización	Signal equipment electrician
+2384	1996	CAT	Ocupación (CIUO-88)	Electricista e instalador de ascensores	Elevator electrician and installer
+2385	1996	CAT	Ocupación (CIUO-88)	Electricista de dínamos y motores o bobinador	Dynamos and motors electrician or winder
+2386	1996	CAT	Ocupación (CIUO-88)	Electricista de refrigeración y climatización	Refrigeration and air conditioning electrician
+2387	1996	CAT	Ocupación (CIUO-88)	Reparador de aparatos eléctricos	Electrical appliance repairer
+2388	1996	CAT	Ocupación (CIUO-88)	Mecánico-electricista n.c.b.o.e.	Electro-mechanic n.c.b.o.e.
+2389	1996	CAT	Ocupación (CIUO-88)	Capataz de mecánicos de electrónica	Foreman of electronics mechanics
+2390	1996	CAT	Ocupación (CIUO-88)	Ajustador electrónico de computadoras o mecánico de computadoras	Electronic computer adjuster or computer mechanic
+2391	1996	CAT	Ocupación (CIUO-88)	Ajustador electrónico de maquinaria industrial	Electronic machinery adjuster
+2392	1996	CAT	Ocupación (CIUO-88)	Ajustador electrónico de aparatos de grabación y transmisión de sonido e imagen	Electronic adjuster of sound and image recording and transmission equipment
+2393	1996	CAT	Ocupación (CIUO-88)	Ajustador electrónico de televisión, radio o radar	Electronic adjuster of television, radio or radar
+2394	1996	CAT	Ocupación (CIUO-88)	Ajustador electrónico o mecánico-electrónico n.c.b.o.e.	Electronic adjuster or electro-mechanic n.c.b.o.e.
+2395	1996	CAT	Ocupación (CIUO-88)	Mecánico de máquinas de contabilidad o de oficina	Accounting or office machine mechanic
+2396	1996	CAT	Ocupación (CIUO-88)	Reparador de receptores de radio y televisión	Radio and television receiver repairer
+2397	1996	CAT	Ocupación (CIUO-88)	Mecánico-electrónico de aparatos de grabación y transmisión de sonido e imagen	Electro-mechanic of sound and image recording and transmission equipment
+2398	1996	CAT	Ocupación (CIUO-88)	Instalador de antenas de radio o televisión o antenista	Radio or television antenna installer or antenna fitter
+2399	1996	CAT	Ocupación (CIUO-88)	Mecánico-reparador de equipos o aparatos electrónicos n.c.b.o.e.	Electronic equipment or appliance repairer-mechanic n.c.b.o.e.
+2400	1996	CAT	Ocupación (CIUO-88)	Capataz de mecánicos de instalaciones telefónicas o telegráficas	Foreman of telephone or telegraph installation mechanics
+2401	1996	CAT	Ocupación (CIUO-88)	Mecánico de instalaciones telefónicas o telegráficas	Telephone or telegraph installation mechanic
+2402	1996	CAT	Ocupación (CIUO-88)	Reparador de instalaciones telefónicas o telegráficas	Telephone or telegraph installation repairer
+2403	1996	CAT	Ocupación (CIUO-88)	Instalador de teléfonos	Telephone installer
+2404	1996	CAT	Ocupación (CIUO-88)	Capataz de instaladores de líneas eléctricas	Foreman of electric line installers
+2405	1996	CAT	Ocupación (CIUO-88)	Instalador de líneas de energía eléctrica	Electric power line installer
+2406	1996	CAT	Ocupación (CIUO-88)	Instalador de líneas de teléfonos	Telephone line installer
+2407	1996	CAT	Ocupación (CIUO-88)	Empalmador de cables eléctricos	Electric cable splicer
+2408	1996	CAT	Ocupación (CIUO-88)	Empalmador de cables de teléfonos	Telephone cable splicer
+2409	1996	CAT	Ocupación (CIUO-88)	Instalador de cables subterráneos	Underground cable installer
+2410	1996	CAT	Ocupación (CIUO-88)	Capataz de mecánicos de instrumentos de precisión	Foreman of precision instrument mechanics
+2411	1996	CAT	Ocupación (CIUO-88)	Relojero	Watchmaker
+2412	1996	CAT	Ocupación (CIUO-88)	Mecánico-reparador de cámaras fotográficas o instrumentos de óptica	Photographic camera or optical instrument repair mechanic
+2413	1996	CAT	Ocupación (CIUO-88)	Mecánico de instrumentos de medicina u odontología	Medical or dental instrument mechanic
+2414	1996	CAT	Ocupación (CIUO-88)	Laboratorista dental y de prótesis dentales	Dental technician and dental prosthetics technician
+2415	1996	CAT	Ocupación (CIUO-88)	Mecánico o reparador de instrumentos científicos o de precisión n.c.b.o.e.	Scientific or precision instrument mechanic or repairer n.c.b.o.e.
+2416	1996	CAT	Ocupación (CIUO-88)	Constructor de instrumentos musicales o luthier	Musical instrument maker or luthier
+2417	1996	CAT	Ocupación (CIUO-88)	Reparador o afinador de instrumentos musicales	Musical instrument repairer or tuner
+2418	1996	CAT	Ocupación (CIUO-88)	Joyero	Jeweler
+2419	1996	CAT	Ocupación (CIUO-88)	Orfebre	Goldsmith
+2420	1996	CAT	Ocupación (CIUO-88)	Tallador pulidor de joyería	Jewelry cutter and polisher
+2421	1996	CAT	Ocupación (CIUO-88)	Grabador de platería y joyería	Silversmith and jewelry engraver

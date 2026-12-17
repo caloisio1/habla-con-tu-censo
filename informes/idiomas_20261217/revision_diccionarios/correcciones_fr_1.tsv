@@ -1,0 +1,362 @@
+1	TABLE personas_2023 (SUM(W)) :	espacio antes de « : »
+7	Deux pour le département et six pour le numéro séquentiel. Conserver les zéros initiaux	«corrélatif» no se usa como sustantivo en francés
+8	Personne en situation de rue, sans donnée de logement ni de ménage	sintaxis (ni de)
+13	Combiner avec DEPARTAMENTO	DEPARTAMENTO es nombre técnico de columna: no se traduce
+23	Combiner avec DEPARTAMENTO. Dans le CSV, il comporte deux chiffres	DEPARTAMENTO es nombre técnico de columna: no se traduce
+29	Trois chiffres. S’interprète avec le département et la section	faltaban artículos
+52	Dénomination de l’INE : Zone approchant le quartier (déf. 1985) Montevideo.	«approximative à quartier» no es francés
+62	La personne réside-t-elle dans un établissement informel ?	DUDA: se mantiene «établissement informel» (término ONU-Hábitat) y se unifica con 2004 (ids 1070-1072); alternativa más transparente: «quartier informel»
+69	La personne est-elle en situation de rue, sans abri ou dans un refuge ?	«à la belle étoile» es coloquial/poético; término estadístico: sans abri
+70	Dénomination de l’INE : Personne en situation de rue (sans abri ou en refuge).	«à la belle étoile» es coloquial/poético; término estadístico: sans abri
+92	Particulier	unifica (coherente con logement/ménage particulier)
+98	Appartement dans un immeuble à étages avec ascenseur	«immeuble de grande hauteur» es una categoría legal (IGH, rascacielos); aquí es edificio de varias plantas
+99	Appartement dans un immeuble à étages sans ascenseur	«immeuble de grande hauteur» es una categoría legal (IGH, rascacielos); aquí es edificio de varias plantas
+100	Appartement dans un immeuble d’un seul niveau	unifica; «una planta» = un solo nivel («un étage» en francés es un piso sobre la planta baja)
+101	Appartement ou chambre dans un local ou logement collectif	unifica
+102	Local non construit pour l’habitation	unifica
+103	Logement mobile (tente, caravane, etc.)	unifica
+105	Hôtel, pension ou autre maison d’hébergement	unifica
+106	Hôpital, clinique (avec hospitalisation permanente)	falso amigo: «sanatorio» en Uruguay es clínica/hospital privado, no «sanatorium»
+108	Résidence pour étudiants	unifica
+109	Maison d’ouvriers agricoles	unifica; peones rurales, no domésticos
+113	Caserne militaire ou policière	unifica
+117	Condition d’occupation du logement	unifica
+120	Situation d’occupation ou motif d’inoccupation	ERROR de sentido: «desocupación» de la vivienda, no desempleo («chômage»)
+133	Terre (motte, adobe ou torchis)	unifica
+134	Matériaux de récupération	unifica; término usual en censos francófonos
+140	Léger avec faux plafond	unifica (coherente con ids 142-143)
+141	Léger sans faux plafond	unifica (coherente con ids 142-143)
+144	Quincha	unifica; quincha es techo de paja, «torchis» es otra cosa (barro para paredes)
+147	Céramique, carreaux, dalles de pierre, bois, moquette, linoléum, vinyle	«piedra laja» = losas de piedra, no «pierre de taille» (sillería)
+149	Chape seule, sans revêtement de sol	«sans sol» no tiene sentido; piso = revestimiento
+150	Terre, sans revêtement de sol ni chape	«sans sol» no tiene sentido; piso = revestimiento
+152	Dénomination de l’INE : Événements défavorables au cours des 5 dernières années.	«adverses» es calco
+160	Puits artésien protégé	unifica; pozo surgente = puits artésien
+161	Puits artésien non protégé	unifica; pozo surgente = puits artésien
+162	Citerne	unifica
+163	Puits superficiel	unifica; cachimba es pozo poco profundo, distinto del pozo surgente
+164	Ruisseau, rivière	unifica
+173	Par canalisation à l’intérieur du logement	unifica
+174	Par canalisation à l’extérieur du logement, à moins de 100 m de distance	coherencia: canalisation (como ids 173, 842)
+175	Par canalisation à l’extérieur du logement, à plus de 100 m de distance	coherencia: canalisation (como ids 173, 843)
+181	Groupe électrogène personnel	«propre» después del sustantivo significa «limpio»
+183	N’en a pas	unifica
+188	Dénomination de l’INE : NBI matériaux.	«matérialité» no significa materiales de construcción
+195	Murs en terre ou en adobe, toit léger et sol résistant	unifica
+196	Murs en terre ou en adobe, toit léger et sol non résistant	unifica
+197	Matériaux de récupération dans les murs ou les toits	coherencia con id 134
+202	3.504 personnes en situation de rue et 131 avec un coefficient de pondération nul	«pondérateur» no es el término; coefficient de pondération
+203	Statut d’occupation du logement	«tenure» no es el término censal francés; INSEE: statut d’occupation (coherente con id 851)
+204	Dénomination de l’INE : Statut d’occupation du logement.	«tenure» no es el término censal francés; INSEE: statut d’occupation
+206	Membre d’une coopérative de logement	unifica
+211	Du logement et du terrain et le paie encore	unifica
+212	Du logement et du terrain et l’a déjà payé	unifica
+213	Seulement du logement et le paie encore	unifica
+214	Seulement du logement et l’a déjà payé	unifica
+217	Par relation d’emploi (travail)	«relation de dépendance» no se entiende como vínculo laboral
+227	Oui, avec chasse d’eau	unifica; cisterna del inodoro = chasse d’eau, no «citerne»
+228	Oui, sans chasse d’eau	unifica; cisterna del inodoro = chasse d’eau, no «citerne»
+229	Ne dispose pas de toilettes	unifica; baño = servicio sanitario (toilettes) en todo el archivo
+233	À usage partagé avec d’autres ménages	unifica; forma neutra que concuerda en todos los contextos (paralela a id 232)
+234	Mode d’évacuation des sanitaires	coherencia con ids 240-243
+235	Dénomination de l’INE : Évacuation des sanitaires.	coherencia con ids 240-243
+236	Réseau général ou égouts	saneamiento = red de alcantarillado
+237	Fosse septique, fosse d’aisances	pozo negro = fosse d’aisances («puisard» es sumidero)
+239	En surface, trou dans le sol ou autre	faltaba la preposición
+242	Provenance de la donnée sur l’évacuation des sanitaires	«évacuation sanitaire» en francés es evacuación médica
+246	Oui, à l’usage exclusif de ce ménage	«privé de ce ménage» se lee como «privado de/carente de»
+247	Oui, partagé avec d’autres ménages	unifica
+256	Gaz par canalisation	unifica
+262	Principale source d’énergie pour le chauffage	«pour chauffer» queda trunco (coherente con id 864)
+263	Dénomination de l’INE : Principale source d’énergie pour le chauffage.	«pour chauffer» queda trunco (coherente con id 864)
+276	Le ménage a-t-il un chauffe-eau, un ballon d’eau chaude, une petite chaudière ou un chauffe-eau instantané ?	«thermoplongeur» es un calentador de inmersión, no un termofón; sujeto unificado (Le ménage)
+277	Dénomination de l’INE : Chauffe-eau, ballon d’eau chaude, petite chaudière ou chauffe-eau instantané.	«thermoplongeur» es un calentador de inmersión, no un termofón
+278	Le ménage a-t-il un capteur solaire ?	sujeto unificado con las demás preguntas del hogar
+287	Le ménage a-t-il un ordinateur, un ordinateur portable, un notebook ou une tablette ?	«laptop» es anglicismo: ordinateur portable (como id 874)
+288	Dénomination de l’INE : Ordinateur, ordinateur portable, notebook ou tablette.	«laptop» es anglicismo: ordinateur portable
+297	Nombre observé. Le zéro indique qu’il n’y a aucun cas	coherencia: cantidad = Nombre (como id 250)
+298	Nombre non précisé. Le 99 est exclu des sommes et des moyennes	coherencia: cantidad = Nombre
+327	Chef/cheffe ou personne de référence	«Chef/fe» no es una grafía válida
+329	Fils/fille de la personne de référence et du/de la conjoint/e	unifica; «référent/e» no designa a la persona de referencia del hogar
+330	Fils/fille de la personne de référence uniquement	unifica; «référent/e» no designa a la persona de referencia del hogar
+331	Fils/fille du/de la conjoint/e	unifica
+339	Autre lien de parenté différent des précédents	unifica
+341	Personnel domestique ou membre de sa famille	unifica; «de famille du même / familial du même» no tiene sentido en francés
+360	Dénomination de l’INE : Autochtone.	coherencia con id 359; «indigène» tiene connotación colonial, ONU usa autochtone
+361	Déclare-t-il/elle une autre ascendance ?	coherencia con ids 353-359 (il/elle)
+365	Afro ou noire	coherencia con ids 353-354; el original dice afro, no afrodescendiente
+368	Autochtone	coherencia con id 359; «indigène» tiene connotación colonial, ONU usa autochtone
+371	N’a pas de difficulté	unifica
+382	En a	DUDA: unifica; «A» / «Possède» sueltos no se entienden; par coherente con «N’en a pas» (id 183). Si el sitio muestra la categoría sola, alternativa: «A un handicap»
+387	Légère	concordancia: grado de dificultad (difficulté, femenino), como en id 1034
+388	Modérée	concordancia: grado de dificultad (difficulté, femenino), como en id 1034
+390	A-t-il/elle reçu un diagnostic d’autisme ?	pregunta sin inversión ni sujeto
+392	Oui, a été diagnostiqué(e)	género
+393	Non, n’a pas été diagnostiqué(e)	género
+394	A-t-il/elle un conjoint ou un partenaire dans le ménage ?	pregunta sin inversión ni sujeto
+396	Oui, a un conjoint ou un partenaire dans le ménage	unifica
+400	Type d’union avec le conjoint ou le partenaire	incoherencia de género (le conjoint / la partenaire)
+402	Mariage civil avec un partenaire de sexe différent	«une partenaire» restringe a pareja mujer; pareja es genérico
+403	Mariage civil avec un partenaire du même sexe	«une partenaire» restringe a pareja mujer; pareja es genérico
+404	Union libre avec un partenaire de sexe différent	unifica; pareja genérico
+405	Union libre avec un partenaire du même sexe	unifica; pareja genérico
+406	Situation conjugale actuelle	situación conyugal incluye uniones libres: «conjugale», no «matrimoniale»
+411	Veuf(ve) d’un mariage	unifica (misma grafía que ids 408-410)
+412	Veuf(ve) d’une union libre	unifica (misma grafía que ids 408-410)
+441	Dénomination de l’INE : Code de pays associé à la résidence à l’étranger pendant au moins un an (PERMI06=3).	coherencia: «Code de pays» (como id 421)
+447	Dénomination de l’INE : Code de pays associé au lieu de résidence en 2018 (cinq ans auparavant) (PERMI07=4).	coherencia: «Code de pays» (como id 421)
+449	A-t-il/elle résidé à l’étranger pendant au moins un an ?	pregunta sin inversión ni sujeto
+461	Fréquentation d’un établissement éducatif après confrontation avec les registres	«confrontation des registres» cambia el sentido (se contrasta el dato con los registros)
+465	Origine de la donnée de fréquentation scolaire	«fréquentation éducative» no existe; término censal: fréquentation scolaire
+473	Oui, fréquente un centre privé	unifica
+478	N’a jamais fréquenté	unifica
+483	Sans objet (enseignement à distance)	sintaxis; igual que id 933
+491	Cours de l’UTU qui ne valide ni le cycle de base ni le baccalauréat	artículo (de l’UTU, como id 664)
+492	Formation d’instituteur ou de professeur	unifica (igual que id 944)
+494	Université ou similaire (cursus de premier cycle ou licence)	«cursus de grade» no existe; carrera de grado = premier cycle (como id 945)
+495	Troisième cycle (diplôme, master, doctorat)	«Postgrade» es regionalismo suizo; se unifica posgrado = troisième cycle en todo el archivo
+496	A-t-il/elle validé une année du niveau suivi ?	coherencia il/elle
+497	Dénomination de l’INE : A des années validées dans le niveau suivi actuellement - pour les personnes qui fréquentent actuellement.	asistentes = quienes asisten (fréquentent), coherente con Asiste = Fréquente
+498	Années validées dans le niveau suivi	coherencia (sin pronombre masculino)
+499	Dénomination de l’INE : Nombre d’années validées dans le niveau atteint - pour les personnes qui fréquentent actuellement.	asistentes = quienes asisten (fréquentent)
+504	A-t-il/elle terminé ce niveau d’études ?	coherencia il/elle
+506	A-t-il/elle validé des années dans le niveau le plus élevé suivi ? Personnes qui ne fréquentent plus	asistir = fréquenter; il/elle
+507	Dénomination de l’INE : A des années validées dans le niveau le plus élevé suivi - pour les personnes qui ne fréquentent plus mais ont fréquenté.	asistir = fréquenter (coherente con id 477); «celles» sin antecedente
+508	Années validées dans le niveau le plus élevé suivi par les personnes qui ne fréquentent plus	asistir = fréquenter; «celles» sin antecedente
+509	Dénomination de l’INE : Nombre d’années validées dans le niveau le plus élevé suivi - pour les personnes qui ne fréquentent plus mais ont fréquenté.	asistir = fréquenter; «celles» sin antecedente
+511	Dénomination de l’INE : Domaine, orientation ou filière du niveau d’études le plus élevé atteint. Classification nationale de l’éducation CNED_08 (niveau + destination + secteur). Chaque code regroupe plusieurs filières ou cours. Catalogue dans la table cned08	clasificador = classification; tabla de base de datos = table (no «tableau»)
+512	Ingénierie et professions apparentées — secondaire inférieur (destination 21)	unifica; afines = apparentées (como el resto)
+515	Services personnels — secondaire inférieur (destination 21)	unifica; destino = destination, forma única del nivel
+516	Industrie et production — secondaire inférieur (destination 22)	unifica; destino = destination, forma única del nivel
+517	Arts — secondaire inférieur (destination 23)	unifica; destino = destination, forma única del nivel
+519	Informatique — secondaire inférieur (destination 23)	unifica; destino = destination, forma única del nivel
+520	Ingénierie et professions apparentées — secondaire inférieur (destination 23)	unifica; destino = destination, forma única del nivel; media básica = secondaire inférieur (como ids 512-519)
+521	Industrie et production — secondaire inférieur (destination 23)	unifica; destino = destination, forma única del nivel; media básica = secondaire inférieur (como ids 512-519)
+522	Architecture et construction — secondaire inférieur (destination 23)	unifica; destino = destination, forma única del nivel; media básica = secondaire inférieur (como ids 512-519)
+523	Agriculture, sylviculture et pêche — secondaire inférieur (destination 23)	media básica = secondaire inférieur (como ids 512-519)
+524	Médecine — secondaire inférieur (destination 23)	media básica = secondaire inférieur (como ids 512-519)
+525	Services personnels — secondaire inférieur (destination 23)	media básica = secondaire inférieur (como ids 512-519)
+526	Cours de programmes de base qui ne sont pas dispensés actuellement	unifica
+531	Arts — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+532	Enseignement commercial et administration — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+533	Sciences physiques — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+534	Informatique — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+535	Ingénierie et professions apparentées — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+536	Industrie et production — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+537	Architecture et construction — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+538	Agriculture, sylviculture et pêche — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+539	Services personnels — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+540	Services de transport — secondaire supérieur (destination 32)	unifica; destino = destination, forma única del nivel
+542	Arts — secondaire supérieur (destination 33)	unifica; destino = destination, forma única del nivel
+543	Journalisme et information — secondaire supérieur (destination 33)	unifica; destino = destination, forma única del nivel
+548	Industrie et production — secondaire supérieur (destination 33)	unifica; destino = destination, forma única del nivel
+551	Médecine — secondaire supérieur (destination 33)	unifica; destino = destination, forma única del nivel
+555	Cours de programmes intermédiaires qui ne sont pas dispensés actuellement	unifica
+556	Formation du personnel enseignant et sciences de l’éducation — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+557	Arts — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+558	Humanités — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+559	Sciences sociales et du comportement — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+560	Journalisme et information — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+561	Enseignement commercial et administration — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+562	Droit — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+563	Sciences de la vie — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+564	Sciences physiques — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+565	Mathématiques et statistiques — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel; CITE: Mathématiques et statistiques
+567	Ingénierie et professions apparentées — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+568	Industrie et production — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+569	Architecture et construction — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+570	Agriculture, sylviculture et pêche — tertiaire (destination 51)	unifica; destino = destination, forma única del nivel
+571	Sciences vétérinaires — tertiaire (destination 51)	CITE: Sciences vétérinaires (campo de estudio)
+590	Sciences vétérinaires — tertiaire (destination 52)	CITE: Sciences vétérinaires (campo de estudio)
+600	Industrie et production — tertiaire (destination 53)	unifica; destino = destination, forma única del nivel
+601	Architecture et construction — tertiaire (destination 53)	unifica; destino = destination, forma única del nivel
+602	Agriculture, sylviculture et pêche — tertiaire (destination 53)	unifica; destino = destination, forma única del nivel
+603	Services personnels — tertiaire (destination 53)	unifica; destino = destination, forma única del nivel
+604	Services de transport — tertiaire (destination 53)	unifica; destino = destination, forma única del nivel
+606	Sciences sociales et du comportement — tertiaire supérieur (troisième cycle) (destination 61)	destino = destination, forma única del nivel; posgrado = troisième cycle
+607	Sciences de la vie — tertiaire supérieur (troisième cycle) (destination 61)	destino = destination, forma única del nivel; posgrado = troisième cycle
+608	Formation du personnel enseignant et sciences de l’éducation — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+609	Arts — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+610	Humanités — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+611	Sciences sociales et du comportement — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+612	Journalisme et information — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+613	Enseignement commercial et administration — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+614	Droit — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+615	Sciences de la vie — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+616	Sciences physiques — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+617	Mathématiques et statistiques — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle; CITE: Mathématiques et statistiques
+618	Informatique — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+619	Ingénierie et professions apparentées — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+620	Architecture et construction — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+621	Agriculture, sylviculture et pêche — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+622	Sciences vétérinaires — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle; CITE: Sciences vétérinaires (campo de estudio)
+623	Médecine — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+624	Services sociaux — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+625	Services de transport — tertiaire supérieur (troisième cycle) (destination 62)	destino = destination, forma única del nivel; posgrado = troisième cycle
+626	Protection de l’environnement — tertiaire supérieur (troisième cycle) (destination 62)	destino = destination, forma única del nivel; posgrado = troisième cycle
+627	Services de sécurité — tertiaire supérieur (troisième cycle) (destination 62)	unifica; destino = destination, forma única del nivel; posgrado = troisième cycle
+629	Formation du personnel enseignant et sciences de l’éducation — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+630	Arts — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+631	Humanités — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+632	Enseignement commercial et administration — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+633	Sciences de la vie — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+634	Sciences physiques — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+635	Informatique — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+636	Ingénierie et professions apparentées — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+637	Industrie et production — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+638	Architecture et construction — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+639	Agriculture, sylviculture et pêche — non formel (destination 82)	destino = destination, forma única del nivel; «non formel» como ids 640-656
+646	Mathématiques et statistiques — non formel (destination 83)	CITE: Mathématiques et statistiques
+647	Ingénierie et professions apparentées — non formel (destination 83)	afines = apparentées (como el resto)
+651	Sciences vétérinaires — non formel (destination 83)	CITE: Sciences vétérinaires (campo de estudio)
+657	Niveau d’études le plus élevé atteint	unifica
+662	Enseignement secondaire inférieur ou cycle de base (lycée / UTU)	coherencia con id 489 («enseignement moyen» designa otra cosa en francés)
+663	Enseignement secondaire supérieur ou baccalauréat (lycée / UTU)	coherencia con id 490
+666	Troisième cycle (Diplôme/Master/Doctorat)	unifica; «Postgraduate» es inglés; maestría = master
+670	A-t-il/elle travaillé un jour de la semaine précédente ?	coherencia il/elle
+677	A aidé aux soins des animaux, aux cultures ou au potager à des fins autres que la consommation propre	«prise en charge d’animaux, de cultures» no es idiomático
+680	A-t-il/elle un emploi ou une entreprise où il/elle retournera ?	coherencia il/elle
+681	Dénomination de l’INE : Emploi ou entreprise où il/elle retournera à coup sûr.	coherencia il/elle y con id 973
+682	Oui, a un emploi ou une entreprise où il/elle retournera	unifica
+683	N’a pas d’emploi ou d’entreprise où retourner	unifica
+684	A-t-il/elle cherché du travail au cours des quatre dernières semaines ?	coherencia il/elle
+689	Directeurs, cadres de direction et gérants	título oficial del gran grupo 1 de la CITP-08
+690	Professions intellectuelles et scientifiques	ERROR: título oficial del gran grupo 2 de la CITP-08 (no «sciences et techniques»)
+692	Employés de type administratif	título oficial del gran grupo 4 de la CITP-08
+693	Personnel des services directs aux particuliers, commerçants et vendeurs	ERROR de sentido: gran grupo 5 de la CITP-08 (servicios y vendedores, no administrativos)
+695	Métiers qualifiés de l’industrie et de l’artisanat	título oficial del gran grupo 7 de la CITP-08
+698	Situation dans la profession	término OIT/ONU para categoría de la ocupación; «catégorie de profession» se confunde con el grupo ocupacional
+699	Dénomination de l’INE : Situation dans la profession.	término OIT/ONU para categoría de la ocupación
+700	Salarié/e du secteur privé	«salarié privé» no es idiomático
+701	Salarié/e du secteur public	«public/que» grafía incorrecta
+703	Employeur/euse	patrón = employeur (término OIT); «Patron/ne» es coloquial
+704	Travailleur à son propre compte	unifica (término OIT; masculino genérico como ids 705-706)
+713	Dans une autre localité ou un autre lieu-dit du même département	coherencia: paraje = lieu-dit (como ids 905-906)
+714	Travail itinérant (dans plus d’une localité)	unifica
+715	Département de travail s’il/elle travaille dans un autre département	coherencia il/elle
+720	Travail à l’étranger. Pays non identifiable	«Trabajo» es sustantivo aquí
+721	Est-il/elle retraité(e) ou pensionné(e) ?	unifica
+726	S’en charge de manière partagée	«Prend en charge» sin complemento
+728	Dénomination de l’INE : Effectue des tâches de soins pour un membre du ménage.	preposición
+729	Grand groupe de profession après l’imputation (CIUO-08)	coherencia: ocupación = profession (como id 686; «occupation» es calco)
+730	Méthode de classification de la profession	coherencia: ocupación = profession
+731	Dénomination de l’INE : Classification du type de profession.	coherencia: ocupación = profession (como id 687)
+736	Situation au regard de l’activité économique	término ONU; «condition d’activité» es calco
+738	Actifs occupés	«Occupés» solo no es el término; INSEE/BIT: actifs occupés
+759	Coefficient de pondération de la personne	«pondérateur» no es el término estadístico francés
+760	Dénomination de l’INE : Coefficient de pondération.	«pondérateur» no es el término estadístico francés
+761	Facteur d’extrapolation. La somme de W estime la population	factor de expansión = facteur d’extrapolation en muestreo
+769	Sans taux dans 131 lignes avec coefficient de pondération nul	coherencia con ids 759-760
+770	Sait-il/elle lire et écrire ?	coherencia il/elle
+771	Dénomination de l’INE : Sait lire ou écrire.	errata: «écrit»
+773	TABLE viviendas_2023 (COUNT(*)) :	ERROR: se tradujo el nombre técnico de la tabla (viviendas_2023)
+777	Inoccupé	coherencia: desocupada = inoccupé en 2023, 2011 y 2004 (antes Vide / Vacant); «vacant» queda para «vacante»
+779	Inoccupé, à usage temporaire ou occasionnel	coherencia: desocupada = inoccupé en 2023, 2011 y 2004 (antes Vide / Vacant); «vacant» queda para «vacante»
+780	Inoccupé, à louer ou à vendre	coherencia: desocupada = inoccupé en 2023, 2011 y 2004 (antes Vide / Vacant); «vacant» queda para «vacante»
+781	Inoccupé, en construction ou en réparation	coherencia: desocupada = inoccupé en 2023, 2011 y 2004 (antes Vide / Vacant); «vacant» queda para «vacante»
+782	Inoccupé, en ruine, détruit, inhabitable ou muré	coherencia: desocupada = inoccupé en 2023, 2011 y 2004 (antes Vide / Vacant); «vacant» queda para «vacante»
+783	Inoccupé, vacant	coherencia: desocupada = inoccupé en 2023, 2011 y 2004 (antes Vide / Vacant); «vacant» queda para «vacante»
+784	Inoccupé, motif inconnu	coherencia: desocupada = inoccupé en 2023, 2011 y 2004 (antes Vide / Vacant); «vacant» queda para «vacante»
+810	Centre communal zonal (Montevideo)	coherencia con ids 55-57 y 1153
+811	Zone approchant le quartier (Montevideo)	«approximative par quartier» cambia el sentido
+812	Commissariat de police	coherencia con ids 1067-1069
+818	Hôpital, clinique (avec hospitalisation)	falso amigo: sanatorio no es «sanatorium»
+822	Particulier, inconnu	«Particulier inconnu» se lee como «individuo desconocido»
+824	Inoccupé : à usage temporaire ou occasionnel	coherencia: desocupada = inoccupé; vacante = vacant
+825	Inoccupé : à louer ou à vendre	coherencia: desocupada = inoccupé; vacante = vacant
+826	Inoccupé : en construction ou en réparation	coherencia: desocupada = inoccupé; vacante = vacant
+827	Inoccupé : en ruine, détruit ou inhabitable, muré	coherencia: desocupada = inoccupé; vacante = vacant
+828	Inoccupé : vacant	coherencia: desocupada = inoccupé; vacante = vacant
+829	Inoccupé : inconnu	coherencia: desocupada = inoccupé; vacante = vacant
+839	Chape seule, sans revêtement de sol	«sans sol» no tiene sentido (igual que id 149)
+851	Statut d’occupation du logement	unifica
+854	Relation d’emploi (travail)	«relation de dépendance» no se entiende como vínculo laboral (igual que id 217)
+856	Nombre total de pièces	coherencia con id 249
+857	Pièces pour dormir	unifica (como ids 251-252)
+858	Disponibilité de toilettes	coherencia: baño = toilettes (como ids 225-226)
+859	Les toilettes sont	coherencia: baño = toilettes
+860	Évacuation des sanitaires	ERROR: «évacuation sanitaire» en francés es evacuación médica
+865	Chauffe-eau, ballon d’eau chaude ou petite chaudière	coherencia con ids 276-277
+886	Autre personne non apparentée	«non-parent» significa «que no es padre/madre»
+887	Mère du petit-fils/de la petite-fille ou d’un autre mineur apparenté/non apparenté qui fait partie du ménage	DUDA: el original es ambiguo; se interpreta que «otro pariente/no pariente» es el menor (no la madre)
+888	Père du petit-fils/de la petite-fille ou d’un autre mineur apparenté/non apparenté qui fait partie du ménage	DUDA: el original es ambiguo; se interpreta que «otro pariente/no pariente» es el menor (no el padre)
+892	Ascendance autochtone	coherencia con id 359
+903	Marié(e) (y compris séparé(e) et pas encore divorcé(e))	género
+931	Localisation de l’établissement éducatif	«centre éducatif» en Francia evoca un centro de menores infractores; coherente con ids 461-462
+934	Code de la localité associé à la localisation de l’établissement éducatif dans une autre localité de ce département	coherencia con id 931
+935	Code du département associé à la localisation de l’établissement éducatif dans un autre département	coherencia con id 931
+936	Code de la localité associé à la localisation de l’établissement éducatif dans un autre département	ERROR: decía «dans une autre localité»; el original dice en otro departamento
+937	Code du pays associé à la localisation de l’établissement éducatif dans un autre pays	coherencia con id 931
+947	Niveau le plus élevé atteint (Formulaires)	planillas = formularios de relevamiento (como id 813), no «tableaux»
+953	Années validées à ce niveau	unifica
+956	Diplôme universitaire de premier cycle	grado universitario = título de grado, no cualquier diploma
+957	Quatrième année du secondaire	«Quatrième» solo designa otro grado en Francia
+958	Code du domaine, de l’orientation, du cours ou de la filière	falso amigo: carrera = filière, no «carrière»
+959	Classification nationale de l’éducation CNED_08 (niveau + destination + secteur). Chaque code regroupe plusieurs filières ou cours. Catalogue dans la table cned08	coherencia con id 511 (filières; table)
+963	Secondaire inférieur : domaine, cours ou filière non précisé	falso amigo: carrera = filière, no «carrière»; coherente con ids 966-968
+966	Secondaire supérieur : domaine, cours ou filière non précisé	coherencia de forma con ids 963 y 967
+968	Tertiaire supérieur (troisième cycle) : domaine, cours ou filière non précisé	coherencia (non précisé)
+970	Nombre d’années validées	aprobados = validées en todo el archivo
+972	A travaillé à domicile ou a aidé dans une entreprise, aux soins des animaux, aux cultures ou au potager	omitía «cuidado»; sintaxis
+973	Emploi ou entreprise où il/elle retournera à coup sûr	coherencia con id 681
+976	Lieu où le travail est réalisé	coherencia con id 708
+979	Code de localité associé au lieu où le travail est réalisé dans une autre localité ou un lieu-dit de ce département	coherencia: paraje = lieu-dit; forma de id 716
+980	Code de département associé au lieu où le travail est réalisé dans un autre département	coherencia con id 716
+981	Code de localité associé au lieu où le travail est réalisé dans un autre département	coherencia con id 716
+982	Code de pays associé au lieu où le travail est réalisé dans un autre pays	coherencia con id 716
+987	Enfants nés vivants : inconnu	«enfants inconnus» cambia el sentido (lo ignorado es el dato)
+989	Enfants vivants actuellement : inconnu	«enfants inconnus» cambia el sentido (lo ignorado es el dato)
+994	Oui, une certaine difficulté	«une difficulté quelconque» es despectivo; coherente con id 372
+1003	NBI – matériaux du logement	«matérialité» no significa materiales de construcción
+1023	Ajoutées par le projet à partir des variables brutes de l’INE.	«sur les variables» es calco
+1024	Nom du département, en MAJUSCULES et sans accent (dérivée de DPTO).	concordancia: (variable) dérivée, como en ids 1032-1036
+1026	'Hommes' | 'Femmes' (dérivée de PERPH02).	concordancia: dérivée
+1027	Années révolues, de 0 à 111 (dérivée de PERNA01).	concordancia: dérivée
+1029	'Oui' | 'Non' | NULL (dérivée de PERER01_1). Il s’agit de la MENTION : personne qui se déclare afrodescendante même si elle déclare aussi une autre ascendance. Pour compter les afrodescendants, on utilise cette variable, et non asc_principal.	«d’ascendance afrodescendante» es redundante; dérivée
+1030	'Afro ou Noire', 'Asiatique ou Jaune', 'Blanche', 'Autochtone', 'Autre', 'Aucune' ou NULL (dérivée de PERER02). Y répondent toutes les personnes ayant déclaré au moins une ascendance ; NULL correspond à celles qui n’en ont déclaré aucune. 'Aucune' signifie que la personne en a déclaré plusieurs et n’en a pas choisi une principale. Elle est DISTINCTE de la mention : il y a moins de personnes avec une ascendance principale afro qu’avec une mention d’ascendance afro.	Autochtone (coherencia); sintaxis («Répondu par», «elle» sin antecedente)
+1032	1 = a un handicap | 0 = n’a pas de handicap | 9 = non collecté ou inconnu | NULL = hors du tableau de l’INE (logements avec occupants absents et secret statistique). Dérivée de PERDI01, PERDI02, PERDI04 et PERDI05 selon le critère du tableau publié par l’INE pour 2011 : a un handicap toute personne qui déclare au moins une certaine difficulté permanente à voir, entendre, marcher ou monter des marches (2 ans et plus) ou à comprendre et/ou apprendre (6 ans et plus). Le pourcentage est calculé sur toutes les personnes avec donnée dans la variable, y compris le code 9 : 15,9 %. Non comparable avec DISC_TIENE du Recensement 2023, qui exige beaucoup de difficulté ou l’impossibilité de le faire.	«1 = a» ilegible; separadores | como el original; cuadro = tableau (no «champ»); «alguna dificultad»
+1034	0 = moins de 5 ans | 1 = n’a pas de difficulté | 2 = légère | 3 = modérée | 4 = sévère | 5 = non collecté | 6 = inconnu | NULL = logements avec occupants absents et secret statistique. Dérivée de PERDI01, PERDI02, PERDI04 et PERDI05 selon la règle de la variable DIFICULTAD du Recensement 2023 : le plus grand degré de difficulté déclaré parmi les domaines relevés, dans la population de 5 ans et plus (légère = une certaine difficulté, modérée = beaucoup de difficulté, sévère = ne peut pas le faire). Le Recensement 2011 a relevé quatre domaines (voir, entendre, marcher ou monter des marches, comprendre et/ou apprendre) et celui de 2023, six. Les pourcentages par degré sont calculés sur les personnes avec réponse valide (codes 1 à 4).	coherencia: alguna dificultad = une certaine difficulté (ids 372, 994)
+1046	TABLE censo2004 :	espacio antes de « : »
+1053	Zone divisée en îlots (urbaine)	amanzanada = dividida en manzanas (îlots); «lotie» es loteada
+1054	Zone non divisée en îlots (rurale)	amanzanada = dividida en manzanas (îlots)
+1064	Nom associé au code barrio	«barrio» aquí es el nombre técnico de la columna (como «code dpto» en id 1059)
+1065	Numéro du Centre communal zonal de Montevideo	coherencia con ids 55-57
+1066	Centre communal zonal auquel appartient le logement	coherencia con ids 55-57
+1070	Le logement est-il situé dans un établissement informel ?	coherencia: asentamiento irregular = établissement informel (ids 62-63); ver DUDA en id 62
+1071	Hors d’un établissement informel	coherencia: asentamiento irregular = établissement informel
+1072	Dans un établissement informel	coherencia: asentamiento irregular = établissement informel
+1082	Donnée possiblement manquante. Code sans étiquette dans le dictionnaire	«Donnée possible manquante» es agramatical; étiquette como id 1069
+1084	Logement particulier inoccupé ou logement collectif	coherencia: desocupada = inoccupé
+1085	Motif d’inoccupation du logement particulier	coherencia: desocupación = inoccupation
+1093	Hôpital ou clinique avec hospitalisation	falso amigo: sanatorio no es «sanatorium»
+1095	Hospice	DUDA: «Asile» hoy remite a asilo político o psiquiátrico; asilo (de ancianos/indigentes) = hospice
+1135	Nomenclature	«Nomenclateur» no designa un listado en francés
+1136	NOMENCLATURE (uniquement pour JOIN par nom, jamais comme table de faits) :	unifica; nomenclature; espacio antes de « : »
+1137	TABLE personas_1996 :	ERROR: se tradujo el nombre técnico de la tabla (personas_1996)
+1138	Code de département du recensement. Étiquettes dans cod_departamentos	resto de español: «censal»
+1140	Code de localité de recensement. Étiquettes dans cod_localidades_1963_2023 (cod_1996)	resto de español: «censal»
+1146	Hôtel, résidence en temps partagé, auberge ou motel	tiempo compartido = temps partagé (multipropiedad), no «séjour partagé»
+1147	Hôpital ou clinique	falso amigo: sanatorio no es «sanatorium»
+1157	Lien de parenté	coherencia con ids 325, 885
+1159	Conjoint/e ou partenaire en union libre	ERROR: omitía «o pareja» (decía cónyuge en unión libre)
+1161	Fils ou fille du/de la conjoint/e ou du/de la partenaire	simetría de género
+1162	Gendre ou belle-fille	coherencia con id 337
+1166	Personnel de service domestique et membres de sa famille	familiares = miembros de la familia, no «proches»
+1173	A-t-il/elle actuellement des droits en cours de validité auprès d’une institution pour se faire soigner, dans des services à couverture totale ?	«prendre en charge sa santé» y «droits en vigueur dans» son calcos
+1174	Ministerio de Salud Pública (MSP) avec carte en cours de validité	DUDA: regla fija, los nombres de instituciones uruguayas no se traducen (si se prefiere traducir: Ministère de la Santé publique); «en vigueur» no se dice de un carné
+1176	Service de santé militaire	Sanidad Militar es un servicio de salud
+1177	Service de santé de la police	«Santé policière» no es idiomático
+1185	Dans quelle localité ou quel lieu-dit vit-il/elle habituellement ?	coherencia: paraje = lieu-dit
+1186	Vit habituellement dans cette localité ou ce lieu-dit	coherencia: paraje = lieu-dit
+1192	Dans quelle localité ou quel lieu-dit vivait-il/elle habituellement il y a 5 ans à cette date ?	coherencia: paraje = lieu-dit
+1194	Il y a cinq ans, vivait dans cette localité ou ce lieu-dit	coherencia: paraje = lieu-dit
+1196	Département ou pays où il/elle vivait il y a 5 ans	faltaba el sujeto
+1198	Localité où il/elle vivait il y a 5 ans	faltaba el sujeto
+1199	Est né(e) dans cette localité	género
+1200	Dans quelle localité ou quel lieu-dit est-il/elle allé(e) vivre à la naissance ?	paraje = lieu-dit; género
+1201	À la naissance, est allé(e) vivre dans cette localité ou ce lieu-dit	paraje = lieu-dit; género
+1203	Département ou pays où il/elle est allé(e) vivre à la naissance	género
+1205	Localité où il/elle est allé(e) vivre à la naissance	género
+1207	S’il/elle réside en Uruguay et est né(e) à l’étranger, en quelle année est-il/elle arrivé(e) en Uruguay pour y vivre ? Deux derniers chiffres de l’année (précédés de 19 sur le formulaire). Donnée seulement pour les résidents habituels en Uruguay. Le 99 correspond à une année inconnue : il apparaît chez les personnes nées à l’étranger qui n’ont pas déclaré l’année et aussi quand le lieu de naissance est inconnu	Ignorado = Inconnu (vocabulario obligatorio); género
+1208	99=Inconnu	vocabulario obligatorio: Ignorado = Inconnu
+1209	Sait-il/elle lire et écrire ? (s’il/elle sait seulement lire ou seulement écrire, non)	coherencia il/elle

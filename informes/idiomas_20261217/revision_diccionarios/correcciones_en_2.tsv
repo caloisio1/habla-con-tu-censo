@@ -1,0 +1,401 @@
+1213	Preparatory courses or second cycle of secondary education	'Preparatorios' omitido y frase trunca
+1216	Military or police training	falso amigo: carrera no es 'career'
+1227	Field or course of study pursued	falso amigo: carrera no es 'career'
+1228	What is the field or course of study pursued? Coded according to the UY96EDUCCO manual. Only for those who marked group b in question 12. National Classification of Education CNED-95 (level + sector + programme). Full catalogue in table cned95	grado = level (no grade); ortografía británica; unifica con 1362
+1229	General programmes in which no subject is especially predominant	ortografía británica (programme)
+1230	General programmes focused on the humanities and social sciences	ortografía británica (programme)
+1231	General programmes focused on the natural sciences	ortografía británica (programme)
+1232	General programmes focused on mathematics	ortografía británica (programme)
+1233	Sixth-year law programmes	ortografía británica (programme)
+1234	Sixth-year economics programmes	ortografía británica (programme)
+1235	Sixth-year medicine programmes	ortografía británica (programme)
+1236	Sixth-year agronomy programmes	ortografía británica (programme)
+1237	Sixth-year engineering programmes	ortografía británica (programme)
+1238	Sixth-year architecture programmes	ortografía británica (programme)
+1239	Naval baccalaureate programmes	ortografía británica (programme)
+1240	Teacher training programmes specialized in primary education	ortografía británica (programme)
+1241	Training programmes for assistant secondary education teachers	ortografía británica (programme)
+1242	Teacher training programmes specialized in technical education	ortografía británica (programme)
+1243	Teacher training programmes specialized in secondary education	ortografía británica (programme)
+1244	Other teacher training programmes	ortografía británica (programme)
+1245	General fine arts programmes	ortografía británica (programme)
+1246	Humanities programmes	ortografía británica (programme)
+1247	Religion and theology programmes	ortografía británica (programme)
+1248	Economics programmes	ortografía británica (programme)
+1249	Law programmes	ortografía británica (programme)
+1250	Laboratory assistant training programmes in biology, physics or chemistry	ortografía británica (programme)
+1251	Midwifery training programmes	ortografía británica (programme)
+1252	X-ray medical techniques programmes	ortografía británica (programme)
+1253	Other diagnostic and treatment techniques programmes except dental techniques	ortografía británica (programme)
+1254	Dental techniques programmes	ortografía británica (programme)
+1255	Other medical diagnosis and treatment programmes	ortografía británica (programme)
+1256	Programmes related to electricity and electronics trades	ortografía británica (programme)
+1257	Veterinary technician training programmes	ortografía británica (programme)
+1258	Nutrition and family diet organization programmes	ortografía británica (programme)
+1259	Documentation techniques programmes, n.e.c.	ortografía británica (programme)
+1260	Training programmes for police force personnel and other public order services	ortografía británica (programme)
+1261	Training programmes for fire prevention and fire-fighting personnel	ortografía británica (programme)
+1262	Training programmes for merchant marine personnel	ortografía británica (programme)
+1263	Education sciences programmes	ortografía británica (programme)
+1264	Teacher training programmes with a specialization	ortografía británica (programme)
+1265	General art studies programmes	ortografía británica (programme)
+1266	Drawing and painting programmes	ortografía británica (programme)
+1267	Music programmes	ortografía británica (programme)
+1268	Other programmes in arts and applied arts	ortografía británica (programme)
+1269	Programmes in translation	ortografía británica (programme)
+1270	Programmes in the teaching of the current or vernacular language and its literature	unifica con 1327 (lengua corriente = current language)
+1271	Programmes in linguistics	ortografía británica (programme)
+1272	Programmes in history	ortografía británica (programme)
+1273	Programmes in archaeology	ortografía británica (programme)
+1274	Programmes in philosophy	ortografía británica (programme)
+1275	Other programmes in humanities	ortografía británica (programme)
+1276	University programmes in religion and theology	ortografía británica (programme)
+1277	Programmes in political science	ortografía británica (programme)
+1278	Programmes in sociology	ortografía británica (programme)
+1279	Programmes in anthropology	ortografía británica (programme)
+1280	Programmes in psychology	ortografía británica (programme)
+1281	Programmes in geography	ortografía británica (programme)
+1282	General programmes in business administration	ortografía británica (programme)
+1283	Programmes in business administration, with a specialization in accounting	ortografía británica (programme)
+1284	Programmes in administration	ortografía británica (programme)
+1285	Programmes in business administration with other specializations	ortografía británica (programme)
+1286	General programmes in law	ortografía británica (programme)
+1287	Programmes in international law	ortografía británica (programme)
+1288	Programmes for notary training	ortografía británica (programme)
+1289	Programmes in biological sciences	ortografía británica (programme)
+1290	Programmes in biochemistry	ortografía británica (programme)
+1291	Programmes in chemistry	ortografía británica (programme)
+1292	Programmes in geological sciences	ortografía británica (programme)
+1293	Programmes in physics	ortografía británica (programme)
+1294	Programmes in astronomy	ortografía británica (programme)
+1295	Programmes in meteorology	ortografía británica (programme)
+1296	Programmes in oceanography	ortografía británica (programme)
+1297	Other programmes in natural sciences	ortografía británica (programme)
+1298	General programmes in mathematics	ortografía británica (programme)
+1299	Programmes in computer science	ortografía británica (programme)
+1300	Programmes in medicine and surgery	ortografía británica (programme)
+1301	Nurse training programmes	unifica con 1428; ortografía británica
+1302	Programmes in dentistry and stomatology	ortografía británica (programme)
+1303	Other programmes in medical and paramedical education	ortografía británica (programme)
+1304	Programmes in engineering	ortografía británica (programme)
+1305	Programmes in chemical engineering	ortografía británica (programme)
+1306	Programmes in civil engineering	ortografía británica (programme)
+1307	Programmes in electrical and electronic engineering	ortografía británica (programme)
+1308	Mechanical engineering programmes	ortografía británica (programme)
+1309	Agronomic engineering programmes	ingeniería agronómica no es agricultural engineering
+1310	Other engineering programmes	ortografía británica (programme)
+1311	Architecture and urban planning programmes	ortografía británica (programme)
+1312	Veterinary medicine programmes	ortografía británica (programme)
+1313	University tourism programmes	ortografía británica (programme)
+1314	General social communication programmes	ortografía británica (programme)
+1315	Journalism programmes	ortografía británica (programme)
+1316	Radio and television specialist training programmes	ortografía británica (programme)
+1317	Librarianship programmes	ortografía británica (programme)
+1318	Military education programmes related to the national navy	ortografía británica (programme)
+1319	Military education programmes related to the army	ortografía británica (programme)
+1320	Military education programmes related to the air force	ortografía británica (programme)
+1321	Training programmes for social services personnel	ortografía británica (programme)
+1322	Physical education programmes	ortografía británica (programme)
+1323	Other programmes of the first cycle of the third level that lead to a first university degree or its equivalent, n.e.c.	resto de español (n.c.o.e); tercer grado = third level (como 1348)
+1324	Post-university programmes in education sciences	unifica con 1263; ortografía británica
+1325	Post-university programmes in fine arts and applied arts	ortografía británica (programme)
+1326	Post-university programmes in humanities	ortografía británica (programme)
+1327	Post-university programme in the teaching of the current or vernacular language and its literature	ortografía británica (programme)
+1328	Post-university programmes in linguistics	mayúscula impropia; ortografía británica
+1329	Post-university programmes in history	mayúscula impropia; ortografía británica
+1330	Post-university programmes in archaeology	mayúscula impropia; ortografía británica
+1331	Post-university programmes in philosophy	mayúscula impropia; ortografía británica
+1332	Other post-university programmes in humanities	ortografía británica (programme)
+1333	Other programmes in social and behavioural sciences	ortografía británica (como 1442)
+1334	Business administration programmes, with a specialization in marketing and commercialization	ortografía británica (programme)
+1335	Business administration programmes, with other specializations	ortografía británica (programme)
+1336	International law programmes	ortografía británica (programme)
+1337	Other law programmes	ortografía británica (programme)
+1338	General natural sciences programmes	ortografía británica (programme)
+1339	General mathematics programmes	ortografía británica (programme)
+1340	Medical specialties programmes	ortografía británica (programme)
+1341	Dental and odontological specialties programmes	ortografía británica (programme)
+1342	Other medical sciences programmes	ortografía británica (programme)
+1343	Post-university engineering programmes	ortografía británica (programme)
+1344	Post-university architecture and urban planning programmes	ortografía británica (programme)
+1345	Post-university programmes in agricultural, forestry and fishery education	enseñanza = education (no teaching); ortografía británica
+1346	Post-university home economics programmes	ortografía británica (programme)
+1347	Post-university documentation and social communication programmes	ortografía británica (programme)
+1352	Yes, at the Universidad del Trabajo del Uruguay (UTU)	nombre de institución uruguaya: no se traduce
+1358	Years passed in technical studies	falso amigo: aprobados no es 'approved'; unifica con 1225-1226
+1360	8 or more years passed in technical or commercial studies	falso amigo: aprobados no es 'approved'
+1361	Technical or commercial studies attended	'study attended' no es idiomático
+1362	What are the technical or commercial studies attended? Coded according to the UY96EDUCCO manual. National Classification of Education CNED-95 (level + sector + programme). Full catalogue in table cned95	'study attended' no es idiomático
+1363	Pre-school and kindergarten assistant training programmes	unifica preescolar = pre-school
+1376	Programmes related to leather trades	redacción (oficios del cuero)
+1379	Graphic arts and bookbinding programmes	encuadernación = bookbinding
+1386	Other agricultural, forestry and fishery education programmes	unifica fishery (como 1448)
+1400	Code without a title in the CNED-95 manual	falso amigo: denominación no es 'denomination'
+1401	Qualified programmes for the training of auxiliary health personnel	'calificados' califica a los programas, no al personal
+1402	Qualified programmes for the training of nursing personnel	'calificados' califica a los programas, no al personal
+1411	Programmes for training public works technicians	unifica obras públicas = public works (como 1432)
+1427	Other programmes in mathematics and computer science	ortografía británica (programme)
+1428	Nurse training programmes	omitía 'formación'; unifica con 1301
+1429	Programmes related to construction trades, n.e.c.	ortografía británica (programme)
+1430	Other programmes in industrial arts and crafts, n.e.c.	ortografía británica (programme)
+1431	Programmes in chemical and materials techniques	ortografía británica (programme)
+1432	Programmes in public works techniques	ortografía británica (programme)
+1433	Programmes in electrical and electronic techniques	ortografía británica (programme)
+1434	Programmes in techniques applied to industrial organization	ortografía británica (programme)
+1435	Other programmes in technical training	ortografía británica (programme)
+1436	General home economics programmes	ortografía británica (programme)
+1437	Programmes in journalism and social communication	ortografía británica (programme)
+1438	Other programmes in documentation and social communication	ortografía británica (programme)
+1439	Social visitor programmes	visitador social: unifica con 1928 (no es 'social work')
+1440	General programmes in fine arts and applied arts	ortografía británica (programme)
+1441	Programmes in applied arts	ortografía británica (programme)
+1442	Programmes in social and behavioural sciences	ortografía británica (programme)
+1443	Business, administrative and management programmes	ortografía británica (programme)
+1444	Programmes in natural sciences	ortografía británica (programme)
+1445	Programmes related to health	ortografía británica (programme)
+1446	Programmes in industrial arts and crafts, n.e.c.	ortografía británica (programme)
+1447	Architecture programmes	ortografía británica (programme)
+1448	Agricultural, forestry and fishery education programmes	ortografía británica (programme)
+1449	Home economics programmes	ortografía británica (programme)
+1450	Transport and communication programmes	ortografía británica (programme)
+1451	Programmes related to the services sector	ortografía británica (programme)
+1452	Documentation and social communication programmes	ortografía británica (programme)
+1453	Other programmes of education that cannot be defined by levels	ortografía británica (programme)
+1455	What is your current de facto marital status?	'de hecho' = de facto
+1456	In a consensual union	término censal estándar; coherente con 1459-1460 (union)
+1464	Work without regular pay	error de sentido: no es trabajo no remunerado 'en forma regular' sino trabajo sin pago regular
+1465	Last week, did you do any work at home for persons outside the household, or help someone in a business or on a farm, or work even without receiving regular pay?	'para afuera' = para terceros fuera del hogar; redacción
+1467	Last week, were you on leave due to illness, on holiday, suspended, etc., but with a job?	unifica segunda persona (you) como el resto de las preguntas; holiday británico
+1469	During the last four weeks, did you look for work?	unifica segunda persona (you)
+1470	Ever worked	'alguna vez' = ever
+1471	Have you ever worked?	unifica segunda persona (you)
+1475	National Standard Classification of Occupations CNUO-95, Uruguayan adaptation of CIUO-88 (5 digits: major group, sub-major group, minor group, unit group and occupation). Full catalogue in the cnuo96 table. To compare with the 2023 Census, each occupation also has its major group, sub-major group, minor group and unit group of CIUO-08 (equivalence developed for this application using the INE list of occupation titles and the 2011 Continuous Household Survey; it is not an official INE classification)	grafía ISCO: sub-major group
+1497	Armed Forces officers, n.e.c.	fidelidad y coherencia con 1517 (Armed Forces)
+1501	1st Class Corporal of the Army	unifica 'de 1a.' = 1st Class
+1502	2nd Class Corporal of the Army	unifica 'de 2a.' = 2nd Class
+1503	1st Class Soldier of the Army	unifica grafía con 1515
+1504	2nd Class Soldier of the Army	unifica grafía con 1516
+1505	1st Class Warrant Officer	unifica 'de 1a.' = 1st Class
+1506	2nd Class Warrant Officer	unifica 'de 2a.' = 2nd Class
+1511	Master Warrant Officer of the Air Force	unifica Sub-Oficial Mayor con 1498
+1513	1st Class Corporal of the Air Force	error: 'Petty Officer' es grado naval; unifica Cabo con el Ejército
+1514	2nd Class Corporal of the Air Force	error: 'Petty Officer' es grado naval; unifica Cabo con el Ejército
+1517	Other ranks of the Armed Forces, n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+1520	Justice of the Supreme Court of Justice, Administrative Litigation Court or Court of Appeals	DUDA: falso amigo corregido (Ministro de la Corte = Justice, no Minister); queda por decidir si los nombres de estos tribunales uruguayos se dejan en español según la regla fija
+1521	Members of the Electoral Court or Electoral Boards, or Members of the Court of Accounts	DUDA: falso amigo corregido (Ministros del Tribunal de Cuentas no son 'Ministers'); queda por decidir si los nombres de las instituciones se dejan en español
+1522	Senior officials of the public administration	mayúsculas impropias
+1531	Production and operations department manager	orden natural / título ISCO-88
+1532	Finance or administration department manager	orden natural / título ISCO-88
+1533	Personnel or industrial relations department manager	orden natural / título ISCO-88 (industrial relations)
+1534	Sales or marketing department manager	orden natural / título ISCO-88
+1535	Advertising or public relations department manager	orden natural / título ISCO-88
+1536	Purchasing, supply or distribution department manager	orden natural / título ISCO-88
+1537	Computing services department manager	título ISCO-88
+1538	Research and development department manager	orden natural / título ISCO-88
+1539	Other department managers n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+1547	Palaeontologist	ortografía británica
+1564	Land surveyor or surveying engineer	agrimensor = land surveyor; redacción
+1566	Topographic surveyor	distingue topógrafo de agrimensor
+1577	Agronomist, crops and livestock	ingeniero agrónomo = agronomist (no agricultural engineer)
+1578	Agronomist, intensive farming	DUDA: 'granjero' alude a la granja (producción intensiva); 'Farmer agricultural engineer' era un error de sentido
+1579	Agronomist, forestry	ingeniero agrónomo = agronomist
+1580	Agronomist n.e.c.	ingeniero agrónomo = agronomist
+1581	General practitioner	término estándar (ISCO)
+1586	Pharmacist	químico farmacéutico = pharmacist (ISCO-88 2224)
+1618	Qualified pre-school teacher	unifica pre-school
+1621	Teacher specialized in education for persons with intellectual disabilities	unifica con 1856; término no peyorativo
+1627	Shorthand or typing teacher	orden invertido
+1628	Musical instrument teacher	omitía 'instrumentos'
+1640	Graduate in business administration	error: es una persona (licenciado), no un título
+1644	Trademark and patent agent	redacción
+1651	Justice of the peace	redundancia
+1656	Legal professionals n.e.c.	título ISCO-88 2429
+1660	Documentalist or library cataloguer	error: documentalista no es 'bibliography'
+1690	Graphic designer	término ocupacional estándar y neutro
+1701	Classical and modern dancer	redundancia
+1710	Physics technician	error: 'physical technician'
+1715	Civil engineering technician or structural calculator	calculista no es 'estimator'
+1716	Clerk of works	sobrestante = clerk of works (ISCO-88 3112)
+1735	Draughtsperson in architecture	ortografía británica y forma neutra (ISCO: draughtspersons)
+1736	Draughtsperson in civil, electrical, mechanical or naval engineering	ortografía británica y forma neutra
+1737	Draughtsperson in cartography or topography	ortografía británica y forma neutra
+1738	Draughtsperson in technical illustrations	ortografía británica y forma neutra
+1739	Draughtsperson in industrial design	ortografía británica y forma neutra
+1740	Draughtsperson n.e.c.	ortografía británica y forma neutra
+1743	Industrial technicians in physical, chemical and engineering sciences n.e.c.	'químicas' califica a ciencias
+1744	Chief computer programming technician	unifica 'jefe' con 1802 (Chief technician)
+1747	Computer user services technician	redacción (ISCO: user services)
+1760	Television or film camera operator	forma neutra
+1769	Broadcasting, television or cinema equipment operator	orden y sentido (radiodifusión, televisión o cine)
+1775	Ship's chief engineer	omitía 'jefe'
+1779	Merchant mariner	forma neutra
+1796	Safety and health inspector in consumer protection, the environment or establishments and factories	agregado indebido: 'occupational'
+1801	Inspector n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+1812	Agronomy technician	ISCO-88 3212 (agronomy), coherente con agronomist
+1820	Industrial technician in raw material processing n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+1824	Surgical technician	error: instrumentista es quien asiste en cirugía, no técnico de instrumentos
+1833	Physical or vocational rehabilitation therapist	readaptación profesional = vocational rehabilitation
+1836	Massage therapist or kinesiologist	forma neutra
+1841	Pharmaceutical assistant or auxiliary	ISCO-88 3228; 'auxiliar' distinto de 'ayudante' (2099)
+1843	Modern health associate professionals (except nursing and midwifery personnel) n.e.c.	título ISCO-88 3229: profesionales de nivel medio = associate professionals
+1850	Faith healer or healer by suggestion	ISCO-88 3242 (faith healers)
+1852	Unqualified pre-school or kindergarten teacher	unifica pre-school
+1855	Unqualified remedial education teacher	unifica con 1622 (remedial)
+1856	Unqualified teacher of persons with intellectual disabilities	unifica con 1621
+1861	Foreign exchange dealer	agente de cambio = foreign exchange dealer
+1862	Securities or stock exchange broker	frase mal formada
+1871	Salesperson or local sales agent	omitía 'de plaza'
+1872	Commercial traveller	ortografía británica
+1876	Head buyer	unifica 'jefe'
+1883	Finance and sales associate professionals, n.e.c.	título ISCO-88 3419; unifica 'profesionales de nivel medio' con 1843
+1885	Commission agent	DUDA: en Uruguay el consignatario vende por cuenta de terceros a comisión; 'consignee' es el destinatario de una carga
+1888	Employment agent	ISCO-88 3423; no es un 'clerk'
+1895	Administrative procedures agent	gestor de trámites: no es 'clerk'
+1898	Verbatim reporter	taquígrafo de actas no es solo judicial (ISCO-88 3431)
+1899	Lawyer's office assistant	apóstrofo tipográfico
+1900	Notary's office assistant or protocol clerk	lectura errónea: auxiliar de escribanía
+1902	Mid-level insurance clerk	unifica 'de nivel medio' = mid-level
+1906	Administrative secretary in the public administration	mayúsculas impropias
+1922	Other mid-level public administration inspectors	unifica 'de nivel medio' = mid-level
+1923	Mid-level non-clerical public administration officer	unifica 'de nivel medio' = mid-level
+1927	Mid-level social worker	unifica 'de nivel medio' = mid-level
+1928	Mid-level social visitor	unifica 'de nivel medio' = mid-level
+1931	Film or theatre designer or set decorator	omitía 'decorador'
+1942	News reporter or newsreader	omitía 'cronista'
+1947	Dancer of popular dance	'popular dancer' es ambiguo
+1953	Wild animal tamer or trainer	fieras = wild animals
+1957	Coach or sports aide or physical education coach	unifica ayudante = aide
+1958	Racing car driver	error de sentido: piloto de carreras de automóviles (errata 'carretas' en el original)
+1970	Head of word-processing machine operators	unifica 'jefe de' = Head of
+1974	Head of data entry clerks or operators	unifica 'jefe de' = Head of
+1979	Head of accounting and cost calculation clerks	unifica 'jefe de' = Head of
+1983	Cash desk clerk	distingue 'empleado de caja' de 'cajero'
+1984	Wages calculation or payment clerk, or payroll clerk	omitía cálculo o pago de salarios
+1987	Accounting assistant or aide	auxiliar = assistant, ayudante = aide
+1992	Bonds, shares or other securities register clerk	'securities' repetido
+1994	Stock exchange clerk	empleado de bolsa, no del corredor
+1998	Goods receiving, shipping and dispatch clerk	embarque = shipping
+1999	Stock or inventory records clerk	unifica registro = records (como 2038)
+2000	Weighing clerk	ISCO-88 4131; 'weight control' se lee como dieta
+2001	Warehouse clerk	depósito = warehouse
+2007	Railway transport administrative controller	unifica railway
+2010	Railway transport clerk	unifica railway
+2024	Filing clerk or archives clerk	es un empleado de oficina; distingue de Archivero (1657)
+2027	Plan copying machine operator	redacción
+2028	Mail supervisor or head of postal service clerks	unifica empleado = clerk
+2032	Postal service clerk n.e.c.	unifica empleado = clerk
+2035	Franking machine clerk	inglés británico; empleado = clerk
+2039	Directory and list records clerk	'guide and repertory' es calco (ISCO-88 4190)
+2043	Bank, banking house or exchange bureau cashier	lectura errónea: cajero de banco, de casa bancaria o de casa de cambio
+2050	Head of bet takers or head of casino gaming room	lectura errónea de la frase
+2053	Bet taker or bookmaker	unifica con 2050
+2057	Bill or debt collector	redacción
+2061	Head of travel agency clerks	unifica empleado = clerk (como 2062)
+2068	Flight attendant	forma neutra
+2069	Airport information attendant	forma neutra
+2071	Ship's chief steward	mayordomo de barco
+2072	Ship's steward	camarero de barco = steward (ISCO-88 5111), no waiter
+2079	House steward	ISCO-88 5121; evitaba confusión con steward de transporte
+2080	Butler, head housekeeper or housekeeper	error: 'housekeeper' repetido y 'maid' equivocado
+2088	Bar or restaurant waiter	repetición
+2089	Bartender	forma neutra
+2093	Children's home care worker	hogar infantil = children's home
+2094	Dental clinic aide or dental clinic assistant	término repetido; ayudante = aide, asistente = assistant
+2095	Nursing aide	unifica ayudante = aide (ISCO-88 5132)
+2096	Ambulance aide	unifica ayudante = aide
+2098	Home nursing aide	unifica ayudante = aide
+2099	Pharmacy aide	unifica ayudante = aide; distingue de 1841
+2100	Veterinary aide	unifica ayudante = aide; distingue de 1839
+2101	Personal care and related workers, n.e.c.	unifica n.e.c.
+2103	Hair stylist and hairdresser	orden invertido
+2107	Pedicurist	error: 'pedicure' es el servicio, no el oficio
+2109	Companion or lady's companion	ama de compañía
+2111	Carer of sick persons	error de sentido: 'nursemaid' es niñera
+2112	Head of funeral services employees	unifica 'jefe de' = Head of
+2115	Other workers in personal services to individuals, n.e.c.	redacción
+2122	Commissioned police officer	distingue oficial de agente (2124), que tenían la misma traducción
+2123	Non-commissioned police officer	orden coherente con 2122
+2130	Lifeguard or beach attendant	bañero (Río de la Plata) es de playa, no 'bath attendant'
+2134	Head of fashion, art or advertising models	unifica 'jefe de' = Head of
+2137	Head of salespersons	número (singular) y unifica 'jefe de'
+2139	Petrol station attendant	inglés británico
+2142	Services promoter-salesperson	redacción
+2144	Kiosk vendor or kiosk keeper	'newsagent' es un agregado
+2145	Market stall vendor	feria = mercado callejero, no 'fair'
+2154	Skilled agricultural worker in field crops	unifica cultivo extensivo = field crops (como 2146)
+2157	Shrub grower	'arboriculturist' de arbustos es contradictorio
+2160	Foreman of skilled workers in market gardens, greenhouses, nurseries and gardens	error: huerta no es 'orchard'
+2161	Horticulturist, market gardener or skilled horticultural worker	hortelano = market gardener; 'gardener' es jardinero (2162)
+2167	Farmers and skilled workers in market-oriented crops n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+2169	Cattle breeder, stud breeder or skilled cattle worker	cabañero = criador de cabaña (reproductores), no 'rancher'
+2176	Livestock inseminator	ganado = livestock
+2177	Livestock farmer or skilled livestock worker	ganadero no es solo de vacunos
+2190	Horse breaker	término ocupacional estándar
+2193	Foreman of skilled crop and livestock workers	agropecuario = crop and livestock; distingue de 'agrícola'
+2194	Crop and livestock producer	agropecuario = crop and livestock
+2195	Skilled crop and livestock worker	agropecuario; evitaba duplicar 'skilled agricultural worker'
+2197	Forestry supervisor or foreman of skilled forestry workers	orden y sentido del original
+2200	Tree feller	precisión
+2210	Skilled fish farming worker	coherencia con 2208 (fish farmer)
+2212	Fishing diver	orden natural
+2222	Coypu hunter	DUDA: en Uruguay 'nutria' es el coipo (Myocastor coypus), no la nutria europea (otter)
+2226	Subsistence crop and livestock worker	agropecuario = crop and livestock
+2232	Foreman of stone cutters and stone dressers	labrante/labrador de piedra no es 'stonemason' (mampostero)
+2234	Stone sawyer and stone dresser	labrante = stone dresser
+2237	Monumental mason or monument decorator	'adornist' no existe
+2238	Builder of houses or buildings with traditional materials	constructor = builder (ISCO-88 7121)
+2244	Reinforced concrete steel fixer	armador de hormigón = steel fixer
+2245	Concrete finisher	ISCO-88 7123
+2258	Assembler or erector of prefabricated elements	redacción
+2262	Construction and related trades workers n.e.c.	falso amigo: 'oficiales' son operarios de oficio, no 'officials' (ISCO-88 7129)
+2263	Thatcher or roofer using thatch	redacción; 'quincho' quedaba en español
+2264	Tile roofer or roof tiler	techador = roofer
+2265	Roofer n.e.c.	error: techador n.c.b.o.e. no es 'roof tiler'
+2267	Parquet layer, wood floor installer or polisher	omitía parquetero
+2268	Wall tiler	distingue azulejista de embaldosador y entejador
+2269	Marble worker	agregado indebido: 'mason'
+2270	Renderer	revocador = renderer; evitaba duplicar 'plasterer' (2272)
+2272	Plasterer or gypsum plaster finisher	yesero / enlucidor con yeso
+2275	Insulation worker	unifica operario = worker
+2279	Glazing worker	unifica operario = worker
+2281	Plumbing foreman	error: 'sanitaria' en Uruguay es instalación sanitaria (plomería), no 'sanitation'
+2282	Plumbing installer	sanitaria = plumbing
+2287	Plumbing worker or plumber	sanitaria = plumbing; operario = worker
+2288	Sanitary fitter or plumber	error: 'sanitary worker' es personal de limpieza
+2289	Electrical foreman	redacción
+2296	Illuminated sign technician	letreros luminosos = illuminated signs
+2302	Building painter-decorator	orden natural
+2307	Chimney sweep	término estándar
+2316	Flame cutter	ISCO-88 7212 (flamecutters)
+2319	Coppersmith and light alloy sheet metal worker	calderero de cobre = coppersmith (ISCO-88 7213)
+2320	Vehicle body panel beater	precisión (carrocerías)
+2323	Tinsmith	término estándar
+2327	Ship armour plater	error: 'armourer' es armero
+2336	Caster of moulded parts	error: fundidor no es 'moulder'
+2338	Hammersmith	término ISCO
+2340	Tool and die maker	término estándar
+2341	Tool and die fitter	lectura errónea (no 'machine tool')
+2344	Gunsmith	armero (ISCO-88 7222) = gunsmith
+2352	Metal precision grinding machine setter-operator	omitía 'regulador' y duplicaba 2351
+2354	Machine tool setter n.e.c.	regulador = setter (no operator); resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+2361	Metal precision grinder	coherencia con 2352 (rectificar)
+2362	Blacksmiths, toolmakers and related trades workers, n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+2368	Motor vehicle mechanic n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+2377	Machine tool mechanic	redacción
+2378	Mechanic of turbines or of agricultural and industrial diesel engines	'diesel' califica a los motores, no a las turbinas
+2379	Ship mechanic	'naval' en inglés es militar
+2381	Machine fitter-mechanic or repairer	unifica ajustador = fitter
+2384	Lift electrician and installer	inglés británico
+2385	Dynamo and motor electrician or winder	redacción
+2388	Electrical mechanic n.e.c.	ISCO-88 7241; resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+2390	Computer electronics fitter or computer mechanic	unifica ajustador = fitter (ISCO-88 7242)
+2391	Industrial machinery electronics fitter	omitía 'industrial'; ajustador = fitter
+2392	Electronics fitter of sound and image recording and transmission equipment	unifica ajustador = fitter
+2393	Electronics fitter of television, radio or radar	unifica ajustador = fitter
+2394	Electronics fitter or electronics mechanic n.e.c.	error: mecánico-electrónico no es 'electro-mechanic'; resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+2397	Electronics mechanic of sound and image recording and transmission equipment	error: mecánico-electrónico no es 'electro-mechanic'
+2399	Repair mechanic of electronic equipment or appliances n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+2415	Scientific or precision instrument mechanic or repairer n.e.c.	resto de español: n.c.b.o.e. -> n.e.c. (uniforme)
+2418	Jeweller	ortografía británica
+2420	Jewellery cutter and polisher	ortografía británica
+2421	Silverware and jewellery engraver	error: platería califica al grabado; no es 'silversmith'

@@ -1,0 +1,445 @@
+2	Identifier of the enumerated person	omitía «censada»
+3	INE label: Identification of the person.	unifica «Denominación del INE» = INE label (había 4 variantes)
+6	INE label: Identification of the address.	unifica «Denominación del INE» = INE label (había 4 variantes)
+8	Homeless person, no dwelling or household data	«street situation» es calco; término censal: homeless
+10	INE label: Department.	unifica «Denominación del INE» = INE label (había 4 variantes)
+12	INE label: Locality.	unifica «Denominación del INE» = INE label (había 4 variantes)
+13	Combine with DEPARTAMENTO	DEPARTAMENTO es nombre de variable, no se traduce
+18	INE label: Grouped locality.	unifica «Denominación del INE» = INE label (había 4 variantes)
+22	INE label: Census section.	unifica «Denominación del INE» = INE label (había 4 variantes)
+23	Combine with DEPARTAMENTO. In the CSV it has two digits	DEPARTAMENTO es nombre de variable, no se traduce
+26	INE label: Grouped census section.	unifica «Denominación del INE» = INE label (había 4 variantes)
+28	INE label: Census segment.	unifica «Denominación del INE» = INE label (había 4 variantes)
+31	INE label: Grouped census segment.	unifica «Denominación del INE» = INE label (había 4 variantes)
+33	INE label: Dwelling number.	unifica «Denominación del INE» = INE label (había 4 variantes)
+36	INE label: Household number.	unifica «Denominación del INE» = INE label (había 4 variantes)
+39	INE label: Person number.	unifica «Denominación del INE» = INE label (había 4 variantes)
+42	INE label: Region of 4 categories.	unifica «Denominación del INE» = INE label (había 4 variantes)
+45	Interior, localities of fewer than 5,000 inhabitants	fewer con contables
+48	INE label: Area.	unifica «Denominación del INE» = INE label (había 4 variantes)
+52	INE label: Area approximating a neighbourhood (1985 def.) Montevideo.	sentido: área aproximada A barrio, no «por barrio»; unifica INE label
+55	Centro Comunal Zonal of Montevideo	DUDA: nombre de institución uruguaya (regla: no se traduce); había 4 traducciones distintas en el archivo
+56	INE label: Centro Comunal Zonal (Montevideo).	DUDA: nombre de institución uruguaya, no se traduce; unifica
+57	Number of the Centro Comunal Zonal	DUDA: nombre de institución uruguaya, no se traduce; unifica
+59	INE label: Municipality.	unifica «Denominación del INE» = INE label (había 4 variantes)
+62	Does the person live in an informal settlement?	término ONU: informal settlement
+63	INE label: Resident in dwelling located in informal settlement.	término ONU: informal settlement; unifica INE label
+66	INE label: Data collection mode.	relevamiento = data collection (coherente con Not collected); no es una encuesta
+69	Is the person homeless, outdoors or in a shelter?	«street situation» es calco
+70	INE label: Homeless person (outdoors or shelters).	«street situation» es calco; unifica INE label
+71	Data collection mode for the person	relevamiento = data collection; no es una encuesta
+72	Computer-assisted personal interview (CAPI)	denominación estándar de CAPI
+74	Computer-assisted telephone interview (CATI)	denominación estándar de CATI
+76	Homelessness	«street situation» es calco
+77	Was the full questionnaire administered?	«applied» es calco de aplicar
+78	INE label: Persons who answer the full census questionnaire.	unifica «Denominación del INE» = INE label (había 4 variantes)
+79	Was the basic or reduced questionnaire administered?	«applied» es calco de aplicar
+86	INE label: Added to enumerated household.	«censused» no es de uso; enumerated
+98	Apartment in a high-rise building with elevator	unifica
+99	Apartment in a high-rise building without elevator	unifica
+100	Apartment in a one-storey building	unifica; ortografía británica
+101	Apartment or room in premises or collective dwelling	unifica; «colectiva» solo califica a vivienda
+102	Premises not built as a dwelling	«for dwelling» incorrecto
+103	Mobile dwelling (tent, caravan, etc.)	unifica; británico
+104	Other type of private dwelling	unifica
+106	Hospital, clinic (with permanent inpatient care)	sanatorium es falso amigo (sanatorio = clínica/hospital privado); internación = inpatient care
+107	Home for the elderly	unifica; término de los Principios y Recomendaciones de la ONU
+109	Farm workers' quarters	unifica; peones = trabajadores rurales
+110	Religious boarding institution	unifica; DUDA: internado religioso incluye conventos/seminarios, no solo colegios
+112	Care or protection home or centre	orden confuso
+115	Non-prison rehabilitation centre with permanent inpatient care	«non-custodial» no es «no carcelaria»; internación = inpatient care
+117	Occupancy status of the dwelling	unifica; término ONU: occupancy status
+118	INE label: Summary occupancy status.	unifica occupancy status
+127	Bricks, hollow bricks, stones or blocks with finish	resto de español (ticholos = ladrillos huecos); unifica con 2011
+128	Bricks, hollow bricks, stones or blocks without finish	resto de español (ticholos); unifica con 2011
+131	Non-traditional dry construction system (isopanel, steel frame, wood frame, etc) with finish	redacción; unifica finish
+132	Non-traditional dry construction system (isopanel, steel frame, wood frame, etc) without finish	redacción; unifica finish
+133	Mud (sod, adobe or wattle and daub)	unifica; terrón = sod, fajina = wattle and daub
+144	Thatch	error de sentido: quincha en un techo uruguayo es paja, no wattle and daub
+147	Ceramic, tiles, flagstone, wood, carpet, linoleum, vinyl	unifica; piedra laja = flagstone
+148	Sand and Portland cement	unifica; «portland» solo no se entiende
+149	Subfloor only, without flooring	redacción
+150	Earth, without flooring or subfloor	redacción
+156	Does not know	sin contracción en publicación estadística
+160	Protected drilled well	unifica; pozo surgente es perforado, no excavado
+161	Unprotected drilled well	unifica; pozo surgente es perforado, no excavado
+162	Rainwater cistern	evita confusión con la cisterna del baño
+163	Water hole	unifica; cachimba = pozo somero, no manantial
+172	INE label: Water supply.	unifica con 2011 (Llegada de agua)
+173	Piped inside the dwelling	unifica
+178	UTE or general network	unifica (red general igual que en agua y saneamiento)
+181	Own generator	unifica
+183	None	unifica; válido en todas las variables donde aparece
+188	INE label: NBI building materials.	NBI es sigla y no se traduce; «material deprivation» es otro concepto
+189	Heavy materials in walls and roof and resistant floor	unifica
+190	Heavy materials in walls, light roof and resistant floor	unifica
+191	Heavy materials in walls and roof and non-resistant floor	unifica
+192	Heavy materials in walls, light roof and non-resistant floor	unifica
+193	Light materials in walls and roof and resistant floor	unifica
+194	Light materials in walls and roof and non-resistant floor	unifica
+195	Mud or adobe walls, light roof and resistant floor	unifica
+196	Mud or adobe walls, light roof and non-resistant floor	unifica
+197	Waste materials in walls or roof	unifica
+200	INE label: Unique household identifier.	unifica «Denominación del INE» = INE label (había 4 variantes)
+202	3,504 homeless persons and 131 with zero weight	separador de miles inglés; «street situation» es calco
+203	Type of dwelling tenure	«tenure regime» es calco
+204	INE label: Dwelling tenure.	unifica «Denominación del INE» = INE label (había 4 variantes)
+208	Usufructuary or occupant	unifica; beneficiary no es usufructuario
+210	INE label: Owner characteristics.	unifica «Denominación del INE» = INE label (había 4 variantes)
+211	Of the dwelling and the land, and is paying for it	unifica
+212	Of the dwelling and the land, and has already paid for it	unifica
+213	Only of the dwelling, and is paying for it	unifica
+214	Only of the dwelling, and has already paid for it	unifica
+215	Status of the usufructuary or occupant	beneficiary no es usufructuario
+216	INE label: Usufructuary or occupant characteristics.	beneficiary no es usufructuario; unifica INE label
+217	Through an employment relationship (work)	relación de dependencia = relación laboral, no «dependent relationship»
+219	Free of charge, borrowed dwelling	unifica
+222	INE label: Imputed owner characteristics.	unifica «Denominación del INE» = INE label (había 4 variantes)
+224	INE label: Imputed owner characteristics, type.	redacción; unifica INE label
+226	INE label: Bathroom availability.	unifica «Denominación del INE» = INE label (había 4 variantes)
+227	Yes, with flush cistern	aclara cisterna del inodoro frente a aljibe
+228	Yes, without flush cistern	aclara cisterna del inodoro frente a aljibe
+231	INE label: Bathroom use.	unifica «Denominación del INE» = INE label (había 4 variantes)
+234	Method of sewage disposal	«disposal of sanitary service» no es inglés; término ONU: sewage disposal
+235	INE label: Sewage disposal.	término ONU: sewage disposal
+236	General network or sewerage	unifica
+237	Septic tank, cesspool	pozo negro = cesspool; pit latrine es un tipo de baño
+240	Sewage disposal after imputation	sewage disposal
+241	INE label: Imputed sewage disposal.	sewage disposal
+242	Source of the sewage disposal data	sewage disposal
+243	INE label: Imputed sewage disposal, type.	sewage disposal
+245	INE label: Place for cooking.	unifica «Denominación del INE» = INE label (había 4 variantes)
+249	INE label: Total rooms.	unifica «Denominación del INE» = INE label (había 4 variantes)
+250	Observed number	cantidad contable = number
+252	INE label: Bedrooms.	unifica «Denominación del INE» = INE label (había 4 variantes)
+254	INE label: Main source of energy for cooking.	unifica «Denominación del INE» = INE label (había 4 variantes)
+257	Supergás	unifica; nombre sin equivalente, no se traduce
+259	Firewood or charcoal	unifica; carbón para cocinar = charcoal
+263	INE label: Main source of energy for heating.	unifica «Denominación del INE» = INE label (había 4 variantes)
+264	Firewood or derivatives	unifica
+265	Diesel oil	unifica; gas oil = diésel (fuel oil es la categoría siguiente)
+268	INE label: Waste disposal.	unifica «Denominación del INE» = INE label (había 4 variantes)
+269	They put it in a container or bin	depósito no es «dump» (vertedero)
+276	Does the household have a water heater, storage water heater, boiler or instantaneous water heater?	sujeto: el hogar (coherencia); thermotank no existe
+277	INE label: Water heater, storage water heater, boiler or instantaneous water heater.	thermotank no existe; unifica
+278	Does the household have a solar collector?	sujeto: el hogar (coherencia)
+279	INE label: Solar collector.	unifica «Denominación del INE» = INE label (había 4 variantes)
+281	INE label: Refrigerator or freezer.	unifica «Denominación del INE» = INE label (había 4 variantes)
+283	INE label: Clothes dryer.	unifica «Denominación del INE» = INE label (había 4 variantes)
+285	INE label: Air conditioning unit.	unifica «Denominación del INE» = INE label (había 4 variantes)
+288	INE label: Computer, laptop, notebook or tablet.	unifica «Denominación del INE» = INE label (había 4 variantes)
+290	INE label: Internet access.	unifica «Denominación del INE» = INE label (había 4 variantes)
+292	INE label: Streaming service.	unifica «Denominación del INE» = INE label (había 4 variantes)
+294	INE label: Mopeds or motorcycles.	unifica «Denominación del INE» = INE label (había 4 variantes)
+295	Number of cars or vans available to the household	preposición
+296	INE label: Cars or vans.	unifica «Denominación del INE» = INE label (había 4 variantes)
+297	Observed number. Zero indicates there are no cases	unifica number
+298	Unspecified number. 99 is excluded from sums and averages	unifica number
+300	INE label: Pets in the household (has pets).	unifica «Denominación del INE» = INE label (había 4 variantes)
+302	INE label: Dogs.	unifica «Denominación del INE» = INE label (había 4 variantes)
+305	INE label: Cats.	unifica «Denominación del INE» = INE label (había 4 variantes)
+308	INE label: Total number of persons.	unifica «Denominación del INE» = INE label (había 4 variantes)
+311	INE label: Number of persons 0-2 years.	unifica «Denominación del INE» = INE label (había 4 variantes)
+313	INE label: Number of persons 3-70 years.	unifica «Denominación del INE» = INE label (había 4 variantes)
+315	INE label: Number of persons 71 years or more.	unifica «Denominación del INE» = INE label (había 4 variantes)
+318	Female	unifica; regla fija
+320	INE label: Age.	unifica «Denominación del INE» = INE label (había 4 variantes)
+326	INE label: Kinship relationship.	unifica «Denominación del INE» = INE label (había 4 variantes)
+330	Child of reference person only	orden
+331	Child of spouse	unifica
+334	Grandchild	unifica
+339	Other relative not listed above	unifica; parentesco = relative
+341	Domestic service worker or relative thereof	error de sentido en ambas: «familiar del mismo» es el familiar del empleado doméstico
+344	INE label: Mother lives in the household.	unifica «Denominación del INE» = INE label (había 4 variantes)
+346	INE label: Person number if mother lives in the household (PERPA02=1).	unifica «Denominación del INE» = INE label (había 4 variantes)
+347	PERID of the mother when PERPA02 = 1	redacción; coherencia
+349	INE label: Father lives in the household.	unifica «Denominación del INE» = INE label (había 4 variantes)
+351	INE label: Person number if father lives in the household (PERPA03=1).	unifica «Denominación del INE» = INE label (había 4 variantes)
+352	PERID of the father when PERPA03 = 1	redacción; coherencia
+353	Does the person declare Afro or Black ancestry?	corchetes; coherencia
+354	INE label: Afro or Black.	unifica «Denominación del INE» = INE label (había 4 variantes)
+355	Does the person declare Asian ancestry?	corchetes; coherencia
+356	INE label: Asian.	unifica «Denominación del INE» = INE label (había 4 variantes)
+357	Does the person declare White ancestry?	corchetes; coherencia
+358	INE label: White.	unifica «Denominación del INE» = INE label (había 4 variantes)
+359	Does the person declare Indigenous ancestry?	corchetes; coherencia
+390	Did the person receive an autism diagnosis?	coherencia de sujeto
+394	Does the person have a spouse or partner in the household?	error de sentido: quien tiene cónyuge es la persona, no el hogar
+401	INE label: Type of union.	unifica «Denominación del INE» = INE label (había 4 variantes)
+404	Consensual union with partner of another sex	unifica; término ONU: consensual union
+405	Consensual union with partner of the same sex	unifica; término ONU: consensual union
+407	INE label: Current status.	unifica «Denominación del INE» = INE label (había 4 variantes)
+410	Separated from consensual union	unifica; consensual union
+412	Widowed from consensual union	unifica; consensual union
+419	INE label: Department code associated with place of birth (PERMI01=3).	unifica «Denominación del INE» = INE label (había 4 variantes)
+421	INE label: Country code associated with place of birth (PERMI01=4).	unifica «Denominación del INE» = INE label (había 4 variantes)
+424	INE label: Year of arrival in Uruguay.	unifica «Denominación del INE» = INE label (había 4 variantes)
+427	Has the person always lived in this locality?	coherencia de sujeto
+428	INE label: Length of uninterrupted residence in this locality.	unifica «Denominación del INE» = INE label (había 4 variantes)
+429	Has always lived here	unifica
+430	Has not always lived here	unifica
+432	INE label: Number of years living here.	unifica «Denominación del INE» = INE label (había 4 variantes)
+436	Previous place of residence	unifica
+439	INE label: Department code associated with previous place of residence (PERMI06=2).	unifica «Denominación del INE» = INE label (había 4 variantes)
+440	Country of previous residence	coherencia con Department of previous residence
+449	Did the person live abroad for at least one year?	coherencia de sujeto
+463	Attends	unifica
+466	INE label: Attendance at educational institution, type.	redacción
+469	Attendance at an early childhood education centre	ortografía británica
+470	INE label: Attendance at early childhood education centre.	ortografía británica
+473	Yes, attends a private centre	unifica; británico
+477	Does not attend but attended before	unifica
+483	Not applicable due to distance education	preposición
+484	Educational level currently enrolled in	omitía «que cursa»
+485	INE label: Current level enrolled in.	unifica «Denominación del INE» = INE label (había 4 variantes)
+486	Early childhood education or preschool education	«initial education» es calco; CINE: early childhood education
+487	Regular primary education	unifica; común (frente a especial) = regular
+489	Lower secondary education or Basic Cycle (secondary school or UTU)	unifica mayúsculas con NIVELEDU
+490	Upper secondary education or Baccalaureate (secondary school or UTU)	unifica mayúsculas con NIVELEDU
+491	UTU course that does not certify Basic Cycle or Baccalaureate	unifica mayúsculas
+496	Has the person completed any year of the level currently enrolled in?	no era una pregunta bien formada
+497	INE label: Has years completed in the current level - for those currently attending.	attendants = asistentes de servicio; unifica
+499	INE label: Number of years completed in the level reached - for those currently attending.	attendants = asistentes de servicio; unifica
+503	INE label: Highest level attended.	unifica «Denominación del INE» = INE label (había 4 variantes)
+504	Did the person complete that educational level?	sujeto: no «you»
+505	INE label: Completed the level.	unifica «Denominación del INE» = INE label (había 4 variantes)
+506	Has the person completed any years in the highest level attended? Persons who no longer attend	no era una pregunta bien formada
+507	INE label: Has years completed in the highest level attended - for those who no longer attend but did attend.	unifica «Denominación del INE» = INE label (había 4 variantes)
+509	INE label: Number of years completed in the highest level attended - for those who no longer attend but did attend.	unifica «Denominación del INE» = INE label (había 4 variantes)
+510	Field, specialization or programme of the highest educational level	carrera = programme (course es curso)
+511	INE label: Field, specialization or programme of the highest educational level attained. National Classification of Education CNED_08 (level + destination + sector). Each code groups several programmes or courses. Catalogue in table cned08	programs→programmes; carreras o cursos en orden; attained; unifica
+512	Engineering and engineering trades — lower secondary (destination 21)	denominación oficial CINE-97/ISCED-97 del sector
+513	Manufacturing and processing — lower secondary (destination 21)	denominación oficial CINE-97/ISCED-97 del sector
+514	Agriculture, forestry and fishery — lower secondary (destination 21)	denominación oficial CINE-97/ISCED-97 del sector
+516	Manufacturing and processing — lower secondary (destination 22)	denominación oficial CINE-97/ISCED-97 del sector
+518	Business and administration — lower secondary (destination 23)	denominación oficial CINE-97/ISCED-97 del sector
+519	Computing — lower secondary (destination 23)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+520	Engineering and engineering trades — lower secondary (destination 23)	denominación oficial CINE-97/ISCED-97 del sector
+521	Manufacturing and processing — lower secondary (destination 23)	denominación oficial CINE-97/ISCED-97 del sector
+522	Architecture and building — lower secondary (destination 23)	denominación oficial CINE-97/ISCED-97 del sector
+524	Health — lower secondary (destination 23)	denominación oficial CINE-97/ISCED-97 del sector
+526	Courses in basic programmes that are not currently offered	unifica
+532	Business and administration — upper secondary (destination 32)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+534	Computing — upper secondary (destination 32)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+535	Engineering and engineering trades — upper secondary (destination 32)	denominación oficial CINE-97/ISCED-97 del sector
+536	Manufacturing and processing — upper secondary (destination 32)	denominación oficial CINE-97/ISCED-97 del sector
+537	Architecture and building — upper secondary (destination 32)	denominación oficial CINE-97/ISCED-97 del sector
+538	Agriculture, forestry and fishery — upper secondary (destination 32)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+544	Business and administration — upper secondary (destination 33)	denominación oficial CINE-97/ISCED-97 del sector
+546	Computing — upper secondary (destination 33)	denominación oficial CINE-97/ISCED-97 del sector
+547	Engineering and engineering trades — upper secondary (destination 33)	denominación oficial CINE-97/ISCED-97 del sector
+548	Manufacturing and processing — upper secondary (destination 33)	denominación oficial CINE-97/ISCED-97 del sector
+549	Architecture and building — upper secondary (destination 33)	denominación oficial CINE-97/ISCED-97 del sector
+551	Health — upper secondary (destination 33)	denominación oficial CINE-97/ISCED-97 del sector
+555	Courses in intermediate programmes that are not currently offered	unifica
+567	Engineering and engineering trades — tertiary (destination 51)	denominación oficial CINE-97/ISCED-97 del sector
+568	Manufacturing and processing — tertiary (destination 51)	denominación oficial CINE-97/ISCED-97 del sector
+569	Architecture and building — tertiary (destination 51)	denominación oficial CINE-97/ISCED-97 del sector
+570	Agriculture, forestry and fishery — tertiary (destination 51)	denominación oficial CINE-97/ISCED-97 del sector
+572	Health — tertiary (destination 51)	denominación oficial CINE-97/ISCED-97 del sector
+578	Teacher training and education science — tertiary (destination 52)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+583	Business and administration — tertiary (destination 52)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+588	Engineering and engineering trades — tertiary (destination 52)	denominación oficial CINE-97/ISCED-97 del sector
+589	Manufacturing and processing — tertiary (destination 52)	denominación oficial CINE-97/ISCED-97 del sector
+591	Health — tertiary (destination 52)	denominación oficial CINE-97/ISCED-97 del sector
+596	Business and administration — tertiary (destination 53)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+599	Engineering and engineering trades — tertiary (destination 53)	denominación oficial CINE-97/ISCED-97 del sector
+600	Manufacturing and processing — tertiary (destination 53)	denominación oficial CINE-97/ISCED-97 del sector
+601	Architecture and building — tertiary (destination 53)	denominación oficial CINE-97/ISCED-97 del sector
+602	Agriculture, forestry and fishery — tertiary (destination 53)	denominación oficial CINE-97/ISCED-97 del sector
+605	Courses in tertiary programmes that are not currently offered	unifica
+606	Social and behavioural sciences — higher tertiary (postgraduate) (destination 61)	denominación oficial CINE-97/ISCED-97 del sector
+607	Life sciences — higher tertiary (postgraduate) (destination 61)	denominación oficial CINE-97/ISCED-97 del sector
+608	Teacher training and education science — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+609	Arts — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+610	Humanities — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+611	Social and behavioural sciences — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+612	Journalism and information — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+613	Business and administration — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+614	Law — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+615	Life sciences — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+616	Physical sciences — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+617	Mathematics and statistics — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+618	Computing — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+619	Engineering and engineering trades — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+620	Architecture and building — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+621	Agriculture, forestry and fishery — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+622	Veterinary — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+623	Health — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+624	Social services — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+625	Transport services — higher tertiary (postgraduate) (destination 62)	denominación oficial CINE-97/ISCED-97 del sector
+626	Environmental protection — higher tertiary (postgraduate) (destination 62)	denominación oficial CINE-97/ISCED-97 del sector
+627	Security services — higher tertiary (postgraduate) (destination 62)	unifica; denominación oficial CINE-97/ISCED-97 del sector
+628	Courses in higher programmes that are not currently offered	unifica; programs→programmes
+632	Business and administration — non-formal (destination 82)	denominación oficial CINE-97/ISCED-97 del sector
+635	Computing — non-formal (destination 82)	denominación oficial CINE-97/ISCED-97 del sector
+636	Engineering and engineering trades — non-formal (destination 82)	denominación oficial CINE-97/ISCED-97 del sector
+637	Manufacturing and processing — non-formal (destination 82)	denominación oficial CINE-97/ISCED-97 del sector
+638	Architecture and building — non-formal (destination 82)	denominación oficial CINE-97/ISCED-97 del sector
+639	Agriculture, forestry and fishery — non-formal (destination 82)	denominación oficial CINE-97/ISCED-97 del sector
+642	Teacher training and education science — non-formal (destination 83)	denominación oficial CINE-97/ISCED-97 del sector
+645	Business and administration — non-formal (destination 83)	denominación oficial CINE-97/ISCED-97 del sector
+647	Engineering and engineering trades — non-formal (destination 83)	denominación oficial CINE-97/ISCED-97 del sector
+648	Manufacturing and processing — non-formal (destination 83)	denominación oficial CINE-97/ISCED-97 del sector
+649	Architecture and building — non-formal (destination 83)	denominación oficial CINE-97/ISCED-97 del sector
+650	Agriculture, forestry and fishery — non-formal (destination 83)	denominación oficial CINE-97/ISCED-97 del sector
+652	Health — non-formal (destination 83)	denominación oficial CINE-97/ISCED-97 del sector
+658	INE label: Highest level attained.	unifica «Denominación del INE» = INE label (había 4 variantes)
+661	Primary	unifica
+662	Lower secondary education or Basic Cycle (secondary school / UTU)	resto de español (liceo); coherencia
+663	Upper secondary education or Baccalaureate (secondary school / UTU)	resto de español (liceo); coherencia
+668	INE label: Total accumulated years of study.	unifica «Denominación del INE» = INE label (había 4 variantes)
+670	Did the person work on any day in the previous week?	corchetes [he/she]
+671	INE label: Worked any day in the previous week.	unifica «Denominación del INE» = INE label (había 4 variantes)
+675	INE label: Activity during the previous week, at least 1 hour.	unifica «Denominación del INE» = INE label (había 4 variantes)
+676	Did a one-off job paid in cash or in kind	orden y término (puntual = one-off)
+680	Does the person have a job or business to return to?	coherencia de sujeto
+684	Did the person look for work in the last four weeks?	coherencia de sujeto
+688	Armed forces occupations	denominación oficial CIUO-08/ISCO-08
+693	Service and sales workers	denominación oficial CIUO-08/ISCO-08
+696	Plant and machine operators, and assemblers	denominación oficial CIUO-08/ISCO-08
+698	Status in employment	término OIT/ONU para categoría de la ocupación
+699	INE label: Status in employment.	término OIT/ONU
+700	Private-sector employee	asalariado del sector privado
+701	Public-sector employee	asalariado del sector público
+702	Member of a worker cooperative (including social and artists' cooperatives)	cooperativa de trabajo = worker cooperative
+707	Place or mode of work	«modality» es calco
+713	In another locality or rural area in the same department	unifica paraje = rural area
+717	Country of work envisaged by INE. This version does not allow it to be identified	previsto = envisaged, no «expected»; gramática
+719	No country equivalent. For place or mode of work, use PERAL09	«modality» es calco
+721	Is the person a retiree or pensioner?	he/she y falta de artículo
+722	INE label: Retiree or pensioner.	coherencia
+724	INE label: Performs household chores.	unifica «Denominación del INE» = INE label (había 4 variantes)
+728	INE label: Provides care to any household member.	unifica «Denominación del INE» = INE label (había 4 variantes)
+731	INE label: Occupation type classification.	unifica «Denominación del INE» = INE label (había 4 variantes)
+740	Inactive, retirees or pensioners	unifica
+743	INE label: Number of live-born daughters and sons.	unifica «Denominación del INE» = INE label (había 4 variantes)
+745	INE label: Number of live-born daughters.	unifica «Denominación del INE» = INE label (había 4 variantes)
+747	INE label: Number of live-born sons.	unifica «Denominación del INE» = INE label (había 4 variantes)
+749	INE label: Number of daughters and sons currently alive.	unifica «Denominación del INE» = INE label (había 4 variantes)
+751	INE label: Year of birth of the last son/daughter.	unifica «Denominación del INE» = INE label (había 4 variantes)
+754	INE label: Year of birth of the first son/daughter.	unifica «Denominación del INE» = INE label (había 4 variantes)
+757	INE label: Unique identifier of the primary sampling unit (upm).	unifica «Denominación del INE» = INE label (había 4 variantes)
+770	Can the person read and write?	no era una pregunta bien formada
+771	INE label: Can read or write.	errata («writ»)
+773	TABLE viviendas_2023 (COUNT(*)):	nombre de tabla traducido (dwellings_2023); no se traduce
+776	INE label: Summary occupancy status.	unifica con personas
+778	Occupied with residents absent	unifica
+785	One row per person: 3,285,877 records loaded.	separador de miles inglés
+810	Centro Comunal Zonal (Montevideo)	DUDA: nombre de institución, no se traduce; unifica; además «center» era ortografía americana
+811	Area approximating a neighbourhood (Montevideo)	sentido: área aproximada A barrio
+812	Police district	unifica seccional policial (unidad territorial)
+815	Enumerated population	censada = enumerated
+818	Hospital, clinic (with inpatient care)	sanatorium es falso amigo
+822	Private, type unknown	redacción
+823	Statistical confidentiality	término estándar para secreto estadístico
+824	Unoccupied: for temporary or occasional use	unifica desocupada = unoccupied (vacant es «vacante»)
+825	Unoccupied: for rent or sale	unifica desocupada = unoccupied
+826	Unoccupied: under construction or repair	unifica desocupada = unoccupied
+827	Unoccupied: dilapidated, destroyed or uninhabitable, boarded up	unifica desocupada = unoccupied
+828	Unoccupied: vacant	omisión: «Desocupada: vacante»
+829	Unoccupied: unknown	unifica desocupada = unoccupied
+832	Bricks, hollow bricks, stones or blocks WITH finish	resto de español (ticholos)
+833	Bricks, hollow bricks, stones or blocks WITHOUT finish	resto de español (ticholos)
+834	Light materials (wood or sheet metal) WITH cladding	unifica con 2023 (sheet metal, cladding)
+835	Light materials (wood or sheet metal) WITHOUT cladding	unifica con 2023
+837	Concrete slab or vault with or without tiles	unifica bovedilla con 2023
+839	Subfloor only, without flooring	unifica con 2023
+842	Piped outside the dwelling - Less than 100 m away	unifica con 2023
+843	Piped outside the dwelling - More than 100 m away	unifica con 2023
+851	Dwelling tenure	unifica
+854	Employment relationship (work)	relación de dependencia = relación laboral
+857	Bedrooms	unifica
+860	Sewage disposal	unifica sewage disposal
+865	Water heater, storage water heater or boiler	termofón no es un termosifón
+866	Instantaneous water heater	unifica
+870	Number of colour TVs	ortografía británica
+873	Number of Plan Ceibal XO laptops	resto de sintaxis española
+882	Male	unifica; regla fija
+885	Kinship relationship	agregaba «to household head»; unifica con 2023
+887	Mother of the grandchild or other relative/non-relative minor who is a member of the household	DUDA: el original es ambiguo; la traducción previa invertía el sentido (pariente DEL menor)
+888	Father of the grandchild or other relative/non-relative minor who is a member of the household	DUDA: el original es ambiguo; la traducción previa invertía el sentido
+899	Person number of the spouse or partner in the household	gramática
+904	Single (never married or lived in a consensual union)	unifica consensual union
+914	Length of uninterrupted residence in this city or locality	unifica con 2023
+920	Place of residence five years earlier	«antes» = earlier (respecto del censo), unifica con 2023
+921	Locality code associated with place of residence five years earlier in another locality or rural area in this department	five years earlier
+922	Department code associated with place of residence five years earlier in another department	five years earlier
+923	Locality code associated with place of residence five years earlier in another department	five years earlier
+924	Country code associated with place of residence five years earlier in another country	five years earlier
+925	Current attendance at early childhood education or preschool centre	unifica educación inicial = early childhood education
+931	Location of the educational institution	unifica con las líneas siguientes y con 2023
+934	Locality code associated with location of the educational institution in another locality in this department	unifica educational institution
+943	Technical education/Vocational training UTU	formación profesional = vocational training
+945	University or University Institute (undergraduate degree or bachelor's degree)	resto de español (licenciatura); unifica con 2023
+947	Highest level attained (Forms)	attained es el término CINE
+953	Years completed at that level	unifica; «approved» es falso amigo de aprobados
+958	Code for field, specialization, course or programme	ortografía británica; unifica con 2023
+959	National Classification of Education CNED_08 (level + destination + sector). Each code groups several programmes or courses. Catalogue in table cned08	programs→programmes; unifica nombre del clasificador
+961	Early childhood education	«initial education» es calco
+962	Primary education (regular and special; includes literacy)	unifica común = regular
+963	Lower secondary: area, course or programme not specified	ortografía británica
+968	Higher tertiary (postgraduate): area, course or programme not specified	unifica carrera = programme
+973	Job or business to which the person is sure to return	faltaba el sujeto; unifica con 2023
+984	Retiree or pensioner	coherencia
+986	Live-born children	unifica; son hijos, no nacimientos
+987	Live-born children, unknown	coherencia
+988	Children currently alive	unifica
+989	Children currently alive, unknown	puntuación
+998	Permanent difficulty walking or climbing steps	unifica (Grupo de Washington: climbing steps)
+1000	Unemployed, seeking work for the first time	puntuación; seeking work
+1001	Unemployed in the strict sense	«unemployed proper» es calco
+1002	Inactive, other reasons	unifica con 2023
+1003	NBI – building materials of the dwelling	«housing materiality» es calco; vivienda = dwelling
+1007	NBI – living space	«habitable space» es calco
+1013	NBI – space heating	calefacción de ambientes = space heating
+1023	Added by the project from the raw INE variables.	preposición
+1026	'Male' | 'Female' (derived from PERPH02).	DUDA: regla Hombre/Mujer = Male/Female; pero si son los valores literales de la columna ('Hombres'/'Mujeres') quizá deban quedar en español, igual que 'Si'/'No' y las ascendencias de los ids 1029 y 1030
+1027	Completed years, from 0 to 111 (derived from PERNA01).	«age completed» incorrecto
+1032	1 = has | 0 = does not have | 9 = not collected or unknown | NULL = outside the INE table (dwellings with absent occupants and statistical confidentiality). Derived from PERDI01, PERDI02, PERDI04 and PERDI05 using the criterion of the table published by INE for 2011: a person has a disability if they report at least some permanent difficulty seeing, hearing, walking or climbing steps (2 years and over) or understanding and/or learning (6 years and over). The percentage is calculated over all persons with data in the variable, including code 9: 15.9%. It is not comparable with DISC_TIENE from the 2023 Census, which requires a lot of difficulty or being unable to do it.	cuadro = table (no «frame»); coma decimal → punto; statistical confidentiality; steps
+1034	0 = under 5 years old | 1 = no difficulty | 2 = mild | 3 = moderate | 4 = severe | 5 = not collected | 6 = unknown | NULL = dwellings with absent occupants and statistical confidentiality. Derived from PERDI01, PERDI02, PERDI04 and PERDI05 using the rule of the DIFICULTAD variable of the 2023 Census: the highest degree of difficulty reported among the domains collected, in the population aged 5 years and over (mild = some difficulty, moderate = a lot of difficulty, severe = cannot do it). The 2011 Census collected four domains (seeing, hearing, walking or climbing steps, understanding and/or learning) and the 2023 Census six. Percentages by degree are calculated over persons with a valid response (codes 1 to 4).	statistical confidentiality; coherencia con las categorías (a lot of difficulty, steps, no difficulty)
+1036	From 0 to 3, CAPPED: 3 means '3 or more', there is no 4. It refers to the household and is repeated for each member (derived from NBI_CANTIDAD).	redacción
+1044	department*1000 + LOC. It is the JOIN key with the localidades table.	localidades es nombre de tabla, no se traduce
+1048	Two-digit code. The leading zero is retained	cero inicial = leading zero (coherencia)
+1054	Non-built-up area (rural)	«unbuilt» = sin construir; coherencia con built-up
+1064	Name associated with the barrio code	barrio es aquí el nombre de la columna (como «dpto code»)
+1065	Number of the Centro Comunal Zonal of Montevideo	DUDA: nombre de institución, no se traduce; unifica
+1066	Centro Comunal Zonal to which the dwelling belongs	DUDA: nombre de institución, no se traduce; unifica
+1067	Police district number	unifica seccional policial
+1068	Police district within the department	unifica seccional policial
+1069	Unidentified police district. Code without label in the dictionary	unifica seccional policial
+1070	Is the dwelling in an informal settlement?	término ONU: informal settlement
+1071	Outside an informal settlement	informal settlement
+1072	In an informal settlement	informal settlement
+1080	In premises not intended as a dwelling	gramática («a premises», «for dwelling»)
+1084	Unoccupied private dwelling or collective dwelling	unifica desocupada = unoccupied
+1093	Hospital or clinic with inpatient care	sanatorium es falso amigo
+1095	Care home	unifica; DUDA: «asilo» no es refugio (Shelter = Refugios) ni residencial de ancianos (categoría aparte)
+1097	Do persons who are part of the collective household usually reside in the dwelling?	integrar = be part of (coherencia con 2023)
+1098	Do persons who are not part of the collective household usually reside in the dwelling?	integrar = be part of
+1109	Zero indicates that there are no women recorded in the dwelling	coherencia con la línea de hombres
+1120	Household with no men recorded (per = 1) or row without household (per = 0)	unifica registrados = recorded
+1123	Household with no women recorded (per = 1) or row without household (per = 0)	unifica registrados = recorded
+1135	Gazetteer	nomenclátor = gazetteer; «nomenclator» no se usa en ese sentido
+1136	GAZETTEER (only for JOIN by name, never as a fact table):	nomenclátor = gazetteer
+1143	Premises not built for habitation	omitía «no construido»; coherencia con 2023
+1144	Mobile dwelling (tent, caravan or similar)	unifica caravan (británico)
+1147	Hospital or clinic	sanatorium es falso amigo
+1153	Centro Comunal Zonal (Montevideo)	DUDA: nombre de institución, no se traduce; unifica
+1154	Centro Comunal Zonal number (Montevideo only)	DUDA: nombre de institución, no se traduce; unifica
+1166	Domestic service workers and their relatives	número; familiares = relatives
+1169	Is the person male or female?	«he» sesgado
+1170	How old is the person in completed years? Under 1 year of age: 00. Over 99 years of age: 99 (upper limit)	he/she → the person (coherencia)
+1173	Does the person currently have valid entitlement at any institution for health care, in full-coverage services?	derechos vigentes = entitlement; he/she
+1175	Mutual health society, medical cooperative or other similar institution	mutualista es prestador de salud, no aseguradora
+1185	In which locality or rural area does the person usually live?	he/she → the person
+1188	Department or country where the person usually lives. Labels in cod_departamentos and cod_localidad_1996	he/she → the person
+1190	Locality where the person usually lives. Labels in cod_localidad_1996	he/she → the person
+1192	In which locality or rural area did the person usually live 5 years ago on this date?	he/she → the person
+1196	Department or country where the person lived 5 years ago	faltaba el sujeto
+1198	Locality where the person lived 5 years ago	faltaba el sujeto
+1200	In which locality or rural area did the person go to live when born?	«you» incoherente
+1203	Department or country where the person went to live when born	faltaba el sujeto
+1205	Locality where the person went to live when born	faltaba el sujeto
+1207	If the person resides in Uruguay and was born abroad, in what year did the person arrive in Uruguay to live there? Last two digits of the year (preceded by 19 on the form). Data only for usual residents of Uruguay. 99 is unknown year: it appears for persons born abroad who did not declare the year and also when the place of birth is unknown	mezcla de sujetos (resides/you); gramática
+1209	Can the person read and write? (if the person only reads or only writes, no)	«you» incoherente
