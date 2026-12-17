@@ -12,7 +12,7 @@ sys.path.insert(0, AQUI)
 from sql_guard_2023 import validar, suprimir_celdas_chicas, SQLNoSeguro, UMBRAL_SUPRESION, LIMITE_MAXIMO
 import registro
 import usage_log
-from comun import presentacion
+from comun import presentacion, sin_dato
 from comun import (ejecutor, formato, llm, mapa_resumen, no_respondible, pipeline, rechazos,
                    sinonimos, universo)
 
@@ -267,6 +267,9 @@ def generar_sql(pregunta, contexto=None):
 _LINEAS_ESQUEMA = [ln.strip() for ln in ESQUEMA.splitlines() if ln.lstrip().startswith("- ")]
 
 
+_MAPAS_SIN_DATO = sin_dato.mapas_desde_lineas(_LINEAS_ESQUEMA)
+
+
 def unidad_conteo(columnas_conteo):
     """Unidad de análisis según el alias de conteo. En 2023 las personas son
     estimaciones ponderadas y la supresión es sobre el n crudo de registros, así
@@ -395,7 +398,12 @@ def redactar(pregunta, sql, filas, suprimidas, columnas_conteo, truncado=False,
     # (1600) es justamente ese margen: no bajarlo sin volver a medir.
     # La muestra va con su cartel: sin él, el modelo lee 60 filas y narra "los
     # departamentos son 60". Los totales de abajo son sobre TODAS las filas.
-    totales = (pipeline.totales_para_redactor(filas, columnas_conteo, suprimidas)
+    # Lo que la distribución deja afuera por no tener el dato: la suma de las filas
+    # no se presenta como total (ver comun/sin_dato.py).
+    unidad = unidad_conteo(columnas_conteo)
+    fuera = sin_dato.fuera_de_la_suma(sql, DB, *_MAPAS_SIN_DATO)
+    totales = (pipeline.totales_para_redactor(filas, columnas_conteo, suprimidas,
+                                              sin_dato.instruccion(fuera, unidad))
                + _total_metrica(filas, columnas_conteo))
     if len(filas) > FILAS_AL_REDACTOR:
         muestra = filas[:FILAS_AL_REDACTOR]
@@ -414,7 +422,8 @@ def redactar(pregunta, sql, filas, suprimidas, columnas_conteo, truncado=False,
     usage_log.registrar("2023", "redactor", r.uso, MODELO_REDACTOR, ESFUERZO_REDACTOR)
     narrado = formato.aplicar_formato_miles(r.texto, filas)
     texto = pipeline.asegurar_declaracion(narrado, interpretaciones, contexto)
-    return texto + nota
+    return sin_dato.sin_total_falso(texto, filas, columnas_conteo, fuera) \
+        + sin_dato.nota(fuera, unidad) + nota
 
 
 def _ocultar_n_crudo(filas, columnas_conteo):
@@ -529,12 +538,17 @@ def preguntar(texto, verbose=False, avisar=None):
         return dict(rechazos.a_respuesta(e.rechazo, sql=None), veredicto=e.rechazo.codigo)
 
     _av("etapa", "validando")
+    filas = None        # las trae ya ejecutadas el segundo intento, si lo hubo
     try:
         sql_seguro, columnas_conteo = validar(sql_crudo)
     except SQLNoSeguro as e:
         registro.rechazo("2023", texto, e, sql_crudo)
-        return {"ok": False, "respuesta": f"Consulta rechazada por seguridad: {e}",
-                "sql": sql_crudo, "veredicto": f"RECHAZADO: {e}"}
+        rescate = pipeline.segundo_intento(texto, "2023", contexto, sql_crudo, e,
+                                           generar_sql, validar, DB)
+        if rescate is None:
+            return {"ok": False, "respuesta": f"Consulta rechazada por seguridad: {e}",
+                    "sql": sql_crudo, "veredicto": f"RECHAZADO: {e}"}
+        sql_seguro, columnas_conteo, filas, interpretaciones, alternativas = rescate
 
     # Nivel B: mismo SQL ya ejecutado y redactado -> ni base ni redactor.
     listo = pipeline.resultado_cacheado(sql_seguro, "2023", alternativas)
@@ -543,15 +557,21 @@ def preguntar(texto, verbose=False, avisar=None):
 
     _av("etapa", "consultando")
     try:
-        filas = ejecutor.filas(DB, sql_seguro)
+        if filas is None:
+            filas = ejecutor.filas(DB, sql_seguro)
     except ejecutor.SinRespuesta as e:
         # Se captura la RAÍZ y no sólo la incoherente: sin la red de SQLite,
         # cualquier otro fallo del ejecutor llegaría al usuario como una pantalla
         # rota en vez de una explicación. El caso original sigue siendo el más
         # importante: un SQL que compara texto con número, que SQLite contestaba
-        # con una cifra falsa (0 % en todos lados).
-        return dict(rechazos.a_respuesta(rechazos.procesamiento(str(e)), sql=sql_seguro),
-                    veredicto="RECHAZADO: %s" % ejecutor.motivo(e))
+        # con una cifra falsa (0 % en todos lados). Antes de explicar nada se le da
+        # al modelo una segunda oportunidad con el motivo del rechazo.
+        rescate = pipeline.segundo_intento(texto, "2023", contexto, sql_seguro, e,
+                                           generar_sql, validar, DB)
+        if rescate is None:
+            return dict(rechazos.a_respuesta(rechazos.procesamiento(str(e)), sql=sql_seguro),
+                        veredicto="RECHAZADO: %s" % ejecutor.motivo(e))
+        sql_seguro, columnas_conteo, filas, interpretaciones, alternativas = rescate
     n_geo_raw = len(filas)   # filas antes de supresión: detecta si el mapa quedó truncado por el LIMIT
 
     # Supresión con la regla corregida (1 <= n < 5): un conteo CERO no es un

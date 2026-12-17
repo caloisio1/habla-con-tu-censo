@@ -9,6 +9,7 @@ The LLM never answers from memory and the user never sees individual records:
 if a query fails validation or a cell is too small, the system says so.
 """
 
+import functools
 import json
 import os
 import queue
@@ -33,7 +34,7 @@ import consultar_2004   # motor Censo 2004 Fase 1 (conteo, sin ponderar)
 MOTORES_HISTORICOS = {"1996": consultar_1996, "2004": consultar_2004}
 import usage_log         # registro de métricas de tokens (solo métricas, sin contenido)
 import registro          # rastro de las consultas rechazadas (pregunta + SQL + motivo)
-from comun import presentacion
+from comun import presentacion, sin_dato, codigos
 from comun import (ejecutor, llm, mapa_resumen, no_respondible, perdidos, pipeline,
                    formato, precalentar, presupuesto, rechazos, sinonimos)  # módulo compartido
 
@@ -565,6 +566,9 @@ def redactar_respuesta(pregunta: str, sql: str, filas: list, suprimidas: int,
     # base antes de llegar al redactor (ver comun/presentacion.py).
     filas = presentacion.filas(filas)
     unidad = unidad_conteo(columnas_conteo)
+    # Lo que la distribución deja afuera por no tener el dato: la suma de las filas
+    # no se presenta como total (ver comun/sin_dato.py).
+    fuera = sin_dato.fuera_de_la_suma(sql, DB_PATH, *_mapas_sin_dato())
     nota = (
         f"\nNota: {suprimidas} celda(s) con menos de {UMBRAL_SUPRESION} {unidad} "
         "fueron suprimidas por confidencialidad estadística."
@@ -648,14 +652,25 @@ def redactar_respuesta(pregunta: str, sql: str, filas: list, suprimidas: int,
         ),
         usuario=f"Pregunta: {pregunta}\nSQL ejecutado: {sql}\nResultados: {muestra}"
                 + aviso_muestra
-                + pipeline.totales_para_redactor(filas, columnas_conteo, suprimidas),
+                + pipeline.totales_para_redactor(filas, columnas_conteo, suprimidas,
+                                                 sin_dato.instruccion(fuera, unidad)),
     )
     r = (llm.completar_stream(emitir=emitir, **_comun) if emitir
          else llm.completar(**_comun))
     usage_log.registrar("2011", "redactor", r.uso, MODELO_REDACTOR, ESFUERZO_REDACTOR)
     narrado = formato.aplicar_formato_miles(r.texto, filas)
     texto = pipeline.asegurar_declaracion(narrado, interpretaciones, contexto)
-    return texto + nota
+    return sin_dato.sin_total_falso(texto, filas, columnas_conteo, fuera) \
+        + sin_dato.nota(fuera, unidad) + nota
+
+
+@functools.lru_cache(maxsize=1)
+def _mapas_sin_dato():
+    """(etiquetas, perdidos, denominaciones) de 2011 para comun/sin_dato.py. El
+    diccionario de 2011 no marca los perdidos: se reconocen por la etiqueta."""
+    variables = dicc.variables()
+    return (codigos.mapa_desde_variables(variables), {},
+            {v["nombre"].lower(): (v.get("etiqueta") or v["nombre"]) for v in variables})
 
 
 def _contar_filas_reales(sql_seguro: str) -> int:
@@ -775,12 +790,20 @@ def responder_2011(texto: str, avisar=None) -> dict:
         return rechazos.a_respuesta(e.rechazo, sql=None)
 
     _av("etapa", "validando")
+    filas = None        # las trae ya ejecutadas el segundo intento, si lo hubo
     try:
         sql_seguro, columnas_conteo = validar(sql_crudo)
     except SQLNoSeguro as e:
         # The guardrail fired: we do NOT execute, we do NOT improvise an answer.
+        # Se le da al modelo UNA segunda oportunidad con el motivo; el SQL nuevo pasa
+        # por el mismo validador.
         registro.rechazo("2011", texto, e, sql_crudo)
-        return {"ok": False, "respuesta": f"Consulta rechazada por seguridad: {e}"}
+        rescate = pipeline.segundo_intento(texto, "2011", contexto, sql_crudo, e,
+                                           generar_sql, validar, DB_PATH,
+                                           preparar=normalizar_departamentos)
+        if rescate is None:
+            return {"ok": False, "respuesta": f"Consulta rechazada por seguridad: {e}"}
+        sql_seguro, columnas_conteo, filas, interpretaciones, alternativas = rescate
 
     # Nivel B: mismo SQL ya ejecutado y redactado -> ni base ni redactor.
     listo = pipeline.resultado_cacheado(sql_seguro, "2011", alternativas)
@@ -789,12 +812,19 @@ def responder_2011(texto: str, avisar=None) -> dict:
 
     _av("etapa", "consultando")
     try:
-        filas = ejecutor.filas(DB_PATH, sql_seguro)
+        if filas is None:
+            filas = ejecutor.filas(DB_PATH, sql_seguro)
     except ejecutor.SinRespuesta as e:
         # La raíz, no sólo la incoherente: sin la red de SQLite cualquier fallo
-        # del ejecutor llegaría al usuario como una pantalla rota.
-        return dict(rechazos.a_respuesta(rechazos.procesamiento(str(e)), sql=sql_seguro),
-                    veredicto="RECHAZADO: %s" % ejecutor.motivo(e))
+        # del ejecutor llegaría al usuario como una pantalla rota. Antes de explicar
+        # nada se le da al modelo una segunda oportunidad con el motivo del rechazo.
+        rescate = pipeline.segundo_intento(texto, "2011", contexto, sql_seguro, e,
+                                           generar_sql, validar, DB_PATH,
+                                           preparar=normalizar_departamentos)
+        if rescate is None:
+            return dict(rechazos.a_respuesta(rechazos.procesamiento(str(e)), sql=sql_seguro),
+                        veredicto="RECHAZADO: %s" % ejecutor.motivo(e))
+        sql_seguro, columnas_conteo, filas, interpretaciones, alternativas = rescate
 
     # Si las filas devueltas alcanzan el RESGUARDO, el resultado puede estar recortado ->
     # se avisa al redactor para que no narre extremos como universales (d). Con el

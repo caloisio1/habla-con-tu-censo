@@ -284,6 +284,7 @@ class Motor:
         self._lineas = [ln.strip() for ln in self.esquema.splitlines()
                         if ln.lstrip().startswith("- ")]
         self._mapa_codigos = None   # se arma en el primer uso (ver mapa_codigos)
+        self._mapas_sin_dato = None
 
     # -- etapas LLM -------------------------------------------------------
     def generar_sql(self, pregunta, contexto=None):
@@ -347,7 +348,7 @@ class Motor:
         return self.unidad_por_defecto
 
     def redactar(self, pregunta, sql, filas, suprimidas, columnas_conteo, truncado=False,
-                 interpretaciones=(), contexto=None, emitir=None, fuera=()):
+                 interpretaciones=(), contexto=None, emitir=None):
         """Si emitir no es None, se la llama con cada fragmento a medida que llega.
 
         Lo que se emite es SOLO lo que escribe el modelo. El texto definitivo
@@ -359,6 +360,11 @@ class Motor:
         # base antes de llegar al redactor (ver comun/presentacion.py).
         filas = presentacion.filas(filas)
         unidad = self.unidad_conteo(columnas_conteo, sql)
+        # Lo que la distribución deja afuera por no tener el dato: la suma de las
+        # filas no se presenta como total (ver comun/sin_dato.py).
+        if self._mapas_sin_dato is None:
+            self._mapas_sin_dato = sin_dato.mapas_desde_lineas(self._lineas)
+        fuera = sin_dato.fuera_de_la_suma(sql, self.db, *self._mapas_sin_dato)
         nota = ("\nNota: %d celda(s) con menos de %d %s fueron suprimidas por "
                 "confidencialidad." % (suprimidas, UMBRAL_SUPRESION, unidad)
                 if suprimidas else "")
@@ -629,12 +635,17 @@ class Motor:
                         veredicto=e.rechazo.codigo)
 
         _av("etapa", "validando")
+        filas = None        # las trae ya ejecutadas el segundo intento, si lo hubo
         try:
             sql_seguro, columnas_conteo = self.guard.validar(sql_crudo)
         except SQLNoSeguro as e:
             registro.rechazo(self.censo, texto, e, sql_crudo)
-            return {"ok": False, "sql": sql_crudo, "veredicto": "RECHAZADO: %s" % e,
-                    "respuesta": "Consulta rechazada por seguridad: %s" % e}
+            rescate = pipeline.segundo_intento(texto, self.censo, contexto, sql_crudo, e,
+                                               self.generar_sql, self.guard.validar, self.db)
+            if rescate is None:
+                return {"ok": False, "sql": sql_crudo, "veredicto": "RECHAZADO: %s" % e,
+                        "respuesta": "Consulta rechazada por seguridad: %s" % e}
+            sql_seguro, columnas_conteo, filas, interpretaciones, alternativas = rescate
 
         # Nivel B: si este SQL exacto ya se ejecutó y redactó, no se repite ni la
         # consulta a la base ni la llamada al redactor.
@@ -644,13 +655,20 @@ class Motor:
 
         _av("etapa", "consultando")
         try:
-            filas = ejecutor.filas(self.db, sql_seguro)
+            if filas is None:
+                filas = ejecutor.filas(self.db, sql_seguro)
         except ejecutor.SinRespuesta as e:
             # Se captura la RAÍZ y no sólo la incoherente: sin la red de SQLite,
             # cualquier otro fallo del ejecutor llegaría al usuario como una
-            # pantalla rota en vez de una explicación.
-            return dict(rechazos.a_respuesta(rechazos.procesamiento(str(e)), sql=sql_seguro),
-                        veredicto="RECHAZADO: %s" % ejecutor.motivo(e))
+            # pantalla rota en vez de una explicación. Antes de explicar nada se le
+            # da al modelo una segunda oportunidad con el motivo del rechazo.
+            rescate = pipeline.segundo_intento(texto, self.censo, contexto, sql_seguro, e,
+                                               self.generar_sql, self.guard.validar, self.db)
+            if rescate is None:
+                return dict(rechazos.a_respuesta(rechazos.procesamiento(str(e)),
+                                                 sql=sql_seguro),
+                            veredicto="RECHAZADO: %s" % ejecutor.motivo(e))
+            sql_seguro, columnas_conteo, filas, interpretaciones, alternativas = rescate
         n_raw = len(filas)
 
         # 3. Supresión con la regla corregida: el cero NO es confidencialidad.
@@ -674,8 +692,6 @@ class Motor:
                                                 truncado=n_raw >= LIMITE_MAXIMO,
                                                 interpretaciones=interpretaciones,
                                                 contexto=contexto,
-                                                fuera=sin_dato.fuera_de_la_suma(
-                                                    sql_seguro, self.db, self.censo),
                                                 emitir=(lambda f: _av("delta", f))
                                                        if avisar else None),
                      "datos": presentacion.filas(self._ocultar_n_crudo(filas, columnas_conteo)),

@@ -66,7 +66,7 @@ def antes(texto, censo):
 # no necesita saber cuántas hay.
 INSTRUCCIONES = ("instruccion_edad", "instruccion_nivel", "instruccion_terminado",
                  "instruccion_nbi", "instruccion_exterior",
-                 "instruccion_sin_edad")
+                 "instruccion_sin_edad", "instruccion_correccion")
 DECLARACIONES = ("declaraciones_edad", "declaraciones_nivel", "declaraciones_terminado",
                  "declaraciones_nbi", "declaraciones_exterior",
                  "declaraciones_sin_edad")
@@ -243,6 +243,50 @@ def sobre_sql(sql, censo, pregunta=None):
         corregido, _ = preparar_1996(corregido)
     corregido, interpretaciones, alternativas = resolver_en_sql(corregido, censo, pregunta)
     return corregido, interpretaciones, alternativas
+
+
+def segundo_intento(texto, censo, contexto, sql_fallido, motivo, generar, validar, base,
+                    preparar=None):
+    """Una segunda oportunidad cuando el SQL del modelo no se pudo usar.
+
+    El validador o el motor rechazaron la consulta. Antes eso terminaba ahí, en
+    «No pude procesar esa consulta», aunque la pregunta fuera perfectamente
+    respondible: el modelo había escrito mal el SQL (un alias que no existe, dos
+    sentencias, una función que el motor no admite). Acá se le devuelve el SQL junto
+    con el motivo del rechazo y se le pide que lo escriba de nuevo, UNA vez.
+
+    El segundo SQL pasa por exactamente los mismos pasos que el primero —entidades,
+    validador, motor—: no se relaja ningún control. Si tampoco sirve, o si pide una
+    aclaración, devuelve None y quien llama responde el rechazo original.
+
+    Devuelve (sql_seguro, columnas_conteo, filas, interpretaciones, alternativas).
+    """
+    from comun import ejecutor, no_respondible
+    import registro
+    corregir = dict(contexto or {})
+    corregir["instruccion_correccion"] = (
+        "CORRECCIÓN: para esta misma pregunta ya escribiste la consulta de abajo y fue "
+        "RECHAZADA. Motivo del rechazo: %s\nConsulta rechazada: %s\nEscribila de nuevo "
+        "evitando ese problema, con las mismas reglas de siempre."
+        % (" ".join(str(motivo).split())[:600], " ".join((sql_fallido or "").split())[:3000]))
+    try:
+        sql_nuevo = generar(texto, corregir)
+        if not sql_nuevo or no_respondible.es(sql_nuevo):
+            raise ValueError("el modelo no devolvió una consulta")
+        crudo = preparar(sql_nuevo) if preparar else sql_nuevo
+        crudo, interpretaciones, alternativas = sobre_sql(crudo, censo, texto)
+        sql_seguro, columnas_conteo = validar(crudo)
+        filas = ejecutor.filas(base, sql_seguro)
+    except Exception as e:                                         # noqa: BLE001
+        registro.log.warning("REINTENTO censo=%s SIN EXITO (%s: %s) | motivo original=%s",
+                             censo, type(e).__name__, " ".join(str(e).split())[:200],
+                             " ".join(str(motivo).split())[:200])
+        return None
+    registro.log.info("REINTENTO censo=%s RESUELTO | motivo original=%s",
+                      censo, " ".join(str(motivo).split())[:200])
+    # La caché de preguntas guardaba el SQL que falló: se reemplaza por el que sirve.
+    recordar_sql(texto, censo, contexto, sql_nuevo)
+    return sql_seguro, columnas_conteo, filas, interpretaciones, alternativas
 
 
 SIN_CASOS = ("La consulta se ejecutó correctamente pero no encontró ningún caso que "
