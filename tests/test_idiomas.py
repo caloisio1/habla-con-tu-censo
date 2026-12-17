@@ -254,7 +254,10 @@ def test_cada_idioma_ve_solo_sus_ejemplos():
 def test_la_pagina_carga_el_traductor_de_interfaz_y_lo_activa():
     html = open("app/static/index.html", encoding="utf-8").read()
     assert '<script src="/static/i18n.js?v=__V__"></script>' in html
-    assert "CensoI18n.fijar(idiomaSel());" in html and "CensoI18n.fijar(selIdioma.value)" in html
+    assert "CensoI18n.fijar(idiomaSel());" in html and "CensoI18n.fijar(idiomaActual);" in html
+    # el selector: una pestaña que despliega los cuatro idiomas, cada uno con su lang
+    for l in ("es", "en", "fr", "pt"):
+        assert '<button type="button" lang="%s" aria-pressed=' % l in html
 
 
 def test_el_traductor_de_interfaz_cambia_la_version_de_los_estaticos():

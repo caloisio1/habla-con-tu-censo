@@ -814,10 +814,55 @@ details.datos .nota{margin:0 20px 14px; font-size:.84rem; color:var(--ink-2);}
 .modal-in .mp{color:var(--ink-2); font-size:.9rem; margin:0 0 8px;}
 dialog{max-height:calc(100vh - 32px); overflow:auto;}
 
-/* Selector de idioma de las respuestas: mismo alto y trazo que los botones del menú. */
-.hd nav .idioma-sel{display:inline-flex; align-items:center; gap:6px; color:var(--ink); padding:0 4px 0 10px;
-  border:1px solid var(--line-ctl); border-radius:10px; background:var(--surface); min-height:40px;}
-.hd nav .idioma-sel svg{width:18px; height:18px; flex-shrink:0;}
-.hd nav .idioma-sel select{font:inherit; font-size:.92rem; font-weight:600; color:var(--ink); background:var(--surface);
-  border:0; padding:8px 4px; min-height:38px; cursor:pointer; border-radius:8px;}
-.hd nav .idioma-sel select:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+/* ---------- Selector de idioma (diseño de Carlos, 17-dic-2026) ----------
+   Una pestaña azul pegada al borde inferior del encabezado, del mismo azul que la banda
+   de la portada, y una franja que se despliega entre el encabezado y la banda. */
+header{border-bottom:0;}
+.hd{--hd-pb:18px;}
+@media (max-width:1000px){ .hd{--hd-pb:12px;} }
+.hd-fin{margin-left:auto; display:flex; align-items:center; gap:12px; align-self:stretch; flex-shrink:0;}
+.hd-fin nav{margin-left:0;}
+#btn-idioma{
+  align-self:flex-end; margin:0 0 calc(-1 * var(--hd-pb)); border:0; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  min-height:48px; min-width:176px; padding:0 18px 0 16px; border-radius:16px 16px 0 0;
+  background:#023964; color:#fff; font:inherit; font-size:1.06rem; font-weight:700;   /* el azul de las imágenes del diseño */
+  letter-spacing:-.02em; line-height:1.2; white-space:nowrap; transition:color .16s;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+#btn-idioma .burbujas{width:40px; height:auto; display:block;}
+#btn-idioma .flecha{width:16px; height:auto; display:block; margin-left:5px; transition:transform .2s ease;}
+#btn-idioma[aria-expanded=false] .flecha{transform:rotate(180deg);}
+#btn-idioma:focus-visible, #lenguas .opciones button:focus-visible{outline:3px solid var(--dorado); outline-offset:-5px; border-radius:0;}
+#btn-idioma:focus-visible{border-radius:16px 16px 0 0;}
+.desplegable{display:grid; grid-template-rows:1fr; transition:grid-template-rows .22s ease-out; background:#023964;}
+.desplegable[aria-hidden=true]{grid-template-rows:0fr; pointer-events:none;}
+.desplegable .recorte{min-height:0; overflow:hidden;}
+#lenguas .opciones{
+  max-width:1000px; margin:0 auto; display:grid; grid-template-columns:27.9fr 21.9fr 24.5fr 25.7fr;
+  min-height:78px; align-items:stretch; color:#fff; font-size:1.12rem; letter-spacing:-.02em;
+}
+.desplegable .recorte::after{content:""; display:block; height:7px; background:#D8F6FE;}   /* se pliega con la franja */
+#lenguas .opciones button{
+  position:relative; display:flex; align-items:center; justify-content:center; margin:0; padding:0 8px;
+  border:0; background:transparent; color:inherit; font:inherit; line-height:1.2; cursor:pointer;
+  white-space:nowrap; transition:color .14s; -webkit-tap-highlight-color:transparent;
+}
+#lenguas .opciones button + button::before{content:""; position:absolute; left:0; top:26.5%; height:47%; border-left:1px solid #349CDC;}
+#lenguas .opciones span{position:relative; display:inline-block;}
+#lenguas .opciones [aria-pressed=true]{font-weight:700;}
+#lenguas .opciones [aria-pressed=true] span{padding-left:1.5em; background:url("idioma_tilde.png") left center/1.2em auto no-repeat;}
+#lenguas .opciones [aria-pressed=true] span::after{content:""; position:absolute; bottom:-.4em; left:1.5em; right:0; height:4px; background:var(--dorado); border-radius:4px;}
+@media (hover:hover){ #btn-idioma:hover, #lenguas .opciones button:hover:not([aria-pressed=true]){color:var(--dorado);} }
+@media (max-width:640px){
+  .hd-fin{gap:6px;}
+  #btn-idioma{min-width:0; min-height:44px; padding:0 12px; gap:7px; font-size:.95rem; border-radius:13px 13px 0 0;}
+  #btn-idioma .burbujas{width:30px;} #btn-idioma .flecha{width:13px; margin-left:2px;}
+}
+@media (max-width:520px){
+  #lenguas .opciones{grid-template-columns:1fr 1fr; min-height:0; font-size:1.02rem;}
+  #lenguas .opciones button{min-height:56px;}
+  #lenguas .opciones button:nth-child(3)::before{display:none;}
+  #lenguas .opciones button:nth-child(-n+2){border-bottom:1px solid #275981;}
+}
+@media (prefers-reduced-motion:reduce){ #btn-idioma, #btn-idioma .flecha, .desplegable, #lenguas .opciones button{transition:none !important;} }

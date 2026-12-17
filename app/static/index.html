@@ -39,21 +39,8 @@
       <img class="logo-censo oscuro" src="/static/logo_censo_dark.png?v=__V__"
            alt="Habla con tu Censo — el Censo de Uruguay en lenguaje natural">
     </div>
+    <div class="hd-fin">
     <nav>
-      <!-- Idioma de la INTERFAZ (app/static/i18n.js) y de las RESPUESTAS. La pregunta se puede escribir en ese mismo idioma:
-           el servidor la pasa al español, corre el circuito de siempre y traduce la
-           respuesta con las cifras verificadas (comun/idiomas.py). Cada opción va
-           escrita en su propio idioma, con su atributo lang. -->
-      <label class="idioma-sel">
-        <span class="sr-only">Idioma de las respuestas</span>
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg>
-        <select id="idioma">
-          <option value="es" lang="es">Español</option>
-          <option value="en" lang="en">English</option>
-          <option value="fr" lang="fr">Français</option>
-          <option value="pt" lang="pt">Português</option>
-        </select>
-      </label>
       <button type="button" id="btn-como" aria-label="Cómo funciona">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
         <span class="nlbl">Cómo funciona</span>
@@ -63,6 +50,27 @@
         <span class="nlbl">GitHub</span>
       </a>
     </nav>
+      <!-- Selector de idioma (diseño de Carlos, 17-dic-2026): una pestaña pegada al borde
+           inferior del encabezado que despliega una franja con los cuatro idiomas. Cambia
+           la INTERFAZ (app/static/i18n.js) y el idioma de las RESPUESTAS (comun/idiomas.py).
+           Cada idioma va escrito en su propia lengua, con su atributo lang. -->
+      <button type="button" class="idioma" id="btn-idioma" aria-expanded="false" aria-controls="lenguas"
+              aria-label="Español · Cambiar idioma">
+        <img src="/static/idioma_burbujas.png?v=__V__" alt="" class="burbujas" width="164" height="116">
+        <span id="idioma-nombre" lang="es">Español</span>
+        <img src="/static/idioma_flecha.png?v=__V__" alt="" class="flecha" width="65" height="44">
+      </button>
+    </div>
+  </div>
+  <div id="lenguas" class="desplegable" role="group" aria-label="Idioma" aria-hidden="true" inert>
+    <div class="recorte">
+      <div class="opciones">
+        <button type="button" lang="es" aria-pressed="true"><span>Español</span></button>
+        <button type="button" lang="en" aria-pressed="false"><span>English</span></button>
+        <button type="button" lang="fr" aria-pressed="false"><span>Français</span></button>
+        <button type="button" lang="pt" aria-pressed="false"><span>Português</span></button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1232,11 +1240,62 @@ function renderChips(){
 // latido cada 10s, así que 45s sin un solo byte es una conexión muerta de
 // verdad. Con un tope total, una respuesta larga y sana se abortaría a mitad.
 // Idioma de las respuestas (es, en, fr, pt). Se recuerda entre visitas.
-const selIdioma = document.getElementById('idioma');
 const IDIOMAS = ['es', 'en', 'fr', 'pt'];
-try { const g = localStorage.getItem('censo_idioma'); if (IDIOMAS.includes(g)) selIdioma.value = g; } catch (_) {}
-selIdioma.onchange = () => { try { localStorage.setItem('censo_idioma', selIdioma.value); } catch (_) {} CensoI18n.fijar(selIdioma.value); };
-function idiomaSel(){ return IDIOMAS.includes(selIdioma.value) ? selIdioma.value : 'es'; }
+let idiomaActual = 'es';
+function idiomaSel(){ return idiomaActual; }
+// Selector de idioma: pestaña + franja desplegable. El comportamiento de teclado es el del
+// diseño: flechas para moverse entre idiomas, Inicio/Fin, Escape cierra y devuelve el foco.
+const selIdioma = (() => {
+  const cab = document.querySelector('header'), boton = document.getElementById('btn-idioma'),
+        grupo = document.getElementById('lenguas'), items = [...grupo.querySelectorAll('button[lang]')];
+  const ROTULOS = { es: ['Idioma', 'Cambiar idioma'], en: ['Language', 'Change language'],
+                    fr: ['Langue', 'Changer de langue'], pt: ['Idioma', 'Alterar idioma'] };
+  const abierto = () => boton.getAttribute('aria-expanded') === 'true';
+  function abrir(si, devolverFoco){
+    if (devolverFoco) boton.focus({preventScroll: true});
+    boton.setAttribute('aria-expanded', String(si));
+    grupo.inert = !si; grupo.setAttribute('aria-hidden', String(!si));
+  }
+  // Deja el selector mostrando `l`, sin avisar a nadie (se usa también al cargar).
+  function marcar(l){
+    const item = items.find(e => e.lang === l) || items[0];
+    idiomaActual = item.lang;
+    const nombre = item.textContent.trim(), [rGrupo, rCambiar] = ROTULOS[item.lang];
+    const span = document.getElementById('idioma-nombre'); span.textContent = nombre; span.lang = item.lang;
+    boton.setAttribute('aria-label', nombre + ' · ' + rCambiar);
+    grupo.setAttribute('aria-label', rGrupo);
+    items.forEach(e => e.setAttribute('aria-pressed', String(e === item)));
+  }
+  function elegir(l, devolverFoco){
+    marcar(l); abrir(false, devolverFoco);
+    try { localStorage.setItem('censo_idioma', idiomaActual); } catch (_) {}
+    CensoI18n.fijar(idiomaActual);
+  }
+  boton.addEventListener('click', () => abrir(!abierto()));
+  boton.addEventListener('keydown', e => {
+    if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault(); abrir(true);
+    (e.key === 'ArrowDown' ? items.find(x => x.getAttribute('aria-pressed') === 'true') : items[items.length - 1]).focus();
+  });
+  items.forEach(it => it.addEventListener('click', () => elegir(it.lang, true)));
+  grupo.addEventListener('keydown', e => {
+    const i = items.indexOf(e.target); if (i < 0) return;
+    const cols = items[2].offsetTop !== items[0].offsetTop ? 2 : 1;   // en celular son dos filas
+    const paso = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols};
+    let sig;
+    if (e.key === 'Home') sig = 0; else if (e.key === 'End') sig = items.length - 1;
+    else if (Object.prototype.hasOwnProperty.call(paso, e.key)) sig = (i + paso[e.key] + items.length) % items.length;
+    else return;
+    e.preventDefault(); items[sig].focus();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierto()) { e.preventDefault(); abrir(false, true); } });
+  document.addEventListener('pointerdown', e => { if (abierto() && !boton.contains(e.target) && !grupo.contains(e.target)) abrir(false); });
+  cab.addEventListener('focusout', e => { if (e.relatedTarget && !boton.contains(e.relatedTarget) && !grupo.contains(e.relatedTarget)) abrir(false); });
+  try { const g = localStorage.getItem('censo_idioma'); if (IDIOMAS.includes(g)) marcar(g); } catch (_) {}
+  return { elegir };
+})();
+// Para las pruebas en navegador: cambia el idioma como si se eligiera en el selector.
+window.fijarIdioma = l => selIdioma.elegir(l, false);
 // Cuerpo del pedido. En español es el de siempre; en otro idioma lleva el idioma y, si
 // el texto ya está en español (un ejemplo, una opción que ofreció el servidor), lo dice.
 function cuerpoPregunta(texto, censo, origen){
