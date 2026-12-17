@@ -11,7 +11,7 @@
    es acento de estructura. El azul es el color de los datos y de la acción. */
 :root{
   --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#F1F5F9; --inset:#F6F9FC;
-  --ink:#0B0F14; --ink-2:#48525E; --ink-3:#5A6472;
+  --ink:#0B0F14; --ink-2:#0B0F14; --ink-3:#0B0F14;
   --line:#E3E9F0; --line-strong:#CCD6E2; --line-ctl:#76859A;
   --on-azul:#FFFFFF; --azul-hover:#013A69; --link-hover:#013A69; --hero-bg:#013A69;
   --azul:#015092; --azul-700:#013A69; --azul-600:#0A66B0;
@@ -26,7 +26,7 @@
 @media (prefers-color-scheme:dark){
   :root{
     --ground:#0B0F14; --surface:#121821; --surface-2:#1A2331; --inset:#0F151D;
-    --ink:#ECF1F7; --ink-2:#A7B3C2; --ink-3:#94A0AE;
+    --ink:#ECF1F7; --ink-2:#ECF1F7; --ink-3:#ECF1F7;
     --line:#233040; --line-strong:#32425A; --line-ctl:#677A93;
     --on-azul:#0B0F14; --azul-hover:#7BBBF0; --link-hover:#9CCBF5; --hero-bg:#013A69;
     --azul:#4DA3E8; --azul-700:#0A66B0; --azul-600:#5BAEF0;
@@ -40,7 +40,7 @@
 }
 :root[data-theme="light"]{
   --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#F1F5F9; --inset:#F6F9FC;
-  --ink:#0B0F14; --ink-2:#48525E; --ink-3:#5A6472;
+  --ink:#0B0F14; --ink-2:#0B0F14; --ink-3:#0B0F14;
   --line:#E3E9F0; --line-strong:#CCD6E2; --line-ctl:#76859A;
   --on-azul:#FFFFFF; --azul-hover:#013A69; --link-hover:#013A69; --hero-bg:#013A69;
   --azul:#015092; --azul-700:#013A69; --azul-600:#0A66B0; --azul-50:#E8F0F8;
@@ -52,7 +52,7 @@
 }
 :root[data-theme="dark"]{
   --ground:#0B0F14; --surface:#121821; --surface-2:#1A2331; --inset:#0F151D;
-  --ink:#ECF1F7; --ink-2:#A7B3C2; --ink-3:#94A0AE;
+  --ink:#ECF1F7; --ink-2:#ECF1F7; --ink-3:#ECF1F7;
   --line:#233040; --line-strong:#32425A; --line-ctl:#677A93;
   --on-azul:#0B0F14; --azul-hover:#7BBBF0; --link-hover:#9CCBF5; --hero-bg:#013A69;
   --azul:#4DA3E8; --azul-700:#0A66B0; --azul-600:#5BAEF0; --azul-50:#12243A;
@@ -202,7 +202,7 @@ header .wrap.hd{max-width:1000px;}
   font-size:clamp(1.7rem,4.6vw,2.35rem); line-height:1.1; letter-spacing:-.03em;
   margin:0 0 10px; text-wrap:balance; color:#fff;
 }
-.hero p.lead{color:rgba(255,255,255,.82); margin:0; max-width:54ch; font-size:1.02rem;}
+.hero p.lead{color:#fff; margin:0; max-width:54ch; font-size:1.02rem;}
 
 .panel{
   position:relative; z-index:2; background:var(--surface); border:1px solid var(--line);
